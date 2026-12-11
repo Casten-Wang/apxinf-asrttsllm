@@ -55,6 +55,23 @@ use apxinf_cuda_new::{
 
 use super::decoder::{id_to_host, ids_to_device_into, Decoder, DecoderLayerCache, DecoderSpace};
 use super::generation::{GenerationScratch, EOS, MAX_TOKENS};
+
+/// Graph diagnostics, off unless `APXINF_WHISPER_SESSION_STATS=1`.
+///
+/// These used to print on every capture and every replay round; a production
+/// transcription therefore wrote to stderr unconditionally.
+fn diagnostics(args: std::fmt::Arguments<'_>) {
+    static ENABLED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    let enabled = *ENABLED.get_or_init(|| {
+        matches!(
+            std::env::var("APXINF_WHISPER_SESSION_STATS"),
+            Ok(value) if value == "1"
+        )
+    });
+    if enabled {
+        eprintln!("[apxinf-whisper-graph] {args}");
+    }
+}
 use super::ops;
 use super::weights::Weights;
 use crate::asr_trait::AsrStopReason;
@@ -602,9 +619,9 @@ pub(crate) fn decode(
             ))
         }
     };
-    eprintln!("[apxinf-whisper-graph] decode=per_step position_slot={position_slot}");
+    diagnostics(format_args!("decode=per_step position_slot={position_slot}"));
     if let Ok((nodes, memcpys)) = whisper_graph_audit(phase.graph()) {
-        eprintln!("[apxinf-whisper-graph] decode=per_step nodes={nodes} memcpys={memcpys}");
+        diagnostics(format_args!("decode=per_step nodes={nodes} memcpys={memcpys}"));
     }
     // The capture traversal advanced `index` to the step's own argmax; rewind
     // it to the token the first replay must consume.
@@ -689,10 +706,10 @@ fn decode_while(
             ))
         }
     };
-    eprintln!(
-        "[apxinf-whisper-graph] decode=while nodes={} memcpys={}",
+    diagnostics(format_args!(
+        "decode=while nodes={} memcpys={}",
         audit.0, audit.1
-    );
+    ));
     // The capture traversal consumed `first_token` and wrote the step's own
     // argmax into `index`; rewind it so the replay's first body iteration
     // consumes the token the host loop would have.
@@ -783,10 +800,10 @@ fn decode_block(
             ))
         }
     };
-    eprintln!(
-        "[apxinf-whisper-graph] decode=block k={block} nodes={} memcpys={}",
+    diagnostics(format_args!(
+        "decode=block k={block} nodes={} memcpys={}",
         audit.0, audit.1
-    );
+    ));
     // The capture traversal consumed `first_token`; rewind it so the first
     // block consumes the token the host loop would have.
     ids_to_device_into(ctx, &[first_token], &scratch.index)?;
@@ -814,11 +831,11 @@ fn decode_block(
         }
         step += count;
     }
-    eprintln!(
-        "[apxinf-whisper-graph] decode=block replays={replays} steps={} counts={:?}",
+    diagnostics(format_args!(
+        "decode=block replays={replays} steps={} counts={:?}",
         step - 1,
         counts
-    );
+    ));
     Ok(finish(tokens, prefix_len, cap))
 }
 

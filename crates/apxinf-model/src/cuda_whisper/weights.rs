@@ -44,6 +44,7 @@ impl Weights {
                 host.dtype()
             )));
         }
+        // Load-time upload: no launch has been queued on the context stream yet.
         let device = transfers::to_cuda(&host, ctx.device_id())?;
         self.device.insert(key.to_owned(), device.clone());
         Ok(device)
