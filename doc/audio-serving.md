@@ -54,7 +54,7 @@ The capability fields are `task`, `languages`, `voices`, `limits`, and `cancella
 | `task` | `asr` or `tts` |
 | `model` | Public model alias |
 | `provider` | `mlx_audio` |
-| `family` | `whisper` for ASR, `kokoro` for TTS |
+| `family` | `whisper` for ASR, `kokoro` for TTS (MLX profiles only; the CUDA ASR families are served through the policy layer, not this manifest) |
 | `precision` | `frozen_artifact` |
 | `model_dir` | Canonical absolute local model directory |
 | `runtime` | Exact runtime identity object |
