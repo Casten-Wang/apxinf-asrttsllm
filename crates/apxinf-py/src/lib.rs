@@ -782,12 +782,12 @@ impl AsrRunner {
     /// * `waveform` — 1-D float32 numpy array, mono, already at the
     ///   contract's sample rate (16 kHz). Shorter inputs are zero-padded to
     ///   the 30 s window; longer inputs are rejected.
-    /// * `language` — explicit language code (e.g. `"Chinese"`); required by
+    /// * `language` — explicit ISO-639-1 code (e.g. `"zh"`, `"en"`); required by
     ///   families without detection.
     /// * `task` — `"transcribe"` (default).
-    /// * `max_new_tokens` — upper bound on generated tokens (default 512, the
-    ///   converted checkpoint's generation_config bound; clamped to the KV
-    ///   decode room).
+    /// * `max_new_tokens` — upper bound on generated tokens (default 512;
+    ///   clamped to the family's decoder room, which for Whisper is
+    ///   `max_target_positions` minus the 4-token prefix).
     ///
     /// Returns a dict with:
     /// * `token_ids` — list[int] of generated ids (prefix excluded, EOS

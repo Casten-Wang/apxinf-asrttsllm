@@ -425,7 +425,7 @@ fn qwen3_asr_prompt_matches_hf() {
 
     let mut ours = prompt_prefix();
     ours.extend((0..390).map(|_| AUDIO_TOKEN));
-    ours.extend(prompt_suffix("Chinese").unwrap());
+    ours.extend(prompt_suffix("zh").unwrap());
     assert_eq!(ours, reference, "hard-coded prompt template diverges from HF");
 }
 
@@ -631,7 +631,7 @@ fn qwen3_asr_e2e_tokens_match_hf() {
     let model = Qwen3AsrModel::load(&checkpoint_dir(), 0, false).unwrap();
     let request = AsrRequest {
         waveform: &waveform,
-        language: Some("Chinese"),
+        language: Some("zh"),
         task: None,
         prompt_token_ids: &[],
         max_new_tokens: MAX_NEW_TOKENS,

@@ -333,4 +333,8 @@ impl Qwen3AsrModel {
 }
 
 /// Languages with a hard-coded prompt suffix in v1.
-pub const SUPPORTED_LANGUAGES: [&str; 1] = ["Chinese"];
+///
+/// Bare ISO-639-1 codes, matching the Whisper family's vocabulary and
+/// `AsrContract::languages`. The qwen3-asr chat template's spelled-out form
+/// ("Chinese") is an internal detail of `config::prompt_suffix`.
+pub const SUPPORTED_LANGUAGES: [&str; 1] = ["zh"];

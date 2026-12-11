@@ -6,7 +6,7 @@ from apxinf import Qwen3AsrPolicy
 class ContiguousRunner:
     sample_rate = 16000
     max_audio_samples = 480000
-    languages = ("Chinese",)
+    languages = ("zh",)
 
     def transcribe(self, waveform, **kwargs):
         assert waveform.dtype == np.float32

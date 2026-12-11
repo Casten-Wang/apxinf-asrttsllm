@@ -72,10 +72,18 @@ pub fn prompt_prefix() -> Vec<u32> {
 }
 
 /// Suffix tokens for a supported language ("language Chinese<asr_text>").
+/// Prompt suffix for `language`.
+///
+/// The public ASR surface (`AsrContract::languages`, `AsrRequest::language`,
+/// and every policy) uses bare ISO-639-1 codes, the same vocabulary the Whisper
+/// family uses. The qwen3-asr chat template spells the language out in words
+/// ("Chinese"), so the mapping from the public code to the template literal
+/// lives here and nowhere else.
 pub fn prompt_suffix(language: &str) -> Option<Vec<u32>> {
     match language {
-        // "Chinese" BPE ids: "language"=11528, "Chinese"=8453, <|asr_text|>=151704
-        "Chinese" => Some(vec![
+        // "zh" -> template literal "Chinese"; BPE ids: "language"=11528,
+        // "Chinese"=8453, <|asr_text|>=151704
+        "zh" => Some(vec![
             AUDIO_END,
             151_645,
             198,

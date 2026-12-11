@@ -33,14 +33,14 @@ def _load_tokenizer(tokenizer_dir: Path):
 
 @register_policy("qwen3_asr")
 class Qwen3AsrPolicy:
-    """Transcribe speech with qwen3-asr-1.7B (v1: Chinese, transcribe)."""
+    """Transcribe speech with qwen3-asr-1.7B (v1: `language="zh"`, transcribe)."""
 
     def __init__(
         self,
         model_runner,
         *,
         tokenizer,
-        language: str = "Chinese",
+        language: str = "zh",
         metadata: Optional[Mapping[str, Any]] = None,
     ):
         self.model_runner = model_runner
@@ -70,7 +70,7 @@ class Qwen3AsrPolicy:
         device: str = "cuda:0",
         autotune: bool = False,
         tuning_dir=None,
-        language: str = "Chinese",
+        language: str = "zh",
         tokenizer_dir=None,
         model_runner=None,
         metadata: Optional[Mapping[str, Any]] = None,
