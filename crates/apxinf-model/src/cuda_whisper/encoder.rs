@@ -19,14 +19,13 @@ use apxinf_cuda_new::{
 use super::ops::{self, DTYPE};
 use super::weights::Weights;
 
-const HEADS: usize = 20;
-const HEAD_DIM: usize = 64;
+pub use super::shape::ENC_FRAMES;
+use super::shape::{D_MODEL, HEAD_DIM, HEADS};
+
 const Q_SCALE: f32 = 0.125; // head_dim^-0.5; exact power of two in F16
 const LN_EPS: f32 = 1e-5;
-/// Encoder sequence length after the stride-2 conv2 (max_source_positions).
-pub const ENC_FRAMES: usize = 1500;
-/// Encoder hidden width (d_model).
-pub const EMBED: usize = 1280;
+/// Encoder hidden width (`d_model`), re-exported for this module's arithmetic.
+pub const EMBED: usize = D_MODEL;
 
 pub struct Encoder {
     num_layers: usize,

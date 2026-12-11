@@ -13,33 +13,47 @@ use super::decoder::{
 use super::ops;
 use super::weights::Weights;
 
-pub const VOCAB: usize = 51866;
-pub const SOT: i32 = 50258;
-/// zh (explicit-language profile).
-pub const LANG_ZH: i32 = 50260;
-pub const TASK_TRANSCRIBE: i32 = 50360;
-pub const NOTIMESTAMPS: i32 = 50364;
-pub const EOS: i32 = 50257;
-pub const MAX_TOKENS: usize = 448;
+pub use super::shape::{
+    EOS, LANG_ZH, MAX_TARGET_POSITIONS as MAX_TOKENS, NOTIMESTAMPS, SOT, TASK_TRANSCRIBE, VOCAB,
+};
 
-/// `suppress_tokens` from generation_config.json — masked EVERY step.
-/// (88 ids — the Stage 7 spec draft said "82", miscounted; this list is
-/// verified against the checkpoint's generation_config.json.)
-pub const SUPPRESS_TOKENS: [i32; 88] = [
-    1, 2, 7, 8, 9, 10, 14, 25, 26, 27, 28, 29, 31, 58, 59, 60, 61, 62, 63, 90, 91, 92, 93, 359,
-    503, 522, 542, 873, 893, 902, 918, 922, 931, 1350, 1853, 1982, 2460, 2627, 3246, 3253, 3268,
-    3536, 3846, 3961, 4183, 4667, 6585, 6647, 7273, 9061, 9383, 10428, 10929, 11938, 12033, 12331,
-    12562, 13793, 14157, 14635, 15265, 15618, 16553, 16604, 18362, 18956, 20075, 21675, 22520,
-    26130, 26161, 26435, 28279, 29464, 31650, 32302, 32470, 36865, 42863, 47425, 49870, 50254,
-    50258, 50359, 50360, 50361, 50362, 50363,
-];
+/// Generation masks, taken from the checkpoint's own `config.json`
+/// (`suppress_tokens`, `begin_suppress_tokens`) instead of compiled in.
+///
+/// The loader validates every id against the vocabulary
+/// (`config::WhisperConfig::validate`), so a bad list fails at load rather than
+/// silently never firing.
+#[derive(Debug, Clone, Default)]
+pub struct Masks {
+    /// Masked at every decode step.
+    pub suppress: Vec<i32>,
+    /// Masked at the first generated step only.
+    pub begin_suppress: Vec<i32>,
+}
 
-/// `begin_suppress_tokens` — masked at the first generated step only.
-pub const BEGIN_SUPPRESS: [i32; 2] = [220, 50257];
+impl Masks {
+    pub fn from_config(config: &super::config::WhisperConfig) -> Self {
+        Self {
+            suppress: config.suppress_tokens.clone(),
+            begin_suppress: config.begin_suppress_tokens.clone(),
+        }
+    }
+}
 
 /// Forced decoder prefix for the explicit-language transcribe profile.
 pub fn prefix() -> Vec<i32> {
     vec![SOT, LANG_ZH, TASK_TRANSCRIBE, NOTIMESTAMPS]
+}
+
+/// Prefix for an arbitrary language/task pair, resolved through the
+/// checkpoint's own tables.
+pub fn prefix_for(config: &super::config::WhisperConfig, language: &str, task: &str) -> Result<Vec<i32>> {
+    Ok(vec![
+        SOT,
+        config.language_token(language)?,
+        config.task_token(task)?,
+        NOTIMESTAMPS,
+    ])
 }
 
 /// Per-step decode buffers whose addresses stay fixed across transcriptions,
@@ -65,7 +79,7 @@ pub struct GenerationScratch {
 }
 
 impl GenerationScratch {
-    pub fn new(ctx: &Context) -> Result<Self> {
+    pub fn new(ctx: &Context, masks: &Masks) -> Result<Self> {
         let ids = ctx
             .allocate_output(Shape::new(vec![1]), DType::I32)
             .map_err(|e| Error::Other(format!("ids alloc: {e}")))?;
@@ -76,8 +90,8 @@ impl GenerationScratch {
             .map_err(|e| Error::Other(format!("argmax alloc: {e}")))?;
         let bias = ops::alloc(ctx, &[1, VOCAB])?;
         let begin_bias = ops::alloc(ctx, &[1, VOCAB])?;
-        ops::upload_into(ctx, &suppress_bias_host(&[])?, &bias)?;
-        ops::upload_into(ctx, &suppress_bias_host(&BEGIN_SUPPRESS)?, &begin_bias)?;
+        ops::upload_into(ctx, &suppress_bias_host(&masks.suppress, &[])?, &bias)?;
+        ops::upload_into(ctx, &suppress_bias_host(&masks.suppress, &masks.begin_suppress)?, &begin_bias)?;
         let pinned_ids =
             HostMappedBuffer::alloc(MAX_TOKENS * std::mem::size_of::<u32>(), ctx.device_id())
                 .map_err(|e| Error::Other(format!("pinned ids alloc: {e}")))?;
@@ -103,9 +117,9 @@ impl GenerationScratch {
 /// Host F16 `[1, VOCAB]` additive bias: -65504 (F16 min) at the suppressed
 /// ids, 0 elsewhere. Adding it to a logits row drives the suppressed entries
 /// to the F16 floor before argmax.
-fn suppress_bias_host(extra: &[i32]) -> Result<Tensor> {
+fn suppress_bias_host(suppress: &[i32], extra: &[i32]) -> Result<Tensor> {
     let mut vals = vec![0.0f32; VOCAB];
-    for id in SUPPRESS_TOKENS.iter().chain(extra.iter()) {
+    for id in suppress.iter().chain(extra.iter()) {
         let id = *id as usize;
         if id < VOCAB {
             vals[id] = -65504.0;
@@ -116,9 +130,12 @@ fn suppress_bias_host(extra: &[i32]) -> Result<Tensor> {
         .map_err(|e| Error::Other(format!("bias host tensor: {e}")))
 }
 
-fn suppress_bias(ctx: &Context, extra: &[i32]) -> Result<Tensor> {
-    let host = suppress_bias_host(extra)?;
-    apxinf_cuda_new::transfers::to_cuda(&host, ctx.device_id())
+fn suppress_bias(ctx: &Context, suppress: &[i32], extra: &[i32]) -> Result<Tensor> {
+    let host = suppress_bias_host(suppress, extra)?;
+    // Stream-ordered: the argmax that reads this bias runs on the context's
+    // non-blocking stream, and a legacy-default-stream `cudaMemcpy` is not
+    // ordered against it (#219 P1).
+    apxinf_cuda_new::transfers::to_cuda_on(ctx, &host)
 }
 
 fn add(ctx: &Context, a: &Tensor, b: &Tensor) -> Result<Tensor> {
@@ -145,6 +162,7 @@ pub fn greedy_from_prompt(
     caches: &mut [DecoderLayerCache],
     prompt: &[i32],
     max_total: usize,
+    masks: &Masks,
     mut scratch: Option<&mut GenerationScratch>,
     mut ws: Option<&mut DecoderSpace>,
 ) -> Result<(Vec<i32>, crate::asr_trait::AsrStopReason)> {
@@ -166,8 +184,8 @@ pub fn greedy_from_prompt(
     // order (`APXINF_WHISPER_SESSION=0` keeps this path bit-identical).
     let legacy = if scratch.is_none() {
         Some(LegacyBuffers {
-            bias: suppress_bias(ctx, &[])?,
-            begin_bias: suppress_bias(ctx, &BEGIN_SUPPRESS)?,
+            bias: suppress_bias(ctx, &masks.suppress, &[])?,
+            begin_bias: suppress_bias(ctx, &masks.suppress, &masks.begin_suppress)?,
             index: ctx
                 .allocate_output(Shape::new(vec![1]), DType::I32)
                 .map_err(|e| Error::Other(format!("argmax alloc: {e}")))?,
@@ -367,6 +385,7 @@ pub fn greedy_transcribe(
     decoder: &Decoder,
     caches: &mut [DecoderLayerCache],
     max_len: usize,
+    masks: &Masks,
 ) -> Result<Vec<i32>> {
     let prompt = prefix();
     let (generated, _) = greedy_from_prompt(
@@ -376,6 +395,7 @@ pub fn greedy_transcribe(
         caches,
         &prompt,
         max_len.min(MAX_TOKENS),
+        masks,
         None,
         None,
     )?;

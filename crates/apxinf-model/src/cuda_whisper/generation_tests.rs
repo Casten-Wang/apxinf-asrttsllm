@@ -2,10 +2,9 @@
 //! frozen HF oracle token-for-token (suppression masks close the one
 //! raw-argmax miss left by Stage 6).
 
-use std::path::PathBuf;
-
 use super::decoder::Decoder;
-use super::generation::{greedy_transcribe, MAX_TOKENS};
+use super::config::WhisperConfig;
+use super::generation::{greedy_transcribe, Masks, MAX_TOKENS};
 use super::weights::Weights;
 use crate::asr_trait::AsrTrait;
 use apxinf_cuda_new::CudaContext as Context;
@@ -13,8 +12,8 @@ use apxinf_cuda_new::CudaContext as Context;
 #[test]
 #[ignore = "requires APXINF_WHISPER_FIXTURES and APXINF_WHISPER_CHECKPOINT"]
 fn generation_tokens_match_oracle() {
-    let fixtures = PathBuf::from(std::env::var("APXINF_WHISPER_FIXTURES").unwrap());
-    let checkpoint = PathBuf::from(std::env::var("APXINF_WHISPER_CHECKPOINT").unwrap());
+    let fixtures = super::test_fixtures::fixture_dir(super::test_fixtures::DECODER);
+    let checkpoint = super::test_fixtures::checkpoint_dir();
 
     let oracle: Vec<i32> = {
         let text = std::fs::read_to_string(fixtures.join("greedy_tokens.json")).unwrap();
@@ -54,7 +53,9 @@ fn generation_tokens_match_oracle() {
         .bind_encoder(&ctx, &mut weights, &mut caches, &memory)
         .unwrap();
 
-    let out = greedy_transcribe(&ctx, &mut weights, &decoder, &mut caches, MAX_TOKENS).unwrap();
+    let masks = Masks::from_config(&WhisperConfig::from_dir(&checkpoint).unwrap());
+    let out = greedy_transcribe(&ctx, &mut weights, &decoder, &mut caches, MAX_TOKENS, &masks)
+        .unwrap();
 
     let mismatches: Vec<(usize, i32, i32)> = out
         .iter()
@@ -90,8 +91,8 @@ fn generation_tokens_match_oracle() {
 #[test]
 #[ignore = "requires APXINF_WHISPER_FIXTURES and APXINF_WHISPER_CHECKPOINT"]
 fn model_transcribe_e2e_matches_oracle() {
-    let fixtures = PathBuf::from(std::env::var("APXINF_WHISPER_FIXTURES").unwrap());
-    let checkpoint = PathBuf::from(std::env::var("APXINF_WHISPER_CHECKPOINT").unwrap());
+    let fixtures = super::test_fixtures::fixture_dir(super::test_fixtures::DECODER);
+    let checkpoint = super::test_fixtures::checkpoint_dir();
 
     let oracle: Vec<i32> = {
         let text = std::fs::read_to_string(fixtures.join("greedy_tokens.json")).unwrap();

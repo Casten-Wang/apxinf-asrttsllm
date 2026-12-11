@@ -52,25 +52,27 @@ impl WhisperModel {
             .map_err(Error::Cuda)?;
         let mut weights = Weights::load(directory)?;
         let frontend = Frontend::load(&mut weights, &ctx)?;
-        eprintln!(
-            "[apxinf-whisper-fuse] bln={} cq={} sa={} da={}",
-            if ops::fuse_decoder_ln() {
-                "fused"
-            } else {
-                "split"
-            },
-            if ops::fuse_cq_scale() {
-                "premul"
-            } else {
-                "launch"
-            },
-            if ops::fuse_split_append() {
-                "merged"
-            } else {
-                "split"
-            },
-            if ops::decode_attn() { "splitkv" } else { "fa2" },
-        );
+        if stats_enabled() {
+            eprintln!(
+                "[apxinf-whisper-fuse] bln={} cq={} sa={} da={}",
+                if ops::fuse_decoder_ln() {
+                    "fused"
+                } else {
+                    "split"
+                },
+                if ops::fuse_cq_scale() {
+                    "premul"
+                } else {
+                    "launch"
+                },
+                if ops::fuse_split_append() {
+                    "merged"
+                } else {
+                    "split"
+                },
+                if ops::decode_attn() { "splitkv" } else { "fa2" },
+            );
+        }
         let session = match std::env::var("APXINF_WHISPER_SESSION") {
             Ok(value) if value == "0" => None,
             _ => Some(ExecutionSession::dynamic(device_id)?),
@@ -97,6 +99,7 @@ impl WhisperModel {
         &self,
         request: &AsrRequest<'_>,
         samples: usize,
+        masks: &generation::Masks,
         mut scratch: Option<&mut Scratch>,
     ) -> Result<crate::asr_trait::AsrTranscription> {
         // Canonical window: zero-pad the waveform to n_samples on the host,
@@ -110,7 +113,9 @@ impl WhisperModel {
                 ops::upload_into(&self.ctx, &host, &scratch.wave_dev)?;
                 scratch.wave_dev.clone()
             }
-            None => apxinf_cuda_new::transfers::to_cuda(&host, self.ctx.device_id())?,
+            // Stream-ordered, like the session path above: the frontend runs on
+            // the context's non-blocking stream (#219 P1).
+            None => apxinf_cuda_new::transfers::to_cuda_on(&self.ctx, &host)?,
         };
         if wave_dev.device() != Device::Cuda(self.ctx.device_id()) {
             return Err(Error::Other("whisper waveform upload failed".into()));
@@ -180,6 +185,7 @@ impl WhisperModel {
             caches.as_mut_slice(),
             &prompt,
             max_total,
+            masks,
             generation_scratch,
             decoder_space,
         )?;
@@ -353,7 +359,7 @@ impl Scratch {
             )
             .map_err(|e| Error::Other(format!("whisper scratch memory: {e}")))?;
         let caches = Decoder::new(config.decoder_layers).alloc_caches(ctx)?;
-        let generation = generation::GenerationScratch::new(ctx)?;
+        let generation = generation::GenerationScratch::new(ctx, &generation::Masks::from_config(config))?;
         let (frontend_space, encoder_space, decoder_space) = if workspace_enabled() {
             (
                 Some(FrontendSpace::new(ctx)?),
@@ -472,6 +478,9 @@ impl AsrTrait for WhisperModel {
         };
 
         let samples = contract.max_audio_samples;
+        // The generation masks come from the checkpoint config, not from a
+        // compiled-in table, so a different `suppress_tokens` list is honoured.
+        let masks = generation::Masks::from_config(&self.config);
         let result = match self.session.as_ref() {
             Some(session) if graph_enabled() => {
                 let mut scratch = self.scratch.borrow_mut();
@@ -487,9 +496,9 @@ impl AsrTrait for WhisperModel {
                 let scratch = scratch
                     .as_mut()
                     .ok_or_else(|| Error::Other("whisper session scratch is missing".into()))?;
-                session.run(|| self.transcribe_window(&local, samples, Some(scratch)))
+                session.run(|| self.transcribe_window(&local, samples, &masks, Some(scratch)))
             }
-            None => self.transcribe_window(&local, samples, None),
+            None => self.transcribe_window(&local, samples, &masks, None),
         };
         if stats_enabled() {
             report_stats();

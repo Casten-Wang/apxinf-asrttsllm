@@ -29,14 +29,13 @@ use super::encoder::ENC_FRAMES;
 use super::ops::{self, DTYPE};
 use super::weights::Weights;
 
-const HEADS: usize = 20;
-const HEAD_DIM: usize = 64;
-/// Partial-softmax CTAs per head in the split-KV decode cross-attention.
-const CROSS_SPLITS: usize = 8;
+use super::shape::{CROSS_SPLITS, HEAD_DIM, HEADS};
+
+/// Decoder `max_target_positions`, re-exported for tests and the graph layer.
+pub use super::shape::MAX_TARGET_POSITIONS;
+
 const Q_SCALE: f32 = 0.125; // head_dim^-0.5; exact power of two in F16
 const LN_EPS: f32 = 1e-5;
-/// Decoder max_target_positions.
-pub const MAX_TARGET_POSITIONS: usize = 448;
 
 /// Per-layer decoder state: a self-attention KV cache (capacity 448) and
 /// the cross-attention K/V projected from one encoder memory (1500 tokens).
@@ -962,44 +961,38 @@ pub(crate) enum DecoderTail {
     },
 }
 
-fn announce_boundary_ln(enabled: bool) {
-    static ONCE: std::sync::OnceLock<()> = std::sync::OnceLock::new();
-    ONCE.get_or_init(|| {
-        eprintln!(
-            "[apxinf-whisper] boundary_ln={}",
-            if enabled { "on" } else { "off" }
-        );
+/// Diagnostics for the selected decode profile.
+///
+/// Off by default: these fired on every model load and were the only
+/// unconditional stdout/stderr the family produced. `APXINF_WHISPER_SESSION_STATS=1`
+/// turns them on (the same flag that enables the operator-cache counters).
+fn announce(message: std::fmt::Arguments<'_>) {
+    static ENABLED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    let enabled = *ENABLED.get_or_init(|| {
+        matches!(
+            std::env::var("APXINF_WHISPER_SESSION_STATS"),
+            Ok(value) if value == "1"
+        )
     });
+    if enabled {
+        eprintln!("[apxinf-whisper] {message}");
+    }
+}
+
+fn announce_boundary_ln(enabled: bool) {
+    announce(format_args!("boundary_ln={}", if enabled { "on" } else { "off" }));
 }
 
 fn announce_cq_scale(premul: bool) {
-    static ONCE: std::sync::OnceLock<()> = std::sync::OnceLock::new();
-    ONCE.get_or_init(|| {
-        eprintln!(
-            "[apxinf-whisper] cq_scale={}",
-            if premul { "premul" } else { "launch" }
-        );
-    });
+    announce(format_args!("cq_scale={}", if premul { "premul" } else { "launch" }));
 }
 
 fn announce_split_append(merged: bool) {
-    static ONCE: std::sync::OnceLock<()> = std::sync::OnceLock::new();
-    ONCE.get_or_init(|| {
-        eprintln!(
-            "[apxinf-whisper] split_append={}",
-            if merged { "merged" } else { "split" }
-        );
-    });
+    announce(format_args!("split_append={}", if merged { "merged" } else { "split" }));
 }
 
 fn announce_decode_attn(splitkv: bool) {
-    static ONCE: std::sync::OnceLock<()> = std::sync::OnceLock::new();
-    ONCE.get_or_init(|| {
-        eprintln!(
-            "[apxinf-whisper] decode_attn={}",
-            if splitkv { "splitkv" } else { "fa2" }
-        );
-    });
+    announce(format_args!("decode_attn={}", if splitkv { "splitkv" } else { "fa2" }));
 }
 
 fn add_clamped(ctx: &Context, a: &Tensor, b: &Tensor) -> Result<Tensor> {
@@ -1056,7 +1049,9 @@ pub fn ids_to_device(ctx: &Context, ids: &[i32]) -> Result<Tensor> {
         apxinf_core::Device::Cpu,
         ids.iter().flat_map(|v| v.to_le_bytes()).collect(),
     )?;
-    apxinf_cuda_new::transfers::to_cuda(&host, ctx.device_id())
+    // Stream-ordered: every consumer of this buffer is a launch on the
+    // context's non-blocking stream (#219 P1).
+    apxinf_cuda_new::transfers::to_cuda_on(ctx, &host)
 }
 
 /// Host -> device I32 id upload into a fixed-address buffer, issued on the

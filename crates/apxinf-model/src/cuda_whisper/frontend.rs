@@ -31,13 +31,10 @@ use apxinf_cuda_new::{
 
 use super::weights::Weights;
 
-pub const N_FFT: usize = 400;
-pub const HOP: usize = 160;
+pub use super::shape::{FRAMES, HOP, MELS, N_FFT, SAMPLES};
+
 pub const PAD: usize = 200;
 pub const BINS: usize = 201;
-pub const FRAMES: usize = 3000;
-pub const MELS: usize = 128;
-pub const SAMPLES: usize = 480000;
 
 /// Device-resident frontend constants, uploaded once at load.
 pub struct Frontend {
@@ -71,6 +68,8 @@ impl Frontend {
                 mel_filter_host.shape().dims()
             )));
         }
+        // Load-time upload: nothing is pending on the context stream yet, so a
+        // synchronous copy cannot race a launch.
         let mel_filter = transfers::to_cuda(&mel_filter_host, ctx.device_id())?;
 
         // Periodic Hann: hann[n] = sin^2(pi * n / N), n in [0, N).
