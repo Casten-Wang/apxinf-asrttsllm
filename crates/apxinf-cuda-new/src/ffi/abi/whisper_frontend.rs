@@ -337,4 +337,30 @@ unsafe extern "C" {
         count: i64,
         bindings: *const ArgmaxAdvanceBindings,
     ) -> i32;
+
+    pub(crate) fn apxinf_whisper_geometry() -> WhisperGeometry;
+}
+
+/// Compiled kernel geometry, mirroring `apxinf_whisper_geometry_t` in
+/// `native/include/apxinf_cuda/whisper_shape.h`. The model crate compares this
+/// against its own constants at load, so a checkpoint whose config disagrees
+/// with the linked kernels is rejected instead of silently truncating.
+#[repr(C)]
+#[derive(Debug, Clone, Copy, Default)]
+pub struct WhisperGeometry {
+    pub d_model: i64,
+    pub encoder_layers: i64,
+    pub decoder_layers: i64,
+    pub heads: i64,
+    pub head_dim: i64,
+    pub enc_frames: i64,
+    pub max_target_positions: i64,
+    pub cross_splits: i64,
+    pub samples: i64,
+    pub n_fft: i64,
+    pub hop: i64,
+    pub mels: i64,
+    pub frames: i64,
+    pub vocab: i64,
+    pub frontend_version: u32,
 }

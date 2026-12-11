@@ -11,14 +11,51 @@ use apxinf_core::{Device, Error, Result, Tensor};
 use crate::ffi::abi::status;
 use crate::ffi::abi::whisper_frontend as abi;
 
-fn tensor_ptr(tensor: &Tensor, ctx: &Context, label: &str) -> Result<*mut std::ffi::c_void> {
+fn geometry_overflow() -> Error {
+    Error::Other("whisper frontend geometry exceeds the supported range".into())
+}
+
+fn elements(tensor: &Tensor) -> Result<usize> {
+    tensor
+        .shape()
+        .dims()
+        .iter()
+        .try_fold(1usize, |count, dim| count.checked_mul(*dim))
+        .ok_or_else(geometry_overflow)
+}
+
+fn abi_size(size: usize) -> Result<i64> {
+    i64::try_from(size).map_err(|_| geometry_overflow())
+}
+
+/// Resolve a tensor's device pointer, checking both that it lives on the
+/// context device and that its backing storage holds `count` elements.
+///
+/// The storage check keeps a shape element count that disagrees with the
+/// allocation (the #219 reflect-range case) from reaching a kernel that would
+/// read past the end.
+fn tensor_ptr_checked(
+    tensor: &Tensor,
+    ctx: &Context,
+    count: usize,
+    label: &str,
+) -> Result<*mut std::ffi::c_void> {
     if tensor.device() != Device::Cuda(ctx.device_id()) {
         return Err(Error::Other(format!(
             "whisper frontend {label} tensor is not on device {}",
             ctx.device_id()
         )));
     }
+    let required = count
+        .checked_mul(tensor.dtype().size_in_bytes())
+        .ok_or_else(geometry_overflow)?;
     let buffer = crate::CudaBuffer::from_tensor(tensor).map_err(Error::Cuda)?;
+    if buffer.len() < required {
+        return Err(Error::Other(format!(
+            "whisper frontend {label} storage has {} bytes, needs {required}",
+            buffer.len()
+        )));
+    }
     Ok(buffer.ptr() as *mut std::ffi::c_void)
 }
 
@@ -34,20 +71,16 @@ pub fn whisper_frames(
     hop: usize,
     pad: usize,
 ) -> Result<()> {
-    let n_samples = waveform.shape().numel();
+    let n_samples = elements(waveform)?;
     let frames = frames_out.shape().dims().first().copied().unwrap_or(0);
-    if frames_out.shape().numel() != frames * n_fft {
+    let expected = frames.checked_mul(n_fft).ok_or_else(geometry_overflow)?;
+    let out_count = elements(frames_out)?;
+    if out_count != expected {
         return Err(Error::Other(format!(
-            "whisper frames output has {} elements, expected {}",
-            frames_out.shape().numel(),
-            frames * n_fft
+            "whisper frames output has {out_count} elements, expected {expected}"
         )));
     }
-    for (tensor, label) in [
-        (waveform, "waveform"),
-        (hann, "hann"),
-        (frames_out, "frames"),
-    ] {
+    for (tensor, label) in [(waveform, "waveform"), (hann, "hann"), (frames_out, "frames")] {
         if tensor.dtype() != apxinf_core::DType::F32 {
             return Err(Error::Other(format!(
                 "whisper frames {label} must be F32, got {:?}",
@@ -55,41 +88,39 @@ pub fn whisper_frames(
             )));
         }
     }
-    if hann.shape().numel() != n_fft {
+    let hann_count = elements(hann)?;
+    if hann_count != n_fft {
         return Err(Error::Other(format!(
-            "whisper frames hann has {} elements, expected n_fft={n_fft}",
-            hann.shape().numel()
+            "whisper frames hann has {hann_count} elements, expected n_fft={n_fft}"
         )));
     }
     let bindings = abi::FramesBindings {
-        waveform: tensor_ptr(waveform, ctx, "waveform")?,
-        hann: tensor_ptr(hann, ctx, "hann")?,
-        frames: tensor_ptr(frames_out, ctx, "frames")?,
+        waveform: tensor_ptr_checked(waveform, ctx, n_samples, "waveform")?,
+        hann: tensor_ptr_checked(hann, ctx, hann_count, "hann")?,
+        frames: tensor_ptr_checked(frames_out, ctx, out_count, "frames")?,
         stream: ctx.stream().handle(),
     };
     unsafe {
         status::check(abi::apxinf_whisper_frames_launch(
             ctx.runtime(),
-            n_samples as i64,
-            n_fft as i64,
-            hop as i64,
-            pad as i64,
-            frames as i64,
+            abi_size(n_samples)?,
+            abi_size(n_fft)?,
+            abi_size(hop)?,
+            abi_size(pad)?,
+            abi_size(frames)?,
             &bindings,
-        ))?;
+        ))
     }
-    Ok(())
 }
 
 /// `power[i] = re[i]^2 + im[i]^2` over `count` F32 elements.
 pub fn whisper_power(ctx: &Context, re: &Tensor, im: &Tensor, power: &mut Tensor) -> Result<()> {
-    let count = re.shape().numel();
-    if im.shape().numel() != count || power.shape().numel() != count {
+    let count = elements(re)?;
+    let im_count = elements(im)?;
+    let out_count = elements(power)?;
+    if im_count != count || out_count != count {
         return Err(Error::Other(format!(
-            "whisper power element count mismatch: re={} im={} out={}",
-            count,
-            im.shape().numel(),
-            power.shape().numel()
+            "whisper power element count mismatch: re={count} im={im_count} out={out_count}"
         )));
     }
     for (tensor, label) in [(re, "re"), (im, "im"), (power, "power")] {
@@ -100,48 +131,44 @@ pub fn whisper_power(ctx: &Context, re: &Tensor, im: &Tensor, power: &mut Tensor
             )));
         }
     }
-    let re_ptr = tensor_ptr(re, ctx, "re")?;
-    let im_ptr = tensor_ptr(im, ctx, "im")?;
-    let power_ptr = tensor_ptr(power, ctx, "power")?;
     let bindings = abi::PowerBindings {
-        re: re_ptr,
-        im: im_ptr,
-        power: power_ptr,
+        re: tensor_ptr_checked(re, ctx, count, "re")?,
+        im: tensor_ptr_checked(im, ctx, count, "im")?,
+        power: tensor_ptr_checked(power, ctx, count, "power")?,
         stream: ctx.stream().handle(),
     };
     unsafe {
         status::check(abi::apxinf_whisper_power_launch(
             ctx.runtime(),
-            count as i64,
+            abi_size(count)?,
             &bindings,
-        ))?;
+        ))
     }
-    Ok(())
 }
 
 /// Log-mel transform over an F32 `spec` `[rows, cols]` into an F16 output:
 /// `out = (max(log10(clamp(spec, 1e-10)), global_max - 8) + 4) / 4`.
 ///
-/// `max_scratch` is a device F32 tensor with at least
-/// `blocks + 1` elements where `blocks = ceil(rows * cols / 256)` capped at
-/// 4096; the caller may reuse one scratch allocation across calls.
+/// `max_scratch` is a device F32 tensor with at least `blocks + 1` elements
+/// where `blocks = ceil(rows * cols / 256)` capped at 4096; the caller may
+/// reuse one scratch allocation across calls.
 pub fn whisper_log_mel(
     ctx: &Context,
     spec: &Tensor,
     out_f16: &mut Tensor,
     max_scratch: &mut Tensor,
 ) -> Result<()> {
-    let dims = spec.shape().dims().to_vec();
-    if dims.len() != 2 {
+    let dims = spec.shape().dims();
+    let &[rows, cols] = dims else {
         return Err(Error::Other(format!(
             "whisper log-mel expects a rank-2 spec, got {dims:?}"
         )));
-    }
-    let count = dims[0] * dims[1];
-    if out_f16.shape().numel() != count {
+    };
+    let count = rows.checked_mul(cols).ok_or_else(geometry_overflow)?;
+    let out_count = elements(out_f16)?;
+    if out_count != count {
         return Err(Error::Other(format!(
-            "whisper log-mel output has {} elements, expected {count}",
-            out_f16.shape().numel()
+            "whisper log-mel output has {out_count} elements, expected {count}"
         )));
     }
     if spec.dtype() != apxinf_core::DType::F32 || out_f16.dtype() != apxinf_core::DType::F16 {
@@ -151,11 +178,11 @@ pub fn whisper_log_mel(
             out_f16.dtype()
         )));
     }
-    let blocks = ((count + 255) / 256).min(4096).max(1);
-    if max_scratch.shape().numel() < blocks + 1 {
+    let blocks = count.div_ceil(256).clamp(1, 4096);
+    let scratch_count = elements(max_scratch)?;
+    if scratch_count < blocks + 1 {
         return Err(Error::Other(format!(
-            "whisper log-mel scratch has {} elements, needs {}",
-            max_scratch.shape().numel(),
+            "whisper log-mel scratch has {scratch_count} elements, needs {}",
             blocks + 1
         )));
     }
@@ -165,30 +192,50 @@ pub fn whisper_log_mel(
             max_scratch.dtype()
         )));
     }
-    let spec_ptr = tensor_ptr(spec, ctx, "spec")?;
-    let out_ptr = tensor_ptr(out_f16, ctx, "out_f16")?;
-    let scratch_ptr = tensor_ptr(max_scratch, ctx, "max_scratch")?;
     let bindings = abi::LogMelBindings {
-        spec: spec_ptr,
-        out_f16: out_ptr,
-        max_scratch: scratch_ptr,
+        spec: tensor_ptr_checked(spec, ctx, count, "spec")?,
+        out_f16: tensor_ptr_checked(out_f16, ctx, count, "out_f16")?,
+        max_scratch: tensor_ptr_checked(max_scratch, ctx, scratch_count, "max_scratch")?,
         stream: ctx.stream().handle(),
     };
     unsafe {
         status::check(abi::apxinf_whisper_log_mel_launch(
             ctx.runtime(),
-            dims[0] as i64,
-            dims[1] as i64,
+            abi_size(rows)?,
+            abi_size(cols)?,
             &bindings,
-        ))?;
+        ))
     }
-    Ok(())
 }
 
-/// Upload a host F32 tensor to the context device.
-pub fn to_device_f32(ctx: &Context, shape: &[usize], values: &[f32]) -> Result<Tensor> {
+/// Resolve a tensor's device pointer after checking the device only.
+///
+/// Used by the decode-step launches, where the shape/count agreement is
+/// already established by the operator contract above them.
+fn tensor_ptr(tensor: &Tensor, ctx: &Context, label: &str) -> Result<*mut std::ffi::c_void> {
+    if tensor.device() != Device::Cuda(ctx.device_id()) {
+        return Err(Error::Other(format!(
+            "whisper frontend {label} tensor is not on device {}",
+            ctx.device_id()
+        )));
+    }
+    let buffer = crate::CudaBuffer::from_tensor(tensor).map_err(Error::Cuda)?;
+    Ok(buffer.ptr() as *mut std::ffi::c_void)
+}
+
+/// Upload a host F32 tensor to the context device, ordered on the context
+/// stream so every later launch on that stream observes it.
+///
+/// A legacy-default-stream `cudaMemcpy` is *not* ordered against the context's
+/// non-blocking stream, so the upload must go through `to_cuda_on`.
+pub fn stream_ordered_upload(ctx: &Context, shape: &[usize], values: &[f32]) -> Result<Tensor> {
     let host = Tensor::from_f32(shape.to_vec(), values)?;
-    transfers::to_cuda(&host, ctx.device_id())
+    transfers::to_cuda_on(ctx, &host)
+}
+
+/// Previous name of [`stream_ordered_upload`], kept for the whisper family.
+pub fn to_device_f32(ctx: &Context, shape: &[usize], values: &[f32]) -> Result<Tensor> {
+    stream_ordered_upload(ctx, shape, values)
 }
 
 /// `out = clamp(a + b, +-64504)` over `count` F16 elements (encoder
@@ -1286,4 +1333,9 @@ pub fn whisper_argmax_advance(
         ))?;
     }
     Ok(())
+}
+
+/// Compiled kernel geometry from the linked native library.
+pub fn whisper_geometry() -> abi::WhisperGeometry {
+    unsafe { abi::apxinf_whisper_geometry() }
 }

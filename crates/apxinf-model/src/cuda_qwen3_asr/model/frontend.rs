@@ -8,9 +8,7 @@
 //! the host after the F16 log-mel readback and upload BF16 for the conv stem.
 
 use apxinf_core::{DType, Device, Error, Result, Shape, Tensor};
-use apxinf_cuda_new::ops::whisper_frontend::{
-    frames as whisper_frames, log_mel as whisper_log_mel, power as whisper_power, to_device,
-};
+use apxinf_cuda_new::{stream_ordered_upload, whisper_frames, whisper_log_mel, whisper_power};
 use apxinf_cuda_new::ops::GemmArgs;
 use apxinf_cuda_new::{transfers, CudaContext as Context};
 
@@ -59,7 +57,7 @@ impl Frontend {
                     .powi(2)
             })
             .collect();
-        let hann = to_device(ctx, &[N_FFT], &hann)?;
+        let hann = stream_ordered_upload(ctx, &[N_FFT], &hann)?;
 
         let mut cos_rows = Vec::with_capacity(N_FFT * BINS);
         let mut sin_rows = Vec::with_capacity(N_FFT * BINS);
@@ -70,11 +68,11 @@ impl Frontend {
                 sin_rows.push(angle.sin());
             }
         }
-        let cos_mat = to_device(ctx, &[N_FFT, BINS], &cos_rows)?;
-        let sin_mat = to_device(ctx, &[N_FFT, BINS], &sin_rows)?;
+        let cos_mat = stream_ordered_upload(ctx, &[N_FFT, BINS], &cos_rows)?;
+        let sin_mat = stream_ordered_upload(ctx, &[N_FFT, BINS], &sin_rows)?;
 
         let blocks = ((FRAMES * MEL_BINS + 255) / 256).min(4096).max(1);
-        let max_scratch = to_device(ctx, &[blocks + 1], &vec![0.0; blocks + 1])?;
+        let max_scratch = stream_ordered_upload(ctx, &[blocks + 1], &vec![0.0; blocks + 1])?;
 
         Ok(Self {
             hann,

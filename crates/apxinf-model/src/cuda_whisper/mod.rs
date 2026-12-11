@@ -1,6 +1,7 @@
 //! Whisper automatic speech recognition family (large-v3-turbo first).
 
 pub mod config;
+pub mod shape;
 pub(crate) mod decode_graph;
 pub(crate) mod decoder;
 pub(crate) mod encoder;
@@ -13,6 +14,8 @@ mod weights;
 
 pub use model::WhisperModel;
 
+#[cfg(test)]
+mod test_fixtures;
 #[cfg(test)]
 mod decoder_tests;
 #[cfg(test)]

@@ -23,7 +23,6 @@ pub mod rope;
 pub mod sampling;
 pub(crate) mod validation;
 mod volume;
-pub mod whisper_frontend;
 
 // Keep these crate-private aliases while graph/workspace and unit tests still
 // refer to the GEMM implementation through `crate::ops`.
