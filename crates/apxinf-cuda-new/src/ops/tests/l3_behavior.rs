@@ -2787,7 +2787,13 @@ fn attention_prepares_before_capture_and_replays_from_cache() {
     let sentinel: Vec<_> = (0..8)
         .flat_map(|_| bf16::from_f32(-123.0).to_bits().to_ne_bytes())
         .collect();
-    output.copy_from_host(&sentinel).unwrap();
+    // Ordered on the context stream: `copy_from_host` uses the legacy
+    // default stream, which is not ordered against the non-blocking stream
+    // the replay launches on, so the sentinel could land after the replay
+    // overwrote it (a rare, order-dependent failure — review §7 P1).
+    output
+        .copy_from_host_on(&sentinel, ctx.stream())
+        .unwrap();
     graph.replay().unwrap();
     ctx.synchronize().unwrap();
     assert_eq!(values(&out), expected);
@@ -3156,7 +3162,10 @@ fn segmented_attention_prepares_before_capture_and_replays_from_cache() {
     let sentinel: Vec<_> = (0..6)
         .flat_map(|_| bf16::from_f32(-123.0).to_bits().to_ne_bytes())
         .collect();
-    output.copy_from_host(&sentinel).unwrap();
+    // Same ordering requirement as the dense-attention replay above.
+    output
+        .copy_from_host_on(&sentinel, ctx.stream())
+        .unwrap();
     graph.replay().unwrap();
     ctx.synchronize().unwrap();
     assert_eq!(values(&out), expected);
