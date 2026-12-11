@@ -1,10 +1,8 @@
 //! Frontend parity tests against the frozen GPU torch.stft oracle.
 //!
-//! Env: APXINF_WHISPER_FIXTURES (fixtures/frontend dir) and
+//! Env: APXINF_WHISPER_FIXTURES (fixtures root or fixtures/frontend) and
 //! APXINF_WHISPER_CHECKPOINT (converted checkpoint dir). Run under the GPU
 //! flock with the LD_PRELOAD cublas pair.
-
-use std::path::PathBuf;
 
 use super::frontend::{Frontend, FRAMES, MELS, SAMPLES};
 use super::weights::Weights;
@@ -62,8 +60,8 @@ fn load_oracle_f(path: &std::path::Path) -> (Vec<f32>, usize, usize) {
 #[test]
 #[ignore = "requires APXINF_WHISPER_FIXTURES and APXINF_WHISPER_CHECKPOINT"]
 fn frontend_matches_gpu_oracle() {
-    let fixtures = PathBuf::from(std::env::var("APXINF_WHISPER_FIXTURES").unwrap());
-    let checkpoint = PathBuf::from(std::env::var("APXINF_WHISPER_CHECKPOINT").unwrap());
+    let fixtures = super::test_fixtures::fixture_dir(super::test_fixtures::FRONTEND);
+    let checkpoint = super::test_fixtures::checkpoint_dir();
 
     let ctx = Context::new(0).unwrap();
     let mut weights = Weights::load(&checkpoint).unwrap();

@@ -1,7 +1,5 @@
 //! Decoder parity tests against the frozen HF GPU oracle (real speech).
 
-use std::path::PathBuf;
-
 use super::decoder::{ids_to_device, Decoder, MAX_TARGET_POSITIONS};
 use super::encoder::ENC_FRAMES;
 use super::weights::Weights;
@@ -77,9 +75,8 @@ fn read_f16_host(ctx: &Context, tensor: &apxinf_core::Tensor) -> Vec<f32> {
 #[test]
 #[ignore = "requires APXINF_WHISPER_FIXTURES and APXINF_WHISPER_CHECKPOINT"]
 fn decoder_matches_gpu_oracle() {
-    let fixtures = PathBuf::from(std::env::var("APXINF_WHISPER_FIXTURES").unwrap());
-    let dec_dir = fixtures.parent().unwrap().join("decoder");
-    let checkpoint = PathBuf::from(std::env::var("APXINF_WHISPER_CHECKPOINT").unwrap());
+    let dec_dir = super::test_fixtures::fixture_dir(super::test_fixtures::DECODER);
+    let checkpoint = super::test_fixtures::checkpoint_dir();
 
     let ctx = Context::new(0).unwrap();
     let mut weights = Weights::load(&checkpoint).unwrap();

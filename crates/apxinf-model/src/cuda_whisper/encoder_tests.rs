@@ -1,7 +1,5 @@
 //! Encoder parity tests against the frozen HF GPU oracle.
 
-use std::path::PathBuf;
-
 use super::encoder::{Encoder, ENC_FRAMES};
 use super::frontend::{Frontend, FRAMES, MELS, SAMPLES};
 use super::weights::Weights;
@@ -71,9 +69,9 @@ fn load_npy(path: &std::path::Path) -> (Vec<f32>, Vec<usize>) {
 #[test]
 #[ignore = "requires APXINF_WHISPER_FIXTURES and APXINF_WHISPER_CHECKPOINT"]
 fn encoder_matches_gpu_oracle() {
-    let fixtures = PathBuf::from(std::env::var("APXINF_WHISPER_FIXTURES").unwrap());
-    let enc_dir = fixtures.parent().unwrap().join("encoder");
-    let checkpoint = PathBuf::from(std::env::var("APXINF_WHISPER_CHECKPOINT").unwrap());
+    let fixtures = super::test_fixtures::fixture_dir(super::test_fixtures::FRONTEND);
+    let enc_dir = super::test_fixtures::fixture_dir(super::test_fixtures::ENCODER);
+    let checkpoint = super::test_fixtures::checkpoint_dir();
 
     let ctx = Context::new(0).unwrap();
     let mut weights = Weights::load(&checkpoint).unwrap();
