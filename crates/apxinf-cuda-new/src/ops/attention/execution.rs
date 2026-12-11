@@ -12,15 +12,9 @@ use crate::ffi::abi::{attention as abi, status};
 use crate::{CudaBuffer, CudaContext};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
-struct ExecutionKey {
+struct Shape {
     spec: abi::Spec,
     device: usize,
-    query: usize,
-    key: usize,
-    value: usize,
-    offsets: usize,
-    decode_meta: usize,
-    output: usize,
     stream: usize,
     scale: u32,
     output_scale: u32,
@@ -29,23 +23,45 @@ struct ExecutionKey {
     deterministic: bool,
 }
 
+/// Operand addresses that come out of a pooled arena; they do not recur
+/// across traversals of a relaxed session.
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+struct Pooled {
+    query: usize,
+    key: usize,
+    value: usize,
+    offsets: usize,
+    decode_meta: usize,
+    output: usize,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+struct ExecutionKey {
+    shape: Shape,
+    pooled: Pooled,
+}
+
 impl ExecutionKey {
     fn new(ctx: &CudaContext, normalized: &Normalized) -> Self {
         Self {
-            spec: normalized.spec,
-            device: ctx.device_id(),
-            query: normalized.bindings.query as usize,
-            key: normalized.bindings.key as usize,
-            value: normalized.bindings.value as usize,
-            offsets: normalized.bindings.offsets as usize,
-            decode_meta: normalized.bindings.decode_meta as usize,
-            output: normalized.bindings.output as usize,
-            stream: normalized.bindings.stream as usize,
-            scale: normalized.bindings.scale.to_bits(),
-            output_scale: normalized.bindings.output_scale.to_bits(),
-            workspace_limit: normalized.policy.workspace_limit as u64,
-            graph_safe: normalized.policy.graph_safe,
-            deterministic: normalized.policy.deterministic,
+            shape: Shape {
+                spec: normalized.spec,
+                device: ctx.device_id(),
+                stream: normalized.bindings.stream as usize,
+                scale: normalized.bindings.scale.to_bits(),
+                output_scale: normalized.bindings.output_scale.to_bits(),
+                workspace_limit: normalized.policy.workspace_limit as u64,
+                graph_safe: normalized.policy.graph_safe,
+                deterministic: normalized.policy.deterministic,
+            },
+            pooled: Pooled {
+                query: normalized.bindings.query as usize,
+                key: normalized.bindings.key as usize,
+                value: normalized.bindings.value as usize,
+                offsets: normalized.bindings.offsets as usize,
+                decode_meta: normalized.bindings.decode_meta as usize,
+                output: normalized.bindings.output as usize,
+            },
         }
     }
 
@@ -55,14 +71,7 @@ impl ExecutionKey {
     /// eviction: the older entry is bound to pooled addresses that will not
     /// recur, so it can never hit again.
     fn same_execution_shape(&self, other: &Self) -> bool {
-        self.spec == other.spec
-            && self.device == other.device
-            && self.stream == other.stream
-            && self.scale == other.scale
-            && self.output_scale == other.output_scale
-            && self.workspace_limit == other.workspace_limit
-            && self.graph_safe == other.graph_safe
-            && self.deterministic == other.deterministic
+        self.shape == other.shape
     }
 }
 
