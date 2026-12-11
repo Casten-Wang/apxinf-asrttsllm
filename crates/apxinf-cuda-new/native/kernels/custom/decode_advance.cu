@@ -8,6 +8,7 @@
 // the token read-back) that the python-side replay loop needed.
 
 #include <apxinf_cuda/whisper_frontend.h>
+#include <apxinf_cuda/whisper_shape.h>
 
 #include "../../framework/runtime_internal.h"
 
@@ -17,17 +18,13 @@
 
 namespace {
 
-constexpr int kMaxDecodeTokens = 448;
+constexpr int kMaxDecodeTokens = APXINF_WHISPER_MAX_TARGET_POSITIONS;
 
-// Host-mapped control block. The host lays it out as four int32 words followed
-// by the token run; the device only touches `count`, `stop` and `tokens`.
-struct alignas(16) DecodeAdvanceCtrl {
-  int32_t start_position;
-  int32_t limit;
-  int32_t count;
-  int32_t stop;
-  int32_t tokens[kMaxDecodeTokens];
-};
+// Host-mapped control block. The layout (four int32 words then the token run)
+// lives in whisper_shape.h so this kernel, argmax_advance_kernel and the Rust
+// host mapping cannot drift apart; the device only touches `count`, `stop` and
+// `tokens`.
+using DecodeAdvanceCtrl = apxinf_whisper_decode_ctrl_t;
 
 __global__ void decode_advance_kernel(cudaGraphConditionalHandle handle,
                                       int32_t* __restrict__ pos_ids,

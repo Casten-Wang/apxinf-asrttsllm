@@ -6,6 +6,7 @@
 // fixed order. No atomics, so a launch is a pure function of its inputs.
 
 #include <apxinf_cuda/whisper_frontend.h>
+#include <apxinf_cuda/whisper_shape.h>
 
 #include "../../framework/runtime_internal.h"
 
@@ -16,9 +17,13 @@
 
 namespace {
 
-constexpr int kHeads = 20;
-constexpr int kHeadDim = 64;
-constexpr int kSplits = 8;
+constexpr int kHeads = APXINF_WHISPER_HEADS;
+constexpr int kHeadDim = APXINF_WHISPER_HEAD_DIM;
+constexpr int kSplits = APXINF_WHISPER_CROSS_SPLITS;
+static_assert(kHeads * kHeadDim == APXINF_WHISPER_D_MODEL,
+              "cross-attn geometry must match d_model");
+static_assert(kSplits > 0 && kHeads * kHeadDim * kSplits * 4 <= 64 * 1024,
+              "cross-attn partial scratch must fit in shared memory");
 constexpr int kThreads = 128;
 constexpr int kWarps = kThreads / 32;
 

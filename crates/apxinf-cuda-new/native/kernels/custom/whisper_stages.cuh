@@ -10,6 +10,7 @@
 
 #include <cmath>
 #include <cstdint>
+#include <apxinf_cuda/whisper_shape.h>
 
 namespace apxinf::whisper_stages::kernels {
 
@@ -708,15 +709,10 @@ __global__ void embed_add_layer_norm_kernel(
  * The masked value, scan order, tie rule and block reduction repeat
  * add_clamp_kernel(_v4) + argmax_f16_kernel; lane 0 writes the token, then
  * runs decode_advance_kernel's body unchanged. */
-constexpr int kMaxDecodedTokens = 448;
+constexpr int kMaxDecodedTokens = APXINF_WHISPER_MAX_TARGET_POSITIONS;
 
-struct alignas(16) DecodeCtrlWords {
-  int32_t start_position;
-  int32_t limit;
-  int32_t count;
-  int32_t stop;
-  int32_t tokens[kMaxDecodedTokens];
-};
+/* Same layout as decode_advance.cu's control block, from one definition. */
+using DecodeCtrlWords = apxinf_whisper_decode_ctrl_t;
 
 __global__ void argmax_advance_kernel(const __half* logits,
                                       const __half* bias, int* index,
