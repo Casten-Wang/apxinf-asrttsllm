@@ -15,6 +15,7 @@
 
 #include "../kernels/custom/whisper_frontend.cuh"
 #include "../kernels/custom/whisper_stages.cuh"
+#include "../include/apxinf_cuda/whisper_shape.h"
 
 #include <cuda_fp16.h>
 #include <cuda_runtime.h>
@@ -649,4 +650,26 @@ extern "C" apxinf_status_t apxinf_whisper_argmax_advance_launch(
         static_cast<stages::DecodeCtrlWords*>(bindings->ctrl), eos);
     apxinf::framework::check_cuda(cudaGetLastError());
   });
+}
+
+// Compiled kernel geometry, so the Rust loader can reject a checkpoint whose
+// config.json disagrees with the kernels it actually linked against.
+extern "C" apxinf_whisper_geometry_t apxinf_whisper_geometry(void) {
+  apxinf_whisper_geometry_t geometry{};
+  geometry.d_model = APXINF_WHISPER_D_MODEL;
+  geometry.encoder_layers = APXINF_WHISPER_ENCODER_LAYERS;
+  geometry.decoder_layers = APXINF_WHISPER_DECODER_LAYERS;
+  geometry.heads = APXINF_WHISPER_HEADS;
+  geometry.head_dim = APXINF_WHISPER_HEAD_DIM;
+  geometry.enc_frames = APXINF_WHISPER_ENC_FRAMES;
+  geometry.max_target_positions = APXINF_WHISPER_MAX_TARGET_POSITIONS;
+  geometry.cross_splits = APXINF_WHISPER_CROSS_SPLITS;
+  geometry.samples = APXINF_WHISPER_SAMPLES;
+  geometry.n_fft = APXINF_WHISPER_N_FFT;
+  geometry.hop = APXINF_WHISPER_HOP;
+  geometry.mels = APXINF_WHISPER_MELS;
+  geometry.frames = APXINF_WHISPER_FRAMES;
+  geometry.vocab = APXINF_WHISPER_VOCAB;
+  geometry.frontend_version = APXINF_WHISPER_FRONTEND_VERSION;
+  return geometry;
 }
