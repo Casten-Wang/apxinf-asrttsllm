@@ -1,0 +1,84 @@
+===== [START] 2026-12-21T13:14:38Z (epoch 1797858878) =====
+  uptime:  21:14:38 up 4 days, 10:20,  0 users,  load average: 0.17, 0.16, 0.18
+  loadavg: 0.17 0.16 0.18 1/378 500793
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2805       10040         108        2797       12408
+    交换：       7821         283        7538
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=59062 tj_temp_mC=61031 cpu_temp_mC=61031
+  tegrastats: 12-21-2026 21:14:39 RAM 2973/15644MB (lfb 191x4MB) SWAP 283/7822MB (cached 1MB) CPU [0%@729,0%@729,0%@729,5%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@56.406C cpu@60.5C soc2@54.593C soc0@57.343C cv1@57.125C gpu@58.812C tj@60.5C soc1@56.562C cv2@53.093C VDD_IN 5393mW/5471mW VDD_CPU_GPU_CV 770mW/770mW VDD_SOC 1541mW/1541mW
+RUN tts_sample_eval/tts_eos_probe_sample.py --model-dir /home/wwxq/models/Qwen3-TTS-12Hz-1.7B-int8 --tag nx_sf1_w8a8 --out tts_sample_eval/nx_sf1_w8a8.json --port 8214 --buckets 4,16,28 --shared-bucket 28 --max-window 3 --stream-frames 1 --prefill-bucket 16
+[probe] nx_sf1_w8a8 ready in 17.23s
+nx_sf1_w8a8 h_story01 complete=True trailer=Q1OK frames=89 audio=7120.0ms active5=5405 chunks=31 first=117.1 wall=5191.5
+nx_sf1_w8a8 h_entity01 complete=True trailer=Q1OK frames=36 audio=2880.0ms active5=2260 chunks=13 first=71.7 wall=2068.5
+nx_sf1_w8a8 h_daily02 complete=True trailer=Q1OK frames=26 audio=2080.0ms active5=1920 chunks=10 first=71.1 wall=1496.7
+nx_sf1_w8a8 h_story02 complete=True trailer=Q1OK frames=93 audio=7440.0ms active5=5730 chunks=32 first=82.6 wall=5388.7
+nx_sf1_w8a8 h_pause02 complete=True trailer=Q1OK frames=59 audio=4720.0ms active5=3445 chunks=21 first=115.7 wall=3451.6
+nx_sf1_w8a8 h_story03 complete=True trailer=Q1OK frames=89 audio=7120.0ms active5=5430 chunks=31 first=101.7 wall=5182.2
+nx_sf1_w8a8 h_pause03 complete=True trailer=Q1OK frames=59 audio=4720.0ms active5=3020 chunks=21 first=73.4 wall=3414.3
+nx_sf1_w8a8 h_pause04 complete=True trailer=Q1OK frames=56 audio=4480.0ms active5=3075 chunks=20 first=72.4 wall=3242.4
+nx_sf1_w8a8 h_neg04 complete=True trailer=Q1OK frames=45 audio=3600.0ms active5=2665 chunks=16 first=72.7 wall=2596.4
+nx_sf1_w8a8 h_num02 complete=True trailer=Q1OK frames=34 audio=2720.0ms active5=2030 chunks=13 first=72.7 wall=1973.9
+nx_sf1_w8a8 h_short03 complete=True trailer=Q1OK frames=6 audio=480.0ms active5=320 chunks=3 first=102.3 wall=389.4
+nx_sf1_w8a8 f_q00 complete=True trailer=Q1OK frames=24 audio=1920.0ms active5=1765 chunks=9 first=71.3 wall=1369.0
+nx_sf1_w8a8 f_q01 complete=True trailer=Q1OK frames=27 audio=2160.0ms active5=1935 chunks=10 first=70.8 wall=1542.5
+nx_sf1_w8a8 f_q02 complete=True trailer=Q1OK frames=12 audio=960.0ms active5=880 chunks=5 first=71.3 wall=686.3
+nx_sf1_w8a8 f_q03 complete=True trailer=Q1OK frames=23 audio=1840.0ms active5=1215 chunks=9 first=70.4 wall=1321.0
+nx_sf1_w8a8 f_q04 complete=True trailer=Q1OK frames=15 audio=1200.0ms active5=1080 chunks=6 first=70.8 wall=849.8
+nx_sf1_w8a8 f_q05 complete=True trailer=Q1OK frames=18 audio=1440.0ms active5=1180 chunks=7 first=70.9 wall=1023.6
+nx_sf1_w8a8 f_q06 complete=True trailer=Q1OK frames=24 audio=1920.0ms active5=1390 chunks=9 first=70.5 wall=1370.6
+nx_sf1_w8a8 f_q07 complete=True trailer=Q1OK frames=19 audio=1520.0ms active5=1315 chunks=8 first=70.3 wall=1097.7
+nx_sf1_w8a8 f_q08 complete=True trailer=Q1OK frames=22 audio=1760.0ms active5=1260 chunks=9 first=70.4 wall=1269.9
+nx_sf1_w8a8 f_q09 complete=True trailer=Q1OK frames=24 audio=1920.0ms active5=1310 chunks=9 first=70.3 wall=1367.3
+nx_sf1_w8a8 f_q10 complete=True trailer=Q1OK frames=23 audio=1840.0ms active5=1445 chunks=9 first=70.4 wall=1319.8
+nx_sf1_w8a8 f_q11 complete=True trailer=Q1OK frames=15 audio=1200.0ms active5=750 chunks=6 first=70.3 wall=849.9
+nx_sf1_w8a8 s_baoqian complete=True trailer=Q1OK frames=8 audio=640.0ms active5=310 chunks=4 first=70.4 wall=472.2
+nx_sf1_w8a8 s_baoqian_c complete=True trailer=Q1OK frames=10 audio=800.0ms active5=330 chunks=5 first=70.0 wall=587.7
+nx_sf1_w8a8 s_haode_c complete=True trailer=Q1OK frames=7 audio=560.0ms active5=330 chunks=4 first=70.0 wall=423.1
+nx_sf1_w8a8 s_wufa complete=True trailer=Q1OK frames=13 audio=1040.0ms active5=830 chunks=6 first=69.8 wall=751.0
+nx_sf1_w8a8 s_tianqi complete=True trailer=Q1OK frames=14 audio=1120.0ms active5=940 chunks=6 first=70.2 wall=800.2
+wrote tts_sample_eval/nx_sf1_w8a8.json
+RUN tts_sample_eval/tts_eos_probe_sample.py --model-dir /home/wwxq/models/Qwen3-TTS-12Hz-1.7B-int8 --tag nx_sf1_w8a16 --out tts_sample_eval/nx_sf1_w8a16.json --port 8214 --buckets 4,16,28 --shared-bucket 28 --max-window 3 --stream-frames 1 --prefill-bucket 16 --extra APXINF_QWEN3TTS_W8A16_GEMV=1
+[probe] nx_sf1_w8a16 ready in 15.23s
+nx_sf1_w8a16 h_story01 complete=True trailer=Q1OK frames=88 audio=7040.0ms active5=5425 chunks=31 first=108.2 wall=5703.1
+nx_sf1_w8a16 h_entity01 complete=True trailer=Q1OK frames=35 audio=2800.0ms active5=2170 chunks=13 first=72.0 wall=2242.7
+nx_sf1_w8a16 h_daily02 complete=True trailer=Q1OK frames=26 audio=2080.0ms active5=1910 chunks=10 first=71.0 wall=1663.0
+nx_sf1_w8a16 h_story02 complete=True trailer=Q1OK frames=92 audio=7360.0ms active5=5890 chunks=32 first=82.7 wall=5940.8
+nx_sf1_w8a16 h_pause02 complete=True trailer=Q1OK frames=64 audio=5120.0ms active5=3425 chunks=23 first=115.9 wall=4167.1
+nx_sf1_w8a16 h_story03 complete=True trailer=Q1OK frames=89 audio=7120.0ms active5=5385 chunks=31 first=101.6 wall=5755.3
+nx_sf1_w8a16 h_pause03 complete=True trailer=Q1OK frames=66 audio=5280.0ms active5=3015 chunks=23 first=73.4 wall=4237.0
+nx_sf1_w8a16 h_pause04 complete=True trailer=Q1OK frames=44 audio=3520.0ms active5=2650 chunks=16 first=72.8 wall=2827.2
+nx_sf1_w8a16 h_neg04 complete=True trailer=Q1OK frames=45 audio=3600.0ms active5=2375 chunks=16 first=72.7 wall=2884.9
+nx_sf1_w8a16 h_num02 complete=True trailer=Q1OK frames=34 audio=2720.0ms active5=2220 chunks=13 first=72.3 wall=2190.7
+nx_sf1_w8a16 h_short03 complete=True trailer=Q1OK frames=6 audio=480.0ms active5=315 chunks=3 first=101.0 wall=426.8
+nx_sf1_w8a16 f_q00 complete=True trailer=Q1OK frames=24 audio=1920.0ms active5=1780 chunks=9 first=71.8 wall=1525.9
+nx_sf1_w8a16 f_q01 complete=True trailer=Q1OK frames=26 audio=2080.0ms active5=1860 chunks=10 first=70.8 wall=1662.1
+nx_sf1_w8a16 f_q02 complete=True trailer=Q1OK frames=12 audio=960.0ms active5=860 chunks=5 first=70.7 wall=762.4
+nx_sf1_w8a16 f_q03 complete=True trailer=Q1OK frames=23 audio=1840.0ms active5=1240 chunks=9 first=70.4 wall=1468.1
+nx_sf1_w8a16 f_q04 complete=True trailer=Q1OK frames=15 audio=1200.0ms active5=955 chunks=6 first=70.7 wall=946.1
+nx_sf1_w8a16 f_q05 complete=True trailer=Q1OK frames=16 audio=1280.0ms active5=1045 chunks=7 first=70.7 wall=1021.6
+nx_sf1_w8a16 f_q06 complete=True trailer=Q1OK frames=24 audio=1920.0ms active5=1345 chunks=9 first=70.4 wall=1524.4
+nx_sf1_w8a16 f_q07 complete=True trailer=Q1OK frames=19 audio=1520.0ms active5=1235 chunks=8 first=70.4 wall=1223.2
+nx_sf1_w8a16 f_q08 complete=True trailer=Q1OK frames=21 audio=1680.0ms active5=1185 chunks=8 first=70.5 wall=1332.6
+nx_sf1_w8a16 f_q09 complete=True trailer=Q1OK frames=24 audio=1920.0ms active5=1365 chunks=9 first=70.9 wall=1523.3
+nx_sf1_w8a16 f_q10 complete=True trailer=Q1OK frames=24 audio=1920.0ms active5=1550 chunks=9 first=70.7 wall=1524.1
+nx_sf1_w8a16 f_q11 complete=True trailer=Q1OK frames=14 audio=1120.0ms active5=675 chunks=6 first=70.4 wall=891.8
+nx_sf1_w8a16 s_baoqian complete=True trailer=Q1OK frames=9 audio=720.0ms active5=285 chunks=4 first=70.4 wall=580.1
+nx_sf1_w8a16 s_baoqian_c complete=True trailer=Q1OK frames=10 audio=800.0ms active5=370 chunks=5 first=70.3 wall=653.3
+nx_sf1_w8a16 s_haode_c complete=True trailer=Q1OK frames=7 audio=560.0ms active5=330 chunks=4 first=70.2 wall=470.0
+nx_sf1_w8a16 s_wufa complete=True trailer=Q1OK frames=12 audio=960.0ms active5=700 chunks=5 first=70.2 wall=763.0
+nx_sf1_w8a16 s_tianqi complete=True trailer=Q1OK frames=12 audio=960.0ms active5=810 chunks=5 first=70.1 wall=762.8
+wrote tts_sample_eval/nx_sf1_w8a16.json
+min MiB 7852 reaped ['probe']
+===== [END] 2026-12-21T13:17:02Z (epoch 1797859022) =====
+  uptime:  21:17:02 up 4 days, 10:22,  0 users,  load average: 0.24, 0.22, 0.20
+  loadavg: 0.24 0.22 0.20 2/376 501151
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2793        8742         108        4107       12457
+    交换：       7821         283        7538
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=72625 tj_temp_mC=74906 cpu_temp_mC=74625
+  tegrastats: 12-21-2026 21:17:03 RAM 2961/15644MB (lfb 312x4MB) SWAP 283/7822MB (cached 1MB) CPU [2%@729,0%@729,0%@729,1%@729,1%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@68.593C cpu@72.843C soc2@67C soc0@69.625C cv1@69.375C gpu@71.343C tj@72.843C soc1@68.437C cv2@65.125C VDD_IN 7388mW/8229mW VDD_CPU_GPU_CV 1231mW/1768mW VDD_SOC 2616mW/2845mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261221T131438Z_500784.log 2026-12-21T13:17:03Z =====

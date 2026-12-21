@@ -1,0 +1,38 @@
+[asr] loaded in 4.8s
+[sample4_default_quick] h_story01      complete=True cer=0.027 hyp=傍晚，收塔人照例擦亮了玻璃。等到浓雾渐渐散去，他才发现最后一艘渔船已经悄悄靠岸了。
+[sample4_default_quick] f_q02          complete=True cer=0.000 hyp=一加一等于几？
+[sample4_default_quick] s_baoqian      complete=True cer=0.000 hyp=抱歉。
+[w8a16_fix_quick] h_story01      complete=True cer=0.000 hyp=傍晚，守塔人照例擦亮了玻璃。等到浓雾渐渐散去，他才发现最后一艘渔船已经悄悄靠岸了。
+[w8a16_fix_quick] f_q02          complete=True cer=0.000 hyp=一加一等于几？
+[w8a16_fix_quick] s_baoqian      complete=True cer=0.000 hyp=抱歉。
+{
+  "summary": {
+    "sample4_default_quick": {
+      "n": 3,
+      "complete": 3,
+      "asr_errors": 0,
+      "cer_mean": 0.009,
+      "cer_median": 0.0,
+      "cer_mean_excl_num": 0.009,
+      "exact_text": 2,
+      "active_ratio_mean": 0.677,
+      "audio_ms_mean": 3173.3,
+      "clip_max": 0.0,
+      "peak_max": 0.7656
+    },
+    "w8a16_fix_quick": {
+      "n": 3,
+      "complete": 3,
+      "asr_errors": 0,
+      "cer_mean": 0.0,
+      "cer_median": 0.0,
+      "cer_mean_excl_num": 0.0,
+      "exact_text": 3,
+      "active_ratio_mean": 0.72,
+      "audio_ms_mean": 2986.7,
+      "clip_max": 0.0,
+      "peak_max": 0.6601
+    }
+  },
+  "paired": {}
+}

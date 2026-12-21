@@ -1,0 +1,9 @@
+{
+  "arm": "J77",
+  "parts": "all",
+  "commands": [
+    "voice.py interrupt"
+  ],
+  "app": "/home/wwxq/apxopt/results/nx_eval_953de4/apps/Joint77",
+  "kernel": "5.15.185-tegra"
+}

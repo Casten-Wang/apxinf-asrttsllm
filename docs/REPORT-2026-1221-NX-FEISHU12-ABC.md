@@ -3,6 +3,7 @@
 > 设备：Jetson Orin NX 16 GB（MAXN_SUPER）· 测试集：飞书文档配套 `语音测试集_12条`（12 个 WAV + `questions.txt`，本地副本 `/Users/wwxq/Downloads/语音测试集_12条/`，总长 28.56 s）· 方式：NX 隔离端口、连续 WebSocket 会话一次跑完 12 轮，每版独立启动进程。本次**只测飞书 12 条用例**，未跑 110 条回归。
 > 对照文档：飞书《Jetson 本地语音助手 v1.3 全链路测试报告》NX 16GB 第 5 节（[原文提取](file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/final61/feishu_doc_extract.txt)）。
 > 本轮更新：按“所有用户问题必须走 LLM”的新规范，第三轮历史基线 `Joint65` 的 q02 本地计算已判定不合规；当前合规候选为 `Joint67`（`Joint66` 为去预缓冲激进实验）。同时完成 TTS 无 EOS/精度排查与第 3 轮等待优化复核。**当前 TTS INT8 仍不是 SOTA，第三轮也仍不是已证明的最终形态。**
+> **后续更新（2026-12-21）：** 最终候选 `Joint77` 已在本 12 条上将播放停顿降至 **0/0（0/12 轮）**、36/36 原生 TTS 完成、12/12 走 LLM，首声均值 **644.3 ms**、全合成 **3.94 s**；详见 [REPORT-2026-1221-NX-FEISHU12-J77.md](file:///Users/wwxq/Documents/ApxInf_December/docs/REPORT-2026-1221-NX-FEISHU12-J77.md)。本文件保留原始/第二轮/Joint67 与飞书对照的历史记录。
 
 ## 1. 版本定义
 

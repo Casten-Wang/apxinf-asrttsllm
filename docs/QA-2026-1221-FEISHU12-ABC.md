@@ -1,7 +1,7 @@
 # 飞书 12 条测试集：问题与实际回答对照（2026-12-21）
 
-> 数据来源：`devlocal/nx-eval/runs/t12-{orig3,r2,j65,j66,j67}/voice.jsonl`。字数 = 去空白/标点后的字符数（含拉丁字符；括号内为字数）。
-> **规范更新：** 第三轮历史 `t12-j65` 的 q02 走 `local_calculation`（“等于二。”），不符合“所有问题必须走 LLM”的新规范；`t12-j66` 与 `t12-j67` 均已硬关闭本地计算/no-tool，12/12 轮由 LLM 生成，且两者 12 条回答文本完全相同（差异在首声/停顿/TTS 重试）。
+> 数据来源：`devlocal/nx-eval/runs/t12-{orig3,r2,j65,j66,j67,j74}/voice.jsonl` 与最终 `runs/j77d/voice.jsonl`。字数 = 去空白/标点后的字符数（含拉丁字符；括号内为字数）。
+> **规范更新：** 第三轮历史 `t12-j65` 的 q02 走 `local_calculation`（“等于二。”），不符合“所有问题必须走 LLM”的新规范；`t12-j66` 与 `t12-j67` 均已硬关闭本地计算/no-tool，12/12 轮由 LLM 生成，且两者 12 条回答文本完全相同（差异在首声/停顿/TTS 重试）。**最终候选 Joint77（`j77d`）与 Joint74 的 12 条回答、ASR 文本也与 J66/J67 完全一致；LLM-only 12/12 通过（见 [REPORT-2026-1221-NX-FEISHU12-J77.md](file:///Users/wwxq/Documents/ApxInf_December/docs/REPORT-2026-1221-NX-FEISHU12-J77.md)）。**
 
 | 轮 | 问题 | 原始版本回答（字数） | 第二轮版本回答（字数） | 第三轮历史 J65（字数） | 第三轮新规范 J66/J67（字数） |
 |---|---|---|---|---|---|
@@ -22,4 +22,5 @@
 - LLM-only 验证：J66/J67 每轮均有 `llm_ttft_ms` 与 `llm_usage`，无 `reply_source=local_*`/`llm_generated=false`/`calculation_op`；q02 的 `llm_ttft_ms` 分别为 54.58 / 60.58 ms。
 - 其他：原始版本 q06 自称 DeepSeek、q10 历史错答 q02、q07 ASR 仅识别「吃什么水果比较好？」（丢失「夏天。」）；第二轮 q06 自称 DeepSeek、q10 因 q07 误切重连后错答 q08；J66/J67 q10 历史正确、ASR 12/12 整句一致且 0 拆分。
 - 音频文件：`/Users/wwxq/Downloads/语音测试集_12条/tts_q00.wav` … `tts_q11.wav`。
-- 证据日志：`devlocal/nx-eval/runs/t12-orig3/voice.jsonl`、`runs/t12-r2/voice.jsonl`、`runs/t12-j65/voice.jsonl`、`runs/t12-j66/voice.jsonl`、`runs/t12-j67/voice.jsonl`。
+- 证据日志：`devlocal/nx-eval/runs/t12-orig3/voice.jsonl`、`runs/t12-r2/voice.jsonl`、`runs/t12-j65/voice.jsonl`、`runs/t12-j66/voice.jsonl`、`runs/t12-j67/voice.jsonl`、`runs/t12-j74/voice.jsonl`、`runs/j77d/voice.jsonl`。
+- Joint77 最终实测：`j77d` 0 error / 0 compromised / 0 barge / ASR 12/12 整句一致 / q10 正确 / 播放停顿 0/0 / 36/36 原生 TTS 完成 / 0 重试 / LLM-only 12/12；详见 [REPORT-2026-1221-NX-FEISHU12-J77.md](file:///Users/wwxq/Documents/ApxInf_December/docs/REPORT-2026-1221-NX-FEISHU12-J77.md)。

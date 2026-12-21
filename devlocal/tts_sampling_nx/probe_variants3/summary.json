@@ -1,0 +1,3260 @@
+[
+ {
+  "i": 0,
+  "text": "今天天气晴朗，。",
+  "status": "Q1OK",
+  "wall_ms": 755.7,
+  "nchunks": 6,
+  "sha": "6f7cb4b3c35ae0978bd4f51b5cadfac629d9d3baa1d2e7deb26f57342d0bde12",
+  "chunks": [
+   [
+    71.1,
+    80
+   ],
+   [
+    175.8,
+    240
+   ],
+   [
+    340.2,
+    480
+   ],
+   [
+    505.4,
+    720
+   ],
+   [
+    669.7,
+    960
+   ],
+   [
+    754.7,
+    1040
+   ]
+  ],
+  "audio_ms": 1040.0,
+  "lead10": 75,
+  "conf_4of10": 95,
+  "wall_c4": 175.8,
+  "floor_ms": 45,
+  "runs_ge100": [],
+  "sims": {
+   "0": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 205.8
+   },
+   "60": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 205.8
+   },
+   "80": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 205.8
+   },
+   "100": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 205.8
+   },
+   "120": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 205.8
+   },
+   "150": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 205.8
+   },
+   "185": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 205.8
+   }
+  }
+ },
+ {
+  "i": 1,
+  "text": "，今天天气晴朗。",
+  "status": "Q1OK",
+  "wall_ms": 1145.3,
+  "nchunks": 8,
+  "sha": "e43604bf0f0c6d00ad35d552f71365827c753e7f7555e44e9b701996b1b14652",
+  "chunks": [
+   [
+    69.6,
+    80
+   ],
+   [
+    174.0,
+    240
+   ],
+   [
+    338.6,
+    480
+   ],
+   [
+    503.1,
+    720
+   ],
+   [
+    667.4,
+    960
+   ],
+   [
+    832.1,
+    1200
+   ],
+   [
+    1028.1,
+    1440
+   ],
+   [
+    1144.3,
+    1520
+   ]
+  ],
+  "audio_ms": 1520.0,
+  "lead10": 165,
+  "conf_4of10": 565,
+  "wall_c4": 503.1,
+  "floor_ms": 515,
+  "runs_ge100": [
+   [
+    0,
+    165
+   ],
+   [
+    170,
+    375
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 515,
+    "first_packet_ms": 205,
+    "onset_from_tts": 503.1
+   },
+   "60": {
+    "floor_ms": 515,
+    "first_packet_ms": 205,
+    "onset_from_tts": 503.1
+   },
+   "80": {
+    "floor_ms": 515,
+    "first_packet_ms": 205,
+    "onset_from_tts": 503.1
+   },
+   "100": {
+    "floor_ms": 515,
+    "first_packet_ms": 205,
+    "onset_from_tts": 503.1
+   },
+   "120": {
+    "floor_ms": 515,
+    "first_packet_ms": 205,
+    "onset_from_tts": 503.1
+   },
+   "150": {
+    "floor_ms": 515,
+    "first_packet_ms": 205,
+    "onset_from_tts": 503.1
+   },
+   "185": {
+    "floor_ms": 515,
+    "first_packet_ms": 205,
+    "onset_from_tts": 503.1
+   }
+  }
+ },
+ {
+  "i": 2,
+  "text": "，今天天气晴朗。，。",
+  "status": "Q1OK",
+  "wall_ms": 1145.0,
+  "nchunks": 8,
+  "sha": "106c18d0af23820b235956b0d903d5a8406e559e1228d2ac6d0546449b8fef3c",
+  "chunks": [
+   [
+    70.1,
+    80
+   ],
+   [
+    175.1,
+    240
+   ],
+   [
+    339.4,
+    480
+   ],
+   [
+    503.8,
+    720
+   ],
+   [
+    668.1,
+    960
+   ],
+   [
+    832.1,
+    1200
+   ],
+   [
+    1027.8,
+    1440
+   ],
+   [
+    1144.0,
+    1520
+   ]
+  ],
+  "audio_ms": 1520.0,
+  "lead10": 515,
+  "conf_4of10": 535,
+  "wall_c4": 503.8,
+  "floor_ms": 485,
+  "runs_ge100": [
+   [
+    0,
+    515
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 485,
+    "first_packet_ms": 235,
+    "onset_from_tts": 533.8
+   },
+   "60": {
+    "floor_ms": 485,
+    "first_packet_ms": 235,
+    "onset_from_tts": 533.8
+   },
+   "80": {
+    "floor_ms": 485,
+    "first_packet_ms": 235,
+    "onset_from_tts": 533.8
+   },
+   "100": {
+    "floor_ms": 485,
+    "first_packet_ms": 235,
+    "onset_from_tts": 533.8
+   },
+   "120": {
+    "floor_ms": 485,
+    "first_packet_ms": 235,
+    "onset_from_tts": 533.8
+   },
+   "150": {
+    "floor_ms": 485,
+    "first_packet_ms": 235,
+    "onset_from_tts": 533.8
+   },
+   "185": {
+    "floor_ms": 485,
+    "first_packet_ms": 235,
+    "onset_from_tts": 533.8
+   }
+  }
+ },
+ {
+  "i": 3,
+  "text": "今天天气晴朗。，。",
+  "status": "Q1OK",
+  "wall_ms": 800.9,
+  "nchunks": 6,
+  "sha": "d1fba4ed86626effeb032fc5402971ef3cfee7240ddc711836b3b4c9eea88403",
+  "chunks": [
+   [
+    69.9,
+    80
+   ],
+   [
+    174.4,
+    240
+   ],
+   [
+    338.6,
+    480
+   ],
+   [
+    502.7,
+    720
+   ],
+   [
+    666.8,
+    960
+   ],
+   [
+    799.9,
+    1120
+   ]
+  ],
+  "audio_ms": 1120.0,
+  "lead10": 35,
+  "conf_4of10": 55,
+  "wall_c4": 69.9,
+  "floor_ms": 5,
+  "runs_ge100": [],
+  "sims": {
+   "0": {
+    "floor_ms": 5,
+    "first_packet_ms": 75,
+    "onset_from_tts": 99.9
+   },
+   "60": {
+    "floor_ms": 5,
+    "first_packet_ms": 75,
+    "onset_from_tts": 99.9
+   },
+   "80": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 104.9
+   },
+   "100": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 104.9
+   },
+   "120": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 104.9
+   },
+   "150": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 104.9
+   },
+   "185": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 104.9
+   }
+  }
+ },
+ {
+  "i": 4,
+  "text": "今天天气晴朗！。",
+  "status": "Q1OK",
+  "wall_ms": 802.0,
+  "nchunks": 6,
+  "sha": "1a71ac016924cb4035aea974e786362d809fec66ad2ad71421ad1cd76d718937",
+  "chunks": [
+   [
+    70.1,
+    80
+   ],
+   [
+    174.9,
+    240
+   ],
+   [
+    339.2,
+    480
+   ],
+   [
+    503.3,
+    720
+   ],
+   [
+    667.7,
+    960
+   ],
+   [
+    801.0,
+    1120
+   ]
+  ],
+  "audio_ms": 1120.0,
+  "lead10": 30,
+  "conf_4of10": 50,
+  "wall_c4": 70.1,
+  "floor_ms": 0,
+  "runs_ge100": [],
+  "sims": {
+   "0": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 100.1
+   },
+   "60": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 100.1
+   },
+   "80": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 100.1
+   },
+   "100": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 100.1
+   },
+   "120": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 100.1
+   },
+   "150": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 100.1
+   },
+   "185": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 100.1
+   }
+  }
+ },
+ {
+  "i": 5,
+  "text": "公园里空气清新",
+  "status": "Q1OK",
+  "wall_ms": 1437.7,
+  "nchunks": 9,
+  "sha": "b1d9527e33c475b1844cfc39ad24435007f6e523c5ed02f993304438b0aeda40",
+  "chunks": [
+   [
+    70.2,
+    80
+   ],
+   [
+    175.2,
+    240
+   ],
+   [
+    339.8,
+    480
+   ],
+   [
+    504.0,
+    720
+   ],
+   [
+    668.1,
+    960
+   ],
+   [
+    832.4,
+    1200
+   ],
+   [
+    1028.0,
+    1440
+   ],
+   [
+    1223.6,
+    1680
+   ],
+   [
+    1419.2,
+    1920
+   ]
+  ],
+  "audio_ms": 1920.0,
+  "lead10": 480,
+  "conf_4of10": 500,
+  "wall_c4": 504.0,
+  "floor_ms": 450,
+  "runs_ge100": [
+   [
+    0,
+    480
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 450,
+    "first_packet_ms": 270,
+    "onset_from_tts": 534.0
+   },
+   "60": {
+    "floor_ms": 450,
+    "first_packet_ms": 270,
+    "onset_from_tts": 534.0
+   },
+   "80": {
+    "floor_ms": 450,
+    "first_packet_ms": 270,
+    "onset_from_tts": 534.0
+   },
+   "100": {
+    "floor_ms": 450,
+    "first_packet_ms": 270,
+    "onset_from_tts": 534.0
+   },
+   "120": {
+    "floor_ms": 450,
+    "first_packet_ms": 270,
+    "onset_from_tts": 534.0
+   },
+   "150": {
+    "floor_ms": 450,
+    "first_packet_ms": 270,
+    "onset_from_tts": 534.0
+   },
+   "185": {
+    "floor_ms": 450,
+    "first_packet_ms": 270,
+    "onset_from_tts": 534.0
+   }
+  }
+ },
+ {
+  "i": 6,
+  "text": "公园里空气清新！",
+  "status": "Q1OK",
+  "wall_ms": 1387.8,
+  "nchunks": 9,
+  "sha": "24e8061dc33f255f220be74a8e7c3937f4ad6b604cfb4a5488641dc1b2b93f73",
+  "chunks": [
+   [
+    70.5,
+    80
+   ],
+   [
+    175.3,
+    240
+   ],
+   [
+    339.4,
+    480
+   ],
+   [
+    503.6,
+    720
+   ],
+   [
+    667.6,
+    960
+   ],
+   [
+    831.6,
+    1200
+   ],
+   [
+    1027.0,
+    1440
+   ],
+   [
+    1222.3,
+    1680
+   ],
+   [
+    1386.9,
+    1840
+   ]
+  ],
+  "audio_ms": 1840.0,
+  "lead10": 15,
+  "conf_4of10": 505,
+  "wall_c4": 503.6,
+  "floor_ms": 450,
+  "runs_ge100": [
+   [
+    25,
+    455
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 450,
+    "first_packet_ms": 270,
+    "onset_from_tts": 503.6
+   },
+   "60": {
+    "floor_ms": 450,
+    "first_packet_ms": 270,
+    "onset_from_tts": 503.6
+   },
+   "80": {
+    "floor_ms": 450,
+    "first_packet_ms": 270,
+    "onset_from_tts": 503.6
+   },
+   "100": {
+    "floor_ms": 450,
+    "first_packet_ms": 270,
+    "onset_from_tts": 503.6
+   },
+   "120": {
+    "floor_ms": 450,
+    "first_packet_ms": 270,
+    "onset_from_tts": 503.6
+   },
+   "150": {
+    "floor_ms": 450,
+    "first_packet_ms": 270,
+    "onset_from_tts": 503.6
+   },
+   "185": {
+    "floor_ms": 450,
+    "first_packet_ms": 270,
+    "onset_from_tts": 503.6
+   }
+  }
+ },
+ {
+  "i": 7,
+  "text": "公园里空气清新，",
+  "status": "Q1OK",
+  "wall_ms": 1389.6,
+  "nchunks": 9,
+  "sha": "a12b4e94fdaf2f82feda5ff19b3319189d9f0326059576f34d9012c73f318723",
+  "chunks": [
+   [
+    70.8,
+    80
+   ],
+   [
+    175.4,
+    240
+   ],
+   [
+    339.9,
+    480
+   ],
+   [
+    504.2,
+    720
+   ],
+   [
+    668.5,
+    960
+   ],
+   [
+    832.8,
+    1200
+   ],
+   [
+    1028.6,
+    1440
+   ],
+   [
+    1224.2,
+    1680
+   ],
+   [
+    1388.7,
+    1840
+   ]
+  ],
+  "audio_ms": 1840.0,
+  "lead10": 15,
+  "conf_4of10": 525,
+  "wall_c4": 504.2,
+  "floor_ms": 460,
+  "runs_ge100": [
+   [
+    25,
+    465
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 504.2
+   },
+   "60": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 504.2
+   },
+   "80": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 504.2
+   },
+   "100": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 504.2
+   },
+   "120": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 504.2
+   },
+   "150": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 504.2
+   },
+   "185": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 504.2
+   }
+  }
+ },
+ {
+  "i": 8,
+  "text": "公园里空气清新。，。",
+  "status": "Q1OK",
+  "wall_ms": 1438.3,
+  "nchunks": 9,
+  "sha": "c99fb6ae18bf9c7425dfb953d30f6ecc9a52e6097571b6f45c685d8d888aa340",
+  "chunks": [
+   [
+    70.2,
+    80
+   ],
+   [
+    174.9,
+    240
+   ],
+   [
+    339.2,
+    480
+   ],
+   [
+    503.5,
+    720
+   ],
+   [
+    667.9,
+    960
+   ],
+   [
+    832.2,
+    1200
+   ],
+   [
+    1027.8,
+    1440
+   ],
+   [
+    1223.8,
+    1680
+   ],
+   [
+    1419.6,
+    1920
+   ]
+  ],
+  "audio_ms": 1920.0,
+  "lead10": 0,
+  "conf_4of10": 490,
+  "wall_c4": 503.5,
+  "floor_ms": 430,
+  "runs_ge100": [
+   [
+    15,
+    445
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 430,
+    "first_packet_ms": 290,
+    "onset_from_tts": 503.5
+   },
+   "60": {
+    "floor_ms": 430,
+    "first_packet_ms": 290,
+    "onset_from_tts": 503.5
+   },
+   "80": {
+    "floor_ms": 430,
+    "first_packet_ms": 290,
+    "onset_from_tts": 503.5
+   },
+   "100": {
+    "floor_ms": 430,
+    "first_packet_ms": 290,
+    "onset_from_tts": 503.5
+   },
+   "120": {
+    "floor_ms": 430,
+    "first_packet_ms": 290,
+    "onset_from_tts": 503.5
+   },
+   "150": {
+    "floor_ms": 430,
+    "first_packet_ms": 290,
+    "onset_from_tts": 503.5
+   },
+   "185": {
+    "floor_ms": 430,
+    "first_packet_ms": 290,
+    "onset_from_tts": 503.5
+   }
+  }
+ },
+ {
+  "i": 9,
+  "text": "公园里空气清新！。",
+  "status": "Q1OK",
+  "wall_ms": 1341.6,
+  "nchunks": 9,
+  "sha": "cfc7ee6b467eb3cd824d8a9b19365649c0069ea95a82400ba905cd405dead458",
+  "chunks": [
+   [
+    70.3,
+    80
+   ],
+   [
+    175.1,
+    240
+   ],
+   [
+    339.4,
+    480
+   ],
+   [
+    504.0,
+    720
+   ],
+   [
+    668.5,
+    960
+   ],
+   [
+    832.9,
+    1200
+   ],
+   [
+    1028.7,
+    1440
+   ],
+   [
+    1224.2,
+    1680
+   ],
+   [
+    1340.7,
+    1760
+   ]
+  ],
+  "audio_ms": 1760.0,
+  "lead10": 15,
+  "conf_4of10": 525,
+  "wall_c4": 504.0,
+  "floor_ms": 460,
+  "runs_ge100": [
+   [
+    25,
+    465
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 504.0
+   },
+   "60": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 504.0
+   },
+   "80": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 504.0
+   },
+   "100": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 504.0
+   },
+   "120": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 504.0
+   },
+   "150": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 504.0
+   },
+   "185": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 504.0
+   }
+  }
+ },
+ {
+  "i": 10,
+  "text": "公园里空气清新。",
+  "status": "Q1OK",
+  "wall_ms": 1341.4,
+  "nchunks": 9,
+  "sha": "b351f0e48275d5c8877ca031a032fdac1e482c3c97793f80356dc1ca3b361413",
+  "chunks": [
+   [
+    71.0,
+    80
+   ],
+   [
+    175.6,
+    240
+   ],
+   [
+    339.6,
+    480
+   ],
+   [
+    503.8,
+    720
+   ],
+   [
+    668.0,
+    960
+   ],
+   [
+    832.7,
+    1200
+   ],
+   [
+    1028.3,
+    1440
+   ],
+   [
+    1224.0,
+    1680
+   ],
+   [
+    1340.4,
+    1760
+   ]
+  ],
+  "audio_ms": 1760.0,
+  "lead10": 450,
+  "conf_4of10": 470,
+  "wall_c4": 339.6,
+  "floor_ms": 420,
+  "runs_ge100": [
+   [
+    0,
+    450
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 420,
+    "first_packet_ms": 60,
+    "onset_from_tts": 369.6
+   },
+   "60": {
+    "floor_ms": 420,
+    "first_packet_ms": 60,
+    "onset_from_tts": 369.6
+   },
+   "80": {
+    "floor_ms": 400,
+    "first_packet_ms": 80,
+    "onset_from_tts": 389.6
+   },
+   "100": {
+    "floor_ms": 380,
+    "first_packet_ms": 100,
+    "onset_from_tts": 409.6
+   },
+   "120": {
+    "floor_ms": 360,
+    "first_packet_ms": 120,
+    "onset_from_tts": 429.6
+   },
+   "150": {
+    "floor_ms": 330,
+    "first_packet_ms": 150,
+    "onset_from_tts": 459.6
+   },
+   "185": {
+    "floor_ms": 295,
+    "first_packet_ms": 185,
+    "onset_from_tts": 494.6
+   }
+  }
+ },
+ {
+  "i": 11,
+  "text": "，公园里空气清新。",
+  "status": "Q1OK",
+  "wall_ms": 1147.6,
+  "nchunks": 8,
+  "sha": "97b8f3ce2bf9890545d716046c78637e9af5c547fcec80dbe026c2e522f64a1e",
+  "chunks": [
+   [
+    70.9,
+    80
+   ],
+   [
+    175.8,
+    240
+   ],
+   [
+    340.9,
+    480
+   ],
+   [
+    505.2,
+    720
+   ],
+   [
+    669.9,
+    960
+   ],
+   [
+    834.1,
+    1200
+   ],
+   [
+    1030.2,
+    1440
+   ],
+   [
+    1146.6,
+    1520
+   ]
+  ],
+  "audio_ms": 1520.0,
+  "lead10": 280,
+  "conf_4of10": 300,
+  "wall_c4": 340.9,
+  "floor_ms": 250,
+  "runs_ge100": [
+   [
+    0,
+    280
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 250,
+    "first_packet_ms": 230,
+    "onset_from_tts": 370.9
+   },
+   "60": {
+    "floor_ms": 250,
+    "first_packet_ms": 230,
+    "onset_from_tts": 370.9
+   },
+   "80": {
+    "floor_ms": 250,
+    "first_packet_ms": 230,
+    "onset_from_tts": 370.9
+   },
+   "100": {
+    "floor_ms": 250,
+    "first_packet_ms": 230,
+    "onset_from_tts": 370.9
+   },
+   "120": {
+    "floor_ms": 250,
+    "first_packet_ms": 230,
+    "onset_from_tts": 370.9
+   },
+   "150": {
+    "floor_ms": 250,
+    "first_packet_ms": 230,
+    "onset_from_tts": 370.9
+   },
+   "185": {
+    "floor_ms": 250,
+    "first_packet_ms": 230,
+    "onset_from_tts": 370.9
+   }
+  }
+ },
+ {
+  "i": 12,
+  "text": "杭州有很多好。，。",
+  "status": "Q1OK",
+  "wall_ms": 998.3,
+  "nchunks": 7,
+  "sha": "7b21a2dc8c34cbbce4fb4ddbbe2d0e2eaf8d9a16359eb40f1c4ad263fe5e5e28",
+  "chunks": [
+   [
+    70.0,
+    80
+   ],
+   [
+    174.8,
+    240
+   ],
+   [
+    339.2,
+    480
+   ],
+   [
+    504.2,
+    720
+   ],
+   [
+    668.5,
+    960
+   ],
+   [
+    832.5,
+    1200
+   ],
+   [
+    997.4,
+    1360
+   ]
+  ],
+  "audio_ms": 1360.0,
+  "lead10": 10,
+  "conf_4of10": 365,
+  "wall_c4": 339.2,
+  "floor_ms": 315,
+  "runs_ge100": [
+   [
+    15,
+    330
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 315,
+    "first_packet_ms": 165,
+    "onset_from_tts": 339.2
+   },
+   "60": {
+    "floor_ms": 315,
+    "first_packet_ms": 165,
+    "onset_from_tts": 339.2
+   },
+   "80": {
+    "floor_ms": 315,
+    "first_packet_ms": 165,
+    "onset_from_tts": 339.2
+   },
+   "100": {
+    "floor_ms": 315,
+    "first_packet_ms": 165,
+    "onset_from_tts": 339.2
+   },
+   "120": {
+    "floor_ms": 315,
+    "first_packet_ms": 165,
+    "onset_from_tts": 339.2
+   },
+   "150": {
+    "floor_ms": 315,
+    "first_packet_ms": 165,
+    "onset_from_tts": 339.2
+   },
+   "185": {
+    "floor_ms": 295,
+    "first_packet_ms": 185,
+    "onset_from_tts": 339.2
+   }
+  }
+ },
+ {
+  "i": 13,
+  "text": "，杭州有很多好。",
+  "status": "Q1OK",
+  "wall_ms": 1147.2,
+  "nchunks": 8,
+  "sha": "f474a51e3d231c5edd8dd6c41707c65290cd3da90b30afdf33f6d54ae77f6e26",
+  "chunks": [
+   [
+    70.2,
+    80
+   ],
+   [
+    174.9,
+    240
+   ],
+   [
+    339.3,
+    480
+   ],
+   [
+    504.1,
+    720
+   ],
+   [
+    669.1,
+    960
+   ],
+   [
+    833.8,
+    1200
+   ],
+   [
+    1029.9,
+    1440
+   ],
+   [
+    1146.2,
+    1520
+   ]
+  ],
+  "audio_ms": 1520.0,
+  "lead10": 10,
+  "conf_4of10": 530,
+  "wall_c4": 504.1,
+  "floor_ms": 480,
+  "runs_ge100": [
+   [
+    80,
+    430
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 504.1
+   },
+   "60": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 504.1
+   },
+   "80": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 504.1
+   },
+   "100": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 504.1
+   },
+   "120": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 504.1
+   },
+   "150": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 504.1
+   },
+   "185": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 504.1
+   }
+  }
+ },
+ {
+  "i": 14,
+  "text": "玩的景点，比如西湖！",
+  "status": "Q1OK",
+  "wall_ms": 1440.4,
+  "nchunks": 9,
+  "sha": "b67c888f29ef2fe877c31f83fde36a11be125b8128bb8d6fd975a3f2c3efc6ae",
+  "chunks": [
+   [
+    70.4,
+    80
+   ],
+   [
+    175.5,
+    240
+   ],
+   [
+    340.1,
+    480
+   ],
+   [
+    504.4,
+    720
+   ],
+   [
+    668.8,
+    960
+   ],
+   [
+    833.2,
+    1200
+   ],
+   [
+    1028.9,
+    1440
+   ],
+   [
+    1224.9,
+    1680
+   ],
+   [
+    1421.6,
+    1920
+   ]
+  ],
+  "audio_ms": 1920.0,
+  "lead10": 160,
+  "conf_4of10": 180,
+  "wall_c4": 175.5,
+  "floor_ms": 130,
+  "runs_ge100": [
+   [
+    0,
+    160
+   ],
+   [
+    790,
+    305
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 130,
+    "first_packet_ms": 110,
+    "onset_from_tts": 205.5
+   },
+   "60": {
+    "floor_ms": 130,
+    "first_packet_ms": 110,
+    "onset_from_tts": 205.5
+   },
+   "80": {
+    "floor_ms": 130,
+    "first_packet_ms": 110,
+    "onset_from_tts": 205.5
+   },
+   "100": {
+    "floor_ms": 130,
+    "first_packet_ms": 110,
+    "onset_from_tts": 205.5
+   },
+   "120": {
+    "floor_ms": 120,
+    "first_packet_ms": 120,
+    "onset_from_tts": 215.5
+   },
+   "150": {
+    "floor_ms": 90,
+    "first_packet_ms": 150,
+    "onset_from_tts": 245.5
+   },
+   "185": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 280.5
+   }
+  }
+ },
+ {
+  "i": 15,
+  "text": "玩的景点，比如西湖，",
+  "status": "Q1OK",
+  "wall_ms": 1443.0,
+  "nchunks": 9,
+  "sha": "be84ed5f2580d4dcc8de5958fa8dea4951c6a38d84c64b5fc310cca1d8e79f45",
+  "chunks": [
+   [
+    70.2,
+    80
+   ],
+   [
+    175.3,
+    240
+   ],
+   [
+    340.4,
+    480
+   ],
+   [
+    504.6,
+    720
+   ],
+   [
+    669.5,
+    960
+   ],
+   [
+    834.9,
+    1200
+   ],
+   [
+    1030.7,
+    1440
+   ],
+   [
+    1227.1,
+    1680
+   ],
+   [
+    1424.2,
+    1920
+   ]
+  ],
+  "audio_ms": 1920.0,
+  "lead10": 280,
+  "conf_4of10": 300,
+  "wall_c4": 340.4,
+  "floor_ms": 250,
+  "runs_ge100": [
+   [
+    0,
+    280
+   ],
+   [
+    890,
+    250
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 250,
+    "first_packet_ms": 230,
+    "onset_from_tts": 370.4
+   },
+   "60": {
+    "floor_ms": 250,
+    "first_packet_ms": 230,
+    "onset_from_tts": 370.4
+   },
+   "80": {
+    "floor_ms": 250,
+    "first_packet_ms": 230,
+    "onset_from_tts": 370.4
+   },
+   "100": {
+    "floor_ms": 250,
+    "first_packet_ms": 230,
+    "onset_from_tts": 370.4
+   },
+   "120": {
+    "floor_ms": 250,
+    "first_packet_ms": 230,
+    "onset_from_tts": 370.4
+   },
+   "150": {
+    "floor_ms": 250,
+    "first_packet_ms": 230,
+    "onset_from_tts": 370.4
+   },
+   "185": {
+    "floor_ms": 250,
+    "first_packet_ms": 230,
+    "onset_from_tts": 370.4
+   }
+  }
+ },
+ {
+  "i": 16,
+  "text": "玩的景点，比如西湖",
+  "status": "Q1OK",
+  "wall_ms": 1393.8,
+  "nchunks": 9,
+  "sha": "a0aa4e6c7437ec398800c66e1e2a71070208a3dc4eaccdc0e50f72f800f450cb",
+  "chunks": [
+   [
+    70.4,
+    80
+   ],
+   [
+    175.4,
+    240
+   ],
+   [
+    340.2,
+    480
+   ],
+   [
+    504.9,
+    720
+   ],
+   [
+    669.6,
+    960
+   ],
+   [
+    834.8,
+    1200
+   ],
+   [
+    1031.0,
+    1440
+   ],
+   [
+    1227.5,
+    1680
+   ],
+   [
+    1393.1,
+    1840
+   ]
+  ],
+  "audio_ms": 1840.0,
+  "lead10": 10,
+  "conf_4of10": 30,
+  "wall_c4": 70.4,
+  "floor_ms": 0,
+  "runs_ge100": [
+   [
+    735,
+    340
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 80.4
+   },
+   "60": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 80.4
+   },
+   "80": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 80.4
+   },
+   "100": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 80.4
+   },
+   "120": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 80.4
+   },
+   "150": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 80.4
+   },
+   "185": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 80.4
+   }
+  }
+ },
+ {
+  "i": 17,
+  "text": "灵隐寺和龙井村。",
+  "status": "Q1OK",
+  "wall_ms": 1195.5,
+  "nchunks": 8,
+  "sha": "d5d695ffe4cc2fc48125b6c177220db01064ee138b2f28edd0ab2e9a16c9e697",
+  "chunks": [
+   [
+    70.8,
+    80
+   ],
+   [
+    175.5,
+    240
+   ],
+   [
+    340.1,
+    480
+   ],
+   [
+    504.9,
+    720
+   ],
+   [
+    669.3,
+    960
+   ],
+   [
+    833.5,
+    1200
+   ],
+   [
+    1029.4,
+    1440
+   ],
+   [
+    1194.5,
+    1600
+   ]
+  ],
+  "audio_ms": 1600.0,
+  "lead10": 105,
+  "conf_4of10": 125,
+  "wall_c4": 175.5,
+  "floor_ms": 75,
+  "runs_ge100": [
+   [
+    0,
+    105
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 75,
+    "first_packet_ms": 165,
+    "onset_from_tts": 205.5
+   },
+   "60": {
+    "floor_ms": 75,
+    "first_packet_ms": 165,
+    "onset_from_tts": 205.5
+   },
+   "80": {
+    "floor_ms": 75,
+    "first_packet_ms": 165,
+    "onset_from_tts": 205.5
+   },
+   "100": {
+    "floor_ms": 75,
+    "first_packet_ms": 165,
+    "onset_from_tts": 205.5
+   },
+   "120": {
+    "floor_ms": 75,
+    "first_packet_ms": 165,
+    "onset_from_tts": 205.5
+   },
+   "150": {
+    "floor_ms": 75,
+    "first_packet_ms": 165,
+    "onset_from_tts": 205.5
+   },
+   "185": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 225.5
+   }
+  }
+ },
+ {
+  "i": 18,
+  "text": "保持规律作息。，。",
+  "status": "Q1OK",
+  "wall_ms": 1195.8,
+  "nchunks": 8,
+  "sha": "2ec5484b9e09a5139d07cd6f6dfab91c3bf05e6912d11d17dc2f832b6f99364e",
+  "chunks": [
+   [
+    70.6,
+    80
+   ],
+   [
+    176.0,
+    240
+   ],
+   [
+    340.6,
+    480
+   ],
+   [
+    505.3,
+    720
+   ],
+   [
+    669.3,
+    960
+   ],
+   [
+    834.0,
+    1200
+   ],
+   [
+    1029.9,
+    1440
+   ],
+   [
+    1194.9,
+    1600
+   ]
+  ],
+  "audio_ms": 1600.0,
+  "lead10": 360,
+  "conf_4of10": 380,
+  "wall_c4": 340.6,
+  "floor_ms": 330,
+  "runs_ge100": [
+   [
+    0,
+    360
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 330,
+    "first_packet_ms": 150,
+    "onset_from_tts": 370.6
+   },
+   "60": {
+    "floor_ms": 330,
+    "first_packet_ms": 150,
+    "onset_from_tts": 370.6
+   },
+   "80": {
+    "floor_ms": 330,
+    "first_packet_ms": 150,
+    "onset_from_tts": 370.6
+   },
+   "100": {
+    "floor_ms": 330,
+    "first_packet_ms": 150,
+    "onset_from_tts": 370.6
+   },
+   "120": {
+    "floor_ms": 330,
+    "first_packet_ms": 150,
+    "onset_from_tts": 370.6
+   },
+   "150": {
+    "floor_ms": 330,
+    "first_packet_ms": 150,
+    "onset_from_tts": 370.6
+   },
+   "185": {
+    "floor_ms": 295,
+    "first_packet_ms": 185,
+    "onset_from_tts": 405.6
+   }
+  }
+ },
+ {
+  "i": 19,
+  "text": "，保持规律作息。",
+  "status": "Q1OK",
+  "wall_ms": 1047.1,
+  "nchunks": 7,
+  "sha": "be2abc65cdfc0efec9082ec00fd6b84a47e1f0d248110feb2b39764ad2cbb302",
+  "chunks": [
+   [
+    70.2,
+    80
+   ],
+   [
+    175.0,
+    240
+   ],
+   [
+    339.1,
+    480
+   ],
+   [
+    503.5,
+    720
+   ],
+   [
+    668.2,
+    960
+   ],
+   [
+    833.0,
+    1200
+   ],
+   [
+    1028.6,
+    1440
+   ]
+  ],
+  "audio_ms": 1440.0,
+  "lead10": 295,
+  "conf_4of10": 320,
+  "wall_c4": 339.1,
+  "floor_ms": 265,
+  "runs_ge100": [
+   [
+    0,
+    295
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 265,
+    "first_packet_ms": 215,
+    "onset_from_tts": 369.1
+   },
+   "60": {
+    "floor_ms": 265,
+    "first_packet_ms": 215,
+    "onset_from_tts": 369.1
+   },
+   "80": {
+    "floor_ms": 265,
+    "first_packet_ms": 215,
+    "onset_from_tts": 369.1
+   },
+   "100": {
+    "floor_ms": 265,
+    "first_packet_ms": 215,
+    "onset_from_tts": 369.1
+   },
+   "120": {
+    "floor_ms": 265,
+    "first_packet_ms": 215,
+    "onset_from_tts": 369.1
+   },
+   "150": {
+    "floor_ms": 265,
+    "first_packet_ms": 215,
+    "onset_from_tts": 369.1
+   },
+   "185": {
+    "floor_ms": 265,
+    "first_packet_ms": 215,
+    "onset_from_tts": 369.1
+   }
+  }
+ },
+ {
+  "i": 20,
+  "text": "减少睡前屏幕时间。",
+  "status": "Q1OK",
+  "wall_ms": 1194.4,
+  "nchunks": 8,
+  "sha": "c41572d885faa3b44284e72eef01fd0f073856dd826297ab47a151ac8b268b8c",
+  "chunks": [
+   [
+    70.6,
+    80
+   ],
+   [
+    175.3,
+    240
+   ],
+   [
+    339.6,
+    480
+   ],
+   [
+    504.2,
+    720
+   ],
+   [
+    668.7,
+    960
+   ],
+   [
+    833.0,
+    1200
+   ],
+   [
+    1028.5,
+    1440
+   ],
+   [
+    1193.5,
+    1600
+   ]
+  ],
+  "audio_ms": 1600.0,
+  "lead10": 75,
+  "conf_4of10": 95,
+  "wall_c4": 175.3,
+  "floor_ms": 45,
+  "runs_ge100": [],
+  "sims": {
+   "0": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 205.3
+   },
+   "60": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 205.3
+   },
+   "80": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 205.3
+   },
+   "100": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 205.3
+   },
+   "120": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 205.3
+   },
+   "150": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 205.3
+   },
+   "185": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 205.3
+   }
+  }
+ },
+ {
+  "i": 21,
+  "text": "一加一等于二，。",
+  "status": "Q1OK",
+  "wall_ms": 851.3,
+  "nchunks": 6,
+  "sha": "ba12054c5c0debe26580b2bc7170713c4c290edf1ad9d2d7c0f17381fd379317",
+  "chunks": [
+   [
+    70.3,
+    80
+   ],
+   [
+    175.3,
+    240
+   ],
+   [
+    339.6,
+    480
+   ],
+   [
+    504.0,
+    720
+   ],
+   [
+    668.4,
+    960
+   ],
+   [
+    833.0,
+    1200
+   ]
+  ],
+  "audio_ms": 1200.0,
+  "lead10": 40,
+  "conf_4of10": 60,
+  "wall_c4": 70.3,
+  "floor_ms": 10,
+  "runs_ge100": [],
+  "sims": {
+   "0": {
+    "floor_ms": 10,
+    "first_packet_ms": 70,
+    "onset_from_tts": 100.3
+   },
+   "60": {
+    "floor_ms": 10,
+    "first_packet_ms": 70,
+    "onset_from_tts": 100.3
+   },
+   "80": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 110.3
+   },
+   "100": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 110.3
+   },
+   "120": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 110.3
+   },
+   "150": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 110.3
+   },
+   "185": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 110.3
+   }
+  }
+ },
+ {
+  "i": 22,
+  "text": "，一加一等于二。",
+  "status": "Q1OK",
+  "wall_ms": 687.9,
+  "nchunks": 5,
+  "sha": "0df43c841462673dd544774109d71f2ca393c24202fa88f4ea762f85220fd059",
+  "chunks": [
+   [
+    70.6,
+    80
+   ],
+   [
+    175.4,
+    240
+   ],
+   [
+    340.0,
+    480
+   ],
+   [
+    504.8,
+    720
+   ],
+   [
+    669.5,
+    960
+   ]
+  ],
+  "audio_ms": 960.0,
+  "lead10": 45,
+  "conf_4of10": 65,
+  "wall_c4": 70.6,
+  "floor_ms": 15,
+  "runs_ge100": [],
+  "sims": {
+   "0": {
+    "floor_ms": 15,
+    "first_packet_ms": 65,
+    "onset_from_tts": 100.6
+   },
+   "60": {
+    "floor_ms": 15,
+    "first_packet_ms": 65,
+    "onset_from_tts": 100.6
+   },
+   "80": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 115.6
+   },
+   "100": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 115.6
+   },
+   "120": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 115.6
+   },
+   "150": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 115.6
+   },
+   "185": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 115.6
+   }
+  }
+ },
+ {
+  "i": 23,
+  "text": "系列模型，。",
+  "status": "Q1OK",
+  "wall_ms": 638.0,
+  "nchunks": 5,
+  "sha": "cd0a6f65b9728c0eb30c7b773d3bc5beab4dce358a66b972924ce848d6487b4c",
+  "chunks": [
+   [
+    70.5,
+    80
+   ],
+   [
+    175.0,
+    240
+   ],
+   [
+    339.2,
+    480
+   ],
+   [
+    503.7,
+    720
+   ],
+   [
+    637.0,
+    880
+   ]
+  ],
+  "audio_ms": 880.0,
+  "lead10": 35,
+  "conf_4of10": 55,
+  "wall_c4": 70.5,
+  "floor_ms": 5,
+  "runs_ge100": [],
+  "sims": {
+   "0": {
+    "floor_ms": 5,
+    "first_packet_ms": 75,
+    "onset_from_tts": 100.5
+   },
+   "60": {
+    "floor_ms": 5,
+    "first_packet_ms": 75,
+    "onset_from_tts": 100.5
+   },
+   "80": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 105.5
+   },
+   "100": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 105.5
+   },
+   "120": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 105.5
+   },
+   "150": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 105.5
+   },
+   "185": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 105.5
+   }
+  }
+ },
+ {
+  "i": 24,
+  "text": "系列模型！",
+  "status": "Q1OK",
+  "wall_ms": 637.7,
+  "nchunks": 5,
+  "sha": "a4472046a8bfe9115d03407217fc8740fa12bbb51a8672ecc3e062e6145c60ea",
+  "chunks": [
+   [
+    67.4,
+    80
+   ],
+   [
+    172.7,
+    240
+   ],
+   [
+    338.2,
+    480
+   ],
+   [
+    503.2,
+    720
+   ],
+   [
+    636.9,
+    880
+   ]
+  ],
+  "audio_ms": 880.0,
+  "lead10": 30,
+  "conf_4of10": 50,
+  "wall_c4": 67.4,
+  "floor_ms": 0,
+  "runs_ge100": [],
+  "sims": {
+   "0": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 97.4
+   },
+   "60": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 97.4
+   },
+   "80": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 97.4
+   },
+   "100": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 97.4
+   },
+   "120": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 97.4
+   },
+   "150": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 97.4
+   },
+   "185": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 97.4
+   }
+  }
+ },
+ {
+  "i": 25,
+  "text": "由面壁智能（ModelBest）和OpenBMB开源社区开发！。",
+  "status": "Q1OK",
+  "wall_ms": 3350.3,
+  "nchunks": 19,
+  "sha": "8ac3a9f8fa0b360bfd2f74d4f9390c09bd8ef5602390575ee70c71e582d19a70",
+  "chunks": [
+   [
+    105.0,
+    80
+   ],
+   [
+    210.3,
+    240
+   ],
+   [
+    375.0,
+    480
+   ],
+   [
+    539.9,
+    720
+   ],
+   [
+    705.3,
+    960
+   ],
+   [
+    870.8,
+    1200
+   ],
+   [
+    1067.8,
+    1440
+   ],
+   [
+    1264.4,
+    1680
+   ],
+   [
+    1461.4,
+    1920
+   ],
+   [
+    1658.1,
+    2160
+   ],
+   [
+    1855.0,
+    2400
+   ],
+   [
+    2051.1,
+    2640
+   ],
+   [
+    2247.8,
+    2880
+   ],
+   [
+    2444.4,
+    3120
+   ],
+   [
+    2641.7,
+    3360
+   ],
+   [
+    2838.8,
+    3600
+   ]
+  ],
+  "audio_ms": 4160.0,
+  "lead10": 75,
+  "conf_4of10": 95,
+  "wall_c4": 210.3,
+  "floor_ms": 45,
+  "runs_ge100": [
+   [
+    970,
+    155
+   ],
+   [
+    1905,
+    135
+   ],
+   [
+    2045,
+    105
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 240.3
+   },
+   "60": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 240.3
+   },
+   "80": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 240.3
+   },
+   "100": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 240.3
+   },
+   "120": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 240.3
+   },
+   "150": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 240.3
+   },
+   "185": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 240.3
+   }
+  }
+ },
+ {
+  "i": 26,
+  "text": "由面壁智能（ModelBest）和OpenBMB开源社区开发。",
+  "status": "Q1OK",
+  "wall_ms": 3215.7,
+  "nchunks": 18,
+  "sha": "a8086e1dd614e3d7f9bbec8127fa4c81fb6d5a36868c1a6c6307ac37d63b8837",
+  "chunks": [
+   [
+    73.2,
+    80
+   ],
+   [
+    178.2,
+    240
+   ],
+   [
+    343.5,
+    480
+   ],
+   [
+    509.1,
+    720
+   ],
+   [
+    674.1,
+    960
+   ],
+   [
+    839.6,
+    1200
+   ],
+   [
+    1036.7,
+    1440
+   ],
+   [
+    1233.4,
+    1680
+   ],
+   [
+    1430.1,
+    1920
+   ],
+   [
+    1626.6,
+    2160
+   ],
+   [
+    1822.9,
+    2400
+   ],
+   [
+    2019.1,
+    2640
+   ],
+   [
+    2215.9,
+    2880
+   ],
+   [
+    2412.2,
+    3120
+   ],
+   [
+    2608.5,
+    3360
+   ],
+   [
+    2804.6,
+    3600
+   ]
+  ],
+  "audio_ms": 4080.0,
+  "lead10": 55,
+  "conf_4of10": 75,
+  "wall_c4": 73.2,
+  "floor_ms": 25,
+  "runs_ge100": [
+   [
+    1755,
+    340
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 25,
+    "first_packet_ms": 55,
+    "onset_from_tts": 103.2
+   },
+   "60": {
+    "floor_ms": 20,
+    "first_packet_ms": 60,
+    "onset_from_tts": 108.2
+   },
+   "80": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 128.2
+   },
+   "100": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 128.2
+   },
+   "120": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 128.2
+   },
+   "150": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 128.2
+   },
+   "185": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 128.2
+   }
+  }
+ },
+ {
+  "i": 27,
+  "text": "推荐《小王子。",
+  "status": "Q1OK",
+  "wall_ms": 757.4,
+  "nchunks": 6,
+  "sha": "bad750e0083ea52025cc811a49472305a13b3516033e497f4ee79680c6964406",
+  "chunks": [
+   [
+    70.6,
+    80
+   ],
+   [
+    176.0,
+    240
+   ],
+   [
+    341.0,
+    480
+   ],
+   [
+    506.1,
+    720
+   ],
+   [
+    671.3,
+    960
+   ],
+   [
+    756.4,
+    1040
+   ]
+  ],
+  "audio_ms": 1040.0,
+  "lead10": 65,
+  "conf_4of10": 85,
+  "wall_c4": 176.0,
+  "floor_ms": 35,
+  "runs_ge100": [],
+  "sims": {
+   "0": {
+    "floor_ms": 35,
+    "first_packet_ms": 205,
+    "onset_from_tts": 206.0
+   },
+   "60": {
+    "floor_ms": 35,
+    "first_packet_ms": 205,
+    "onset_from_tts": 206.0
+   },
+   "80": {
+    "floor_ms": 35,
+    "first_packet_ms": 205,
+    "onset_from_tts": 206.0
+   },
+   "100": {
+    "floor_ms": 35,
+    "first_packet_ms": 205,
+    "onset_from_tts": 206.0
+   },
+   "120": {
+    "floor_ms": 35,
+    "first_packet_ms": 205,
+    "onset_from_tts": 206.0
+   },
+   "150": {
+    "floor_ms": 35,
+    "first_packet_ms": 205,
+    "onset_from_tts": 206.0
+   },
+   "185": {
+    "floor_ms": 35,
+    "first_packet_ms": 205,
+    "onset_from_tts": 206.0
+   }
+  }
+ },
+ {
+  "i": 28,
+  "text": "这本书能让人平静下来。",
+  "status": "Q1OK",
+  "wall_ms": 1785.0,
+  "nchunks": 11,
+  "sha": "5568920f3112c99e733483c6481748e46ac8ec8971f533f850fa779757cddeef",
+  "chunks": [
+   [
+    71.0,
+    80
+   ],
+   [
+    175.7,
+    240
+   ],
+   [
+    340.5,
+    480
+   ],
+   [
+    504.8,
+    720
+   ],
+   [
+    669.5,
+    960
+   ],
+   [
+    834.2,
+    1200
+   ],
+   [
+    1029.9,
+    1440
+   ],
+   [
+    1225.6,
+    1680
+   ],
+   [
+    1421.6,
+    1920
+   ],
+   [
+    1618.2,
+    2160
+   ],
+   [
+    1784.1,
+    2320
+   ]
+  ],
+  "audio_ms": 2320.0,
+  "lead10": 545,
+  "conf_4of10": 565,
+  "wall_c4": 504.8,
+  "floor_ms": 515,
+  "runs_ge100": [
+   [
+    0,
+    545
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 515,
+    "first_packet_ms": 205,
+    "onset_from_tts": 534.8
+   },
+   "60": {
+    "floor_ms": 515,
+    "first_packet_ms": 205,
+    "onset_from_tts": 534.8
+   },
+   "80": {
+    "floor_ms": 515,
+    "first_packet_ms": 205,
+    "onset_from_tts": 534.8
+   },
+   "100": {
+    "floor_ms": 515,
+    "first_packet_ms": 205,
+    "onset_from_tts": 534.8
+   },
+   "120": {
+    "floor_ms": 515,
+    "first_packet_ms": 205,
+    "onset_from_tts": 534.8
+   },
+   "150": {
+    "floor_ms": 515,
+    "first_packet_ms": 205,
+    "onset_from_tts": 534.8
+   },
+   "185": {
+    "floor_ms": 515,
+    "first_packet_ms": 205,
+    "onset_from_tts": 534.8
+   }
+  }
+ },
+ {
+  "i": 29,
+  "text": "适合睡前阅读。",
+  "status": "Q1OK",
+  "wall_ms": 1000.0,
+  "nchunks": 7,
+  "sha": "3d6dd6a939c817c7adec164c3a0208a32d6044c3724c5793196c7abe9ae1287f",
+  "chunks": [
+   [
+    71.3,
+    80
+   ],
+   [
+    176.4,
+    240
+   ],
+   [
+    341.0,
+    480
+   ],
+   [
+    505.6,
+    720
+   ],
+   [
+    670.1,
+    960
+   ],
+   [
+    834.3,
+    1200
+   ],
+   [
+    999.1,
+    1360
+   ]
+  ],
+  "audio_ms": 1360.0,
+  "lead10": 80,
+  "conf_4of10": 265,
+  "wall_c4": 341.0,
+  "floor_ms": 210,
+  "runs_ge100": [
+   [
+    90,
+    150
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 210,
+    "first_packet_ms": 270,
+    "onset_from_tts": 341.0
+   },
+   "60": {
+    "floor_ms": 210,
+    "first_packet_ms": 270,
+    "onset_from_tts": 341.0
+   },
+   "80": {
+    "floor_ms": 210,
+    "first_packet_ms": 270,
+    "onset_from_tts": 341.0
+   },
+   "100": {
+    "floor_ms": 210,
+    "first_packet_ms": 270,
+    "onset_from_tts": 341.0
+   },
+   "120": {
+    "floor_ms": 210,
+    "first_packet_ms": 270,
+    "onset_from_tts": 341.0
+   },
+   "150": {
+    "floor_ms": 210,
+    "first_packet_ms": 270,
+    "onset_from_tts": 341.0
+   },
+   "185": {
+    "floor_ms": 210,
+    "first_packet_ms": 270,
+    "onset_from_tts": 341.0
+   }
+  }
+ },
+ {
+  "i": 30,
+  "text": "不客气！",
+  "status": "Q1OK",
+  "wall_ms": 475.5,
+  "nchunks": 4,
+  "sha": "1d935aeca2f670a60024e48d3aff2038449109057709121dd06cc05842aac512",
+  "chunks": [
+   [
+    70.4,
+    80
+   ],
+   [
+    175.3,
+    240
+   ],
+   [
+    340.5,
+    480
+   ],
+   [
+    474.5,
+    640
+   ]
+  ],
+  "audio_ms": 640.0,
+  "lead10": 80,
+  "conf_4of10": 110,
+  "wall_c4": 175.3,
+  "floor_ms": 50,
+  "runs_ge100": [
+   [
+    530,
+    110
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 205.3
+   },
+   "60": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 205.3
+   },
+   "80": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 205.3
+   },
+   "100": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 205.3
+   },
+   "120": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 205.3
+   },
+   "150": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 205.3
+   },
+   "185": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 205.3
+   }
+  }
+ },
+ {
+  "i": 31,
+  "text": "再见！。",
+  "status": "Q1OK",
+  "wall_ms": 357.8,
+  "nchunks": 3,
+  "sha": "2142934ee74fc1846c3f8784e2787e07798b5c56655acbb24a5fbf258dfaa112",
+  "chunks": [
+   [
+    70.3,
+    80
+   ],
+   [
+    175.1,
+    240
+   ],
+   [
+    339.3,
+    480
+   ]
+  ],
+  "audio_ms": 480.0,
+  "lead10": 0,
+  "conf_4of10": 100,
+  "wall_c4": 175.1,
+  "floor_ms": 40,
+  "runs_ge100": [],
+  "sims": {
+   "0": {
+    "floor_ms": 40,
+    "first_packet_ms": 200,
+    "onset_from_tts": 175.1
+   },
+   "60": {
+    "floor_ms": 40,
+    "first_packet_ms": 200,
+    "onset_from_tts": 175.1
+   },
+   "80": {
+    "floor_ms": 40,
+    "first_packet_ms": 200,
+    "onset_from_tts": 175.1
+   },
+   "100": {
+    "floor_ms": 40,
+    "first_packet_ms": 200,
+    "onset_from_tts": 175.1
+   },
+   "120": {
+    "floor_ms": 40,
+    "first_packet_ms": 200,
+    "onset_from_tts": 175.1
+   },
+   "150": {
+    "floor_ms": 40,
+    "first_packet_ms": 200,
+    "onset_from_tts": 175.1
+   },
+   "185": {
+    "floor_ms": 40,
+    "first_packet_ms": 200,
+    "onset_from_tts": 175.1
+   }
+  }
+ },
+ {
+  "i": 32,
+  "text": "多听多说！",
+  "status": "Q1OK",
+  "wall_ms": 686.8,
+  "nchunks": 5,
+  "sha": "d36f1bee1e51522d63c8831846377639be659a60a16d905a986a736952598628",
+  "chunks": [
+   [
+    70.6,
+    80
+   ],
+   [
+    175.5,
+    240
+   ],
+   [
+    339.6,
+    480
+   ],
+   [
+    503.9,
+    720
+   ],
+   [
+    668.4,
+    960
+   ]
+  ],
+  "audio_ms": 960.0,
+  "lead10": 55,
+  "conf_4of10": 75,
+  "wall_c4": 70.6,
+  "floor_ms": 25,
+  "runs_ge100": [],
+  "sims": {
+   "0": {
+    "floor_ms": 25,
+    "first_packet_ms": 55,
+    "onset_from_tts": 100.6
+   },
+   "60": {
+    "floor_ms": 20,
+    "first_packet_ms": 60,
+    "onset_from_tts": 105.6
+   },
+   "80": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 125.6
+   },
+   "100": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 125.6
+   },
+   "120": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 125.6
+   },
+   "150": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 125.6
+   },
+   "185": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 125.6
+   }
+  }
+ },
+ {
+  "i": 33,
+  "text": "多读多写，坚持每天练习！",
+  "status": "Q1OK",
+  "wall_ms": 1737.9,
+  "nchunks": 11,
+  "sha": "f102b9547ae9cd2db807a5232c5301ded051ca55c3bc5f26ccf6a3a9fba3a5e1",
+  "chunks": [
+   [
+    70.5,
+    80
+   ],
+   [
+    175.1,
+    240
+   ],
+   [
+    339.5,
+    480
+   ],
+   [
+    503.8,
+    720
+   ],
+   [
+    668.3,
+    960
+   ],
+   [
+    832.6,
+    1200
+   ],
+   [
+    1028.2,
+    1440
+   ],
+   [
+    1225.2,
+    1680
+   ],
+   [
+    1422.4,
+    1920
+   ],
+   [
+    1619.5,
+    2160
+   ],
+   [
+    1737.0,
+    2240
+   ]
+  ],
+  "audio_ms": 2240.0,
+  "lead10": 20,
+  "conf_4of10": 45,
+  "wall_c4": 70.5,
+  "floor_ms": 0,
+  "runs_ge100": [
+   [
+    870,
+    290
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 90.5
+   },
+   "60": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 90.5
+   },
+   "80": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 90.5
+   },
+   "100": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 90.5
+   },
+   "120": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 90.5
+   },
+   "150": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 90.5
+   },
+   "185": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 90.5
+   }
+  }
+ },
+ {
+  "i": 34,
+  "text": "效果会更好。",
+  "status": "Q1OK",
+  "wall_ms": 689.3,
+  "nchunks": 5,
+  "sha": "74644bd550f7db7c45898ba430cc7ab46bd6b2fd15c5d51664a6d1976a386206",
+  "chunks": [
+   [
+    70.5,
+    80
+   ],
+   [
+    175.7,
+    240
+   ],
+   [
+    340.4,
+    480
+   ],
+   [
+    505.7,
+    720
+   ],
+   [
+    670.7,
+    960
+   ]
+  ],
+  "audio_ms": 960.0,
+  "lead10": 35,
+  "conf_4of10": 55,
+  "wall_c4": 70.5,
+  "floor_ms": 5,
+  "runs_ge100": [
+   [
+    860,
+    100
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 5,
+    "first_packet_ms": 75,
+    "onset_from_tts": 100.5
+   },
+   "60": {
+    "floor_ms": 5,
+    "first_packet_ms": 75,
+    "onset_from_tts": 100.5
+   },
+   "80": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 105.5
+   },
+   "100": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 105.5
+   },
+   "120": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 105.5
+   },
+   "150": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 105.5
+   },
+   "185": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 105.5
+   }
+  }
+ },
+ {
+  "i": 35,
+  "text": "为什么小鸟飞",
+  "status": "Q1OK",
+  "wall_ms": 807.2,
+  "nchunks": 6,
+  "sha": "8b8b7d0bc3579df56c3021a6aace6f3960e267d5fe6fc4b6d145529dd0e433f6",
+  "chunks": [
+   [
+    70.6,
+    80
+   ],
+   [
+    176.1,
+    240
+   ],
+   [
+    341.4,
+    480
+   ],
+   [
+    506.9,
+    720
+   ],
+   [
+    672.0,
+    960
+   ],
+   [
+    806.2,
+    1120
+   ]
+  ],
+  "audio_ms": 1120.0,
+  "lead10": 75,
+  "conf_4of10": 95,
+  "wall_c4": 176.1,
+  "floor_ms": 45,
+  "runs_ge100": [],
+  "sims": {
+   "0": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 206.1
+   },
+   "60": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 206.1
+   },
+   "80": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 206.1
+   },
+   "100": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 206.1
+   },
+   "120": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 206.1
+   },
+   "150": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 206.1
+   },
+   "185": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 206.1
+   }
+  }
+ },
+ {
+  "i": 36,
+  "text": "不起来，因为它没有翅膀。",
+  "status": "Q1OK",
+  "wall_ms": 1244.5,
+  "nchunks": 8,
+  "sha": "99f5b02a9ded1664d34090754e188a8095649fa46386c3a88f5d7d82ad80fb9e",
+  "chunks": [
+   [
+    71.0,
+    80
+   ],
+   [
+    176.6,
+    240
+   ],
+   [
+    341.2,
+    480
+   ],
+   [
+    505.5,
+    720
+   ],
+   [
+    669.7,
+    960
+   ],
+   [
+    834.1,
+    1200
+   ],
+   [
+    1029.9,
+    1440
+   ],
+   [
+    1225.7,
+    1680
+   ]
+  ],
+  "audio_ms": 1680.0,
+  "lead10": 15,
+  "conf_4of10": 80,
+  "wall_c4": 71.0,
+  "floor_ms": 30,
+  "runs_ge100": [
+   [
+    545,
+    260
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 30,
+    "first_packet_ms": 50,
+    "onset_from_tts": 71.0
+   },
+   "60": {
+    "floor_ms": 20,
+    "first_packet_ms": 60,
+    "onset_from_tts": 71.0
+   },
+   "80": {
+    "floor_ms": 20,
+    "first_packet_ms": 60,
+    "onset_from_tts": 71.0
+   },
+   "100": {
+    "floor_ms": 20,
+    "first_packet_ms": 60,
+    "onset_from_tts": 71.0
+   },
+   "120": {
+    "floor_ms": 20,
+    "first_packet_ms": 60,
+    "onset_from_tts": 71.0
+   },
+   "150": {
+    "floor_ms": 20,
+    "first_packet_ms": 60,
+    "onset_from_tts": 71.0
+   },
+   "185": {
+    "floor_ms": 20,
+    "first_packet_ms": 60,
+    "onset_from_tts": 71.0
+   }
+  }
+ }
+]

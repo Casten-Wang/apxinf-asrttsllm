@@ -1,0 +1,578 @@
+[
+ {
+  "i": 0,
+  "text": "杭州有很多好。，。",
+  "status": "Q1OK",
+  "audio_ms": 1360.0,
+  "lead10": 10,
+  "conf10": 355,
+  "lead3": 0,
+  "conf3": 10,
+  "runs_ge180": [
+   [
+    15,
+    330
+   ]
+  ],
+  "sil_total_ms": 440,
+  "wall_ms": 971.8,
+  "sha": "cb7d3c75bb69"
+ },
+ {
+  "i": 1,
+  "text": "玩的地方，比如西湖。",
+  "status": "Q1OK",
+  "audio_ms": 2160.0,
+  "lead10": 425,
+  "conf10": 435,
+  "lead3": 420,
+  "conf3": 430,
+  "runs_ge180": [
+   [
+    0,
+    425
+   ],
+   [
+    1050,
+    265
+   ]
+  ],
+  "sil_total_ms": 945,
+  "wall_ms": 1567.5,
+  "sha": "4e9262b2ccb1"
+ },
+ {
+  "i": 2,
+  "text": "灵隐寺、雷峰塔等！。",
+  "status": "Q1OK",
+  "audio_ms": 2080.0,
+  "lead10": 415,
+  "conf10": 425,
+  "lead3": 75,
+  "conf3": 85,
+  "runs_ge180": [
+   [
+    0,
+    415
+   ],
+   [
+    1055,
+    305
+   ]
+  ],
+  "sil_total_ms": 860,
+  "wall_ms": 1488.8,
+  "sha": "158f58021983"
+ },
+ {
+  "i": 3,
+  "text": "睡个好觉需要。，。",
+  "status": "Q1OK",
+  "audio_ms": 1360.0,
+  "lead10": 10,
+  "conf10": 80,
+  "lead3": 0,
+  "conf3": 10,
+  "runs_ge180": [
+   [
+    85,
+    335
+   ]
+  ],
+  "sil_total_ms": 445,
+  "wall_ms": 967.2,
+  "sha": "e25c6e4e44c7"
+ },
+ {
+  "i": 4,
+  "text": "规律作息、保持心情放松。",
+  "status": "Q1OK",
+  "audio_ms": 2560.0,
+  "lead10": 340,
+  "conf10": 350,
+  "lead3": 10,
+  "conf3": 345,
+  "runs_ge180": [
+   [
+    0,
+    340
+   ],
+   [
+    1165,
+    220
+   ]
+  ],
+  "sil_total_ms": 665,
+  "wall_ms": 1836.8,
+  "sha": "989eeb82245a"
+ },
+ {
+  "i": 5,
+  "text": "避免睡前过度使用电子设备！。",
+  "status": "Q1OK",
+  "audio_ms": 2240.0,
+  "lead10": 70,
+  "conf10": 100,
+  "lead3": 15,
+  "conf3": 25,
+  "runs_ge180": [
+   [
+    100,
+    190
+   ]
+  ],
+  "sil_total_ms": 565,
+  "wall_ms": 1614.9,
+  "sha": "9c7765c228e2"
+ },
+ {
+  "i": 6,
+  "text": "我是MiniCPM。",
+  "status": "Q1OK",
+  "audio_ms": 1200.0,
+  "lead10": 15,
+  "conf10": 25,
+  "lead3": 0,
+  "conf3": 10,
+  "runs_ge180": [],
+  "sil_total_ms": 115,
+  "wall_ms": 860.3,
+  "sha": "43927d1bf10c"
+ },
+ {
+  "i": 7,
+  "text": "系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发。",
+  "status": "Q1OK",
+  "audio_ms": 4320.0,
+  "lead10": 20,
+  "conf10": 30,
+  "lead3": 10,
+  "conf3": 20,
+  "runs_ge180": [],
+  "sil_total_ms": 510,
+  "wall_ms": 3157.8,
+  "sha": "8cec6cfc993f"
+ },
+ {
+  "i": 8,
+  "text": "学习英语。",
+  "status": "Q1OK",
+  "audio_ms": 720.0,
+  "lead10": 40,
+  "conf10": 50,
+  "lead3": 30,
+  "conf3": 40,
+  "runs_ge180": [],
+  "sil_total_ms": 75,
+  "wall_ms": 531.9,
+  "sha": "8efda31be192"
+ },
+ {
+  "i": 9,
+  "text": "可以多听、多说。",
+  "status": "Q1OK",
+  "audio_ms": 1520.0,
+  "lead10": 85,
+  "conf10": 305,
+  "lead3": 10,
+  "conf3": 20,
+  "runs_ge180": [
+   [
+    90,
+    205
+   ]
+  ],
+  "sil_total_ms": 435,
+  "wall_ms": 1094.2,
+  "sha": "97db2a897324"
+ },
+ {
+  "i": 10,
+  "text": "多读、多写，保持每天练习的习惯！。",
+  "status": "Q1OK",
+  "audio_ms": 2800.0,
+  "lead10": 20,
+  "conf10": 35,
+  "lead3": 0,
+  "conf3": 10,
+  "runs_ge180": [
+   [
+    485,
+    180
+   ],
+   [
+    1065,
+    305
+   ]
+  ],
+  "sil_total_ms": 720,
+  "wall_ms": 2012.8,
+  "sha": "b9900ea965e9"
+ },
+ {
+  "i": 11,
+  "text": "您刚才问。，。",
+  "status": "Q1OK",
+  "audio_ms": 800.0,
+  "lead10": 70,
+  "conf10": 95,
+  "lead3": 0,
+  "conf3": 10,
+  "runs_ge180": [],
+  "sil_total_ms": 100,
+  "wall_ms": 582.7,
+  "sha": "5a6f0fae24a5"
+ },
+ {
+  "i": 12,
+  "text": "的是“今天适合去公园散步吗？",
+  "status": "Q1OK",
+  "audio_ms": 2080.0,
+  "lead10": 60,
+  "conf10": 70,
+  "lead3": 55,
+  "conf3": 65,
+  "runs_ge180": [],
+  "sil_total_ms": 200,
+  "wall_ms": 1489.5,
+  "sha": "85a11774c6f7"
+ },
+ {
+  "i": 13,
+  "text": "推荐《小王子。",
+  "status": "Q1OK",
+  "audio_ms": 1040.0,
+  "lead10": 65,
+  "conf10": 75,
+  "lead3": 60,
+  "conf3": 70,
+  "runs_ge180": [],
+  "sil_total_ms": 150,
+  "wall_ms": 742.4,
+  "sha": "dcc1e89094c4"
+ },
+ {
+  "i": 14,
+  "text": "》，这本书能让人平静下来！",
+  "status": "Q1OK",
+  "audio_ms": 2160.0,
+  "lead10": 85,
+  "conf10": 555,
+  "lead3": 0,
+  "conf3": 15,
+  "runs_ge180": [
+   [
+    90,
+    455
+   ]
+  ],
+  "sil_total_ms": 615,
+  "wall_ms": 1562.2,
+  "sha": "8aeb49517594"
+ },
+ {
+  "i": 15,
+  "text": "适合睡前阅读！。",
+  "status": "Q1OK",
+  "audio_ms": 1120.0,
+  "lead10": 85,
+  "conf10": 95,
+  "lead3": 0,
+  "conf3": 10,
+  "runs_ge180": [],
+  "sil_total_ms": 175,
+  "wall_ms": 793.3,
+  "sha": "bd257f36b9be"
+ },
+ {
+  "i": 16,
+  "text": "周末在家。",
+  "status": "Q1OK",
+  "audio_ms": 1200.0,
+  "lead10": 520,
+  "conf10": 530,
+  "lead3": 0,
+  "conf3": 10,
+  "runs_ge180": [
+   [
+    0,
+    520
+   ]
+  ],
+  "sil_total_ms": 565,
+  "wall_ms": 859.0,
+  "sha": "e5210c32573e"
+ },
+ {
+  "i": 17,
+  "text": "周末在家",
+  "status": "Q1OK",
+  "audio_ms": 960.0,
+  "lead10": 75,
+  "conf10": 85,
+  "lead3": 0,
+  "conf3": 10,
+  "runs_ge180": [],
+  "sil_total_ms": 210,
+  "wall_ms": 695.8,
+  "sha": "bb0c25ecdd12"
+ },
+ {
+  "i": 18,
+  "text": "玩的景点，比如西湖。",
+  "status": "Q1OK",
+  "audio_ms": 1920.0,
+  "lead10": 275,
+  "conf10": 285,
+  "lead3": 0,
+  "conf3": 10,
+  "runs_ge180": [
+   [
+    0,
+    275
+   ],
+   [
+    900,
+    245
+   ]
+  ],
+  "sil_total_ms": 690,
+  "wall_ms": 1391.5,
+  "sha": "4ca8387b0c2c"
+ },
+ {
+  "i": 19,
+  "text": "灵隐寺和龙井村。，。",
+  "status": "Q1OK",
+  "audio_ms": 1520.0,
+  "lead10": 100,
+  "conf10": 110,
+  "lead3": 95,
+  "conf3": 105,
+  "runs_ge180": [],
+  "sil_total_ms": 170,
+  "wall_ms": 1090.6,
+  "sha": "d2834be35ad6"
+ },
+ {
+  "i": 20,
+  "text": "保持规律作息。，。",
+  "status": "Q1OK",
+  "audio_ms": 1600.0,
+  "lead10": 360,
+  "conf10": 370,
+  "lead3": 15,
+  "conf3": 25,
+  "runs_ge180": [
+   [
+    0,
+    360
+   ]
+  ],
+  "sil_total_ms": 510,
+  "wall_ms": 1141.1,
+  "sha": "4c4a10278268"
+ },
+ {
+  "i": 21,
+  "text": "减少睡前屏幕时间！。",
+  "status": "Q1OK",
+  "audio_ms": 1520.0,
+  "lead10": 75,
+  "conf10": 90,
+  "lead3": 75,
+  "conf3": 85,
+  "runs_ge180": [],
+  "sil_total_ms": 220,
+  "wall_ms": 1093.3,
+  "sha": "783af95c2988"
+ },
+ {
+  "i": 22,
+  "text": "营造舒适睡眠环境！",
+  "status": "Q1OK",
+  "audio_ms": 1520.0,
+  "lead10": 40,
+  "conf10": 50,
+  "lead3": 20,
+  "conf3": 30,
+  "runs_ge180": [],
+  "sil_total_ms": 110,
+  "wall_ms": 1092.6,
+  "sha": "c51f3dfd1161"
+ },
+ {
+  "i": 23,
+  "text": "这些方法有助于改善睡眠质量！",
+  "status": "Q1OK",
+  "audio_ms": 2240.0,
+  "lead10": 85,
+  "conf10": 305,
+  "lead3": 0,
+  "conf3": 15,
+  "runs_ge180": [
+   [
+    90,
+    205
+   ]
+  ],
+  "sil_total_ms": 340,
+  "wall_ms": 1615.0,
+  "sha": "da90cae43e1f"
+ },
+ {
+  "i": 24,
+  "text": "多听多说！",
+  "status": "Q1OK",
+  "audio_ms": 960.0,
+  "lead10": 55,
+  "conf10": 65,
+  "lead3": 0,
+  "conf3": 60,
+  "runs_ge180": [],
+  "sil_total_ms": 165,
+  "wall_ms": 696.1,
+  "sha": "d3d5d48bad8b"
+ },
+ {
+  "i": 25,
+  "text": "多读多写，坚持每天练习！",
+  "status": "Q1OK",
+  "audio_ms": 2240.0,
+  "lead10": 20,
+  "conf10": 35,
+  "lead3": 0,
+  "conf3": 10,
+  "runs_ge180": [
+   [
+    870,
+    290
+   ]
+  ],
+  "sil_total_ms": 515,
+  "wall_ms": 1616.1,
+  "sha": "76c7f43bda3b"
+ },
+ {
+  "i": 26,
+  "text": "效果会更好！。",
+  "status": "Q1OK",
+  "audio_ms": 960.0,
+  "lead10": 35,
+  "conf10": 45,
+  "lead3": 20,
+  "conf3": 30,
+  "runs_ge180": [],
+  "sil_total_ms": 200,
+  "wall_ms": 695.6,
+  "sha": "a66868cf2ea7"
+ },
+ {
+  "i": 27,
+  "text": "的是“今天适合去公园散步吗？",
+  "status": "Q1OK",
+  "audio_ms": 2080.0,
+  "lead10": 60,
+  "conf10": 70,
+  "lead3": 55,
+  "conf3": 65,
+  "runs_ge180": [],
+  "sil_total_ms": 200,
+  "wall_ms": 1491.4,
+  "sha": "85a11774c6f7"
+ },
+ {
+  "i": 28,
+  "text": "”这个问题！",
+  "status": "Q1OK",
+  "audio_ms": 720.0,
+  "lead10": 35,
+  "conf10": 50,
+  "lead3": 35,
+  "conf3": 45,
+  "runs_ge180": [],
+  "sil_total_ms": 70,
+  "wall_ms": 532.0,
+  "sha": "7753f3eb1540"
+ },
+ {
+  "i": 29,
+  "text": "今天天气晴朗。，。",
+  "status": "Q1OK",
+  "audio_ms": 1120.0,
+  "lead10": 35,
+  "conf10": 45,
+  "lead3": 0,
+  "conf3": 10,
+  "runs_ge180": [],
+  "sil_total_ms": 195,
+  "wall_ms": 793.3,
+  "sha": "ceccc4c4ec8a"
+ },
+ {
+  "i": 30,
+  "text": "公园里空气清新！。",
+  "status": "Q1OK",
+  "audio_ms": 1760.0,
+  "lead10": 15,
+  "conf10": 25,
+  "lead3": 5,
+  "conf3": 15,
+  "runs_ge180": [
+   [
+    25,
+    465
+   ]
+  ],
+  "sil_total_ms": 615,
+  "wall_ms": 1266.5,
+  "sha": "af2b23297aef"
+ },
+ {
+  "i": 31,
+  "text": "是个很好的散步时机！。",
+  "status": "Q1OK",
+  "audio_ms": 1760.0,
+  "lead10": 10,
+  "conf10": 80,
+  "lead3": 0,
+  "conf3": 10,
+  "runs_ge180": [
+   [
+    90,
+    240
+   ]
+  ],
+  "sil_total_ms": 385,
+  "wall_ms": 1265.4,
+  "sha": "06d34030a96e"
+ },
+ {
+  "i": 32,
+  "text": "建议带上水壶和防晒用品！",
+  "status": "Q1OK",
+  "audio_ms": 2000.0,
+  "lead10": 25,
+  "conf10": 45,
+  "lead3": 25,
+  "conf3": 35,
+  "runs_ge180": [],
+  "sil_total_ms": 240,
+  "wall_ms": 1440.1,
+  "sha": "7b8100c92722"
+ },
+ {
+  "i": 33,
+  "text": "注意保持水分和防晒哦！。",
+  "status": "Q1OK",
+  "audio_ms": 1680.0,
+  "lead10": 10,
+  "conf10": 80,
+  "lead3": 0,
+  "conf3": 10,
+  "runs_ge180": [],
+  "sil_total_ms": 205,
+  "wall_ms": 1217.2,
+  "sha": "65c00e61c409"
+ }
+]

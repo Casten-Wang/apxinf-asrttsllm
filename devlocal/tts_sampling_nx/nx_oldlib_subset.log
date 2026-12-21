@@ -1,0 +1,48 @@
+[qwen3-tts] INT8 talker projections: 196 channel-scale vectors from /home/wwxq/models/Qwen3-TTS-12Hz-1.7B-int8/model.scales.safetensors (2.410997ms)
+[qwen3-tts] weights load: read=1.265839403s convert=1.856009584s
+[switches] qkv_pack=0 qk_pack=0 qk_norm_rope=1 qk_rope_pair=1 loaded_bytes=2426360320 loaded_tensors=371
+[qwen3-tts] talker weights loaded: 2426360320 bytes, 371 tensors (consumed 404 HF keys, skipped 76)
+[qwen3-tts] pre-uploaded 371 weights
+[qwen3-tts] INT8: 168 projections, 0 on the canonical layout (extra packed device copy)
+[qwen3-tts] code2wav weights load: read=246.326547ms convert=177.25631ms
+[qwen3-tts] code2wav weights loaded: 228056450 bytes in 253 tensors (269 HF keys consumed, 2 skipped)
+[qwen3-tts] voice pack: /home/wwxq/.nx16g/vp_17 (fixed_zh, 67 reference frames)
+[qwen3-tts] prefill graph bucket=112 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=439
+[qwen3-tts] predictor graph captured: 734 nodes, workspace 0/4194304 bytes (0%)
+[qwen3-tts] predictor first frame: prepare [1429, 1991, 553, 1211, 1406, 1111, 1369, 289, 352, 191, 914, 1200, 1906, 373, 264] replay [1429, 1991, 553, 1211, 1406, 1111, 1369, 289, 352, 191, 914, 1200, 1906, 373, 264]
+[qwen3-tts] frame0 codes: [439, 1429, 1991, 553, 1211, 1406, 1111, 1369, 289, 352, 191, 914, 1200, 1906, 373, 264]
+[qwen3-tts] decode graph captured: 341 nodes, workspace 0/4194304 bytes
+[qwen3-tts] codec graph 4 frames captured: 267 nodes, workspace 47795968/394264576 bytes
+[qwen3-tts] codec graph 16 frames captured: 265 nodes, workspace 190441216/394264576 bytes
+[qwen3-tts] codec graph 28 frames captured: 249 nodes, workspace 333086464/394264576 bytes
+[qwen3-tts] prompt=81.18ms prefill=104.14ms decode=5041.66ms codec=2488.21ms frames=48 rows=112 samples=0 first_chunk=1318.287871ms first_frame=450.817454ms pred=1652.43ms embed=2.59ms talker=924.95ms stream=3
+[q3tts] ready in 14.28s sr=24000
+[q3tts] listening on 127.0.0.1:18404
+[qwen3-tts] prefill graph bucket=144 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=468
+[qwen3-tts] frame0 codes: [468, 506, 682, 1196, 1016, 1506, 1636, 108, 249, 1360, 743, 1615, 783, 1860, 812, 803]
+[qwen3-tts] prompt=5.42ms prefill=59.01ms decode=13633.53ms codec=2187.22ms frames=240 rows=130 samples=0 first_chunk=150.129496ms first_frame=112.559625ms pred=7200.08ms embed=11.95ms talker=4238.07ms stream=3
+[q3tts] WARNING no EOS: text='傍晚，守塔人照例擦亮了玻璃，等到浓雾渐渐散去，他' chars=41 budget=20.0s audio=13.73s -> truncated (runaway guard)
+[q3tts] text='傍晚，守塔人照例擦亮了玻璃，等到浓雾渐渐散去，他' chunks=81 first=150.7ms total=13726.3ms complete=False
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 1227, 1386, 900, 1191, 1115, 1557, 1296, 1878, 522, 1017, 684, 363, 1020, 441, 145]
+[qwen3-tts] prompt=3.89ms prefill=25.63ms decode=6780.78ms codec=1080.38ms frames=120 rows=111 samples=0 first_chunk=115.090704ms first_frame=77.242185ms pred=3603.11ms embed=6.04ms talker=2107.21ms stream=3
+[q3tts] WARNING no EOS: text='重庆的嘉陵江大桥上亮起了路灯。' chars=15 budget=10.0s audio=6.84s -> truncated (runaway guard)
+[q3tts] text='重庆的嘉陵江大桥上亮起了路灯。' chunks=41 first=115.5ms total=6838.6ms complete=False
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 1691, 291, 521, 783, 830, 654, 663, 1738, 1013, 1588, 901, 221, 325, 130]
+[qwen3-tts] prompt=3.52ms prefill=25.06ms decode=1352.02ms codec=192.61ms frames=25 rows=108 samples=0 first_chunk=113.71727600000001ms first_frame=76.11712700000001ms pred=749.17ms embed=1.39ms talker=433.81ms stream=3
+[q3tts] text='请问今天适合去公园散步吗？' chunks=9 first=114.1ms total=1408.9ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 1227, 306, 69, 888, 339, 548, 247, 819, 191, 1589, 1347, 552, 1413, 854, 106]
+[qwen3-tts] prompt=3.52ms prefill=25.04ms decode=634.00ms codec=81.95ms frames=12 rows=106 samples=0 first_chunk=114.040256ms first_frame=76.553514ms pred=360.08ms embed=0.65ms talker=208.39ms stream=3
+[q3tts] text='一加一等于几？' chunks=5 first=114.4ms total=681.9ms complete=True
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 340, 791, 291, 466, 14, 1302, 1289, 1055, 1606, 93, 339, 1765, 32, 1749, 204]
+[qwen3-tts] prompt=3.59ms prefill=25.12ms decode=1087.05ms codec=137.43ms frames=20 rows=105 samples=0 first_chunk=114.021766ms first_frame=76.467213ms pred=599.75ms embed=1.09ms talker=346.30ms stream=3
+[q3tts] text='夏天吃什么水果比较好？' chunks=7 first=114.4ms total=1116.2ms complete=True
+[qwen3-tts] prefill code=468
+[qwen3-tts] frame0 codes: [468, 506, 682, 279, 689, 69, 34, 108, 1025, 1673, 743, 1047, 783, 781, 85, 803]
+[qwen3-tts] prompt=3.65ms prefill=25.02ms decode=358.50ms codec=44.75ms frames=7 rows=101 samples=0 first_chunk=113.722796ms first_frame=76.263346ms pred=210.05ms embed=0.38ms talker=121.07ms stream=3
+[q3tts] text='抱歉' chunks=3 first=114.1ms total=406.4ms complete=True

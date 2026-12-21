@@ -1,0 +1,37 @@
+===== [START] 2026-12-21T10:38:27Z (epoch 1797849507) =====
+  uptime:  18:38:27 up 4 days,  7:44,  0 users,  load average: 0.29, 0.56, 0.38
+  loadavg: 0.29 0.56 0.38 1/377 484689
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2797        6067         109        6778       12453
+    交换：       7821         282        7539
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=61562 tj_temp_mC=64000 cpu_temp_mC=64000
+  tegrastats: 12-21-2026 18:38:28 RAM 2944/15644MB (lfb 186x4MB) SWAP 283/7822MB (cached 1MB) CPU [0%@729,36%@729,3%@729,1%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@58.937C cpu@63.406C soc2@57.406C soc0@60.093C cv1@59.968C gpu@61.593C tj@63.406C soc1@59.187C cv2@55.812C VDD_IN 5702mW/5702mW VDD_CPU_GPU_CV 924mW/924mW VDD_SOC 1541mW/1541mW
+[probe] nx_oldlib_default ready in 15.03s
+nx_oldlib_default h_story01 complete=False trailer=Q1NO frames=240 audio=19200.0ms active5=0 chunks=81 first=153.9 wall=13754.2
+nx_oldlib_default h_entity01 complete=False trailer=Q1NO frames=120 audio=9600.0ms active5=5 chunks=41 first=115.5 wall=6842.5
+nx_oldlib_default h_daily02 complete=False trailer=Q1NO frames=120 audio=9600.0ms active5=0 chunks=41 first=115.1 wall=6841.1
+nx_oldlib_default h_story02 complete=False trailer=Q1NO frames=240 audio=19200.0ms active5=0 chunks=81 first=127.0 wall=13724.3
+Traceback (most recent call last):
+  File "/home/wwxq/apxopt/results/nx_eval_953de4/tts_sample_eval/tts_eos_probe_sample.py", line 224, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/wwxq/apxopt/results/nx_eval_953de4/tts_sample_eval/tts_eos_probe_sample.py", line 179, in main
+    size, = struct.unpack("<I", read_exact(conn, 4))
+                                ^^^^^^^^^^^^^^^^^^^
+  File "/home/wwxq/apxopt/results/nx_eval_953de4/tts_sample_eval/tts_eos_probe_sample.py", line 66, in read_exact
+    part = conn.recv(size - len(buf))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+===== [END] 2026-12-21T10:39:27Z (epoch 1797849567) =====
+  uptime:  18:39:27 up 4 days,  7:45,  0 users,  load average: 0.21, 0.50, 0.37
+  loadavg: 0.21 0.50 0.37 2/382 484985
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2791        7056         109        5795       12459
+    交换：       7821         282        7539
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=70437 tj_temp_mC=72062 cpu_temp_mC=72062
+  tegrastats: 12-21-2026 18:39:28 RAM 2945/15644MB (lfb 180x4MB) SWAP 283/7822MB (cached 1MB) CPU [1%@729,0%@729,0%@729,7%@729,0%@729,1%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@66.062C cpu@70.437C soc2@64.406C soc0@67.343C cv1@66.875C gpu@68.812C tj@70.437C soc1@65.531C cv2@62.562C VDD_IN 7692mW/8686mW VDD_CPU_GPU_CV 1385mW/1999mW VDD_SOC 2769mW/2921mW
+===== [EXIT] exit_code=130 log=/home/wwxq/apxopt/logs/nx_locked_20261221T103827Z_484680.log 2026-12-21T10:39:29Z =====

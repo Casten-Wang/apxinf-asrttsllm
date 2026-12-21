@@ -1,0 +1,50 @@
+===== [START] 2026-12-21T11:39:54Z (epoch 1797853194) =====
+  uptime:  19:39:54 up 4 days,  8:45,  0 users,  load average: 0.06, 0.14, 0.17
+  loadavg: 0.06 0.14 0.17 1/374 491505
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2807        8624         109        4211       12451
+    交换：       7821         283        7538
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=306000000 gpu_temp_mC=58125 tj_temp_mC=59968 cpu_temp_mC=59968
+  tegrastats: 12-21-2026 19:39:55 RAM 2911/15644MB (lfb 335x4MB) SWAP 283/7822MB (cached 1MB) CPU [0%@729,0%@729,0%@729,1%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@55.343C cpu@59.375C soc2@53.5C soc0@56.218C cv1@55.968C gpu@57.531C tj@59.375C soc1@55.625C cv2@51.937C VDD_IN 5393mW/5471mW VDD_CPU_GPU_CV 770mW/770mW VDD_SOC 1541mW/1541mW
+{"i": 0, "text": "这本书能让人平静下来。", "status": "Q1OK", "audio_ms": 2320.0, "lead10": 545, "conf_fast": 555, "conf_4of10": 565, "runs_ge100": [[0, 545]], "wall_ms": 1669.3, "sha": "d44dbb6c356d"}
+{"i": 1, "text": "这本书能让人平静下来！", "status": "Q1OK", "audio_ms": 2080.0, "lead10": 85, "conf_fast": 555, "conf_4of10": 565, "runs_ge100": [[90, 450]], "wall_ms": 1492.2, "sha": "83f381e1ef1c"}
+{"i": 2, "text": "这本书能让人平静下来。，。", "status": "Q1OK", "audio_ms": 1600.0, "lead10": 85, "conf_fast": 95, "conf_4of10": 105, "runs_ge100": [], "wall_ms": 1144.6, "sha": "e3eb07cea265"}
+{"i": 3, "text": "这本书能让人平静下来", "status": "Q1OK", "audio_ms": 1680.0, "lead10": 80, "conf_fast": 90, "conf_4of10": 100, "runs_ge100": [], "wall_ms": 1194.2, "sha": "de46d29940a7"}
+{"i": 4, "text": "这本书能让人平静下来，", "status": "Q1OK", "audio_ms": 1520.0, "lead10": 80, "conf_fast": 90, "conf_4of10": 100, "runs_ge100": [], "wall_ms": 1098.1, "sha": "e7b0cd3b9662"}
+{"i": 5, "text": "这个问题。", "status": "Q1OK", "audio_ms": 1200.0, "lead10": 435, "conf_fast": 445, "conf_4of10": 455, "runs_ge100": [[0, 435], [1040, 160]], "wall_ms": 848.7, "sha": "83b888fa013f"}
+{"i": 6, "text": "这个问题！", "status": "Q1OK", "audio_ms": 800.0, "lead10": 35, "conf_fast": 50, "conf_4of10": 60, "runs_ge100": [], "wall_ms": 587.2, "sha": "07e436f2487d"}
+{"i": 7, "text": "这个问题。，。", "status": "Q1OK", "audio_ms": 800.0, "lead10": 5, "conf_fast": 85, "conf_4of10": 100, "runs_ge100": [], "wall_ms": 587.5, "sha": "f1bba8f6c40c"}
+{"i": 8, "text": "这是数学的基本规则。，。", "status": "Q1OK", "audio_ms": 1760.0, "lead10": 515, "conf_fast": 525, "conf_4of10": 535, "runs_ge100": [[0, 515]], "wall_ms": 1272.3, "sha": "7db802ed4475"}
+{"i": 9, "text": "这是数学的基本规则，。", "status": "Q1OK", "audio_ms": 1840.0, "lead10": 490, "conf_fast": 500, "conf_4of10": 510, "runs_ge100": [[0, 490]], "wall_ms": 1320.4, "sha": "667703c770f3"}
+{"i": 10, "text": "这是数学的基本规则！，。", "status": "Q1OK", "audio_ms": 1840.0, "lead10": 440, "conf_fast": 450, "conf_4of10": 460, "runs_ge100": [[0, 440]], "wall_ms": 1319.1, "sha": "de37584512c8"}
+{"i": 11, "text": "这是数学的基本规则？", "status": "Q1OK", "audio_ms": 1440.0, "lead10": 85, "conf_fast": 95, "conf_4of10": 105, "runs_ge100": [], "wall_ms": 1024.7, "sha": "847565d8f7aa"}
+{"i": 12, "text": "这是数学的基本规则。！", "status": "Q1OK", "audio_ms": 1920.0, "lead10": 15, "conf_fast": 90, "conf_4of10": 540, "runs_ge100": [[90, 430]], "wall_ms": 1372.1, "sha": "4456ce586f15"}
+{"i": 13, "text": "这是数学的基本规则，", "status": "Q1OK", "audio_ms": 1920.0, "lead10": 85, "conf_fast": 525, "conf_4of10": 535, "runs_ge100": [[90, 420]], "wall_ms": 1373.5, "sha": "1e42ace5651f"}
+{"i": 14, "text": "公园里空气清新", "status": "Q1OK", "audio_ms": 1920.0, "lead10": 480, "conf_fast": 490, "conf_4of10": 500, "runs_ge100": [[0, 480]], "wall_ms": 1373.1, "sha": "7ac3dcc746b0"}
+{"i": 15, "text": "公园里空气清新。，。", "status": "Q1OK", "audio_ms": 1920.0, "lead10": 0, "conf_fast": 15, "conf_4of10": 490, "runs_ge100": [[15, 445]], "wall_ms": 1374.2, "sha": "075a3dc95dc2"}
+{"i": 16, "text": "公园里空气清新！，。", "status": "Q1OK", "audio_ms": 1920.0, "lead10": 475, "conf_fast": 495, "conf_4of10": 520, "runs_ge100": [[0, 475]], "wall_ms": 1374.7, "sha": "36836ab3c3ad"}
+{"i": 17, "text": "系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发。", "status": "Q1OK", "audio_ms": 4320.0, "lead10": 20, "conf_fast": 30, "conf_4of10": 40, "runs_ge100": [], "wall_ms": 3136.3, "sha": "ebaa2a1e06e0"}
+{"i": 18, "text": "系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发", "status": "Q1OK", "audio_ms": 5280.0, "lead10": 35, "conf_fast": 45, "conf_4of10": 55, "runs_ge100": [[825, 455], [2790, 120], [2920, 290]], "wall_ms": 3813.8, "sha": "b03108e6398b"}
+{"i": 19, "text": "适合睡前阅读。", "status": "Q1OK", "audio_ms": 1360.0, "lead10": 80, "conf_fast": 90, "conf_4of10": 265, "runs_ge100": [[90, 150]], "wall_ms": 974.6, "sha": "ecc0d6a7714a"}
+{"i": 20, "text": "效果会更好。", "status": "Q1OK", "audio_ms": 960.0, "lead10": 35, "conf_fast": 45, "conf_4of10": 55, "runs_ge100": [[860, 100]], "wall_ms": 684.8, "sha": "74644bd550f7"}
+{"i": 21, "text": "还能补充水分。", "status": "Q1OK", "audio_ms": 1200.0, "lead10": 0, "conf_fast": 10, "conf_4of10": 105, "runs_ge100": [], "wall_ms": 848.2, "sha": "b863bd086397"}
+{"i": 22, "text": "保持生活充实。", "status": "Q1OK", "audio_ms": 1440.0, "lead10": 360, "conf_fast": 375, "conf_4of10": 385, "runs_ge100": [[0, 360]], "wall_ms": 1021.7, "sha": "7cce17eeee9b"}
+{"i": 23, "text": "多听多说。", "status": "Q1OK", "audio_ms": 1040.0, "lead10": 55, "conf_fast": 65, "conf_4of10": 75, "runs_ge100": [], "wall_ms": 752.2, "sha": "4f55424a9ba2"}
+{"i": 24, "text": "多听多说。，。", "status": "Q1OK", "audio_ms": 960.0, "lead10": 55, "conf_fast": 65, "conf_4of10": 75, "runs_ge100": [], "wall_ms": 683.4, "sha": "847f7658c305"}
+{"i": 25, "text": "不客气！。", "status": "Q1OK", "audio_ms": 640.0, "lead10": 100, "conf_fast": 110, "conf_4of10": 120, "runs_ge100": [[0, 100], [525, 115]], "wall_ms": 472.7, "sha": "32cfc8212f54"}
+{"i": 26, "text": "不客气。，。", "status": "Q1OK", "audio_ms": 640.0, "lead10": 60, "conf_fast": 70, "conf_4of10": 80, "runs_ge100": [[525, 115]], "wall_ms": 471.1, "sha": "0a08cd939c32"}
+{"i": 27, "text": "推荐《小王子》，", "status": "Q1OK", "audio_ms": 1040.0, "lead10": 5, "conf_fast": 15, "conf_4of10": 25, "runs_ge100": [[935, 105]], "wall_ms": 750.2, "sha": "d5e1a6adcc7a"}
+{"i": 28, "text": "保持规律作息，", "status": "Q1OK", "audio_ms": 1360.0, "lead10": 15, "conf_fast": 25, "conf_4of10": 300, "runs_ge100": [[25, 190]], "wall_ms": 972.0, "sha": "845428203d30"}
+===== [END] 2026-12-21T11:40:45Z (epoch 1797853245) =====
+  uptime:  19:40:45 up 4 days,  8:46,  0 users,  load average: 0.19, 0.18, 0.18
+  loadavg: 0.19 0.18 0.18 2/374 491590
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2798        8631         109        4214       12460
+    交换：       7821         283        7538
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=67531 tj_temp_mC=68906 cpu_temp_mC=68906
+  tegrastats: 12-21-2026 19:40:46 RAM 2905/15644MB (lfb 337x4MB) SWAP 283/7822MB (cached 1MB) CPU [0%@729,0%@729,0%@729,3%@729,0%@729,0%@729,4%@729,0%@729] GR3D_FREQ 0% cv0@62.906C cpu@67.781C soc2@61.5C soc0@64.375C cv1@64.062C gpu@66.125C tj@67.781C soc1@62.781C cv2@59.875C VDD_IN 7542mW/8458mW VDD_CPU_GPU_CV 1231mW/1845mW VDD_SOC 2770mW/2922mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261221T113954Z_491496.log 2026-12-21T11:40:46Z =====

@@ -1,0 +1,31 @@
+===== [START] 2026-12-21T12:48:28Z (epoch 1797857308) =====
+  uptime:  20:48:28 up 4 days,  9:54,  0 users,  load average: 0.30, 0.66, 0.39
+  loadavg: 0.30 0.66 0.39 1/378 497047
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2794        6291         108        6557       12457
+    交换：       7821         283        7538
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=60812 tj_temp_mC=62656 cpu_temp_mC=62531
+  tegrastats: 12-21-2026 20:48:30 RAM 2976/15644MB (lfb 143x4MB) SWAP 283/7822MB (cached 1MB) CPU [1%@729,0%@729,1%@729,1%@729,0%@729,0%@729,0%@729,1%@729] GR3D_FREQ 0% cv0@57.843C cpu@62.25C soc2@56.25C soc0@59.031C cv1@58.843C gpu@60.312C tj@62.25C soc1@58.218C cv2@54.687C VDD_IN 5548mW/5548mW VDD_CPU_GPU_CV 770mW/770mW VDD_SOC 1541mW/1541mW
+Traceback (most recent call last):
+  File "/home/wwxq/apxopt/results/nx_eval_953de4/guard.py", line 27, in <module>
+    (out/'sha.json').write_text(json.dumps({str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in files},indent=2))
+  File "/home/wwxq/apxopt/results/nx_eval_953de4/guard.py", line 27, in <dictcomp>
+    (out/'sha.json').write_text(json.dumps({str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in files},indent=2))
+  File "/usr/lib/python3.10/pathlib.py", line 1126, in read_bytes
+    with self.open(mode='rb') as f:
+  File "/usr/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+FileNotFoundError: [Errno 2] No such file or directory: '/home/wwxq/apxopt/results/nx_eval_953de4/apps/PBase probe-win-base3/web/index.html'
+===== [END] 2026-12-21T12:48:30Z (epoch 1797857310) =====
+  uptime:  20:48:30 up 4 days,  9:54,  0 users,  load average: 0.30, 0.66, 0.39
+  loadavg: 0.30 0.66 0.39 1/378 497073
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2793        6248         108        6601       12458
+    交换：       7821         283        7538
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=60781 tj_temp_mC=63000 cpu_temp_mC=63000
+  tegrastats: 12-21-2026 20:48:31 RAM 2975/15644MB (lfb 143x4MB) SWAP 283/7822MB (cached 1MB) CPU [1%@729,4%@729,0%@729,0%@729,1%@729,0%@729,0%@729,1%@729] GR3D_FREQ 0% cv0@57.812C cpu@62.062C soc2@56.281C soc0@58.937C cv1@58.75C gpu@60.437C tj@62.062C soc1@58.062C cv2@54.656C VDD_IN 5548mW/5701mW VDD_CPU_GPU_CV 770mW/847mW VDD_SOC 1541mW/1541mW
+===== [EXIT] exit_code=1 log=/home/wwxq/apxopt/logs/nx_locked_20261221T124828Z_497038.log 2026-12-21T12:48:31Z =====

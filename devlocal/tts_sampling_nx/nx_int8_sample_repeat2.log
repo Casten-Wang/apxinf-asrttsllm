@@ -1,0 +1,34 @@
+[qwen3-tts] INT8 talker projections: 196 channel-scale vectors from /home/wwxq/models/Qwen3-TTS-12Hz-1.7B-int8/model.scales.safetensors (2.287424ms)
+[qwen3-tts] weights load: read=3.371036057s convert=1.715554272s
+[switches] qkv_pack=0 qk_pack=0 qk_norm_rope=1 qk_rope_pair=1 loaded_bytes=2426360320 loaded_tensors=371
+[qwen3-tts] talker weights loaded: 2426360320 bytes, 371 tensors (consumed 404 HF keys, skipped 76)
+[qwen3-tts] pre-uploaded 371 weights
+[qwen3-tts] INT8: 168 projections, 0 on the canonical layout (extra packed device copy)
+[qwen3-tts] code2wav weights load: read=246.681667ms convert=177.486641ms
+[qwen3-tts] code2wav weights loaded: 228056450 bytes in 253 tensors (269 HF keys consumed, 2 skipped)
+[qwen3-tts] voice pack: /home/wwxq/.nx16g/vp_17 (fixed_zh, 67 reference frames)
+[qwen3-tts] prefill graph bucket=112 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=439
+[qwen3-tts] predictor graph captured: 734 nodes, workspace 0/4194304 bytes (0%)
+[qwen3-tts] predictor first frame (sampled): [698, 666, 183, 1913, 729, 151, 55, 1106, 1124, 156, 870, 108, 1125, 815, 761]
+[qwen3-tts] frame0 codes: [439, 698, 666, 183, 1913, 729, 151, 55, 1106, 1124, 156, 870, 108, 1125, 815, 761]
+[qwen3-tts] decode graph captured: 341 nodes, workspace 0/4194304 bytes
+[qwen3-tts] codec graph 4 frames captured: 267 nodes, workspace 47795968/394264576 bytes
+[qwen3-tts] codec graph 16 frames captured: 265 nodes, workspace 190441216/394264576 bytes
+[qwen3-tts] codec graph 28 frames captured: 249 nodes, workspace 333086464/394264576 bytes
+[qwen3-tts] prompt=83.14ms prefill=121.67ms decode=5016.11ms codec=2494.43ms frames=47 rows=112 samples=0 first_chunk=1289.712431ms first_frame=395.192698ms pred=1639.36ms embed=2.33ms talker=878.73ms stream=3
+[q3tts] ready in 15.98s sr=24000
+[q3tts] listening on 127.0.0.1:18404
+[qwen3-tts] prefill code=154
+[qwen3-tts] frame0 codes: [154, 2025, 633, 193, 768, 304, 1416, 1723, 267, 1123, 1153, 22, 764, 20, 1887, 1187]
+[qwen3-tts] prompt=3.69ms prefill=25.50ms decode=644.92ms codec=82.03ms frames=12 rows=106 samples=0 first_chunk=116.43187200000001ms first_frame=78.040922ms pred=370.46ms embed=0.63ms talker=208.48ms stream=3
+[q3tts] text='一加一等于几？' chunks=5 first=117.1ms total=693.4ms complete=True
+[qwen3-tts] prefill graph bucket=144 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 1026, 520, 66, 1757, 536, 522, 221, 696, 1124, 1736, 1906, 1563, 361, 1258, 1503]
+[qwen3-tts] prompt=4.53ms prefill=53.76ms decode=5101.53ms codec=775.02ms frames=89 rows=130 samples=0 first_chunk=145.916166ms first_frame=107.21916900000001ms pred=2746.41ms embed=4.64ms talker=1566.56ms stream=3
+[q3tts] text='傍晚，守塔人照例擦亮了玻璃，等到浓雾渐渐散去，他' chunks=30 first=146.4ms total=5160.2ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 666, 183, 1913, 1357, 151, 1220, 558, 2033, 1060, 989, 1872, 1668, 278, 2007]
+[qwen3-tts] prompt=3.40ms prefill=25.16ms decode=433.76ms codec=44.87ms frames=8 rows=101 samples=0 first_chunk=115.69007400000001ms first_frame=77.152422ms pred=247.51ms embed=0.43ms talker=139.64ms stream=3
+[q3tts] text='抱歉' chunks=3 first=116.1ms total=462.8ms complete=True

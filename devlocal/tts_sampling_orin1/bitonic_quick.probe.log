@@ -1,0 +1,5 @@
+[probe] bitonic_quick ready in 12.62s
+bitonic_quick h_story01 complete=True trailer=Q1OK frames=97 audio=7760.0ms active5=5780 chunks=33 first=122.0 wall=3559.0
+bitonic_quick f_q02 complete=True trailer=Q1OK frames=12 audio=960.0ms active5=840 chunks=5 first=74.0 wall=414.5
+bitonic_quick s_baoqian complete=True trailer=Q1OK frames=10 audio=800.0ms active5=330 chunks=4 first=72.5 wall=345.2
+wrote /home/wwxq/apxopt/w_tts/precision/runs_sample/bitonic_quick.json

@@ -1,0 +1,41 @@
+/home/wwxq/apxopt/results/nx_eval_953de4/apps/Joint77/workers/asr_worker.py:190: DeprecationWarning: 
+        on_event is deprecated, use lifespan dependencies instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Dependencies](https://fastapi.tiangolo.com/advanced/lifespan/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [507221]
+INFO:     Waiting for application startup.
+[apxinf-asr] Qwen3AsrEngine loaded & warmed in 8.99s
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18401 (Press CTRL+C to quit)
+INFO:     127.0.0.1:46292 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46296 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46306 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56326 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46100 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46102 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40828 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53208 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53208 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53212 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53214 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43776 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43776 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43786 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49352 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49358 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59944 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51382 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51394 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51402 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51412 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51412 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51422 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51424 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51426 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [507221]

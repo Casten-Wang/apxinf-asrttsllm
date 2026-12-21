@@ -1,0 +1,8 @@
+{
+ "APP_VARIANT": "Joint74",
+ "PROBE_LIB_DIR": "/home/wwxq/apxopt/libs/tts_sample",
+ "TTS_WORKER": "/home/wwxq/apxopt/results/nx_eval_953de4/apps/Joint74/workers/qwen3_tts_server.py",
+ "TTS_LIB_DIR": "/home/wwxq/apxopt/libs/tts_sample",
+ "TTS_PROBE_PORT": "18421",
+ "APXINF_QWEN3TTS_STREAM_FRAMES": "1"
+}

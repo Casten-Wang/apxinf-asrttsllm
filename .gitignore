@@ -49,6 +49,11 @@ devlocal/nx-eval/runs/*
 !devlocal/nx-eval/runs/t12-j66/
 !devlocal/nx-eval/runs/t12-j67/
 !devlocal/nx-eval/runs/eos_precision/
+!devlocal/nx-eval/runs/t12-j74/
+!devlocal/nx-eval/runs/j77b/
+!devlocal/nx-eval/runs/j77c/
+!devlocal/nx-eval/runs/j77d/
+!devlocal/nx-eval/runs/j77barge/
 crates/.gemm-pilot-link.lock
 target-gemm-pilot/
 target-p92i/

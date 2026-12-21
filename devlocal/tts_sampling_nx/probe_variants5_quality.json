@@ -1,0 +1,152 @@
+[
+ {
+  "i": 0,
+  "text": "系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发。",
+  "complete": true,
+  "status": "Q1OK",
+  "wall_ms": 3444.1,
+  "lead10": 20,
+  "conf_4of10": 40,
+  "wall_c4": 105.1,
+  "floor_ms": 0,
+  "runs_ge100": [],
+  "cer": 0.0,
+  "hyp": "系列模型由面壁智能ModelBest和OpenBMB开源社区开发。",
+  "asr_error": null,
+  "audio_ms": 4320.0,
+  "active_ratio": 0.881,
+  "peak": 0.5,
+  "clip_frac": 0.0,
+  "lead5_ms": 20,
+  "trail5_ms": 35,
+  "max_internal_silence_ms": 70
+ },
+ {
+  "i": 1,
+  "text": "系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发",
+  "complete": true,
+  "status": "Q1OK",
+  "wall_ms": 4194.5,
+  "lead10": 35,
+  "conf_4of10": 55,
+  "wall_c4": 69.8,
+  "floor_ms": 5,
+  "runs_ge100": [
+   [
+    825,
+    455
+   ],
+   [
+    2790,
+    120
+   ],
+   [
+    2920,
+    290
+   ]
+  ],
+  "cer": 0.0,
+  "hyp": "系列模型由面壁智能 Model Best 和 Open BMB 开源社区开发。",
+  "asr_error": null,
+  "audio_ms": 5280.0,
+  "active_ratio": 0.742,
+  "peak": 0.4883,
+  "clip_frac": 0.0,
+  "lead5_ms": 35,
+  "trail5_ms": 95,
+  "max_internal_silence_ms": 455
+ },
+ {
+  "i": 2,
+  "text": "系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发！",
+  "complete": true,
+  "status": "Q1OK",
+  "wall_ms": 4295.6,
+  "lead10": 35,
+  "conf_4of10": 55,
+  "wall_c4": 70.5,
+  "floor_ms": 5,
+  "runs_ge100": [
+   [
+    840,
+    440
+   ],
+   [
+    2745,
+    430
+   ]
+  ],
+  "cer": 0.0,
+  "hyp": "系列模型由面壁智能 Model Best 和 Open BMB 开源社区开发。",
+  "asr_error": null,
+  "audio_ms": 5360.0,
+  "active_ratio": 0.766,
+  "peak": 0.4902,
+  "clip_frac": 0.0,
+  "lead5_ms": 35,
+  "trail5_ms": 55,
+  "max_internal_silence_ms": 440
+ },
+ {
+  "i": 3,
+  "text": "系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发！。",
+  "complete": true,
+  "status": "Q1OK",
+  "wall_ms": 3900.0,
+  "lead10": 30,
+  "conf_4of10": 50,
+  "wall_c4": 71.0,
+  "floor_ms": 0,
+  "runs_ge100": [
+   [
+    1765,
+    300
+   ],
+   [
+    2720,
+    110
+   ]
+  ],
+  "cer": 0.0,
+  "hyp": "系列模型由面壁智能 Model Best 和 Open BMB 开源社区开发。",
+  "asr_error": null,
+  "audio_ms": 4880.0,
+  "active_ratio": 0.831,
+  "peak": 0.4707,
+  "clip_frac": 0.0,
+  "lead5_ms": 30,
+  "trail5_ms": 15,
+  "max_internal_silence_ms": 300
+ },
+ {
+  "i": 4,
+  "text": "系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发。，。",
+  "complete": true,
+  "status": "Q1OK",
+  "wall_ms": 3951.7,
+  "lead10": 35,
+  "conf_4of10": 55,
+  "wall_c4": 72.0,
+  "floor_ms": 5,
+  "runs_ge100": [
+   [
+    750,
+    170
+   ],
+   [
+    1790,
+    290
+   ]
+  ],
+  "cer": 0.0,
+  "hyp": "系列模型由面壁智能（Model Best）和 Open BMB 开源社区开发。",
+  "asr_error": null,
+  "audio_ms": 4960.0,
+  "active_ratio": 0.807,
+  "peak": 0.5664,
+  "clip_frac": 0.0,
+  "lead5_ms": 35,
+  "trail5_ms": 60,
+  "max_internal_silence_ms": 290
+ }
+]

@@ -1,0 +1,138 @@
+[qwen3-tts] INT8 talker projections: 196 channel-scale vectors from /home/wwxq/models/Qwen3-TTS-12Hz-1.7B-int8/model.scales.safetensors (2.38946ms)
+[qwen3-tts] weights load: read=1.114386643s convert=1.587631099s
+[switches] qkv_pack=0 qk_pack=0 qk_norm_rope=1 qk_rope_pair=1 loaded_bytes=2426360320 loaded_tensors=371
+[qwen3-tts] talker weights loaded: 2426360320 bytes, 371 tensors (consumed 404 HF keys, skipped 76)
+[qwen3-tts] pre-uploaded 371 weights
+[qwen3-tts] INT8: 168 projections, 0 on the canonical layout (extra packed device copy)
+[qwen3-tts] code2wav weights load: read=268.881886ms convert=177.752829ms
+[qwen3-tts] code2wav weights loaded: 228056450 bytes in 253 tensors (269 HF keys consumed, 2 skipped)
+[qwen3-tts] voice pack: /home/wwxq/.nx16g/vp_17 (fixed_zh, 67 reference frames)
+[qwen3-tts] prefill graph bucket=112 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=439
+[qwen3-tts] predictor graph captured: 734 nodes, workspace 0/4194304 bytes (0%)
+[qwen3-tts] predictor first frame (sampled): [698, 666, 183, 1913, 729, 151, 55, 1106, 1124, 156, 870, 108, 1125, 815, 761]
+[qwen3-tts] frame0 codes: [439, 698, 666, 183, 1913, 729, 151, 55, 1106, 1124, 156, 870, 108, 1125, 815, 761]
+[qwen3-tts] codec graph 4 frames captured: 267 nodes, workspace 47795968/394264576 bytes
+[qwen3-tts] decode graph captured: 341 nodes, workspace 0/4194304 bytes
+[qwen3-tts] codec graph 16 frames captured: 265 nodes, workspace 190441216/394264576 bytes
+[qwen3-tts] codec graph 28 frames captured: 249 nodes, workspace 333086464/394264576 bytes
+[qwen3-tts] prompt=83.53ms prefill=119.64ms decode=4797.23ms codec=2357.17ms frames=47 rows=112 samples=0 first_chunk=1141.3769679999998ms first_frame=1180.420808ms pred=1600.00ms embed=2.58ms talker=863.93ms stream=3
+[q3tts] ready in 13.47s sr=24000
+[q3tts] listening on 127.0.0.1:18416
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 694, 770, 1278, 1357, 191, 1252, 696, 1124, 2013, 930, 1872, 558, 1874, 1486]
+[qwen3-tts] prompt=3.66ms prefill=26.18ms decode=1605.92ms codec=227.73ms frames=29 rows=106 samples=0 first_chunk=68.818291ms first_frame=86.827681ms pred=895.89ms embed=1.49ms talker=504.88ms stream=3
+[q3tts] text='这本书能让人平静下来。' chunks=11 first=69.5ms total=1664.1ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 1185, 59, 1818, 1730, 1584, 425, 938, 78, 1906, 1628, 62, 1588, 933]
+[qwen3-tts] prompt=2.34ms prefill=25.11ms decode=1432.20ms codec=199.96ms frames=26 rows=106 samples=0 first_chunk=66.19125600000001ms first_frame=83.93472100000001ms pred=803.07ms embed=1.35ms talker=452.68ms stream=3
+[q3tts] text='这本书能让人平静下来！' chunks=10 first=66.6ms total=1487.9ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 1185, 59, 1818, 1730, 1584, 425, 938, 78, 1906, 1872, 1977, 1875, 1831]
+[qwen3-tts] prompt=2.88ms prefill=25.05ms decode=1085.92ms codec=144.60ms frames=20 rows=107 samples=0 first_chunk=66.631746ms first_frame=84.41358ms pred=618.03ms embed=1.03ms talker=347.70ms stream=3
+[q3tts] text='这本书能让人平静下来。，。' chunks=8 first=67.0ms total=1142.2ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 694, 770, 1757, 1357, 2029, 1252, 1728, 2033, 18, 989, 1555, 1668, 1588, 1362]
+[qwen3-tts] prompt=3.63ms prefill=25.10ms decode=1162.28ms codec=144.68ms frames=21 rows=105 samples=0 first_chunk=67.41950800000001ms first_frame=85.198333ms pred=648.88ms embed=1.09ms talker=365.16ms stream=3
+[q3tts] text='这本书能让人平静下来' chunks=8 first=67.8ms total=1191.4ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 694, 770, 1278, 1357, 191, 1252, 696, 1124, 2013, 930, 1872, 558, 1874, 1486]
+[qwen3-tts] prompt=3.56ms prefill=25.17ms decode=1038.65ms codec=144.86ms frames=19 rows=106 samples=0 first_chunk=67.65996100000001ms first_frame=85.386657ms pred=587.31ms embed=0.99ms talker=330.86ms stream=3
+[q3tts] text='这本书能让人平静下来，' chunks=8 first=68.0ms total=1095.7ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 1185, 59, 1818, 1730, 221, 1198, 17, 1844, 1880, 2046, 1029, 7, 1203]
+[qwen3-tts] prompt=3.34ms prefill=25.14ms decode=816.37ms codec=89.42ms frames=15 rows=102 samples=0 first_chunk=67.209391ms first_frame=84.97455199999999ms pred=463.52ms embed=0.78ms talker=260.74ms stream=3
+[q3tts] text='这个问题。' chunks=6 first=67.6ms total=845.3ms complete=True
+[qwen3-tts] prefill code=467
+[qwen3-tts] frame0 codes: [467, 931, 483, 66, 161, 424, 572, 325, 1633, 491, 523, 583, 564, 912, 37, 743]
+[qwen3-tts] prompt=3.35ms prefill=25.17ms decode=537.27ms codec=70.91ms frames=10 rows=102 samples=0 first_chunk=67.214991ms first_frame=84.984312ms pred=309.07ms embed=0.52ms talker=174.04ms stream=3
+[q3tts] text='这个问题！' chunks=5 first=67.6ms total=585.1ms complete=True
+[qwen3-tts] prefill code=1911
+[qwen3-tts] frame0 codes: [1911, 698, 520, 1956, 482, 352, 643, 0, 125, 1518, 140, 1880, 447, 1068, 1588, 1716]
+[qwen3-tts] prompt=3.60ms prefill=25.29ms decode=537.32ms codec=70.82ms frames=10 rows=103 samples=0 first_chunk=67.55688699999999ms first_frame=85.31846399999999ms pred=308.97ms embed=0.53ms talker=174.18ms stream=3
+[q3tts] text='这个问题。，。' chunks=5 first=67.9ms total=585.4ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 694, 770, 1757, 1357, 2029, 1252, 1728, 2033, 18, 989, 1555, 1668, 1588, 1362]
+[qwen3-tts] prompt=3.43ms prefill=25.30ms decode=1211.44ms codec=172.55ms frames=22 rows=106 samples=0 first_chunk=67.423476ms first_frame=85.220413ms pred=680.00ms embed=1.15ms talker=382.92ms stream=3
+[q3tts] text='这是数学的基本规则。，。' chunks=9 first=67.8ms total=1268.4ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 1185, 59, 1818, 522, 1066, 425, 1124, 220, 57, 1090, 62, 162, 767]
+[qwen3-tts] prompt=3.52ms prefill=25.10ms decode=1259.34ms codec=172.41ms frames=23 rows=106 samples=0 first_chunk=67.32552199999999ms first_frame=85.03593ms pred=710.92ms embed=1.19ms talker=399.92ms stream=3
+[q3tts] text='这是数学的基本规则，。' chunks=9 first=67.7ms total=1316.3ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 1185, 59, 1818, 1730, 1845, 514, 1124, 1844, 437, 1563, 920, 1795, 2034]
+[qwen3-tts] prompt=3.42ms prefill=25.11ms decode=1258.61ms codec=172.30ms frames=23 rows=107 samples=0 first_chunk=67.274449ms first_frame=85.09477899999999ms pred=710.27ms embed=1.19ms talker=400.01ms stream=3
+[q3tts] text='这是数学的基本规则！，。' chunks=9 first=67.7ms total=1315.5ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 1185, 59, 1818, 522, 1066, 425, 647, 220, 1906, 1872, 62, 1874, 472]
+[qwen3-tts] prompt=3.43ms prefill=25.09ms decode=993.43ms codec=117.71ms frames=18 rows=105 samples=0 first_chunk=67.183759ms first_frame=84.965688ms pred=557.84ms embed=0.93ms talker=314.75ms stream=3
+[q3tts] text='这是数学的基本规则？' chunks=7 first=67.6ms total=1022.4ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 1185, 59, 1818, 1730, 1584, 425, 938, 78, 1906, 1872, 372, 1588, 2045]
+[qwen3-tts] prompt=3.74ms prefill=25.29ms decode=1339.44ms codec=172.88ms frames=24 rows=106 samples=0 first_chunk=68.06179399999999ms first_frame=86.06715299999999ms pred=743.29ms embed=1.25ms talker=419.23ms stream=3
+[q3tts] text='这是数学的基本规则。！' chunks=9 first=68.5ms total=1368.9ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 1185, 59, 1818, 1730, 1584, 425, 938, 78, 1906, 1628, 62, 1588, 933]
+[qwen3-tts] prompt=3.39ms prefill=25.15ms decode=1340.58ms codec=173.38ms frames=24 rows=105 samples=0 first_chunk=67.27579300000001ms first_frame=85.087643ms pred=743.95ms embed=1.26ms talker=419.15ms stream=3
+[q3tts] text='这是数学的基本规则，' chunks=9 first=67.7ms total=1369.5ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 1026, 520, 1858, 846, 1357, 151, 1584, 125, 1124, 533, 677, 589, 652, 278, 233]
+[qwen3-tts] prompt=3.49ms prefill=25.09ms decode=1340.23ms codec=173.30ms frames=24 rows=104 samples=0 first_chunk=67.329842ms first_frame=85.094011ms pred=743.92ms embed=1.26ms talker=418.94ms stream=3
+[q3tts] text='公园里空气清新' chunks=9 first=67.7ms total=1369.2ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 1637, 193, 161, 1357, 1047, 898, 1106, 598, 203, 870, 742, 768, 1588, 928]
+[qwen3-tts] prompt=3.41ms prefill=25.11ms decode=1342.11ms codec=173.36ms frames=24 rows=106 samples=0 first_chunk=67.543127ms first_frame=85.30848ms pred=744.11ms embed=1.25ms talker=420.48ms stream=3
+[q3tts] text='公园里空气清新。，。' chunks=9 first=67.9ms total=1371.1ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 1026, 520, 1858, 846, 1357, 151, 1584, 125, 1124, 533, 680, 589, 361, 730, 761]
+[qwen3-tts] prompt=3.43ms prefill=25.10ms decode=1341.84ms codec=173.27ms frames=24 rows=107 samples=0 first_chunk=67.201071ms first_frame=84.913431ms pred=744.60ms embed=1.26ms talker=419.98ms stream=3
+[q3tts] text='公园里空气清新！，。' chunks=9 first=67.6ms total=1370.8ms complete=True
+[qwen3-tts] prefill graph bucket=128 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 666, 686, 846, 1396, 1302, 1842, 489, 1264, 1416, 1049, 1014, 746, 7, 555]
+[qwen3-tts] prompt=5.13ms prefill=44.90ms decode=3081.40ms codec=449.82ms frames=54 rows=119 samples=0 first_chunk=88.764844ms first_frame=106.608471ms pred=1671.57ms embed=2.80ms talker=951.46ms stream=3
+[q3tts] text='系列模型，由面壁智能（ModelBest）和Op' chunks=19 first=89.2ms total=3131.8ms complete=True
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 1323, 686, 846, 1396, 1302, 705, 469, 1124, 1524, 1049, 755, 85, 410, 452]
+[qwen3-tts] prompt=3.87ms prefill=26.53ms decode=3777.70ms codec=561.52ms frames=66 rows=118 samples=0 first_chunk=69.144634ms first_frame=87.088999ms pred=2043.76ms embed=3.44ms talker=1162.30ms stream=3
+[q3tts] text='系列模型，由面壁智能（ModelBest）和Op' chunks=23 first=69.5ms total=3808.5ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 185, 522, 906, 424, 1111, 1823, 425, 491, 1853, 961, 1014, 300, 780, 883]
+[qwen3-tts] prompt=3.84ms prefill=25.27ms decode=914.39ms codec=117.43ms frames=17 rows=104 samples=0 first_chunk=68.220646ms first_frame=86.196499ms pred=525.80ms embed=0.89ms talker=295.96ms stream=3
+[q3tts] text='适合睡前阅读。' chunks=7 first=68.6ms total=971.9ms complete=True
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 1323, 686, 846, 1396, 1302, 705, 1061, 624, 704, 1049, 887, 949, 1728, 860]
+[qwen3-tts] prompt=3.36ms prefill=25.19ms decode=653.85ms codec=70.88ms frames=12 rows=104 samples=0 first_chunk=67.34021ms first_frame=85.14466800000001ms pred=371.05ms embed=0.66ms talker=209.28ms stream=3
+[q3tts] text='效果会更好。' chunks=5 first=67.8ms total=682.8ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 1637, 522, 1120, 729, 522, 0, 1788, 26, 1981, 989, 1667, 610, 135, 2045]
+[qwen3-tts] prompt=3.42ms prefill=25.20ms decode=816.94ms codec=89.44ms frames=15 rows=104 samples=0 first_chunk=67.325074ms first_frame=85.233022ms pred=463.44ms embed=0.79ms talker=261.25ms stream=3
+[q3tts] text='还能补充水分。' chunks=6 first=67.8ms total=846.0ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 666, 183, 1913, 1357, 151, 1220, 1106, 1164, 1060, 803, 575, 930, 278, 353]
+[qwen3-tts] prompt=3.40ms prefill=25.10ms decode=989.62ms codec=117.13ms frames=18 rows=104 samples=0 first_chunk=67.22062299999999ms first_frame=85.06633ms pred=556.20ms embed=0.94ms talker=313.11ms stream=3
+[q3tts] text='保持生活充实。' chunks=7 first=67.6ms total=1018.6ms complete=True
+[qwen3-tts] prefill code=1911
+[qwen3-tts] frame0 codes: [1911, 1649, 1466, 183, 1913, 1746, 1730, 534, 514, 51, 773, 870, 1831, 361, 406, 452]
+[qwen3-tts] prompt=3.58ms prefill=25.09ms decode=700.81ms codec=89.37ms frames=13 rows=105 samples=0 first_chunk=67.426132ms first_frame=85.26895900000001ms pred=401.57ms embed=0.67ms talker=226.10ms stream=3
+[q3tts] text='多听多说。' chunks=6 first=67.8ms total=748.8ms complete=True
+[qwen3-tts] prefill code=1911
+[qwen3-tts] frame0 codes: [1911, 1649, 1466, 183, 1913, 1746, 1730, 534, 514, 51, 773, 870, 1831, 361, 406, 452]
+[qwen3-tts] prompt=2.86ms prefill=25.15ms decode=653.01ms codec=70.88ms frames=12 rows=106 samples=0 first_chunk=66.715332ms first_frame=84.660785ms pred=370.84ms embed=0.63ms talker=209.08ms stream=3
+[q3tts] text='多听多说。，。' chunks=5 first=67.1ms total=681.4ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 666, 183, 1913, 1357, 151, 1220, 1106, 1164, 1060, 803, 575, 930, 278, 353]
+[qwen3-tts] prompt=3.53ms prefill=25.22ms decode=422.39ms codec=52.31ms frames=8 rows=104 samples=0 first_chunk=67.600824ms first_frame=85.503236ms pred=247.47ms embed=0.43ms talker=139.52ms stream=3
+[q3tts] text='不客气！。' chunks=4 first=68.0ms total=470.4ms complete=True
+[qwen3-tts] prefill code=1911
+[qwen3-tts] frame0 codes: [1911, 1649, 1466, 1112, 728, 1357, 2029, 288, 125, 1299, 1324, 989, 1551, 949, 760, 10]
+[qwen3-tts] prompt=3.44ms prefill=25.18ms decode=421.34ms codec=52.24ms frames=8 rows=104 samples=0 first_chunk=67.319186ms first_frame=85.11452299999999ms pred=247.09ms embed=0.42ms talker=139.08ms stream=3
+[q3tts] text='不客气。，。' chunks=4 first=67.7ms total=469.2ms complete=True
+[qwen3-tts] prefill code=1911
+[qwen3-tts] frame0 codes: [1911, 1142, 520, 1302, 667, 352, 1671, 1115, 125, 1854, 419, 339, 1728, 372, 1860, 1972]
+[qwen3-tts] prompt=3.46ms prefill=25.11ms decode=700.46ms codec=89.34ms frames=13 rows=105 samples=0 first_chunk=67.23854399999999ms first_frame=85.01628099999999ms pred=401.50ms embed=0.69ms talker=225.81ms stream=3
+[q3tts] text='推荐《小王子》，' chunks=6 first=67.6ms total=748.2ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 1026, 520, 1858, 846, 1357, 151, 1584, 993, 491, 1844, 870, 1563, 617, 760, 356]
+[qwen3-tts] prompt=3.44ms prefill=25.12ms decode=912.59ms codec=117.08ms frames=17 rows=104 samples=0 first_chunk=67.246512ms first_frame=84.98882400000001ms pred=524.98ms embed=0.87ms talker=295.37ms stream=3
+[q3tts] text='保持规律作息，' chunks=7 first=67.6ms total=969.5ms complete=True

@@ -1,0 +1,45 @@
+===== [START] 2026-12-21T13:57:49Z (epoch 1797861469) =====
+  uptime:  21:57:49 up 4 days, 11:03,  0 users,  load average: 0.00, 0.02, 0.06
+  loadavg: 0.00 0.02 0.06 1/377 505085
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2803        7228         116        5612       12428
+    交换：       7821         283        7538
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=55031 tj_temp_mC=57031 cpu_temp_mC=57281
+  tegrastats: 12-21-2026 21:57:50 RAM 2968/15644MB (lfb 180x4MB) SWAP 283/7822MB (cached 1MB) CPU [3%@729,0%@729,0%@729,0%@729,0%@729,0%@729,0%@729,1%@729] GR3D_FREQ 0% cv0@52.968C cpu@56.718C soc2@50.781C soc0@53.531C cv1@53.375C gpu@54.875C tj@56.718C soc1@53.375C cv2@49.25C VDD_IN 5393mW/5471mW VDD_CPU_GPU_CV 616mW/693mW VDD_SOC 1541mW/1541mW
+RUN probe_window_schedule.py --texts-file probe5.json --outdir /home/wwxq/apxopt/results/nx_eval_953de4/tts_sample_eval/probe_variants5
+{"i": 0, "text": "系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发。", "status": "Q1OK", "wall_ms": 3444.1, "nchunks": 19, "sha": "2ed147d66d4ada681b3dfd63a474d24ec5b0e3214a5bbe6f8b5919e110c1c522", "audio_ms": 4320.0, "lead10": 20, "conf_4of10": 40, "wall_c4": 105.1, "floor_ms": 0, "runs_ge100": [], "sims": {"0": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 125.1}, "60": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 125.1}, "80": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 125.1}, "100": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 125.1}, "120": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 125.1}, "150": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 125.1}, "185": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 125.1}}}
+{"i": 1, "text": "系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发", "status": "Q1OK", "wall_ms": 4194.5, "nchunks": 23, "sha": "afeb5abe0b226bdd427d79213364bf28276b208a2e2c6957508ba3ebb680cb3b", "audio_ms": 5280.0, "lead10": 35, "conf_4of10": 55, "wall_c4": 69.8, "floor_ms": 5, "runs_ge100": [[825, 455], [2790, 120], [2920, 290]], "sims": {"0": {"floor_ms": 5, "first_packet_ms": 75, "onset_from_tts": 99.8}, "60": {"floor_ms": 5, "first_packet_ms": 75, "onset_from_tts": 99.8}, "80": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 104.8}, "100": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 104.8}, "120": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 104.8}, "150": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 104.8}, "185": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 104.8}}}
+{"i": 2, "text": "系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发！", "status": "Q1OK", "wall_ms": 4295.6, "nchunks": 24, "sha": "6a90ec9f6e3448d1e7d44a9fee86afd2302a830e1873a5f5865263f8c9e76953", "audio_ms": 5360.0, "lead10": 35, "conf_4of10": 55, "wall_c4": 70.5, "floor_ms": 5, "runs_ge100": [[840, 440], [2745, 430]], "sims": {"0": {"floor_ms": 5, "first_packet_ms": 75, "onset_from_tts": 100.5}, "60": {"floor_ms": 5, "first_packet_ms": 75, "onset_from_tts": 100.5}, "80": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 105.5}, "100": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 105.5}, "120": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 105.5}, "150": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 105.5}, "185": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 105.5}}}
+{"i": 3, "text": "系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发！。", "status": "Q1OK", "wall_ms": 3900.0, "nchunks": 22, "sha": "803b037a84cd03f7fa81b2bf15bf8acafee0bc73605e016672978613e6741317", "audio_ms": 4880.0, "lead10": 30, "conf_4of10": 50, "wall_c4": 71.0, "floor_ms": 0, "runs_ge100": [[1765, 300], [2720, 110]], "sims": {"0": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 101.0}, "60": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 101.0}, "80": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 101.0}, "100": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 101.0}, "120": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 101.0}, "150": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 101.0}, "185": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 101.0}}}
+{"i": 4, "text": "系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发。，。", "status": "Q1OK", "wall_ms": 3951.7, "nchunks": 22, "sha": "b556cc7a2c17cf0ebf8599235bb6084cc9205051bc485396dc2910d7fff44a22", "audio_ms": 4960.0, "lead10": 35, "conf_4of10": 55, "wall_c4": 72.0, "floor_ms": 5, "runs_ge100": [[750, 170], [1790, 290]], "sims": {"0": {"floor_ms": 5, "first_packet_ms": 75, "onset_from_tts": 102.0}, "60": {"floor_ms": 5, "first_packet_ms": 75, "onset_from_tts": 102.0}, "80": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 107.0}, "100": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 107.0}, "120": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 107.0}, "150": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 107.0}, "185": {"floor_ms": 0, "first_packet_ms": 80, "onset_from_tts": 107.0}}}
+RUN tts_sample_eval/eval_variant_quality.py --summary /home/wwxq/apxopt/results/nx_eval_953de4/tts_sample_eval/probe_variants5/summary.json --pcm-dir /home/wwxq/apxopt/results/nx_eval_953de4/tts_sample_eval/probe_variants5 --out /home/wwxq/apxopt/results/nx_eval_953de4/tts_sample_eval/probe_variants5/quality.json
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[asr] loaded in 3.6s
+[ 0] complete=True cer=0.000 act=0.88 lead5=20 trail5=35 maxgap=70 clip=0.0 text='系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发。' hyp='系列模型由面壁智能ModelBest和OpenBMB开源社区开发。'
+[ 1] complete=True cer=0.000 act=0.74 lead5=35 trail5=95 maxgap=455 clip=0.0 text='系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发' hyp='系列模型由面壁智能 Model Best 和 Open BMB 开源社区开发。'
+[ 2] complete=True cer=0.000 act=0.77 lead5=35 trail5=55 maxgap=440 clip=0.0 text='系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发！' hyp='系列模型由面壁智能 Model Best 和 Open BMB 开源社区开发。'
+[ 3] complete=True cer=0.000 act=0.83 lead5=30 trail5=15 maxgap=300 clip=0.0 text='系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发！。' hyp='系列模型由面壁智能 Model Best 和 Open BMB 开源社区开发。'
+[ 4] complete=True cer=0.000 act=0.81 lead5=35 trail5=60 maxgap=290 clip=0.0 text='系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发。，。' hyp='系列模型由面壁智能（Model Best）和 Open BMB 开源社区开发。'
+{
+ "n": 5,
+ "complete": 5,
+ "asr_errors": 0,
+ "exact": 5,
+ "cer_mean": 0.0,
+ "clip_max": 0.0,
+ "peak_max": 0.5664
+}
+min MiB 8302 reaped ['probe']
+===== [END] 2026-12-21T13:58:39Z (epoch 1797861519) =====
+  uptime:  21:58:39 up 4 days, 11:04,  0 users,  load average: 0.16, 0.06, 0.07
+  loadavg: 0.16 0.06 0.07 1/377 505179
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2794        7240         116        5608       12449
+    交换：       7821         283        7538
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=61750 tj_temp_mC=63468 cpu_temp_mC=63593
+  tegrastats: 12-21-2026 21:58:40 RAM 2953/15644MB (lfb 182x4MB) SWAP 283/7822MB (cached 1MB) CPU [1%@729,1%@729,3%@729,1%@729,0%@729,1%@729,2%@729,0%@729] GR3D_FREQ 0% cv0@58.093C cpu@62.562C soc2@56.625C soc0@59.375C cv1@59.125C gpu@60.937C tj@62.562C soc1@58.25C cv2@54.937C VDD_IN 5702mW/6008mW VDD_CPU_GPU_CV 924mW/1078mW VDD_SOC 1541mW/1617mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261221T135749Z_505076.log 2026-12-21T13:58:40Z =====

@@ -1,0 +1,88 @@
+[asr] loaded in 6.5s
+[int8_greedy] h_story01      complete=True cer=0.000 hyp=傍晚，守塔人照例擦亮了玻璃。等到浓雾渐渐散去，他才发现最后一艘渔船已经悄悄靠岸了。
+[int8_greedy] h_entity01     complete=True cer=0.000 hyp=重庆的嘉陵江大桥上亮起了路灯。
+[int8_greedy] h_daily02      complete=False cer=1.000 hyp=嗯。
+[int8_greedy] h_story02      complete=False cer=1.000 hyp=嗯。
+[int8_greedy] h_pause02      complete=True cer=0.000 hyp=柜子里有三样东西：一把尺子、一卷胶带，还有一枚纽扣。
+[int8_greedy] h_story03      complete=False cer=1.000 hyp=嗯。
+[int8_greedy] h_pause03      complete=True cer=0.000 hyp=谁把伞拿走了？妹妹问：“是我。”哥哥从楼上探出头来。
+[int8_greedy] h_pause04      complete=True cer=0.059 hyp=听雨，听了屋檐下还有水滴落下来的声音。
+[int8_greedy] h_neg04        complete=True cer=0.118 hyp=除了标着红点的内核，其余的都不用冷藏。
+[int8_greedy] h_num02        complete=True cer=0.167 hyp=末班渡轮将在18点42分离港。
+[int8_greedy] h_short03      complete=True cer=0.000 hyp=慢点。
+[int8_greedy] f_q00          complete=True cer=0.000 hyp=请问今天适合去公园散步吗？
+[int8_greedy] f_q01          complete=True cer=0.000 hyp=给我推荐一本适合睡前读的书。
+[int8_greedy] f_q02          complete=False cer=1.000 hyp=嗯。
+[int8_greedy] f_q03          complete=True cer=0.000 hyp=杭州有什么好玩的地方？
+[int8_greedy] f_q04          complete=True cer=0.000 hyp=怎么才能睡个好觉？
+[int8_greedy] f_q05          complete=True cer=0.000 hyp=讲一个很短的笑话吧。
+[int8_greedy] f_q06          complete=True cer=0.000 hyp=用一句话介绍一下你自己。
+[int8_greedy] f_q07          complete=True cer=0.000 hyp=夏天吃什么水果比较好？
+[int8_greedy] f_q08          complete=True cer=0.000 hyp=学习英语有什么好方法？
+[int8_greedy] f_q09          complete=True cer=0.000 hyp=周末在家可以做些什么？
+[int8_greedy] f_q10          complete=True cer=0.000 hyp=刚才我问的第一个问题是什么？
+[int8_greedy] f_q11          complete=True cer=0.000 hyp=谢谢你，再见。
+[int8_greedy] s_baoqian      complete=True cer=0.000 hyp=抱歉。
+[int8_greedy] s_baoqian_c    complete=True cer=0.000 hyp=抱歉。
+[int8_greedy] s_haode_c      complete=True cer=0.000 hyp=好的。
+[int8_greedy] s_wufa         complete=True cer=0.000 hyp=我无法获取。
+[int8_greedy] s_tianqi       complete=True cer=0.000 hyp=今天天气不错。
+[bf16_greedy] h_story01      complete=False cer=1.000 hyp=嗯。
+[bf16_greedy] h_entity01     complete=True cer=0.000 hyp=重庆的嘉陵江大桥上亮起了路灯。
+[bf16_greedy] h_daily02      complete=False cer=1.000 hyp=嗯。
+[bf16_greedy] h_story02      complete=True cer=0.000 hyp=奶奶每年都会把桂花晒干，装进带盖的瓷罐，等到冬天包汤圆的时候，再取出一小勺拌进馅里。
+[bf16_greedy] h_pause02      complete=True cer=0.000 hyp=柜子里有三样东西：一把尺子、一卷胶带，还有一枚纽扣。
+[bf16_greedy] h_story03      complete=True cer=0.000 hyp=那只小刺猬在篱笆旁转了好几圈，终于从落叶底下钻了过去，背上还挂着半片金黄的枫叶。
+[bf16_greedy] h_pause03      complete=False cer=1.000 hyp=嗯。
+[bf16_greedy] h_pause04      complete=True cer=0.059 hyp=停，雨停了。屋檐下还有水滴落下来的声音。
+[bf16_greedy] h_neg04        complete=True cer=0.118 hyp=除了标着红点的内核，其余的都不用冷藏。
+[bf16_greedy] h_num02        complete=False cer=1.000 hyp=嗯。
+[bf16_greedy] h_short03      complete=True cer=0.000 hyp=慢点。
+[bf16_greedy] f_q00          complete=True cer=0.000 hyp=请问今天适合去公园散步吗？
+[bf16_greedy] f_q01          complete=True cer=0.000 hyp=给我推荐一本适合睡前读的书。
+[bf16_greedy] f_q02          complete=True cer=0.000 hyp=一加一等于几？
+[bf16_greedy] f_q03          complete=True cer=0.000 hyp=杭州有什么好玩的地方？
+[bf16_greedy] f_q04          complete=True cer=0.000 hyp=怎么才能睡个好觉？
+[bf16_greedy] f_q05          complete=True cer=0.000 hyp=讲一个很短的笑话吧。
+[bf16_greedy] f_q06          complete=False cer=1.000 hyp=嗯。
+[bf16_greedy] f_q07          complete=True cer=0.000 hyp=夏天吃什么水果比较好？
+[bf16_greedy] f_q08          complete=True cer=0.000 hyp=学习英语有什么好方法？
+[bf16_greedy] f_q09          complete=True cer=0.000 hyp=周末在家可以做些什么？
+[bf16_greedy] f_q10          complete=True cer=0.000 hyp=刚才我问的第一个问题是什么？
+[bf16_greedy] f_q11          complete=True cer=0.000 hyp=谢谢你，再见。
+[bf16_greedy] s_baoqian      complete=False cer=1.000 hyp=嗯。
+[bf16_greedy] s_baoqian_c    complete=False cer=1.000 hyp=嗯。
+[bf16_greedy] s_haode_c      complete=True cer=0.000 hyp=好的。
+[bf16_greedy] s_wufa         complete=True cer=0.000 hyp=我无法获取。
+[bf16_greedy] s_tianqi       complete=True cer=0.000 hyp=今天天气不错。
+{
+  "summary": {
+    "int8_greedy": {
+      "n": 28,
+      "complete": 24,
+      "asr_errors": 0,
+      "cer_mean": 0.1551,
+      "cer_median": 0.0,
+      "cer_mean_excl_num": 0.1547,
+      "exact_text": 21,
+      "active_ratio_mean": 0.589,
+      "audio_ms_mean": 4028.6,
+      "clip_max": 0.0,
+      "peak_max": 0.9179
+    },
+    "bf16_greedy": {
+      "n": 28,
+      "complete": 21,
+      "asr_errors": 0,
+      "cer_mean": 0.2563,
+      "cer_median": 0.0,
+      "cer_mean_excl_num": 0.2288,
+      "exact_text": 19,
+      "active_ratio_mean": 0.599,
+      "audio_ms_mean": 4285.7,
+      "clip_max": 0.0,
+      "peak_max": 0.6953
+    }
+  },
+  "paired": {}
+}

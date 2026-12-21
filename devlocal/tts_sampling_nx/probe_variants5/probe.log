@@ -1,0 +1,42 @@
+[qwen3-tts] INT8 talker projections: 196 channel-scale vectors from /home/wwxq/models/Qwen3-TTS-12Hz-1.7B-int8/model.scales.safetensors (2.432318ms)
+[qwen3-tts] weights load: read=1.518118212s convert=2.004792616s
+[switches] qkv_pack=0 qk_pack=0 qk_norm_rope=1 qk_rope_pair=1 loaded_bytes=2426360320 loaded_tensors=371
+[qwen3-tts] talker weights loaded: 2426360320 bytes, 371 tensors (consumed 404 HF keys, skipped 76)
+[qwen3-tts] pre-uploaded 371 weights
+[qwen3-tts] INT8: 168 projections, 0 on the canonical layout (extra packed device copy)
+[qwen3-tts] code2wav weights load: read=473.831132ms convert=375.248616ms
+[qwen3-tts] code2wav weights loaded: 228056450 bytes in 253 tensors (269 HF keys consumed, 2 skipped)
+[qwen3-tts] voice pack: /home/wwxq/.nx16g/vp_17 (fixed_zh, 67 reference frames)
+[qwen3-tts] prefill graph bucket=112 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=439
+[qwen3-tts] predictor graph captured: 734 nodes, workspace 0/4194304 bytes (0%)
+[qwen3-tts] predictor first frame (sampled): [698, 666, 183, 1913, 729, 151, 55, 1106, 1124, 156, 870, 108, 1125, 815, 761]
+[qwen3-tts] frame0 codes: [439, 698, 666, 183, 1913, 729, 151, 55, 1106, 1124, 156, 870, 108, 1125, 815, 761]
+[qwen3-tts] codec graph 4 frames captured: 267 nodes, workspace 47795968/645922816 bytes
+[qwen3-tts] decode graph captured: 341 nodes, workspace 0/4194304 bytes
+[qwen3-tts] codec graph 16 frames captured: 265 nodes, workspace 190441216/645922816 bytes
+[qwen3-tts] codec graph 48 frames captured: 249 nodes, workspace 570828544/645922816 bytes
+[qwen3-tts] prompt=132.97ms prefill=122.48ms decode=5494.81ms codec=3032.39ms frames=47 rows=112 samples=0 first_chunk=1396.846722ms first_frame=1465.631422ms pred=1613.28ms embed=2.45ms talker=895.02ms stream=3
+[q3tts] ready in 16.11s sr=24000
+[q3tts] listening on 127.0.0.1:18421
+[qwen3-tts] prefill graph bucket=128 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 666, 686, 846, 1396, 1302, 1842, 489, 1264, 1416, 1049, 1014, 746, 7, 555]
+[qwen3-tts] prompt=6.10ms prefill=58.30ms decode=3377.78ms codec=741.55ms frames=54 rows=119 samples=0 first_chunk=103.820922ms first_frame=121.876327ms pred=1678.07ms embed=2.76ms talker=949.29ms stream=3
+[q3tts] text='系列模型，由面壁智能（ModelBest）和Op' chunks=19 first=104.5ms total=3443.2ms complete=True
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 1323, 686, 846, 1396, 1302, 705, 469, 1124, 1524, 1049, 755, 85, 410, 452]
+[qwen3-tts] prompt=3.45ms prefill=26.59ms decode=4162.86ms codec=941.29ms frames=66 rows=118 samples=0 first_chunk=68.92976ms first_frame=86.798248ms pred=2050.07ms embed=3.42ms talker=1161.33ms stream=3
+[q3tts] text='系列模型，由面壁智能（ModelBest）和Op' chunks=23 first=69.3ms total=4193.9ms complete=True
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 1323, 686, 846, 1396, 1302, 705, 469, 1124, 1524, 1049, 755, 85, 24, 1126]
+[qwen3-tts] prompt=4.11ms prefill=26.71ms decode=4212.97ms codec=991.68ms frames=67 rows=119 samples=0 first_chunk=69.684916ms first_frame=87.683712ms pred=2081.28ms embed=3.48ms talker=1179.76ms stream=3
+[q3tts] text='系列模型，由面壁智能（ModelBest）和Op' chunks=24 first=70.2ms total=4295.1ms complete=True
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 666, 686, 846, 1396, 1302, 705, 469, 1124, 1177, 878, 6, 949, 37, 1387]
+[qwen3-tts] prompt=4.75ms prefill=26.69ms decode=3816.76ms codec=890.96ms frames=61 rows=120 samples=0 first_chunk=70.368741ms first_frame=88.289871ms pred=1894.15ms embed=3.14ms talker=1072.63ms stream=3
+[q3tts] text='系列模型，由面壁智能（ModelBest）和Op' chunks=22 first=70.8ms total=3899.5ms complete=True
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 1323, 686, 846, 1396, 1302, 705, 469, 1124, 1524, 1049, 755, 751, 1997, 703]
+[qwen3-tts] prompt=5.76ms prefill=26.69ms decode=3867.38ms codec=891.63ms frames=62 rows=120 samples=0 first_chunk=71.363296ms first_frame=89.211304ms pred=1925.55ms embed=3.21ms talker=1090.99ms stream=3
+[q3tts] text='系列模型，由面壁智能（ModelBest）和Op' chunks=22 first=71.8ms total=3951.2ms complete=True

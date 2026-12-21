@@ -1,0 +1,174 @@
+[qwen3-tts] INT8 talker projections: 196 channel-scale vectors from /home/wwxq/models/Qwen3-TTS-12Hz-1.7B-int8/model.scales.safetensors (5.581322ms)
+[qwen3-tts] weights load: read=2.63096191s convert=2.865380796s
+[switches] qkv_pack=0 qk_pack=0 qk_norm_rope=1 qk_rope_pair=1 loaded_bytes=2426360320 loaded_tensors=371
+[qwen3-tts] talker weights loaded: 2426360320 bytes, 371 tensors (consumed 404 HF keys, skipped 76)
+[qwen3-tts] pre-uploaded 371 weights
+[qwen3-tts] INT8: 168 projections, 0 on the canonical layout (extra packed device copy)
+[qwen3-tts] code2wav weights load: read=1.173346122s convert=355.874157ms
+[qwen3-tts] code2wav weights loaded: 228056450 bytes in 253 tensors (269 HF keys consumed, 2 skipped)
+[qwen3-tts] voice pack: /home/wwxq/.nx16g/vp_17 (fixed_zh, 67 reference frames)
+[qwen3-tts] prefill graph bucket=112 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=439
+[qwen3-tts] predictor graph captured: 734 nodes, workspace 0/4194304 bytes (0%)
+[qwen3-tts] predictor first frame (sampled): [698, 666, 183, 1913, 729, 151, 55, 1106, 1124, 156, 870, 108, 1125, 815, 761]
+[qwen3-tts] frame0 codes: [439, 698, 666, 183, 1913, 729, 151, 55, 1106, 1124, 156, 870, 108, 1125, 815, 761]
+[qwen3-tts] codec graph 4 frames captured: 267 nodes, workspace 47795968/394264576 bytes
+[qwen3-tts] decode graph captured: 341 nodes, workspace 0/4194304 bytes
+[qwen3-tts] codec graph 16 frames captured: 265 nodes, workspace 190441216/394264576 bytes
+[qwen3-tts] codec graph 28 frames captured: 249 nodes, workspace 333086464/394264576 bytes
+[qwen3-tts] prompt=126.01ms prefill=120.74ms decode=4968.88ms codec=2545.39ms frames=47 rows=112 samples=0 first_chunk=1295.6840760000002ms first_frame=1342.5428729999999ms pred=1589.58ms embed=2.48ms talker=858.01ms stream=3
+[q3tts] ready in 18.78s sr=24000
+[q3tts] listening on 127.0.0.1:18404
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 1323, 686, 846, 1396, 455, 705, 469, 250, 1416, 1906, 564, 1668, 37, 66]
+[qwen3-tts] prompt=12.64ms prefill=26.21ms decode=824.76ms codec=97.59ms frames=14 rows=104 samples=0 first_chunk=77.479303ms first_frame=96.07426099999999ms pred=478.26ms embed=0.76ms talker=263.20ms stream=3
+[q3tts] text='小猫咪最喜欢。' chunks=6 first=78.2ms total=883.8ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 548, 183, 846, 1357, 1576, 1808, 125, 1124, 1844, 280, 1516, 330, 780, 452]
+[qwen3-tts] prompt=12.81ms prefill=41.27ms decode=2246.46ms codec=341.50ms frames=40 rows=111 samples=0 first_chunk=92.762371ms first_frame=111.029577ms pred=1230.13ms embed=2.16ms talker=692.82ms stream=3
+[q3tts] text='阳光下的午后，它会轻轻趴在窗台上。' chunks=15 first=93.2ms total=2329.7ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 1637, 183, 846, 1245, 1047, 1575, 1879, 26, 203, 1186, 1728, 1345, 1490, 1127]
+[qwen3-tts] prompt=10.97ms prefill=43.85ms decode=984.58ms codec=117.93ms frames=18 rows=105 samples=0 first_chunk=93.476405ms first_frame=111.29278400000001ms pred=553.09ms embed=0.97ms talker=308.55ms stream=3
+[q3tts] text='安静地享受时光。' chunks=7 first=93.9ms total=1040.3ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 1026, 520, 1858, 846, 1357, 151, 1584, 125, 491, 1844, 1380, 589, 908, 1846, 710]
+[qwen3-tts] prompt=12.36ms prefill=41.39ms decode=1848.55ms codec=257.50ms frames=33 rows=110 samples=0 first_chunk=92.355608ms first_frame=110.27647ms pred=1014.05ms embed=1.77ms talker=568.59ms stream=3
+[q3tts] text='偶尔，它也会悄悄跑进你的怀里！' chunks=12 first=92.8ms total=1903.2ms complete=True
+[qwen3-tts] prefill code=1911
+[qwen3-tts] frame0 codes: [1911, 698, 1799, 744, 393, 1357, 548, 945, 1633, 475, 872, 870, 99, 1125, 543, 183]
+[qwen3-tts] prompt=11.74ms prefill=41.72ms decode=984.39ms codec=117.86ms frames=18 rows=106 samples=0 first_chunk=92.067025ms first_frame=109.895533ms pred=553.11ms embed=0.97ms talker=308.24ms stream=3
+[q3tts] text='给你带来温暖的小憩。' chunks=7 first=92.5ms total=1038.7ms complete=True
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 1323, 686, 846, 1396, 455, 705, 469, 250, 1416, 1906, 564, 1668, 37, 66]
+[qwen3-tts] prompt=12.18ms prefill=41.49ms decode=824.63ms codec=97.78ms frames=14 rows=104 samples=0 first_chunk=92.906663ms first_frame=111.11412399999999ms pred=479.04ms embed=0.76ms talker=262.72ms stream=3
+[q3tts] text='小猫咪最喜欢。' chunks=6 first=93.3ms total=898.5ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 548, 183, 846, 1357, 1576, 1808, 125, 1124, 1844, 280, 1516, 330, 780, 452]
+[qwen3-tts] prompt=12.65ms prefill=40.99ms decode=2243.25ms codec=341.60ms frames=40 rows=111 samples=0 first_chunk=92.25093500000001ms first_frame=110.163157ms pred=1229.81ms embed=2.14ms talker=690.06ms stream=3
+[q3tts] text='阳光下的午后，它会轻轻趴在窗台上。' chunks=15 first=92.7ms total=2326.1ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 1637, 183, 846, 1245, 1047, 1575, 1879, 26, 203, 1186, 1728, 1345, 1490, 1127]
+[qwen3-tts] prompt=12.16ms prefill=41.69ms decode=983.69ms codec=117.91ms frames=18 rows=105 samples=0 first_chunk=92.478141ms first_frame=110.242071ms pred=553.22ms embed=0.96ms talker=307.66ms stream=3
+[q3tts] text='安静地享受时光。' chunks=7 first=92.9ms total=1038.4ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 1026, 520, 1858, 846, 1357, 151, 1584, 125, 491, 1844, 1380, 589, 908, 1846, 710]
+[qwen3-tts] prompt=12.37ms prefill=41.50ms decode=1846.22ms codec=257.55ms frames=33 rows=110 samples=0 first_chunk=92.438588ms first_frame=110.257463ms pred=1013.75ms embed=1.74ms talker=566.96ms stream=3
+[q3tts] text='偶尔，它也会悄悄跑进你的怀里！' chunks=12 first=92.9ms total=1901.0ms complete=True
+[qwen3-tts] prefill code=1911
+[qwen3-tts] frame0 codes: [1911, 698, 1799, 744, 393, 1357, 548, 945, 1633, 475, 872, 870, 99, 1125, 543, 183]
+[qwen3-tts] prompt=12.08ms prefill=41.72ms decode=983.11ms codec=117.97ms frames=18 rows=106 samples=0 first_chunk=92.430555ms first_frame=110.20751ms pred=552.85ms embed=0.99ms talker=307.42ms stream=3
+[q3tts] text='给你带来温暖的小憩。' chunks=7 first=92.9ms total=1037.8ms complete=True
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 1323, 686, 846, 1396, 455, 705, 469, 250, 1416, 1906, 564, 1668, 37, 66]
+[qwen3-tts] prompt=12.12ms prefill=41.85ms decode=821.56ms codec=101.33ms frames=14 rows=104 samples=0 first_chunk=92.651522ms first_frame=110.93127299999999ms pred=468.19ms embed=0.75ms talker=266.97ms stream=3
+[q3tts] text='小猫咪最喜欢。' chunks=6 first=93.1ms total=895.7ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 548, 183, 846, 1357, 1576, 1808, 125, 1124, 1844, 280, 1516, 330, 780, 452]
+[qwen3-tts] prompt=12.77ms prefill=41.03ms decode=2242.79ms codec=341.50ms frames=40 rows=111 samples=0 first_chunk=92.490141ms first_frame=110.27704800000001ms pred=1229.59ms embed=2.21ms talker=689.63ms stream=3
+[q3tts] text='阳光下的午后，它会轻轻趴在窗台上。' chunks=15 first=92.9ms total=2325.8ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 1637, 183, 846, 1245, 1047, 1575, 1879, 26, 203, 1186, 1728, 1345, 1490, 1127]
+[qwen3-tts] prompt=11.80ms prefill=41.72ms decode=983.68ms codec=118.02ms frames=18 rows=105 samples=0 first_chunk=92.157238ms first_frame=110.061779ms pred=553.04ms embed=0.96ms talker=307.72ms stream=3
+[q3tts] text='安静地享受时光。' chunks=7 first=92.6ms total=1038.1ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 1026, 520, 1858, 846, 1357, 151, 1584, 125, 491, 1844, 1380, 589, 908, 1846, 710]
+[qwen3-tts] prompt=12.10ms prefill=41.62ms decode=1846.81ms codec=257.78ms frames=33 rows=110 samples=0 first_chunk=92.34735500000001ms first_frame=110.195575ms pred=1014.05ms embed=1.77ms talker=566.88ms stream=3
+[q3tts] text='偶尔，它也会悄悄跑进你的怀里！' chunks=12 first=92.8ms total=1901.4ms complete=True
+[qwen3-tts] prefill code=1911
+[qwen3-tts] frame0 codes: [1911, 698, 1799, 744, 393, 1357, 548, 945, 1633, 475, 872, 870, 99, 1125, 543, 183]
+[qwen3-tts] prompt=12.28ms prefill=41.66ms decode=984.77ms codec=117.94ms frames=18 rows=106 samples=0 first_chunk=92.511551ms first_frame=110.337786ms pred=553.75ms embed=0.95ms talker=308.08ms stream=3
+[q3tts] text='给你带来温暖的小憩。' chunks=7 first=93.0ms total=1039.6ms complete=True
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 1323, 686, 846, 1396, 455, 705, 469, 250, 1416, 1906, 564, 1668, 37, 66]
+[qwen3-tts] prompt=12.02ms prefill=41.75ms decode=747.58ms codec=90.41ms frames=14 rows=104 samples=0 first_chunk=93.09892599999999ms first_frame=111.20472000000001ms pred=431.22ms embed=0.77ms talker=240.95ms stream=3
+[q3tts] text='小猫咪最喜欢。' chunks=6 first=93.6ms total=821.5ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 548, 183, 846, 1357, 1576, 1808, 125, 1124, 1844, 280, 1516, 330, 780, 452]
+[q3tts] request failed: BrokenPipeError(32, 'Broken pipe')
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 1185, 59, 1818, 1730, 1584, 425, 938, 78, 1906, 1872, 1977, 410, 356]
+[qwen3-tts] prompt=12.31ms prefill=39.48ms decode=916.70ms codec=119.56ms frames=17 rows=103 samples=0 first_chunk=91.237696ms first_frame=109.70023499999999ms pred=525.50ms embed=0.92ms talker=294.88ms stream=3
+[q3tts] text='这句话听起来。' chunks=7 first=91.7ms total=997.9ms complete=True
+[qwen3-tts] prefill graph bucket=128 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 1637, 29, 103, 1357, 1047, 221, 389, 491, 667, 1880, 55, 1833, 658, 1865]
+[q3tts] request failed: BrokenPipeError(32, 'Broken pipe')
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 1323, 686, 846, 1396, 455, 705, 469, 250, 1416, 1906, 564, 1668, 37, 66]
+[qwen3-tts] prompt=13.46ms prefill=38.80ms decode=748.09ms codec=90.23ms frames=14 rows=104 samples=0 first_chunk=90.91771999999999ms first_frame=109.06934ms pred=431.07ms embed=0.75ms talker=241.77ms stream=3
+[q3tts] text='小猫咪最喜欢。' chunks=6 first=91.4ms total=820.5ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 548, 183, 846, 1357, 1576, 1808, 125, 1124, 1844, 280, 1516, 330, 780, 452]
+[qwen3-tts] prompt=13.92ms prefill=33.36ms decode=2249.69ms codec=342.28ms frames=40 rows=111 samples=0 first_chunk=85.955804ms first_frame=103.943036ms pred=1231.20ms embed=2.17ms talker=694.15ms stream=3
+[q3tts] text='阳光下的午后，它会轻轻趴在窗台上。' chunks=15 first=86.4ms total=2326.5ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 1637, 183, 846, 1245, 1047, 1575, 1879, 26, 203, 1186, 1728, 1345, 1490, 1127]
+[qwen3-tts] prompt=11.96ms prefill=41.45ms decode=985.65ms codec=118.09ms frames=18 rows=105 samples=0 first_chunk=92.074964ms first_frame=109.847919ms pred=553.51ms embed=0.98ms talker=308.94ms stream=3
+[q3tts] text='安静地享受时光。' chunks=7 first=92.5ms total=1040.0ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 1026, 520, 1858, 846, 1357, 151, 1584, 125, 491, 1844, 1380, 589, 908, 1846, 710]
+[qwen3-tts] prompt=12.32ms prefill=41.64ms decode=1849.21ms codec=257.98ms frames=33 rows=110 samples=0 first_chunk=92.61936299999999ms first_frame=110.420606ms pred=1014.31ms embed=1.77ms talker=568.44ms stream=3
+[q3tts] text='偶尔，它也会悄悄跑进你的怀里！' chunks=12 first=93.0ms total=1904.1ms complete=True
+[qwen3-tts] prefill code=1911
+[qwen3-tts] frame0 codes: [1911, 698, 1799, 744, 393, 1357, 548, 945, 1633, 475, 872, 870, 99, 1125, 543, 183]
+[qwen3-tts] prompt=12.21ms prefill=41.86ms decode=984.70ms codec=117.98ms frames=18 rows=106 samples=0 first_chunk=92.71504499999999ms first_frame=110.56617800000001ms pred=553.18ms embed=0.96ms talker=308.29ms stream=3
+[q3tts] text='给你带来温暖的小憩。' chunks=7 first=93.2ms total=1039.7ms complete=True
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 1323, 686, 846, 1396, 455, 705, 469, 250, 1416, 1906, 564, 1668, 37, 66]
+[qwen3-tts] prompt=12.44ms prefill=41.69ms decode=830.29ms codec=98.22ms frames=14 rows=104 samples=0 first_chunk=93.475096ms first_frame=111.858818ms pred=487.19ms embed=0.79ms talker=259.59ms stream=3
+[q3tts] text='小猫咪最喜欢。' chunks=6 first=94.0ms total=904.7ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 1637, 193, 161, 1357, 1047, 1220, 1165, 598, 203, 870, 1739, 312, 1588, 1145]
+[qwen3-tts] prompt=6.13ms prefill=67.06ms decode=598.21ms codec=73.29ms frames=11 rows=102 samples=0 first_chunk=126.306954ms first_frame=144.41610899999998ms pred=351.06ms embed=0.59ms talker=189.32ms stream=3
+[q3tts] text='好的。' chunks=5 first=126.8ms total=691.5ms complete=True
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 1323, 686, 846, 1396, 455, 705, 469, 250, 1416, 1906, 564, 1668, 37, 66]
+[qwen3-tts] prompt=11.97ms prefill=41.88ms decode=823.20ms codec=97.61ms frames=14 rows=104 samples=0 first_chunk=92.48384ms first_frame=110.643589ms pred=470.44ms embed=0.76ms talker=270.00ms stream=3
+[q3tts] text='小猫咪最喜欢。' chunks=6 first=92.9ms total=897.3ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 1637, 193, 161, 1357, 1047, 1220, 1165, 598, 203, 870, 1739, 312, 1588, 1145]
+[qwen3-tts] prompt=5.60ms prefill=53.63ms decode=589.69ms codec=73.03ms frames=11 rows=102 samples=0 first_chunk=102.50290600000001ms first_frame=122.18394ms pred=341.38ms embed=0.59ms talker=190.82ms stream=3
+[q3tts] text='好的。' chunks=5 first=103.0ms total=669.1ms complete=True
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 1323, 686, 846, 1396, 455, 705, 469, 250, 1416, 1906, 564, 1668, 37, 66]
+[qwen3-tts] prompt=12.02ms prefill=41.93ms decode=825.81ms codec=114.94ms frames=14 rows=104 samples=0 first_chunk=92.75607099999999ms first_frame=110.835882ms pred=481.53ms embed=0.76ms talker=261.68ms stream=3
+[q3tts] text='小猫咪最喜欢。' chunks=6 first=93.2ms total=917.8ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 1221, 938, 575, 1487, 1357, 1217, 1314, 425, 1625, 1736, 989, 253, 1668, 1272, 928]
+[qwen3-tts] prompt=12.03ms prefill=41.58ms decode=705.86ms codec=90.72ms frames=13 rows=104 samples=0 first_chunk=92.918891ms first_frame=111.257652ms pred=404.43ms embed=0.74ms talker=225.74ms stream=3
+[q3tts] text='我无法获取。' chunks=6 first=93.4ms total=779.8ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 479, 29, 161, 1357, 1047, 1220, 201, 475, 598, 989, 99, 472, 553, 607]
+[q3tts] request failed: BrokenPipeError(32, 'Broken pipe')
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 1323, 686, 846, 1396, 455, 705, 469, 250, 1416, 1906, 564, 1668, 37, 66]
+[qwen3-tts] prompt=11.98ms prefill=41.79ms decode=832.58ms codec=123.90ms frames=14 rows=104 samples=0 first_chunk=92.632932ms first_frame=111.042351ms pred=470.95ms embed=0.77ms talker=278.73ms stream=3
+[q3tts] text='小猫咪最喜欢。' chunks=6 first=93.1ms total=932.9ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 1637, 193, 161, 1357, 1047, 1220, 1165, 598, 203, 870, 1739, 312, 1588, 1145]
+[q3tts] request failed: BrokenPipeError(32, 'Broken pipe')
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 1637, 193, 161, 1357, 1047, 1220, 1165, 598, 203, 870, 1739, 312, 1588, 1145]
+[qwen3-tts] prompt=5.64ms prefill=54.31ms decode=596.12ms codec=73.07ms frames=11 rows=102 samples=0 first_chunk=107.97267500000001ms first_frame=127.73547099999999ms pred=347.01ms embed=0.62ms talker=191.44ms stream=3
+[q3tts] text='好的。' chunks=5 first=108.4ms total=676.3ms complete=True
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 1323, 686, 846, 1396, 455, 705, 469, 250, 1416, 1906, 564, 1668, 37, 66]
+[qwen3-tts] prompt=12.08ms prefill=41.83ms decode=753.87ms codec=90.82ms frames=14 rows=104 samples=0 first_chunk=93.25877200000001ms first_frame=111.491355ms pred=434.21ms embed=0.76ms talker=243.72ms stream=3
+[q3tts] text='小猫咪最喜欢。' chunks=6 first=93.7ms total=828.1ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 548, 183, 846, 1357, 1576, 1808, 125, 1124, 1844, 280, 1516, 330, 780, 452]
+[qwen3-tts] prompt=14.51ms prefill=33.57ms decode=2250.77ms codec=342.34ms frames=40 rows=111 samples=0 first_chunk=86.770355ms first_frame=104.78117200000001ms pred=1231.70ms embed=2.13ms talker=694.55ms stream=3
+[q3tts] text='阳光下的午后，它会轻轻趴在窗台上。' chunks=15 first=87.2ms total=2328.4ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 1637, 183, 846, 1245, 1047, 1575, 1879, 26, 203, 1186, 1728, 1345, 1490, 1127]
+[qwen3-tts] prompt=11.89ms prefill=41.93ms decode=986.79ms codec=118.01ms frames=18 rows=105 samples=0 first_chunk=92.435232ms first_frame=110.31484599999999ms pred=554.18ms embed=0.96ms talker=309.56ms stream=3
+[q3tts] text='安静地享受时光。' chunks=7 first=92.9ms total=1041.5ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 1026, 520, 1858, 846, 1357, 151, 1584, 125, 491, 1844, 1380, 589, 908, 1846, 710]
+[qwen3-tts] prompt=12.08ms prefill=41.55ms decode=1849.68ms codec=257.71ms frames=33 rows=110 samples=0 first_chunk=92.08968800000001ms first_frame=110.010679ms pred=1014.74ms embed=1.80ms talker=569.04ms stream=3
+[q3tts] text='偶尔，它也会悄悄跑进你的怀里！' chunks=12 first=92.5ms total=1904.4ms complete=True
+[qwen3-tts] prefill code=1911
+[qwen3-tts] frame0 codes: [1911, 698, 1799, 744, 393, 1357, 548, 945, 1633, 475, 872, 870, 99, 1125, 543, 183]
+[qwen3-tts] prompt=12.18ms prefill=41.61ms decode=984.91ms codec=117.99ms frames=18 rows=106 samples=0 first_chunk=92.412224ms first_frame=110.287037ms pred=553.27ms embed=0.99ms talker=308.65ms stream=3
+[q3tts] text='给你带来温暖的小憩。' chunks=7 first=92.9ms total=1039.5ms complete=True

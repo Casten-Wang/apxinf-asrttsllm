@@ -1,0 +1,48 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[asr] loaded in 4.8s
+[nx_int8_sample] h_story01      complete=True cer=0.054 hyp=傍晚，守塔人找力擦亮了玻璃。等到浓雾渐渐散去，他才发现最后一艘渔船已经悄悄靠岸了。
+[nx_int8_sample] h_entity01     complete=True cer=0.000 hyp=重庆的嘉陵江大桥上亮起了路灯。
+[nx_int8_sample] h_daily02      complete=True cer=0.000 hyp=你能帮我把晾干的毛巾收进来吗？
+[nx_int8_sample] h_story02      complete=True cer=0.000 hyp=奶奶每年都会把桂花晒干，装进带盖的瓷罐。等到冬天包汤圆的时候，再取出一小勺，拌进馅里。
+[nx_int8_sample] h_pause02      complete=True cer=0.000 hyp=柜子里有三样东西：一把尺子、一卷胶带，还有一枚纽扣。
+[nx_int8_sample] h_story03      complete=True cer=0.000 hyp=那只小刺猬在篱笆旁转了好几圈，终于从落叶底下钻了过去，背上还挂着半片金黄的枫叶。
+[nx_int8_sample] h_pause03      complete=True cer=0.000 hyp=谁把伞拿走了？妹妹问：“是我。”哥哥从楼上探出头来。
+[nx_int8_sample] h_pause04      complete=True cer=0.000 hyp=听，雨停了，屋檐下还有水滴落下来的声音。
+[nx_int8_sample] h_neg04        complete=True cer=0.118 hyp=除了标着红点的内核，其余的都不用冷藏。
+[nx_int8_sample] h_num02        complete=True cer=0.583 hyp=末班渡轮将在十八点四十二分离港。
+[nx_int8_sample] h_short03      complete=True cer=0.000 hyp=慢点。
+[nx_int8_sample] f_q00          complete=True cer=0.000 hyp=请问今天适合去公园散步吗？
+[nx_int8_sample] f_q01          complete=True cer=0.000 hyp=给我推荐一本适合睡前读的书。
+[nx_int8_sample] f_q02          complete=True cer=0.000 hyp=一加一等于几？
+[nx_int8_sample] f_q03          complete=True cer=0.000 hyp=杭州有什么好玩的地方？
+[nx_int8_sample] f_q04          complete=True cer=0.000 hyp=怎么才能睡个好觉？
+[nx_int8_sample] f_q05          complete=True cer=0.000 hyp=讲一个很短的笑话吧。
+[nx_int8_sample] f_q06          complete=True cer=0.000 hyp=用一句话介绍一下你自己。
+[nx_int8_sample] f_q07          complete=True cer=0.000 hyp=夏天吃什么水果比较好？
+[nx_int8_sample] f_q08          complete=True cer=0.000 hyp=学习英语有什么好方法？
+[nx_int8_sample] f_q09          complete=True cer=0.000 hyp=周末在家可以做些什么？
+[nx_int8_sample] f_q10          complete=True cer=0.000 hyp=刚才我问的第一个问题是什么？
+[nx_int8_sample] f_q11          complete=True cer=0.000 hyp=谢谢你，再见。
+[nx_int8_sample] s_baoqian      complete=True cer=0.000 hyp=抱歉。
+[nx_int8_sample] s_baoqian_c    complete=True cer=0.000 hyp=抱歉。
+[nx_int8_sample] s_haode_c      complete=True cer=0.000 hyp=好的。
+[nx_int8_sample] s_wufa         complete=True cer=0.000 hyp=我无法获取。
+[nx_int8_sample] s_tianqi       complete=True cer=0.000 hyp=今天天气不错。
+{
+  "summary": {
+    "nx_int8_sample": {
+      "n": 28,
+      "complete": 28,
+      "asr_errors": 0,
+      "cer_mean": 0.027,
+      "cer_median": 0.0,
+      "cer_mean_excl_num": 0.0064,
+      "exact_text": 25,
+      "active_ratio_mean": 0.744,
+      "audio_ms_mean": 2542.9,
+      "clip_max": 0.0,
+      "peak_max": 0.9258
+    }
+  },
+  "paired": {}
+}
