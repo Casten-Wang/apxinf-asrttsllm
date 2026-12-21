@@ -1,0 +1,41 @@
+{
+  "_note": "final62 离线候选增量草案（未在 NX 实测；需与 J59/J60 基线隔离 A/B）。只列相对基线建议覆盖的键，不替代现有 J*.json。",
+  "candidate_arms": {
+    "F62-A1": {
+      "CLAUSE_FIRST_MAX_CHARS": "5"
+    },
+    "F62-A2": {
+      "CLAUSE_FIRST_MAX_CHARS": "5",
+      "EDGE_TTS_PREBUFFER_MS": "0"
+    },
+    "F62-A3": {
+      "CLAUSE_FIRST_MAX_CHARS": "5",
+      "TTS_FAST_ONSET": "1",
+      "_requires_app": "Joint60（Joint59 源码无 TTS_FAST_ONSET 实现）"
+    }
+  },
+  "must_keep_unchanged": {
+    "VAD_TEXT_ENDPOINT": "1",
+    "VAD_TEXT_QUESTION_FRAMES": "12",
+    "VAD_TEXT_REQUEST_FRAMES": "40",
+    "VAD_TEXT_NEUTRAL_FRAMES": "46",
+    "VAD_HANGOVER_FRAMES": "12",
+    "VAD_SPEC_TURN": "1",
+    "VAD_SPEC_TURN_MIN_SILENCE": "8",
+    "VAD_SPEC_ASR_FRAMES": "2",
+    "EDGE_NOISE_GUARD": "1",
+    "EDGE_MODULATED_VOICE": "1",
+    "EDGE_MAX_BUFFER_SECONDS": "36",
+    "BARGE_IN_ECHO_GUARD": "1",
+    "BARGE_IN_ECHO_PLAYOUT": "1",
+    "VAD_BARGE_MIN_FRAMES": "29",
+    "VAD_BARGE_INTENT": "1",
+    "GW_BARGE_REPLY": "1",
+    "TTS_TRIM_LEAD": "1",
+    "TTS_CONFIRM_ONSET": "1",
+    "TTS_STOP_SILENCE": "1",
+    "TTS_RETRY_SILENT": "1",
+    "TTS_LATE_ONSET_RETRY": "1",
+    "TTS_COMPLETION_V1": "1"
+  }
+}

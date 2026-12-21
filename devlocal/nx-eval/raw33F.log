@@ -1,0 +1,49 @@
+===== [START] 2026-12-18T18:08:08Z (epoch 1797617288) =====
+  uptime:  02:08:08 up 1 day, 15:13,  0 users,  load average: 0.38, 0.47, 0.39
+  loadavg: 0.38 0.47 0.39 8/410 256498
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2762       10858          57        2022       12527
+    交换：       7821         362        7459
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=62125 tj_temp_mC=64000 cpu_temp_mC=64312
+  tegrastats: 12-19-2026 02:08:09 RAM 2861/15644MB (lfb 277x4MB) SWAP 362/7822MB (cached 1MB) CPU [2%@729,0%@729,3%@729,1%@729,1%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@58.843C cpu@63.406C soc2@57.468C soc0@60.218C cv1@60C gpu@61.687C tj@63.406C soc1@59.062C cv2@55.843C VDD_IN 5548mW/5702mW VDD_CPU_GPU_CV 770mW/847mW VDD_SOC 1541mW/1541mW
+asr before MiB 12518
+asr ready 4.5 MiB 11811
+RUN asr/worker_eval.py --split all --mode raw16 --out runs/raw33F/asr.json
+{"manifest_sha256": "7b825aa4b7500fc82be359d7ae5fc63072af135ebc4d07455fe70a3af930d20c", "n_selected": 448, "config": {"manifest": "/home/wwxq/apxopt/results/nx_eval_953de4/asr/manifest.jsonl", "split": "all", "mode": "raw16", "conditions": null, "rounds": 1, "warmup": 2, "seed": 20261218, "limit": null, "out": "runs/raw33F/asr.json", "check": false, "label": "", "port": 18401}}
+20 SSB04340422_gap500 
+40 SSB06930002_noise10 
+60 SSB04070406_lp800 
+80 SSB05350009_multi_gap 
+100 SSB01970475_noise10 
+120 SSB03540124_lp800 
+140 SSB01390359_noise10 
+160 SSB07460446_mixed 
+180 SSB05350009_lp1500 
+200 SSB03540314_noise0 
+220 SSB05350009_clean 
+240 SSB03540314_lp3400 
+260 SSB03750104_lp800 
+280 SSB06230134_gap200 
+300 SSB04070045_multi_gap 
+320 SSB06930002_noise20 
+340 SSB05350411_multi_gap 
+360 SSB03390507_lp3400 
+380 SSB03390073_noise20 
+400 SSB06930077_mixed 
+420 SSB03540124_noise0 
+440 SSB07490027_drop200 
+{"n": 448, "ok": 448, "failed": 0, "unique_clips": 448, "speakers": 16, "asr_ms": {"p50": 186.125, "p95": 309.63}, "wall_ms": {"p50": 189.3303595, "p95": 312.956157}, "rtf": {"p50": 0.062345312624723856, "p95": 0.11000000000000001}, "valid_tokens": {"p50": 8.0, "p95": 17}, "edits": 259, "ref_chars": 4942, "exact": 290, "empty": 0, "non_eos": 0, "cer": 0.05240793201133145, "unstable_ids": []}
+min MiB 10312 reaped ['asr', 'probe']
+===== [END] 2026-12-18T18:09:47Z (epoch 1797617387) =====
+  uptime:  02:09:47 up 1 day, 15:15,  0 users,  load average: 0.64, 0.54, 0.42
+  loadavg: 0.64 0.54 0.42 2/409 256646
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2764        9783          57        3094       12525
+    交换：       7821         362        7459
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=69718 tj_temp_mC=72156 cpu_temp_mC=72156
+  tegrastats: 12-19-2026 02:09:48 RAM 2854/15644MB (lfb 279x4MB) SWAP 362/7822MB (cached 1MB) CPU [4%@729,1%@729,0%@729,0%@729,0%@729,0%@729,2%@729,1%@729] GR3D_FREQ 0% cv0@66.187C cpu@70.625C soc2@64.562C soc0@67.281C cv1@67.062C gpu@68.593C tj@70.625C soc1@65.875C cv2@62.812C VDD_IN 6624mW/7466mW VDD_CPU_GPU_CV 1078mW/1385mW VDD_SOC 2156mW/2540mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T172432Z_251336.log 2026-12-18T18:09:49Z =====

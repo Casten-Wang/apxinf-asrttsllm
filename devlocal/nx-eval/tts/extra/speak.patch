@@ -1,0 +1,45 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -169,6 +169,13 @@
+                 "日常问题用一到两句直接回答，用户要求详细说明或指定句数时按要求回答。"
+                 "记住用户在本次对话中提供的信息，以最新更正为准。"
+                 "没有工具执行结果时，不要声称已操作设备或已完成现实任务。"
++            )
++        if os.environ.get("GW_SPEECH_STYLE") == "1" and system_prompt == DEFAULT_SYSTEM_PROMPT:
++            system_prompt = (
++                "你是中文语音助手。直接用口语回答，通常一句话，不加客套或追问。"
++                "按用户要求的句数和详略作答。记住对话里的事实，以最新更正为准。"
++                "用户要求停止或等候时，简短确认后停下。听不清时请对方重复。"
++                "你没有联网查询或控制设备的工具，不能声称已经执行。"
+             )
+         self.system_prompt = system_prompt
+ 
+@@ -1399,6 +1406,11 @@
+             "请", "帮我", "麻烦", "给我", "能不能", "可以帮", "介绍一下",
+             "告诉我", "查一下", "说说", "讲讲", "列举",
+         )
++        if os.getenv("VAD_COMPLETE_COMMAND") == "1" and core.startswith(request_starts):
++            # Closed verb complements tolerate a shorter wait than arbitrary
++            # requests. Keep lists, fronted conditions and bare objects slow.
++            if re.search(r"(?:打开|关掉|关闭|开启|暂停|停止|继续|取消|记下|记住|调高|调低|静音|恢复|重播|重来|读一遍|再说一次)(?:一下|吧)?$", core):
++                return "command", min(30, self._text_ep_request_frames)
+         if core.startswith(request_starts):
+             return "request", self._text_ep_request_frames
+         return "neutral", self._text_ep_neutral_frames
+@@ -2838,7 +2850,15 @@
+         if os.environ.get("TTS_INNER_PAUSE") == "1" and clean:
+             # Keep an internal sentence end from being interpreted as EOS.
+             # Only change prosody for the audio model, preserve subtitles.
+-            add(re.sub(r"[。！？!?]+", "，", clean[:-1]) + clean[-1])
++            merged = re.sub(r"[。！？!?]+", "，", clean[:-1]) + clean[-1]
++            add(merged)
++            if os.getenv("TTS_KEEP_JOINED") == "1" and merged != clean:
++                # A retry with a restored full stop can end before the second
++                # phrase. Keep the whole payload and vary only its ending.
++                core = merged[:-1].rstrip("，、；：,;: ")
++                if core:
++                    for mark in ("！", "。", "，。", "。，。"): add(core + mark)
++                    return out
+         add(clean)
+         if clean:
+             core = clean.rstrip("。！？!?.")

@@ -1,0 +1,9 @@
+﻿run,category,expected,attempted,captured,valid,invalid,failed,started,unattempted
+hold03B,日常单句,6,3,3,3,0,0,0,3
+hold03B,短首句,6,3,3,3,0,0,0,3
+hold03B,故事和长句,6,3,2,2,0,0,1,3
+hold03B,停顿和多标点,6,2,2,2,0,0,0,4
+hold03B,否定和纠正,6,2,2,2,0,0,0,4
+hold03B,数字和单位,6,2,2,2,0,0,0,4
+hold03B,地名和专名,6,2,2,2,0,0,0,4
+hold03B,中英混读,6,2,2,2,0,0,0,4

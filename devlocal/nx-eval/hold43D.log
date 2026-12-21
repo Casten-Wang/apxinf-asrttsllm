@@ -1,0 +1,75 @@
+===== [START] 2026-12-18T19:00:05Z (epoch 1797620405) =====
+  uptime:  03:00:05 up 1 day, 16:05,  0 users,  load average: 0.35, 0.47, 0.41
+  loadavg: 0.35 0.47 0.41 8/406 261987
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2761        8135          57        4747       12555
+    交换：       7821         362        7459
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=68812 tj_temp_mC=70593 cpu_temp_mC=70593
+  tegrastats: 12-19-2026 03:00:06 RAM 2854/15644MB (lfb 154x4MB) SWAP 362/7822MB (cached 1MB) CPU [3%@1984,2%@1984,2%@1984,0%@1984,0%@729,0%@729,3%@729,1%@729] GR3D_FREQ 0% cv0@65.312C cpu@69.781C soc2@63.75C soc0@66.531C cv1@66.218C gpu@68.031C tj@69.781C soc1@65.031C cv2@62C VDD_IN 5856mW/6163mW VDD_CPU_GPU_CV 925mW/1156mW VDD_SOC 1695mW/1772mW
+tts before MiB 12547
+tts ready 15.52 MiB 9545
+RUN tts/thermal.py direct
+Frozen before first request {"plan_sha256": "4a5d54c180fe8b0a453dfd8c361fa2431071e0a8e0c783b6455bc69d0b1c11aa", "script_sha256": "d849deecfb921d7d4e4d65ec18700016955fa35f35b017364d2d114dfb571c75", "probe_sha256": "df070afec1709a7409db1b9735781a391227e6ab032df62e5dfae307c4a86438", "port": 18404}
+1 h_daily01 captured
+2 h_short01 captured
+3 h_story01 captured
+4 h_pause01 captured
+5 h_neg01 captured
+6 h_num01 captured
+7 h_entity01 captured
+8 h_mix01 captured
+9 h_daily02 captured
+10 h_short02 captured
+11 h_story02 captured
+12 h_pause02 captured
+13 h_neg02 captured
+14 h_num02 captured
+15 h_entity02 captured
+16 h_mix02 captured
+17 h_daily03 captured
+18 h_short03 captured
+19 h_story03 captured
+20 h_pause03 captured
+21 h_neg03 captured
+22 h_num03 captured
+23 h_entity03 captured
+24 h_mix03 captured
+25 h_daily04 captured
+26 h_short04 captured
+27 h_story04 captured
+28 h_pause04 captured
+29 h_neg04 captured
+30 h_num04 captured
+31 h_entity04 captured
+32 h_mix04 captured
+33 h_daily05 captured
+34 h_short05 captured
+35 h_story05 captured
+36 h_pause05 captured
+37 h_neg05 captured
+38 h_num05 captured
+39 h_entity05 captured
+40 h_mix05 captured
+41 h_daily06 captured
+42 h_short06 captured
+43 h_story06 captured
+44 h_pause06 captured
+45 h_neg06 captured
+46 h_num06 captured
+47 h_entity06 captured
+48 h_mix06 captured
+Captured 48 / 48. Issues [['h_story01', 'audio'], ['h_entity01', 'audio'], ['h_daily02', 'audio'], ['h_story02', 'audio'], ['h_pause02', 'audio'], ['h_num02', 'audio'], ['h_short03', 'audio'], ['h_story03', 'audio'], ['h_pause04', 'audio'], ['h_neg04', 'audio']]
+min MiB 8533 reaped ['tts', 'probe']
+===== [END] 2026-12-18T19:03:31Z (epoch 1797620611) =====
+  uptime:  03:03:31 up 1 day, 16:09,  0 users,  load average: 0.05, 0.28, 0.34
+  loadavg: 0.05 0.28 0.34 3/407 262252
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2766        8199          57        4677       12549
+    交换：       7821         362        7459
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=74843 tj_temp_mC=76562 cpu_temp_mC=76562
+  tegrastats: 12-19-2026 03:03:32 RAM 2856/15644MB (lfb 186x4MB) SWAP 362/7822MB (cached 1MB) CPU [5%@729,0%@729,0%@729,2%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@70.937C cpu@74.875C soc2@69C soc0@71.468C cv1@71.375C gpu@73.281C tj@74.875C soc1@70.593C cv2@67C VDD_IN 7696mW/8690mW VDD_CPU_GPU_CV 1385mW/1999mW VDD_SOC 2770mW/2922mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T181436Z_257593.log 2026-12-18T19:03:33Z =====

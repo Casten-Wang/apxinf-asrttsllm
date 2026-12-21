@@ -1,0 +1,49 @@
+===== [START] 2026-12-18T20:58:14Z (epoch 1797627494) =====
+  uptime:  04:58:14 up 1 day, 18:04,  0 users,  load average: 0.26, 0.45, 0.45
+  loadavg: 0.26 0.45 0.45 4/403 274490
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2753       10084          64        2805       12452
+    交换：       7821         362        7459
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=70281 tj_temp_mC=72093 cpu_temp_mC=72281
+  tegrastats: 12-19-2026 04:58:15 RAM 2870/15644MB (lfb 228x4MB) SWAP 362/7822MB (cached 1MB) CPU [4%@729,3%@729,0%@729,1%@729,0%@729,0%@729,17%@729,1%@729] GR3D_FREQ 0% cv0@67.125C cpu@71.375C soc2@65.375C soc0@68.156C cv1@67.906C gpu@69.406C tj@71.375C soc1@66.968C cv2@63.656C VDD_IN 6164mW/6547mW VDD_CPU_GPU_CV 1232mW/1540mW VDD_SOC 1695mW/1694mW
+llm before MiB 12427
+llm ready 12.98 MiB 10827
+tts before MiB 10827
+tts ready 19.11 MiB 6001
+asr before MiB 6001
+asr ready 6.46 MiB 3522
+gw before MiB 3522
+gw ready 1.13 MiB 3466
+RUN paced14/voice.py w_10s noise_white_s00_w_10s noise_white_s00_w00 noise_white_s05_w00 noise_white_s00_n01_short_statement noise_white_s00_n07_open_trailing noise_babble_s00_w03_fruits gap_900ms_at450ms_w00_weather gap_1000ms_at850ms_w03_fruits SSB07460029_noise0 SSB07490091_noise0 SSB04070406_noise0 SSB01390365_noise0 SSB05390268_noise0 SSB01970030_noise0 SSB04340422_noise0 SSB03750348_noise0 SSB01390365_mixed
+w_10s_w_10s 1825.82 0 1 None None
+noise_white_s00_w_10s_noise_white_s00_w_10s -8397.57 0 5 None None
+noise_white_s00_w00_noise_white_s00_w00 415.97 193.25 37 None None
+noise_white_s05_w00_noise_white_s05_w00 543.92 192.41999999999985 37 None None
+noise_white_s00_n01_short_statement_noise_white_s00_n01_short_statement None None 0 TimeoutError('no turn') None
+noise_white_s00_n07_open_trailing_noise_white_s00_n07_open_trailing 1395.04 0 12 None None
+noise_babble_s00_w03_fruits_noise_babble_s00_w03_fruits 756.66 2097.349999999999 106 None None
+gap_900ms_at450ms_w00_weather_gap_900ms_at450ms_w00_weather -671.54 0 77 None None
+gap_1000ms_at850ms_w03_fruits_gap_1000ms_at850ms_w03_fruits -1322.52 0 94 None None
+SSB07460029_noise0_SSB07460029_noise0 None None 0 TimeoutError('no turn') None
+SSB07490091_noise0_SSB07490091_noise0 663.76 184.19999999999982 78 None None
+SSB04070406_noise0_SSB04070406_noise0 696.6 312.2299999999998 30 None None
+SSB01390365_noise0_SSB01390365_noise0 768.91 1540.87 38 None None
+SSB05390268_noise0_SSB05390268_noise0 494.49 0 45 None None
+SSB01970030_noise0_SSB01970030_noise0 630.67 263.05999999999995 82 None None
+SSB04340422_noise0_SSB04340422_noise0 273.03 741.1599999999992 71 None None
+SSB03750348_noise0_SSB03750348_noise0 482.31 116.1400000000001 23 None None
+SSB01390365_mixed_SSB01390365_mixed 604.19 137.81999999999994 46 None None
+min MiB 3044 reaped ['llm', 'tts', 'asr', 'gw', 'probe']
+===== [END] 2026-12-18T21:02:18Z (epoch 1797627738) =====
+  uptime:  05:02:18 up 1 day, 18:08,  0 users,  load average: 0.49, 0.40, 0.43
+  loadavg: 0.49 0.40 0.43 2/404 274783
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2759        9660          64        3223       12445
+    交换：       7821         362        7459
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=72375 tj_temp_mC=74656 cpu_temp_mC=74687
+  tegrastats: 12-19-2026 05:02:19 RAM 2860/15644MB (lfb 213x4MB) SWAP 362/7822MB (cached 1MB) CPU [0%@729,0%@729,0%@729,0%@729,0%@729,2%@729,0%@729,1%@729] GR3D_FREQ 0% cv0@68.468C cpu@72.562C soc2@66.781C soc0@69.375C cv1@69.156C gpu@70.937C tj@72.562C soc1@68.187C cv2@64.812C VDD_IN 7083mW/7925mW VDD_CPU_GPU_CV 1231mW/1692mW VDD_SOC 2463mW/2693mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T202425Z_270772.log 2026-12-18T21:02:19Z =====

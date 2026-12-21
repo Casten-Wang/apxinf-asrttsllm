@@ -1,0 +1,102 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -1472,7 +1472,7 @@
+             return False, flat, zcr, n
+         return (flat >= 0.25 and zcr >= 0.20), flat, zcr, n
+ 
+-    async def _edge_prebuffer_pcm(self, pcm_gen: Any, sr: int):
++    async def _edge_prebuffer_pcm(self, pcm_gen: Any, sr: int, timing: Dict[str, Any]):
+         """Hold the first clause's PCM until EDGE_TTS_PREBUFFER_MS is buffered."""
+         need = int(self._edge_tts_prebuffer_ms / 1000.0 * sr) * 2
+         buf = bytearray()
+@@ -1480,6 +1480,8 @@
+             async for pcm in pcm_gen:
+                 if not pcm:
+                     continue
++                if not buf:
++                    timing["prebuffer_start_ts"] = time.perf_counter()
+                 buf.extend(pcm)
+                 if len(buf) >= need:
+                     yield bytes(buf)
+@@ -1961,6 +1963,7 @@
+         edge_prebuf_buf = bytearray()
+         edge_prebuf_idx = -1
+         edge_prebuf_sr = 0
++        edge_prebuf_ts = None
+ 
+         async def emit_pcm_now(pcm: bytes, clause_idx: int, sr: int) -> None:
+             nonlocal speaking_sent
+@@ -1977,6 +1980,11 @@
+                     base_ts = spec.tts_start0_ts or now_pcm
+                     tts_first = round((now_pcm - base_ts) * 1000.0, 2)
+                 metrics["tts_first_ms"] = round(float(tts_first), 2)
++                # Only post-adoption waiting can delay playback for the user.
++                metrics["tts_prebuffer_ms"] = (
++                    round((now_pcm - edge_prebuf_ts) * 1000.0, 2)
++                    if edge_prebuf_ts is not None else 0.0
++                )
+                 ready_ts = spec.first_clause_ready_ts or now_pcm
+                 raw_ready_ms = round((ready_ts - t_turn_end) * 1000.0, 2)
+                 metrics["first_clause_ready_ms"] = max(0.0, raw_ready_ms)
+@@ -2012,7 +2020,7 @@
+                 await emit_pcm_now(out, edge_prebuf_idx, edge_prebuf_sr)
+ 
+         async def emit_pcm(pcm: bytes, clause_idx: int, sr: int) -> None:
+-            nonlocal edge_prebuf_idx, edge_prebuf_sr
++            nonlocal edge_prebuf_idx, edge_prebuf_sr, edge_prebuf_ts
+             if not pcm:
+                 return
+             if edge_prebuf_buf and (edge_prebuf_idx, edge_prebuf_sr) != (clause_idx, sr):
+@@ -2021,6 +2029,8 @@
+                 return
+             # A failed clause without onset doesn't count as the first audio.
+             if self._edge_tts_prebuffer_ms > 0.0 and metrics["ttfa_ms"] is None:
++                if not edge_prebuf_buf:
++                    edge_prebuf_ts = time.perf_counter()
+                 edge_prebuf_idx, edge_prebuf_sr = clause_idx, sr
+                 edge_prebuf_buf.extend(pcm)
+                 need = int(self._edge_tts_prebuffer_ms / 1000.0 * sr) * 2
+@@ -3114,10 +3124,14 @@
+           candidates, no silent fallback, bounded gap cap and failure telemetry).
+         """
+         if os.environ.get("TTS_ROBUST_STREAM", "0") == "1":
+-            async for pcm in self._tts_stream_clause_robust(
+-                clause, epoch, clause_idx, meta=meta
+-            ):
+-                yield pcm
++            stream = self._tts_stream_clause_robust(clause, epoch, clause_idx, meta=meta)
++            try:
++                async for pcm in stream:
++                    yield pcm
++            finally:
++                # Release the worker socket and inflight count on barge-in,
++                # before the next request waits for the serial worker.
++                await stream.aclose()
+             return
+         loop = asyncio.get_running_loop()
+         t_gen = time.perf_counter()
+@@ -3402,19 +3416,22 @@
+                         )
+                         awaiting_audio = metrics["ttfa_ms"] is None
+                         if self._edge_tts_prebuffer_ms > 0.0 and awaiting_audio:
+-                            pcm_gen = self._edge_prebuffer_pcm(pcm_gen, sr)
++                            pcm_gen = self._edge_prebuffer_pcm(pcm_gen, sr, clause_meta)
+                         try:
+                             async for pcm in pcm_gen:
+                                 if epoch != self.epoch:
+                                     break
+                                 first_pcm = first_ms is None
+                                 if first_pcm:
+-                                    first_ms = (time.perf_counter() - t_tts0) * 1000.0
++                                    out_ts = time.perf_counter()
++                                    first_ts = clause_meta.get("prebuffer_start_ts", out_ts)
++                                    first_ms = (first_ts - t_tts0) * 1000.0
+                                     if held and not hold_whole:
+                                         self._resume_llm()
+                                         held = False
+                                     if awaiting_audio:
+                                         metrics["tts_first_ms"] = round(first_ms, 2)
++                                        metrics["tts_prebuffer_ms"] = round((out_ts - first_ts) * 1000.0, 2)
+                                         metrics["ttfa_ms"] = round(
+                                             (time.perf_counter() - t_turn_end) * 1000.0, 2
+                                         )

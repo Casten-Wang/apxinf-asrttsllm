@@ -1,0 +1,169 @@
+===== [START] 2026-12-18T16:01:12Z (epoch 1797609672) =====
+  uptime:  00:01:12 up 1 day, 13:07,  0 users,  load average: 0.51, 0.41, 0.39
+  loadavg: 0.51 0.41 0.39 1/412 240772
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2758        9922          58        2962       12530
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=68593 tj_temp_mC=70250 cpu_temp_mC=70250
+  tegrastats: 12-19-2026 00:01:14 RAM 2882/15644MB (lfb 254x4MB) SWAP 361/7822MB (cached 1MB) CPU [2%@729,1%@729,0%@729,3%@729,3%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@65.093C cpu@69.562C soc2@63.625C soc0@66.281C cv1@66.156C gpu@67.718C tj@69.562C soc1@64.968C cv2@61.843C VDD_IN 5856mW/6086mW VDD_CPU_GPU_CV 924mW/1078mW VDD_SOC 1695mW/1695mW
+asr before MiB 12520
+asr ready 6.14 MiB 11708
+RUN readback/readback.py --tts runs/clause09A --tts runs/clause09B --tts runs/clause09CapP
+tts:runs/clause09A h_daily01_0 ok 0.0
+tts:runs/clause09A h_short01_0 ok 0.0
+tts:runs/clause09A h_story01_0 ok 1.0
+tts:runs/clause09A h_pause01_0 ok 0.0625
+tts:runs/clause09A h_neg01_0 ok 0.0
+tts:runs/clause09A h_num01_0 ok 0.4117647058823529
+tts:runs/clause09A h_entity01_0 ok 1.0
+tts:runs/clause09A h_mix01_0 ok 0.0
+tts:runs/clause09A h_daily02_0 ok 1.0
+tts:runs/clause09A h_short02_0 ok 0.0
+tts:runs/clause09A h_story02_0 ok 1.0
+tts:runs/clause09A h_pause02_0 ok 1.0
+tts:runs/clause09A h_neg02_0 ok 0.0
+tts:runs/clause09A h_num02_0 ok 0.16666666666666666
+tts:runs/clause09A h_entity02_0 ok 0.0
+tts:runs/clause09A h_mix02_0 ok 0.0
+tts:runs/clause09A h_daily03_0 ok 0.0
+tts:runs/clause09A h_short03_0 ok 0.0
+tts:runs/clause09A h_story03_0 ok 1.0
+tts:runs/clause09A h_pause03_0 ok 0.55
+tts:runs/clause09A h_neg03_0 ok 0.0
+tts:runs/clause09A h_num03_0 ok 0.46153846153846156
+tts:runs/clause09A h_entity03_0 ok 0.0
+tts:runs/clause09A h_mix03_0 ok 0.05263157894736842
+tts:runs/clause09A h_daily04_0 ok 0.0
+tts:runs/clause09A h_short04_0 ok 0.0
+tts:runs/clause09A h_story04_0 ok 0.0
+tts:runs/clause09A h_pause04_0 ok 1.0
+tts:runs/clause09A h_neg04_0 ok 1.0
+tts:runs/clause09A h_num04_0 ok 0.5
+tts:runs/clause09A h_entity04_0 ok 0.07142857142857142
+tts:runs/clause09A h_mix04_0 ok 0.0
+tts:runs/clause09A h_daily05_0 ok 0.0
+tts:runs/clause09A h_short05_0 ok 0.0
+tts:runs/clause09A h_story05_0 ok 0.0
+tts:runs/clause09A h_pause05_0 ok 0.0
+tts:runs/clause09A h_neg05_0 ok 0.0
+tts:runs/clause09A h_num05_0 ok 0.5
+tts:runs/clause09A h_entity05_0 ok 0.07142857142857142
+tts:runs/clause09A h_mix05_0 ok 0.14285714285714285
+tts:runs/clause09A h_daily06_0 ok 0.3333333333333333
+tts:runs/clause09A h_short06_0 ok 0.0
+tts:runs/clause09A h_story06_0 ok 0.07692307692307693
+tts:runs/clause09A h_pause06_0 ok 0.0
+tts:runs/clause09A h_neg06_0 ok 0.0
+tts:runs/clause09A h_num06_0 ok 0.4666666666666667
+tts:runs/clause09A h_entity06_0 ok 0.15384615384615385
+tts:runs/clause09A h_mix06_0 ok 0.0
+tts:runs/clause09B h_daily01_0 ok 0.0
+tts:runs/clause09B h_short01_0 ok 0.0
+tts:runs/clause09B h_story01_0 ok 0.02702702702702703
+tts:runs/clause09B h_pause01_0 ok 0.0625
+tts:runs/clause09B h_neg01_0 ok 0.0
+tts:runs/clause09B h_num01_0 ok 0.4117647058823529
+tts:runs/clause09B h_entity01_0 ok 1.0
+tts:runs/clause09B h_mix01_0 ok 0.0
+tts:runs/clause09B h_daily02_0 ok 0.0
+tts:runs/clause09B h_short02_0 ok 0.0
+tts:runs/clause09B h_story02_0 ok 0.0
+tts:runs/clause09B h_pause02_0 ok 0.0
+tts:runs/clause09B h_neg02_0 ok 0.0
+tts:runs/clause09B h_num02_0 ok 0.5833333333333334
+tts:runs/clause09B h_entity02_0 ok 0.0
+tts:runs/clause09B h_mix02_0 ok 0.0
+tts:runs/clause09B h_daily03_0 ok 0.0
+tts:runs/clause09B h_short03_0 ok 0.0
+tts:runs/clause09B h_story03_0 ok 0.0
+tts:runs/clause09B h_pause03_0 ok 0.55
+tts:runs/clause09B h_neg03_0 ok 0.0
+tts:runs/clause09B h_num03_0 ok 0.46153846153846156
+tts:runs/clause09B h_entity03_0 ok 0.0
+tts:runs/clause09B h_mix03_0 ok 0.05263157894736842
+tts:runs/clause09B h_daily04_0 ok 0.0
+tts:runs/clause09B h_short04_0 ok 0.0
+tts:runs/clause09B h_story04_0 ok 0.0
+tts:runs/clause09B h_pause04_0 ok 0.0
+tts:runs/clause09B h_neg04_0 ok 1.0
+tts:runs/clause09B h_num04_0 ok 0.5
+tts:runs/clause09B h_entity04_0 ok 0.07142857142857142
+tts:runs/clause09B h_mix04_0 ok 0.0
+tts:runs/clause09B h_daily05_0 ok 0.0
+tts:runs/clause09B h_short05_0 ok 0.0
+tts:runs/clause09B h_story05_0 ok 0.0
+tts:runs/clause09B h_pause05_0 ok 0.0
+tts:runs/clause09B h_neg05_0 ok 0.0
+tts:runs/clause09B h_num05_0 ok 0.5
+tts:runs/clause09B h_entity05_0 ok 0.2857142857142857
+tts:runs/clause09B h_mix05_0 ok 0.14285714285714285
+tts:runs/clause09B h_daily06_0 ok 0.3333333333333333
+tts:runs/clause09B h_short06_0 ok 0.0
+tts:runs/clause09B h_story06_0 ok 0.07692307692307693
+tts:runs/clause09B h_pause06_0 ok 0.0
+tts:runs/clause09B h_neg06_0 ok 0.0
+tts:runs/clause09B h_num06_0 ok 0.4666666666666667
+tts:runs/clause09B h_entity06_0 ok 0.15384615384615385
+tts:runs/clause09B h_mix06_0 ok 0.0
+tts:runs/clause09CapP h_daily01_0 ok 0.0
+tts:runs/clause09CapP h_short01_0 ok 0.0
+tts:runs/clause09CapP h_story01_0 ok 0.02702702702702703
+tts:runs/clause09CapP h_pause01_0 ok 0.0625
+tts:runs/clause09CapP h_neg01_0 ok 0.0
+tts:runs/clause09CapP h_num01_0 ok 0.4117647058823529
+tts:runs/clause09CapP h_entity01_0 ok 0.0
+tts:runs/clause09CapP h_mix01_0 ok 0.0
+tts:runs/clause09CapP h_daily02_0 ok 0.0
+tts:runs/clause09CapP h_short02_0 ok 0.0
+tts:runs/clause09CapP h_story02_0 ok 0.0
+tts:runs/clause09CapP h_pause02_0 ok 0.0
+tts:runs/clause09CapP h_neg02_0 ok 0.0
+tts:runs/clause09CapP h_num02_0 ok 0.5833333333333334
+tts:runs/clause09CapP h_entity02_0 ok 0.0
+tts:runs/clause09CapP h_mix02_0 ok 0.0
+tts:runs/clause09CapP h_daily03_0 ok 0.0
+tts:runs/clause09CapP h_short03_0 ok 0.0
+tts:runs/clause09CapP h_story03_0 ok 0.0
+tts:runs/clause09CapP h_pause03_0 ok 0.0
+tts:runs/clause09CapP h_neg03_0 ok 0.0
+tts:runs/clause09CapP h_num03_0 ok 0.46153846153846156
+tts:runs/clause09CapP h_entity03_0 ok 0.0
+tts:runs/clause09CapP h_mix03_0 ok 0.05263157894736842
+tts:runs/clause09CapP h_daily04_0 ok 0.0
+tts:runs/clause09CapP h_short04_0 ok 0.0
+tts:runs/clause09CapP h_story04_0 ok 0.0
+tts:runs/clause09CapP h_pause04_0 ok 0.0
+tts:runs/clause09CapP h_neg04_0 ok 0.11764705882352941
+tts:runs/clause09CapP h_num04_0 ok 0.5
+tts:runs/clause09CapP h_entity04_0 ok 0.07142857142857142
+tts:runs/clause09CapP h_mix04_0 ok 0.0
+tts:runs/clause09CapP h_daily05_0 ok 0.0
+tts:runs/clause09CapP h_short05_0 ok 0.0
+tts:runs/clause09CapP h_story05_0 ok 0.0
+tts:runs/clause09CapP h_pause05_0 ok 0.0
+tts:runs/clause09CapP h_neg05_0 ok 0.0
+tts:runs/clause09CapP h_num05_0 ok 0.5
+tts:runs/clause09CapP h_entity05_0 ok 0.2857142857142857
+tts:runs/clause09CapP h_mix05_0 ok 0.14285714285714285
+tts:runs/clause09CapP h_daily06_0 ok 0.3333333333333333
+tts:runs/clause09CapP h_short06_0 ok 0.0
+tts:runs/clause09CapP h_story06_0 ok 0.07692307692307693
+tts:runs/clause09CapP h_pause06_0 ok 0.0
+tts:runs/clause09CapP h_neg06_0 ok 0.0
+tts:runs/clause09CapP h_num06_0 ok 0.4666666666666667
+tts:runs/clause09CapP h_entity06_0 ok 0.15384615384615385
+tts:runs/clause09CapP h_mix06_0 ok 0.0
+min MiB 10241 reaped ['asr', 'probe']
+===== [END] 2026-12-18T16:02:05Z (epoch 1797609725) =====
+  uptime:  00:02:05 up 1 day, 13:07,  0 users,  load average: 0.49, 0.42, 0.39
+  loadavg: 0.49 0.42 0.39 2/417 240927
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2767        9546          58        3329       12521
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=70812 tj_temp_mC=73000 cpu_temp_mC=73000
+  tegrastats: 12-19-2026 00:02:07 RAM 2894/15644MB (lfb 254x4MB) SWAP 361/7822MB (cached 1MB) CPU [1%@729,0%@729,0%@729,0%@729,0%@729,0%@729,1%@729,0%@729] GR3D_FREQ 0% cv0@66.968C cpu@71.468C soc2@65.5C soc0@68.125C cv1@68C gpu@69.656C tj@71.468C soc1@66.75C cv2@63.687C VDD_IN 7086mW/8003mW VDD_CPU_GPU_CV 1232mW/1693mW VDD_SOC 2463mW/2769mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T152017Z_236379.log 2026-12-18T16:02:07Z =====

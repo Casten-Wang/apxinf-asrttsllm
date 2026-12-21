@@ -1,0 +1,50 @@
+===== [START] 2026-12-18T11:40:20Z (epoch 1797594020) =====
+  uptime:  19:40:20 up 1 day,  8:46,  0 users,  load average: 0.35, 0.88, 1.32
+  loadavg: 0.35 0.88 1.32 1/444 194097
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2815       10911          44        1916       12510
+    交换：       7821         349        7472
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=306000000 gpu_temp_mC=70687 tj_temp_mC=72718 cpu_temp_mC=72718
+  tegrastats: 12-18-2026 19:40:21 RAM 2917/15644MB (lfb 349x4MB) SWAP 350/7822MB (cached 1MB) CPU [3%@729,0%@729,3%@729,1%@729,1%@729,0%@729,39%@729,3%@729] GR3D_FREQ 0% cv0@67.781C cpu@72.031C soc2@66.093C soc0@68.718C cv1@68.5C gpu@70.25C tj@72.031C soc1@67.562C cv2@64.281C VDD_IN 6318mW/6317mW VDD_CPU_GPU_CV 1232mW/1232mW VDD_SOC 1694mW/1694mW
+tts before MiB 12504
+tts ready 17.77 MiB 9272
+RUN tts/mandarin.py
+ack 450 0.0 455.89550500153564
+name 560 50.0 779.8489029955817
+confirm 1800 220.0 2517.1035899984417
+pause 1560 40.0 3004.915104000247
+joined 1410 460.0 1745.204766993993
+retry 0 None 4400.023784997757
+retry_alt 1130 0.0 973.8729059899924
+story 0 None 4400.281243011705
+fruit 1920 3900.0 4646.302427005139
+correction 1940 0.0 1940.8519529970363
+negative 2140 40.0 2133.396318007726
+date 2450 120.0 2036.4134949923027
+currency 1930 0.0 1939.3442450091243
+polyphone 0 None 6286.80655300559
+list 3130 0.0 4598.6745370028075
+numbers 1840 70.0 1845.2796100027626
+digits 2630 20.0 2138.9883759984514
+english 2330 30.0 2229.3664409953635
+decimal 2860 0.0 3050.645101000555
+longform 5940 40.0 5951.077940000687
+rhetorical 0 None 6286.6238100104965
+quotation 1680 0.0 2230.314084008569
+repeat 1090 0.0 1310.9406789881177
+end 940 120.0 780.4959819914075
+24 [['retry', 'audio'], ['story', 'audio'], ['fruit', 'audio'], ['polyphone', 'audio'], ['rhetorical', 'audio']]
+min MiB 7744 reaped ['tts', 'probe']
+===== [END] 2026-12-18T11:41:48Z (epoch 1797594108) =====
+  uptime:  19:41:48 up 1 day,  8:47,  0 users,  load average: 0.12, 0.67, 1.20
+  loadavg: 0.12 0.67 1.20 2/445 194264
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2810        8079          44        4753       12515
+    交换：       7821         349        7472
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=76281 tj_temp_mC=78218 cpu_temp_mC=78218
+  tegrastats: 12-18-2026 19:41:49 RAM 2912/15644MB (lfb 273x4MB) SWAP 350/7822MB (cached 1MB) CPU [0%@729,1%@729,0%@729,3%@729,0%@729,0%@729,1%@729,0%@729] GR3D_FREQ 0% cv0@72.375C cpu@76.375C soc2@70.468C soc0@73.062C cv1@72.906C gpu@74.5C tj@76.375C soc1@72.187C cv2@68.562C VDD_IN 7849mW/8690mW VDD_CPU_GPU_CV 1385mW/1999mW VDD_SOC 2924mW/2999mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T105540Z_182237.log 2026-12-18T11:41:49Z =====

@@ -1,0 +1,51 @@
+--- apps/Joint60/gateway/session_orchestrator.py
++++ apps/Joint61/gateway/session_orchestrator.py
+@@ -3304,7 +3304,7 @@
+         return float(np.count_nonzero(rms > threshold)) * win_ms
+ 
+     @staticmethod
+-    def _tts_robust_clean_text(text: str) -> str:
++    def _tts_robust_clean_text(text: str, *, ensure_period: bool = True) -> str:
+         """Canonical, TTS-safe clause text (used only when TTS_ROBUST_STREAM=1)."""
+         t = str(text or "")
+         if not t:
+@@ -3325,7 +3325,7 @@
+         t = re.sub(r"([。！？!?])(?:[。！？!?，,、；;：:]+)+$", r"\1", t)
+         if not t:
+             return ""
+-        if t[-1] not in "。！？!?.":
++        if ensure_period and t[-1] not in "。！？!?.":
+             t += "。"
+         return t
+ 
+@@ -3333,10 +3333,29 @@
+         base = self._tts_clause_base(clause)
+         clean = self._tts_robust_clean_text(base)
+         out: List[str] = []
++        raw_first = os.environ.get("TTS_RAW_FIRST") == "1"
++        max_cands = 11 if raw_first else 10
+ 
+         def add(cand: str) -> None:
+-            if cand and cand not in out and len(out) < 10:
++            if cand and cand not in out and len(out) < max_cands:
+                 out.append(cand)
++
++        if raw_first:
++            # TTS_RAW_FIRST: keep the cleaned clause without forcing a
++            # terminal full stop as the first candidate (mirrors the
++            # historical 351.9 ms path, where "我无法获取" produced ~105 ms
++            # model leading silence vs ~175 ms for "我无法获取。").  Only
++            # clauses with no internal terminal punctuation are eligible;
++            # the existing canonical candidates remain as fallbacks.
++            raw = self._tts_robust_clean_text(base, ensure_period=False)
++            if (
++                raw
++                and raw != clean
++                and len(raw) <= 120
++                and not re.search(r"[。！？!?\r\n]", raw)
++                and raw[-1] not in "，,、；;：:"
++            ):
++                add(raw)
+ 
+         if os.environ.get("TTS_INNER_PAUSE") == "1" and clean:
+             # Keep an internal sentence end from being interpreted as EOS.

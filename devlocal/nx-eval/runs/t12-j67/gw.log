@@ -1,0 +1,62 @@
+INFO:     Started server process [476762]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18400 (Press CTRL+C to quit)
+INFO:     127.0.0.1:38442 - "WebSocket /ws/voice" [accepted]
+INFO:     connection open
+[gw] EDGE_TTS_PREBUFFER_MS=150.0
+[gw] LLM_STOP_HOLD_CLAUSE=1
+[gw] turn_end lag=11.9ms trigger=text_question(sil=23) speech=3.57s
+[gw] asr spec=True wait=3.1ms used=True
+[gw] llm_start at=3.2ms
+[gw] ttfa=475.5 | asr_wait=3.1 asr_ms=280.8 llm_ttft=67.7 first_clause_ready=174.8 tts_first=139.9 | clause='今天天气晴朗' spec_adopt=1 spec_lead_ms=11.0 spec_waste_ms=0.0
+[gw] turn_end lag=10.5ms trigger=text_request(sil=32) speech=2.96s
+[gw] asr spec=True wait=0.6ms used=True
+[gw] llm_start at=0.7ms
+[gw] ttfa=343.9 | asr_wait=0.6 asr_ms=295.8 llm_ttft=41.4 first_clause_ready=28.6 tts_first=154.6 | clause='推荐《小王子' spec_adopt=1 spec_lead_ms=152.9 spec_waste_ms=0.0
+[gw] turn_end lag=5.4ms trigger=text_question(sil=19) speech=1.44s
+[gw] asr spec=True wait=1.7ms used=True
+[gw] llm_start at=1.8ms
+[gw] ttfa=359.8 | asr_wait=1.7 asr_ms=242.9 llm_ttft=60.6 first_clause_ready=217.3 tts_first=142.0 | clause='一加一等于二' spec_adopt=1 spec_lead_ms=4.7 spec_waste_ms=0.0
+[gw] turn_end lag=9.0ms trigger=text_question(sil=18) speech=2.38s
+[gw] asr spec=True wait=1.8ms used=True
+[gw] llm_start at=1.9ms
+[gw] ttfa=468.5 | asr_wait=1.8 asr_ms=227.6 llm_ttft=58.1 first_clause_ready=157.4 tts_first=150.4 | clause='杭州有很多好' spec_adopt=1 spec_lead_ms=8.2 spec_waste_ms=0.0
+[gw] turn_end lag=5.9ms trigger=text_question(sil=19) speech=1.49s
+[gw] asr spec=True wait=1.8ms used=True
+[gw] llm_start at=1.8ms
+[gw] ttfa=484.9 | asr_wait=1.8 asr_ms=252.2 llm_ttft=68.0 first_clause_ready=180.7 tts_first=303.6 | clause='保持规律作息' spec_adopt=1 spec_lead_ms=5.0 spec_waste_ms=0.0
+[gw-tts] retry clause=2 attempt=1/6 text='营造舒适睡眠环境！' (no speech onset)
+[gw] turn_end lag=7.5ms trigger=text_question(sil=20) speech=1.87s
+[gw] asr spec=True wait=2.1ms used=True
+[gw] llm_start at=2.1ms
+[gw] ttfa=484.6 | asr_wait=2.1 asr_ms=270.0 llm_ttft=66.9 first_clause_ready=178.4 tts_first=142.8 | clause='为什么小鸟飞' spec_adopt=1 spec_lead_ms=6.6 spec_waste_ms=0.0
+[gw] turn_end lag=9.6ms trigger=text_neutral(sil=36) speech=3.14s
+[gw] asr spec=True wait=0.6ms used=True
+[gw] llm_start at=0.7ms
+[gw] ttfa=143.2 | asr_wait=0.6 asr_ms=229.8 llm_ttft=35.2 first_clause_ready=0.0 tts_first=141.6 | clause='我是MiniCPM' spec_adopt=1 spec_lead_ms=312.9 spec_waste_ms=0.0
+[gw] turn_end lag=10.4ms trigger=text_question(sil=18) speech=3.12s
+[gw] asr spec=True wait=1.8ms used=True
+[gw] llm_start at=1.9ms
+[gw] ttfa=396.8 | asr_wait=1.8 asr_ms=230.3 llm_ttft=162.0 first_clause_ready=254.7 tts_first=141.5 | clause='夏天吃西瓜' spec_adopt=1 spec_lead_ms=9.5 spec_waste_ms=0.0
+[gw] turn_end lag=10.0ms trigger=text_question(sil=19) speech=2.70s
+[gw] asr spec=True wait=1.8ms used=True
+[gw] llm_start at=1.9ms
+[gw] ttfa=495.4 | asr_wait=1.8 asr_ms=243.6 llm_ttft=56.0 first_clause_ready=192.8 tts_first=142.0 | clause='多听多说，' spec_adopt=1 spec_lead_ms=9.2 spec_waste_ms=0.0
+[gw] turn_end lag=8.3ms trigger=text_question(sil=19) speech=2.35s
+[gw] asr spec=True wait=1.9ms used=True
+[gw] llm_start at=1.9ms
+[gw] ttfa=627.6 | asr_wait=1.9 asr_ms=247.2 llm_ttft=57.4 first_clause_ready=158.2 tts_first=468.8 | clause='周末在家' spec_adopt=1 spec_lead_ms=7.5 spec_waste_ms=0.0
+[gw-tts] retry clause=3 attempt=1/5 text='保持生活充实！。' (no speech onset)
+[gw] turn_end lag=10.9ms trigger=text_question(sil=32) speech=3.28s
+[gw] asr spec=True wait=1.9ms used=True
+[gw] llm_start at=2.0ms
+[gw] ttfa=462.5 | asr_wait=1.9 asr_ms=245.2 llm_ttft=45.4 first_clause_ready=160.8 tts_first=301.2 | clause='您刚才问' spec_adopt=1 spec_lead_ms=9.9 spec_waste_ms=0.0
+[gw] turn_end lag=4.9ms trigger=text_neutral(sil=36) speech=2.30s
+[gw] asr spec=True wait=0.6ms used=True
+[gw] llm_start at=0.6ms
+[gw] ttfa=248.9 | asr_wait=0.6 asr_ms=182.4 llm_ttft=109.7 first_clause_ready=0.0 tts_first=141.7 | clause='不客气，' spec_adopt=1 spec_lead_ms=227.7 spec_waste_ms=0.0
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [476762]

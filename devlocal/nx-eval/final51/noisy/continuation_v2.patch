@@ -1,0 +1,81 @@
+--- a/apps/Edge28/gateway/session_orchestrator.py
++++ b/apps/Edge28/gateway/session_orchestrator.py
+@@ -513,7 +513,9 @@
+         # (e.g. -40 dBFS white noise) before provisional ASR / turn start so a
+         # VAD false positive cannot trigger a hallucinated ASR/LLM/TTS turn.
+         self._edge_noise_guard = os.environ.get("EDGE_NOISE_GUARD", "0") == "1"
++        self._noisy_continuation = os.getenv("EDGE_NOISY_CONTINUATION") == "1"
+         self._edge_noise_latched = False
++        self._last_weak = 0
+         # EDGE_TTS_PREBUFFER_MS (default 0 = OFF): hold initial turn audio until
+         # this much PCM is buffered before sending the first chunk.  Trades
+         # TTFA (roughly +N ms) for gap tolerance on multi-clause replies.
+@@ -2653,6 +2655,7 @@
+         self._silence_frames = 0
+         self._buf_total_frames = 0
+         self._edge_noise_latched = False
++        self._last_weak = 0
+         self._reset_text_endpoint()
+ 
+     async def handle_pcm_chunk(self, pcm_bytes: bytes) -> None:
+@@ -2684,6 +2687,30 @@
+             await self._process_frame(frame)
+ 
+         self._pcm_tail = samples[offset:].copy()
++
++    def _defer_noisy_cut(self, threshold: int) -> bool:
++        # A fixed budget per raw TEN gap, never renewed by weak evidence.
++        n = self._silence_frames
++        if (n >= threshold + 60 or not self._last_weak or n - self._last_weak >= 32
++                or len(self._speech_buf) < 32):
++            return False
++        # Stable, nonzero broadband floor over the most recent 64 ms.
++        x = np.asarray(self._speech_buf[-min(n, 32):], dtype=np.float32)
++        d = x[:, 1:] - x[:, :-1]
++        high = np.einsum("ij,ij->i", d, d)
++        floor = float(high[-4:].min())
++        if floor < d.shape[1] * (32768.0 ** 2) * 2e-4:
++            return False
++        if high[-4:].max() > 2 * floor:
++            # Allow only a new upward, correlated attack on a stable floor.
++            # Falling energy, including a transition to silence, releases now.
++            if (high[-4:-1].max() > 2 * floor or high[-1] <= 2 * floor
++                    or high[-1] >= 1.5 * np.dot(x[-1], x[-1])):
++                return False
++        # Only a short grace without voiced energy. Beyond it require several
++        # correlated frames in the raw VAD gap, not just a sustained noise bed.
++        energy = np.einsum("ij,ij->i", x, x)
++        return n < 24 or np.count_nonzero(high < 1.5 * energy) >= 3
+ 
+     async def _process_frame(self, frame_s16: np.ndarray) -> None:
+         if self._is_assistant_echo(frame_s16):
+@@ -2764,6 +2791,11 @@
+                 self._speech_buf.append(frame_s16)
+                 self._buf_total_frames += 1
+                 self._silence_frames += 1
++                if self._noisy_continuation:
++                    if self._silence_frames == 1:
++                        self._last_weak = 0
++                    if prob >= 0.30:
++                        self._last_weak = self._silence_frames
+                 if (
+                     self._edge_max_buf_frames > 0
+                     and self._buf_total_frames >= self._edge_max_buf_frames
+@@ -2814,6 +2846,8 @@
+                 if self._text_endpoint:
+                     ep_cls, ep_frames = self._text_endpoint_poll()
+                     if ep_cls is not None and self._silence_frames >= ep_frames:
++                        if self._noisy_continuation and self._defer_noisy_cut(ep_frames):
++                            return
+                         await self._finalize_user_turn(
+                             trigger=f"text_{ep_cls}(sil={self._silence_frames})"
+                         )
+@@ -2825,6 +2859,8 @@
+                     ):
+                         # Too short for provisional ASR (<200 ms): close as a
+                         # blip at the legacy hangover instead of waiting.
++                        if self._noisy_continuation and self._defer_noisy_cut(self.vad_hangover_frames):
++                            return
+                         await self._finalize_user_turn(
+                             trigger=f"text_no_asr(sil={self._silence_frames})"
+                         )

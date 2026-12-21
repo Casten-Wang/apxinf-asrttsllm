@@ -1,0 +1,4540 @@
+{
+ "suite": "nx-edge-protocol-soak",
+ "date": "2026-12-18",
+ "generated": "2026-12-18",
+ "platform": "Orin NX 16GB (ssh nx, nx_locked.sh serialized lock)",
+ "isolated_ports": [
+  18400,
+  18401,
+  18402,
+  18403,
+  18404
+ ],
+ "reserved_production_ports_untouched": [
+  8100,
+  8101,
+  8102,
+  8103,
+  8104
+ ],
+ "variants": {
+  "A": {
+   "patches": "base (none)",
+   "env": {
+    "LLM_STOP_DURING_TTS": "0",
+    "TTS_TEXT_SAFE": "1",
+    "TTS_TRIM_LEAD": "1",
+    "TTS_RETRY_SILENT": "1",
+    "APXINF_QWEN3TTS_STREAM_FRAMES": "1",
+    "APXINF_QWEN3TTS_MAX_WINDOW": "16"
+   }
+  },
+  "E": {
+   "patches": "gateway_session_orchestrator + asr_worker_raw_pcm + gateway_spec_turn + gateway_llm_hold + gateway_clause_split + combined gateway_text_endpoint/tts_punct",
+   "env": {
+    "APXINF_QWEN3TTS_STREAM_FRAMES": "2",
+    "APXINF_QWEN3TTS_MAX_WINDOW": "3",
+    "VAD_SPEC_TURN": "1",
+    "VAD_SPEC_TURN_MIN_SILENCE": "8",
+    "SPEC_PCM_MAX_BYTES": "96000",
+    "SPEC_MAX_CLAUSES": "1",
+    "VAD_SPEC_ASR_FRAMES": "2",
+    "VAD_TEXT_ENDPOINT": "1",
+    "TTS_TEXT_SAFE": "1",
+    "TTS_TRIM_LEAD": "1",
+    "TTS_RETRY_SILENT": "1",
+    "TTS_PUNCT_DEDUP": "1",
+    "LLM_STOP_DURING_TTS": "1",
+    "LLM_STOP_HOLD_CLAUSE": "1",
+    "CLAUSE_NEXT_MIN_CHARS": "8",
+    "CLAUSE_NEXT_SOFT_MIN_CHARS": "4",
+    "CLAUSE_CONT_PUNCT": "1"
+   }
+  },
+  "G": {
+   "patches": "E + docs/patches/nx-robustness-edge/gateway_edge_robustness.patch",
+   "env": {
+    "EDGE_WS_GUARD": "1",
+    "EDGE_PCM_ALIGN": "1",
+    "EDGE_MAX_BUFFER_SECONDS": "28"
+   }
+  }
+ },
+ "edge_inputs": {
+  "generator": "docs/patches/nx-robustness-edge/edge_gen.py",
+  "probe_sr": 16000,
+  "wavs": [
+   {
+    "name": "e01_silence_3s",
+    "file": "e01_silence_3s.wav",
+    "category": "silence_only",
+    "duration_s": 3.0,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 96044,
+    "sha256": "d303811b8c84619667cd0501342f84ec6cbe69f7aa3856dcf52fabda374c92b8",
+    "reference": null,
+    "expected": "no_turn",
+    "notes": "3.0 s exact digital zero"
+   },
+   {
+    "name": "e02_noise_3s",
+    "file": "e02_noise_3s.wav",
+    "category": "noise_only",
+    "duration_s": 3.0,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 96044,
+    "sha256": "ee70e2db2af76fd1ed64605b715dcc0385b1ee3d87e77ccb7c3251fb2a600dcf",
+    "reference": null,
+    "expected": "no_turn",
+    "notes": "seeded white noise sigma=320 int16 (~-40 dBFS)"
+   },
+   {
+    "name": "e03_click_30ms",
+    "file": "e03_click_30ms.wav",
+    "category": "very_short",
+    "duration_s": 0.05,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 1644,
+    "sha256": "19078ccc2c412ca1aac23e6a38f406beac9387ee8bd926d08deaa28551f56b3e",
+    "reference": null,
+    "expected": "no_turn",
+    "notes": "30 ms damped 1 kHz click + 10 ms pad"
+   },
+   {
+    "name": "e04_cough_180ms",
+    "file": "e04_cough_180ms.wav",
+    "category": "very_short",
+    "duration_s": 0.2,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 6444,
+    "sha256": "1e0e46d1e8a3a9066ed531fd8a692817a19c289f020577e398f30dfcc39174b7",
+    "reference": null,
+    "expected": "no_turn_or_blip",
+    "notes": "180 ms shaped noise burst"
+   },
+   {
+    "name": "e05_word_short_lt300ms",
+    "file": "e05_word_short_lt300ms.wav",
+    "category": "very_short",
+    "duration_s": 0.28,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 9004,
+    "sha256": "abfc9212b6837a1105f4cc38d6db72960fe45cc446792a9381c67e945491a847",
+    "reference": "好",
+    "expected": "turn_or_blip",
+    "notes": "spoken 好 trimmed/kept <300 ms (actual 280 ms)"
+   },
+   {
+    "name": "e06_ultralong_35s_pauses300",
+    "file": "e06_ultralong_35s_pauses300.wav",
+    "category": "ultra_long",
+    "duration_s": 33.709,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 1078726,
+    "sha256": "229a7bec6a0b46c4685475d3bb00b79ec8af0fc1661b8e42043d24cc20e2abaf",
+    "reference": "今天上午我去了图书馆，借了两本关于计算机体系结构的书，回来的路上顺便去超市买了牛奶和水果，中午在家做了一顿简单的午饭，然后休息了一会儿，下午我打开电脑整理了这个星期的工作记录，发现有几个问题需要明天和同事一起讨论，如果有时间的话还想出去散步二十分钟，晚上计划把剩下的资料看完，并且准备一下周五的汇报。",
+    "expected": "one_turn_capped",
+    "notes": ">=30 s with 300 ms internal pauses; Qwen3-ASR request limit 30 s; G caps buffer at EDGE_MAX_BUFFER_SECONDS"
+   },
+   {
+    "name": "e07_rapid_1_open_light",
+    "file": "e07_rapid_1_open_light.wav",
+    "category": "rapid_short",
+    "duration_s": 0.76,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 24364,
+    "sha256": "0b57e2e995ad8aa3cf914103241a45e9e46c8d2cd823038596d4aa55965305f3",
+    "reference": "打开灯。",
+    "expected": "one_turn",
+    "notes": "short turn for rapid sequential scenario"
+   },
+   {
+    "name": "e07_rapid_2_time_q",
+    "file": "e07_rapid_2_time_q.wav",
+    "category": "rapid_short",
+    "duration_s": 1.17,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 37484,
+    "sha256": "ccf1c65b261ca37ad8b760112deac01c06bab56c2643a0901515a268e7e7f5ae",
+    "reference": "现在几点了？",
+    "expected": "one_turn",
+    "notes": "short turn for rapid sequential scenario"
+   },
+   {
+    "name": "e07_rapid_3_play_music",
+    "file": "e07_rapid_3_play_music.wav",
+    "category": "rapid_short",
+    "duration_s": 0.94,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 30124,
+    "sha256": "0d12794e998dfda4dc8d9948a574c5ba9a2abbff519eac75a9df8aa2edc7b1bf",
+    "reference": "放一首歌。",
+    "expected": "one_turn",
+    "notes": "short turn for rapid sequential scenario"
+   },
+   {
+    "name": "e07_rapid_4_math_q",
+    "file": "e07_rapid_4_math_q.wav",
+    "category": "rapid_short",
+    "duration_s": 1.38,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 44204,
+    "sha256": "f9cd4fb243240f74496590452bff763d3d55f52454e2f38b197c779139a478f5",
+    "reference": "三加五等于几？",
+    "expected": "one_turn",
+    "notes": "short turn for rapid sequential scenario"
+   },
+   {
+    "name": "e08_two_q_contig",
+    "file": "e08_two_q_contig.wav",
+    "category": "two_questions",
+    "duration_s": 3.38,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 108204,
+    "sha256": "2c1f997cde83fbce8e9fbf5618001352843e71ab0bb514c0460f0b9c849de570",
+    "reference": "今天天气怎么样？明天天气怎么样？",
+    "expected": "one_turn",
+    "notes": "two questions contiguous natural TTS"
+   },
+   {
+    "name": "e08b_two_q_pause80",
+    "file": "e08b_two_q_pause80.wav",
+    "category": "two_questions",
+    "duration_s": 3.26,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 104364,
+    "sha256": "8c0fed98415d2a833a4a992c1799e0acbd4e7202bb75aeb2d65a64a6cd25c461",
+    "reference": "今天天气怎么样？明天天气怎么样？",
+    "expected": "one_turn",
+    "notes": "two questions 80 ms pause (< 192 ms question endpoint)"
+   },
+   {
+    "name": "e09_two_q_pause400",
+    "file": "e09_two_q_pause400.wav",
+    "category": "two_questions",
+    "duration_s": 3.58,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 114604,
+    "sha256": "5bde007ac389ce97aa33edb23f5b6a2e7086e8697866f9f472924802c72f1d78",
+    "reference": "今天天气怎么样？明天天气怎么样？",
+    "expected": "one_turn",
+    "notes": "two questions 400 ms pause (> 192 ms question endpoint -> expected false cut risk)"
+   },
+   {
+    "name": "e10_self_correct_natural",
+    "file": "e10_self_correct_natural.wav",
+    "category": "self_correction",
+    "duration_s": 6.5,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 208044,
+    "sha256": "89a38b6b356e6c2a06bf6afdb6aa59e640bc8b2f4df0cd205babea328230885e",
+    "reference": "请帮我订明天去上海的机票，不是，我是说后天去北京的机票。",
+    "expected": "one_turn",
+    "notes": "natural TTS self-correction"
+   },
+   {
+    "name": "e10b_self_correct_pause300",
+    "file": "e10b_self_correct_pause300.wav",
+    "category": "self_correction",
+    "duration_s": 6.49,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 207724,
+    "sha256": "4b3d95df2fc3b6b19f019ad7ed30ce54593886ba0957940010c16dfe1e10e43a",
+    "reference": "请帮我订明天去上海的机票，不是，我是说后天去北京的机票。",
+    "expected": "one_turn",
+    "notes": "self-correction with 300 ms pause before restart"
+   },
+   {
+    "name": "e11_code_switch",
+    "file": "e11_code_switch.wav",
+    "category": "code_switch",
+    "duration_s": 10.73,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 343404,
+    "sha256": "fa640ea6a5bdbcbbf59f40f1b82128a439aff51037d0d452ba9a7450594b1bb3",
+    "reference": "请把 GPU 的 clock 调到 2.4 GHz，然后告诉我 1024 MB 等于多少 GB？",
+    "expected": "one_turn",
+    "notes": "Chinese/English/numbers/units mix"
+   },
+   {
+    "name": "e12_homophones",
+    "file": "e12_homophones.wav",
+    "category": "homophones",
+    "duration_s": 4.98,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 159404,
+    "sha256": "ad035ce06e2a3d43efdb3367ca1795701aa4ef74f3edd0d10f659da379d120d0",
+    "reference": "四是四，十是十，十四是十四，四十是四十。",
+    "expected": "one_turn",
+    "notes": "homophone tongue twister"
+   },
+   {
+    "name": "e13_no_punct_statement",
+    "file": "e13_no_punct_statement.wav",
+    "category": "punctuation",
+    "duration_s": 1.68,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 53804,
+    "sha256": "67ac91803497d6030cb328a6a76c5feb496be20b6cc4ab4a2b2ea4e93b7d6739",
+    "reference": "北京是中国的首都",
+    "expected": "one_turn",
+    "notes": "no trailing punctuation in TTS input"
+   },
+   {
+    "name": "e13b_punct_statement",
+    "file": "e13b_punct_statement.wav",
+    "category": "punctuation",
+    "duration_s": 1.68,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 53804,
+    "sha256": "67ac91803497d6030cb328a6a76c5feb496be20b6cc4ab4a2b2ea4e93b7d6739",
+    "reference": "北京是中国的首都。",
+    "expected": "one_turn",
+    "notes": "same statement with punctuation"
+   },
+   {
+    "name": "e14_trailing_open",
+    "file": "e14_trailing_open.wav",
+    "category": "punctuation",
+    "duration_s": 3.09,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 98924,
+    "sha256": "450ca5de515bb5fc2a6e703956bd9ce5283d50cd6633984e219b9d5c06e915c3",
+    "reference": "我本来想今天去爬山，但是",
+    "expected": "one_turn",
+    "notes": "trailing open conjunction (open endpoint tier 80 frames)"
+   },
+   {
+    "name": "e15_base_weather_q",
+    "file": "e15_base_weather_q.wav",
+    "category": "normal_ref",
+    "duration_s": 1.6,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 51244,
+    "sha256": "0acd6369b6aa8ff7e5e895a4c17f20e48d90cc2400067b3fb66b9ec45cd51a5b",
+    "reference": "今天天气怎么样？",
+    "expected": "one_turn",
+    "notes": "base utterance also used for gain/format variants"
+   },
+   {
+    "name": "e16_quiet_x0p03",
+    "file": "e16_quiet_x0p03.wav",
+    "category": "extreme_gain",
+    "duration_s": 1.6,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 51244,
+    "sha256": "acbc2a44be3ea1722174b42af69aff6a823b5c9122416b6f629dc1ba148ef14b",
+    "reference": "今天天气怎么样？",
+    "expected": "no_turn_or_turn",
+    "notes": "speech scaled x0.03 (~-30 dBFS); VAD may reject -> no turn is acceptable"
+   },
+   {
+    "name": "e17_clip_x8",
+    "file": "e17_clip_x8.wav",
+    "category": "clipping",
+    "duration_s": 1.6,
+    "sr": 16000,
+    "channels": 1,
+    "bytes": 51244,
+    "sha256": "fa92712a8ac10313a76d19846bc02619d475becc4928ec46087f9bb7eac9ed5d",
+    "reference": "今天天气怎么样？",
+    "expected": "one_turn",
+    "notes": "speech scaled x8 hard-clipped to int16 rails"
+   },
+   {
+    "name": "e18_fmt_8k",
+    "file": "e18_fmt_8k.wav",
+    "category": "format",
+    "duration_s": 1.6,
+    "sr": 8000,
+    "channels": 1,
+    "bytes": 29696,
+    "sha256": "721d9713aef3de73fe845cb98b4d580eb2f616ac2dacbb46d348f67e2fa0a620",
+    "reference": "今天天气怎么样？",
+    "expected": "one_turn",
+    "notes": "format variant 8000 Hz 1ch; nx probe load_pcm resamples/downmixes to 16k mono"
+   },
+   {
+    "name": "e19_fmt_44k1",
+    "file": "e19_fmt_44k1.wav",
+    "category": "format",
+    "duration_s": 1.6,
+    "sr": 44100,
+    "channels": 1,
+    "bytes": 145216,
+    "sha256": "df2331220b2c1e3e3024d2d9217135b08b17882623d8709390a76e4ad1a7ab83",
+    "reference": "今天天气怎么样？",
+    "expected": "one_turn",
+    "notes": "format variant 44100 Hz 1ch; nx probe load_pcm resamples/downmixes to 16k mono"
+   },
+   {
+    "name": "e20_fmt_48k",
+    "file": "e20_fmt_48k.wav",
+    "category": "format",
+    "duration_s": 1.6,
+    "sr": 48000,
+    "channels": 1,
+    "bytes": 157696,
+    "sha256": "f64a8b2f9ecac864c78f18ddf4584edc54949bc43d1fa27e9a146dece0026169",
+    "reference": "今天天气怎么样？",
+    "expected": "one_turn",
+    "notes": "format variant 48000 Hz 1ch; nx probe load_pcm resamples/downmixes to 16k mono"
+   },
+   {
+    "name": "e21_fmt_16k_stereo",
+    "file": "e21_fmt_16k_stereo.wav",
+    "category": "format",
+    "duration_s": 1.6,
+    "sr": 16000,
+    "channels": 2,
+    "bytes": 106496,
+    "sha256": "f5d8828032ee36caab37ab8fa66b42009df85ed8bf8568c4e532de1167992875",
+    "reference": "今天天气怎么样？",
+    "expected": "one_turn",
+    "notes": "format variant 16000 Hz 2ch; nx probe load_pcm resamples/downmixes to 16k mono"
+   },
+   {
+    "name": "e22_fmt_48k_stereo",
+    "file": "e22_fmt_48k_stereo.wav",
+    "category": "format",
+    "duration_s": 1.6,
+    "sr": 48000,
+    "channels": 2,
+    "bytes": 311296,
+    "sha256": "adc4399d472e1290ceada15db4247de754dbfcf774ed81350a4a8a19f611b693",
+    "reference": "今天天气怎么样？",
+    "expected": "one_turn",
+    "notes": "format variant 48000 Hz 2ch; nx probe load_pcm resamples/downmixes to 16k mono"
+   }
+  ]
+ },
+ "protocol_tests": {
+  "script": "protocol_tests.py",
+  "tests": [
+   {
+    "name": "malformed_unknown_empty_controls",
+    "description": "malformed JSON strings, empty/whitespace/NUL payloads, unknown/empty/end_of_speech/reset controls, zero-length binary frame; same-conn liveness + recovery turn"
+   },
+   {
+    "name": "non_dict_json:[]",
+    "description": "valid JSON array [] on control channel (pre-fix AttributeError in handle_control)"
+   },
+   {
+    "name": "non_dict_json:\"str\"",
+    "description": "valid JSON string on control channel"
+   },
+   {
+    "name": "non_dict_json:null",
+    "description": "valid JSON null on control channel"
+   },
+   {
+    "name": "non_dict_json:42",
+    "description": "valid JSON number on control channel"
+   },
+   {
+    "name": "non_dict_json:true",
+    "description": "valid JSON boolean on control channel"
+   },
+   {
+    "name": "wrong_type_text_turn:int",
+    "description": "text_turn with numeric text=123"
+   },
+   {
+    "name": "wrong_type_text_turn:list",
+    "description": "text_turn with list text=[\"x\"]"
+   },
+   {
+    "name": "odd_chunks_3B_unpaced",
+    "description": "PCM streamed in 3-byte chunks without pacing (odd byte boundary)"
+   },
+   {
+    "name": "chunk_pattern_1_2_3_5_7_257_paced",
+    "description": "PCM streamed with irregular byte pattern [1,2,3,5,7,257] at real-time pace"
+   },
+   {
+    "name": "odd_chunks_257B_unpaced",
+    "description": "PCM streamed in 257-byte chunks without pacing"
+   },
+   {
+    "name": "odd_prefix_101B_then_reset_then_normal",
+    "description": "101-byte odd truncated frame, then reset control, then normal turn (byte tail cleared)"
+   },
+   {
+    "name": "large_silence_frame_262144B",
+    "description": "single 256 KiB binary silence PCM frame"
+   },
+   {
+    "name": "oversized_silence_frame_17825792B",
+    "description": "single 17 MiB binary frame > websockets/uvicorn max_size (16 MiB), expected close 1009"
+   },
+   {
+    "name": "disconnect_mid_pcm",
+    "description": "client WS closed while streaming PCM; server must recover for subsequent clients"
+   },
+   {
+    "name": "disconnect_after_eos_thinking",
+    "description": "client WS closed after EOS while LLM thinking; server must cancel/recover"
+   },
+   {
+    "name": "disconnect_after_first_pcm_speaking",
+    "description": "client WS closed after first TTS PCM chunk; server must cancel/recover"
+   },
+   {
+    "name": "concurrent_clients_2",
+    "description": "2 concurrent WS clients each sending a turn"
+   },
+   {
+    "name": "concurrent_clients_4",
+    "description": "4 concurrent WS clients each sending a turn"
+   },
+   {
+    "name": "repeated_disconnects_12",
+    "description": "12 repeated WS connect/abort cycles; fd/thread/RSS snapshot"
+   },
+   {
+    "name": "burst_unpaced_512s_pcm_then_eos",
+    "description": "unpaced burst of 512-byte PCM frames followed by EOS"
+   },
+   {
+    "name": "idle_then_turn",
+    "description": "WS connection idles >75 s then sends a turn"
+   }
+  ]
+ },
+ "soak_workload": {
+  "script": "soak.py",
+  "variant": "E",
+  "target_seconds": 1290.0,
+  "elapsed_s": 1290.0,
+  "n_turns": 36,
+  "turn_order": [
+   "e07_rapid_1_open_light",
+   "e07_rapid_2_time_q",
+   "e07_rapid_3_play_music",
+   "e07_rapid_4_math_q",
+   "e08_two_q_contig",
+   "e08b_two_q_pause80",
+   "e09_two_q_pause400",
+   "e10_self_correct_natural",
+   "e10b_self_correct_pause300",
+   "e11_code_switch",
+   "e12_homophones",
+   "e13_no_punct_statement",
+   "e13b_punct_statement",
+   "e14_trailing_open",
+   "e15_base_weather_q",
+   "e17_clip_x8",
+   "e18_fmt_8k",
+   "e19_fmt_44k1",
+   "e20_fmt_48k",
+   "e21_fmt_16k_stereo",
+   "e22_fmt_48k_stereo",
+   "e07_rapid_1_open_light",
+   "e07_rapid_2_time_q",
+   "e07_rapid_3_play_music",
+   "e07_rapid_4_math_q",
+   "e08_two_q_contig",
+   "e08b_two_q_pause80",
+   "e09_two_q_pause400",
+   "e10_self_correct_natural",
+   "e10b_self_correct_pause300",
+   "e11_code_switch",
+   "e12_homophones",
+   "e13_no_punct_statement",
+   "e13b_punct_statement",
+   "e14_trailing_open",
+   "e15_base_weather_q"
+  ]
+ },
+ "results_summary": {
+  "edge": {
+   "edge_A": {
+    "n": 28,
+    "n_gate_pass": 21,
+    "n_error": 0,
+    "failed": [
+     "e02_noise_3s",
+     "e08_two_q_contig",
+     "e09_two_q_pause400",
+     "e10_self_correct_natural",
+     "e10b_self_correct_pause300",
+     "e12_homophones",
+     "e14_trailing_open"
+    ],
+    "agg": {
+     "variant": "A",
+     "n": 28,
+     "elapsed_s": 316.29,
+     "n_gate_pass_recomputed": 21,
+     "n_error": 0,
+     "n_final_received": 23,
+     "client_ttfa_ms": {
+      "n": 25,
+      "min": -2133.8,
+      "p50": 739.0,
+      "p90": 889.6,
+      "p99": 1132.4,
+      "max": 1132.4,
+      "mean": 638.1
+     },
+     "ttfb_text_ms": {
+      "n": 25,
+      "min": -2702.3,
+      "p50": 249.8,
+      "p90": 343.5,
+      "p99": 654.9,
+      "max": 654.9,
+      "mean": 142.1
+     },
+     "max_gap_ms": {
+      "n": 28,
+      "min": 0.0,
+      "p50": 815.0,
+      "p90": 2776.5,
+      "p99": 3109.6,
+      "max": 3109.6,
+      "mean": 1093.4
+     },
+     "max_underrun_ms": {
+      "n": 28,
+      "min": 0.0,
+      "p50": 416.9,
+      "p90": 1255.0,
+      "p99": 2869.6,
+      "max": 2869.6,
+      "mean": 636.6
+     },
+     "total_underrun_ms": {
+      "n": 28,
+      "min": 0.0,
+      "p50": 790.4,
+      "p90": 2898.4,
+      "p99": 3903.9,
+      "max": 3903.9,
+      "mean": 1113.2
+     },
+     "clause_audio_mismatch_ms": {
+      "n": 28,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 0.0,
+      "p99": 1200.0,
+      "max": 1200.0,
+      "mean": 69.6
+     },
+     "min_arrival_margin_ms": {
+      "n": 23,
+      "min": -2849.6,
+      "p50": 150.8,
+      "p90": 427.0,
+      "p99": 427.3,
+      "max": 427.3,
+      "mean": -151.1
+     },
+     "asr_cer": {
+      "n": 24,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 0.7,
+      "p99": 0.9,
+      "max": 0.9,
+      "mean": 0.2
+     },
+     "trigger_dist": {
+      "vad_hangover": 25
+     },
+     "tts_retry_total": 6,
+     "tts_tail_cut_total": 0,
+     "q3_warning_no_eos_total": 0,
+     "n_retry_turns": 5
+    }
+   },
+   "edge_E": {
+    "n": 28,
+    "n_gate_pass": 26,
+    "n_error": 0,
+    "failed": [
+     "e02_noise_3s",
+     "e09_two_q_pause400"
+    ],
+    "agg": {
+     "variant": "E",
+     "n": 28,
+     "elapsed_s": 354.1,
+     "n_gate_pass_recomputed": 26,
+     "n_error": 0,
+     "n_final_received": 23,
+     "client_ttfa_ms": {
+      "n": 25,
+      "min": -1895.2,
+      "p50": 679.6,
+      "p90": 974.0,
+      "p99": 1308.6,
+      "max": 1308.6,
+      "mean": 640.2
+     },
+     "ttfb_text_ms": {
+      "n": 25,
+      "min": -2198.0,
+      "p50": 331.0,
+      "p90": 786.6,
+      "p99": 1305.7,
+      "max": 1305.7,
+      "mean": 404.4
+     },
+     "max_gap_ms": {
+      "n": 28,
+      "min": 0.0,
+      "p50": 624.0,
+      "p90": 1587.2,
+      "p99": 2516.7,
+      "max": 2516.7,
+      "mean": 758.0
+     },
+     "max_underrun_ms": {
+      "n": 28,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 1011.5,
+      "p99": 1400.6,
+      "max": 1400.6,
+      "mean": 260.0
+     },
+     "total_underrun_ms": {
+      "n": 28,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 1106.3,
+      "p99": 1840.6,
+      "max": 1840.6,
+      "mean": 303.2
+     },
+     "clause_audio_mismatch_ms": {
+      "n": 28,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 0.0,
+      "p99": 1400.0,
+      "max": 1400.0,
+      "mean": 71.4
+     },
+     "min_arrival_margin_ms": {
+      "n": 24,
+      "min": -1392.4,
+      "p50": 59.6,
+      "p90": 207.7,
+      "p99": 255.4,
+      "max": 255.4,
+      "mean": -172.0
+     },
+     "asr_cer": {
+      "n": 24,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 0.1,
+      "p99": 0.9,
+      "max": 0.9,
+      "mean": 0.1
+     },
+     "trigger_dist": {
+      "text_neutral": 7,
+      "explicit_eos": 1,
+      "text_question": 13,
+      "text_request": 3,
+      "text_open": 1
+     },
+     "tts_retry_total": 13,
+     "tts_tail_cut_total": 1,
+     "q3_warning_no_eos_total": 0,
+     "n_retry_turns": 6
+    }
+   },
+   "edge_G": {
+    "n": 8,
+    "n_gate_pass": 7,
+    "n_error": 0,
+    "failed": [
+     "e09_two_q_pause400"
+    ],
+    "agg": {
+     "variant": "G",
+     "n": 8,
+     "elapsed_s": 94.77,
+     "n_gate_pass_recomputed": 7,
+     "n_error": 0,
+     "n_final_received": 6,
+     "client_ttfa_ms": {
+      "n": 7,
+      "min": 515.5,
+      "p50": 680.0,
+      "p90": 785.7,
+      "p99": 786.9,
+      "max": 786.9,
+      "mean": 683.4
+     },
+     "ttfb_text_ms": {
+      "n": 7,
+      "min": 199.1,
+      "p50": 265.3,
+      "p90": 784.6,
+      "p99": 785.7,
+      "max": 785.7,
+      "mean": 413.6
+     },
+     "max_gap_ms": {
+      "n": 8,
+      "min": 0.0,
+      "p50": 474.4,
+      "p90": 624.5,
+      "p99": 845.1,
+      "max": 845.1,
+      "mean": 446.6
+     },
+     "max_underrun_ms": {
+      "n": 8,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 73.2,
+      "p99": 165.7,
+      "max": 165.7,
+      "mean": 32.5
+     },
+     "total_underrun_ms": {
+      "n": 8,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 73.2,
+      "p99": 270.2,
+      "max": 270.2,
+      "mean": 45.6
+     },
+     "clause_audio_mismatch_ms": {
+      "n": 8,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 0.0,
+      "p99": 600.0,
+      "max": 600.0,
+      "mean": 75.0
+     },
+     "min_arrival_margin_ms": {
+      "n": 7,
+      "min": -145.7,
+      "p50": 206.1,
+      "p90": 208.1,
+      "p99": 215.6,
+      "max": 215.6,
+      "mean": 133.8
+     },
+     "asr_cer": {
+      "n": 7,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 0.5,
+      "p99": 0.8,
+      "max": 0.8,
+      "mean": 0.2
+     },
+     "trigger_dist": {
+      "text_neutral": 2,
+      "text_question": 5
+     },
+     "tts_retry_total": 0,
+     "tts_tail_cut_total": 0,
+     "q3_warning_no_eos_total": 0,
+     "n_retry_turns": 0
+    }
+   }
+  },
+  "protocol": {
+   "proto_pre": {
+    "n_tests": 22,
+    "n_pass": 11,
+    "n_pass_with_guard": 11,
+    "n_alive_same_conn": 3,
+    "n_exceptions": 4,
+    "log_push": "0"
+   },
+   "proto_post": {
+    "n_tests": 22,
+    "n_pass": 15,
+    "n_pass_with_guard": 22,
+    "n_alive_same_conn": 13,
+    "n_exceptions": 0,
+    "log_push": "0"
+   }
+  },
+  "soak": {
+   "variant": "E",
+   "n_turns": 36,
+   "elapsed_s": 1290.0,
+   "target_seconds": 1290.0,
+   "n_gate_pass": 34,
+   "n_gate_fail": 2,
+   "gate_fail_indices": [
+    [
+     6,
+     "e09_two_q_pause400",
+     null
+    ],
+    [
+     27,
+     "e09_two_q_pause400",
+     null
+    ]
+   ],
+   "n_replay_strict_pass": 14,
+   "n_replay_strict_fail": 22,
+   "replay_fail_indices": [
+    [
+     3,
+     "e07_rapid_4_math_q",
+     -997.2,
+     2,
+     2
+    ],
+    [
+     4,
+     "e08_two_q_contig",
+     185.9,
+     1,
+     1
+    ],
+    [
+     5,
+     "e08b_two_q_pause80",
+     184.4,
+     1,
+     1
+    ],
+    [
+     6,
+     "e09_two_q_pause400",
+     -141.9,
+     3,
+     2
+    ],
+    [
+     7,
+     "e10_self_correct_natural",
+     -296.2,
+     2,
+     1
+    ],
+    [
+     8,
+     "e10b_self_correct_pause300",
+     -297.1,
+     2,
+     2
+    ],
+    [
+     9,
+     "e11_code_switch",
+     -163.2,
+     2,
+     2
+    ],
+    [
+     10,
+     "e12_homophones",
+     -1407.9,
+     4,
+     3
+    ],
+    [
+     11,
+     "e13_no_punct_statement",
+     -1214.5,
+     1,
+     1
+    ],
+    [
+     12,
+     "e13b_punct_statement",
+     -1140.8,
+     1,
+     1
+    ],
+    [
+     13,
+     "e14_trailing_open",
+     -768.1,
+     2,
+     1
+    ],
+    [
+     24,
+     "e07_rapid_4_math_q",
+     -1002.6,
+     2,
+     2
+    ],
+    [
+     25,
+     "e08_two_q_contig",
+     184.7,
+     1,
+     1
+    ],
+    [
+     26,
+     "e08b_two_q_pause80",
+     186.7,
+     1,
+     1
+    ],
+    [
+     27,
+     "e09_two_q_pause400",
+     -145.5,
+     3,
+     2
+    ],
+    [
+     28,
+     "e10_self_correct_natural",
+     -298.6,
+     2,
+     2
+    ],
+    [
+     29,
+     "e10b_self_correct_pause300",
+     -297.1,
+     2,
+     2
+    ],
+    [
+     30,
+     "e11_code_switch",
+     -164.3,
+     2,
+     2
+    ],
+    [
+     31,
+     "e12_homophones",
+     -1401.2,
+     4,
+     3
+    ],
+    [
+     32,
+     "e13_no_punct_statement",
+     -1207.0,
+     1,
+     1
+    ],
+    [
+     33,
+     "e13b_punct_statement",
+     -1150.3,
+     1,
+     1
+    ],
+    [
+     34,
+     "e14_trailing_open",
+     -725.1,
+     2,
+     1
+    ]
+   ],
+   "metrics": {
+    "client_ttfa_ms": {
+     "min": 514.9,
+     "p50": 763.2,
+     "p90": 909.8,
+     "max": 977.9,
+     "mean": 733.9,
+     "n": 36
+    },
+    "ttfb_text_ms": {
+     "min": 167.0,
+     "p50": 576.8,
+     "p90": 787.5,
+     "max": 946.5,
+     "mean": 535.5,
+     "n": 36
+    },
+    "max_gap_ms": {
+     "min": 230.2,
+     "p50": 631.0,
+     "p90": 1724.9,
+     "max": 2526.4,
+     "mean": 963.0,
+     "n": 36
+    },
+    "max_underrun_ms": {
+     "min": 0.0,
+     "p50": 118.7,
+     "p90": 1227.0,
+     "max": 1416.2,
+     "mean": 373.0,
+     "n": 36
+    },
+    "clause_audio_mismatch_ms": {
+     "min": 0.0,
+     "p50": 0.0,
+     "p90": 0.0,
+     "max": 0.0,
+     "mean": 0.0,
+     "n": 36
+    },
+    "min_arrival_margin_ms": {
+     "min": -1407.9,
+     "p50": -62.7,
+     "p90": 205.9,
+     "max": 208.6,
+     "mean": -273.2,
+     "n": 36
+    },
+    "asr_cer": {
+     "min": 0.0,
+     "p50": 0.0,
+     "p90": 0.1,
+     "max": 0.5,
+     "mean": 0.0,
+     "n": 36
+    }
+   },
+   "asr_exact_norm_rate": 0.8889,
+   "log_totals": {
+    "tts_retry": 26,
+    "tts_tail_cut": 2,
+    "q3_warning_no_eos": 0,
+    "q3_request_failed": 30,
+    "edge_guard": 0,
+    "gw_traceback": 0,
+    "asr_error": 0,
+    "gateway_lines": 1023,
+    "turn_end_triggers": {
+     "text_neutral": 10,
+     "text_question": 20,
+     "text_request": 6,
+     "explicit_eos": 2
+    }
+   },
+   "sysmon": {
+    "n": 643,
+    "t_start": 1797568535.401,
+    "t_end": 1797569825.119,
+    "duration_s": 1289.7,
+    "gateway": {
+     "rss_kb": {
+      "min": 85264.0,
+      "p50": 132776.0,
+      "p90": 135976.0,
+      "max": 136920.0,
+      "mean": 133160.5,
+      "n": 643
+     },
+     "fds": {
+      "min": 17.0,
+      "p50": 17.0,
+      "p90": 21.0,
+      "max": 21.0,
+      "mean": 18.1,
+      "n": 643
+     },
+     "threads": {
+      "min": 13.0,
+      "p50": 14.0,
+      "p90": 14.0,
+      "max": 17.0,
+      "mean": 14.0,
+      "n": 643
+     },
+     "first": {
+      "pid": 129159,
+      "alive": true,
+      "rss_kb": 85264,
+      "threads": 13,
+      "fds": 18
+     },
+     "last": {
+      "pid": 129159,
+      "alive": true,
+      "rss_kb": 135636,
+      "threads": 14,
+      "fds": 17
+     },
+     "rss_delta_kb": 50372.0,
+     "fds_delta": -1,
+     "threads_delta": 1
+    },
+    "asr": {
+     "rss_kb": {
+      "min": 2773708.0,
+      "p50": 2854564.0,
+      "p90": 2899140.0,
+      "max": 2944884.0,
+      "mean": 2854733.1,
+      "n": 643
+     },
+     "fds": {
+      "min": 48.0,
+      "p50": 48.0,
+      "p90": 49.0,
+      "max": 49.0,
+      "mean": 48.1,
+      "n": 643
+     },
+     "threads": {
+      "min": 14.0,
+      "p50": 14.0,
+      "p90": 14.0,
+      "max": 14.0,
+      "mean": 14.0,
+      "n": 643
+     },
+     "first": {
+      "pid": 129107,
+      "alive": true,
+      "rss_kb": 2775764,
+      "threads": 14,
+      "fds": 48
+     },
+     "last": {
+      "pid": 129107,
+      "alive": true,
+      "rss_kb": 2854564,
+      "threads": 14,
+      "fds": 48
+     },
+     "rss_delta_kb": 78800.0,
+     "fds_delta": 0,
+     "threads_delta": 0
+    },
+    "tts": {
+     "rss_kb": {
+      "min": 5210548.0,
+      "p50": 5286564.0,
+      "p90": 5288516.0,
+      "max": 5289240.0,
+      "mean": 5264796.6,
+      "n": 643
+     },
+     "fds": {
+      "min": 38.0,
+      "p50": 38.0,
+      "p90": 39.0,
+      "max": 39.0,
+      "mean": 38.2,
+      "n": 643
+     },
+     "threads": {
+      "min": 9.0,
+      "p50": 9.0,
+      "p90": 9.0,
+      "max": 9.0,
+      "mean": 9.0,
+      "n": 643
+     },
+     "first": {
+      "pid": 128841,
+      "alive": true,
+      "rss_kb": 5210548,
+      "threads": 9,
+      "fds": 38
+     },
+     "last": {
+      "pid": 128841,
+      "alive": true,
+      "rss_kb": 5286592,
+      "threads": 9,
+      "fds": 38
+     },
+     "rss_delta_kb": 76044.0,
+     "fds_delta": 0,
+     "threads_delta": 0
+    },
+    "llm": {
+     "rss_kb": {
+      "min": 3832740.0,
+      "p50": 3833228.0,
+      "p90": 3833228.0,
+      "max": 3833228.0,
+      "mean": 3833181.6,
+      "n": 643
+     },
+     "fds": {
+      "min": 38.0,
+      "p50": 38.0,
+      "p90": 39.0,
+      "max": 39.0,
+      "mean": 38.3,
+      "n": 643
+     },
+     "threads": {
+      "min": 2.0,
+      "p50": 2.0,
+      "p90": 2.0,
+      "max": 2.0,
+      "mean": 2.0,
+      "n": 643
+     },
+     "first": {
+      "pid": 128757,
+      "alive": true,
+      "rss_kb": 3832740,
+      "threads": 2,
+      "fds": 38
+     },
+     "last": {
+      "pid": 128757,
+      "alive": true,
+      "rss_kb": 3833228,
+      "threads": 2,
+      "fds": 38
+     },
+     "rss_delta_kb": 488.0,
+     "fds_delta": 0,
+     "threads_delta": 0
+    },
+    "MemAvailable_kb": {
+     "first": 3187488.0,
+     "last": 2794668.0,
+     "min": 2774624.0,
+     "max": 3187488.0,
+     "delta": -392820.0
+    },
+    "SwapUsed_kb": {
+     "first": 251392.0,
+     "last": 250624.0,
+     "min": 250624.0,
+     "max": 251392.0,
+     "delta": -768.0
+    },
+    "gpu_freq_hz": {
+     "first": 306000000.0,
+     "last": 306000000.0,
+     "min": 306000000.0,
+     "max": 1173000000.0
+    },
+    "cpu_freq_khz": {
+     "first": 1984000.0,
+     "last": 729600.0,
+     "min": 729600.0,
+     "max": 1984000.0
+    },
+    "temp_gpu_mC": {
+     "first": 64968.0,
+     "last": 66375.0,
+     "min": 60093.0,
+     "max": 74625.0
+    },
+    "temp_cpu_mC": {
+     "first": 63187.0,
+     "last": 63750.0,
+     "min": 57593.0,
+     "max": 67937.0
+    }
+   },
+   "drift_first_vs_last_third": {
+    "client_ttfa_ms": {
+     "first": 733.7,
+     "last": 756.0
+    },
+    "max_gap_ms": {
+     "first": 950.8,
+     "last": 1161.6
+    },
+    "max_underrun_ms": {
+     "first": 398.8,
+     "last": 557.9
+    },
+    "clause_audio_mismatch_ms": {
+     "first": 0.0,
+     "last": 0.0
+    }
+   },
+   "health_end": {
+    "ok": true,
+    "body": {
+     "gateway": "ok",
+     "smart_turn_exists": true,
+     "tts": {
+      "status": "ok",
+      "mode": "stream",
+      "addr": "127.0.0.1:18404"
+     },
+     "asr": {
+      "status": "ok",
+      "engine": "qwen3_asr"
+     },
+     "llm": {
+      "status": "ok",
+      "model": "/home/wwxq/models/MiniCPM5-2B-int8",
+      "eos_token_ids": [
+       248046,
+       248044,
+       1,
+       130073
+      ],
+      "vocab_size": 130560,
+      "tokenizer_vocab_size": 130560
+     }
+    }
+   }
+  },
+  "audio": {
+   "n": 24,
+   "sr": 24000,
+   "cer_note": "audio_analysis.json with corrected expected_text = actual LLM response text (rec.llm_text) for saved response PCMs; original audio_analysis.json expected_text used input transcript reference and its asr_cer/asr_exact_norm are invalid for response-audio roundtrip. Existing read-only PCMs have no reference text.",
+   "rows": [
+    {
+     "label": "soak/soak_t00_e07_rapid_1_open_light.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218/results/soak/pcm_soak/soak_t00_e07_rapid_1_open_light.pcm",
+     "category": "soak",
+     "duration_s": 1.73,
+     "bytes": 83040,
+     "peak_dbfs": -7.3,
+     "clip_frac": 0.0,
+     "rms_dbfs": -23.06,
+     "dc_offset": 4.7e-05,
+     "silence_ratio": 0.093,
+     "leading_silence_ms": 0,
+     "trailing_silence_ms": 80,
+     "internal_pauses_ms": {
+      "min": 80.0,
+      "p50": 80.0,
+      "p90": 80.0,
+      "max": 80.0,
+      "mean": 80.0,
+      "n": 1
+     },
+     "internal_gap_count_ge_300ms": 0,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": "好的，现在已经打开了灯。",
+     "asr_error": null,
+     "asr_cer_vs_llm": 0.0,
+     "asr_exact_norm_vs_llm": true,
+     "response_source": "soak_E",
+     "asr_text": "好的，现在已经打开了灯。"
+    },
+    {
+     "label": "soak/soak_t06_e09_two_q_pause400.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218/results/soak/pcm_soak/soak_t06_e09_two_q_pause400.pcm",
+     "category": "soak",
+     "duration_s": 6.38,
+     "bytes": 306240,
+     "peak_dbfs": -3.97,
+     "clip_frac": 0.0,
+     "rms_dbfs": -21.9,
+     "dc_offset": 6.2e-05,
+     "silence_ratio": 0.0564,
+     "leading_silence_ms": 20,
+     "trailing_silence_ms": 20,
+     "internal_pauses_ms": {
+      "min": 20.0,
+      "p50": 90.0,
+      "p90": 120.0,
+      "max": 120.0,
+      "mean": 80.0,
+      "n": 4
+     },
+     "internal_gap_count_ge_300ms": 0,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": "我无法提供明天的具体天气信息。建议你查看当地气象服务或天气预报应用获取实时数据。",
+     "asr_error": null,
+     "asr_cer_vs_llm": 0.0,
+     "asr_exact_norm_vs_llm": true,
+     "response_source": "soak_E",
+     "asr_text": "我无法提供明天的具体天气信息。建议你查看当地气象服务或天气预报应用，获取实时数据。"
+    },
+    {
+     "label": "soak/soak_t12_e13b_punct_statement.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218/results/soak/pcm_soak/soak_t12_e13b_punct_statement.pcm",
+     "category": "soak",
+     "duration_s": 11.77,
+     "bytes": 564960,
+     "peak_dbfs": -3.61,
+     "clip_frac": 0.0,
+     "rms_dbfs": -21.0,
+     "dc_offset": 4.1e-05,
+     "silence_ratio": 0.1446,
+     "leading_silence_ms": 0,
+     "trailing_silence_ms": 60,
+     "internal_pauses_ms": {
+      "min": 20.0,
+      "p50": 80.0,
+      "p90": 180.0,
+      "max": 480.0,
+      "mean": 102.5,
+      "n": 16
+     },
+     "internal_gap_count_ge_300ms": 1,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": "是的，北京作为中国的首都，是重要的政治和文化中心。它不仅有丰富的文化遗产，也是一个现代化的大都市。如果您有关于北京的具体问题，我很乐意为您解答。",
+     "asr_error": null,
+     "asr_cer_vs_llm": 0.0,
+     "asr_exact_norm_vs_llm": true,
+     "response_source": "soak_E",
+     "asr_text": "是的，北京作为中国的首都，是重要的政治和文化中心。它不仅有丰富的文化遗产，也是一个现代化的大都市。如果您有关于北京的具体问题，我很乐意为您解答。"
+    },
+    {
+     "label": "soak/soak_t18_e20_fmt_48k.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218/results/soak/pcm_soak/soak_t18_e20_fmt_48k.pcm",
+     "category": "soak",
+     "duration_s": 9.33,
+     "bytes": 447840,
+     "peak_dbfs": -1.85,
+     "clip_frac": 0.0,
+     "rms_dbfs": -21.76,
+     "dc_offset": 5.1e-05,
+     "silence_ratio": 0.1137,
+     "leading_silence_ms": 20,
+     "trailing_silence_ms": 0,
+     "internal_pauses_ms": {
+      "min": 20.0,
+      "p50": 80.0,
+      "p90": 140.0,
+      "max": 360.0,
+      "mean": 104.0,
+      "n": 10
+     },
+     "internal_gap_count_ge_300ms": 1,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": "我无法获取实时天气信息，建议您查看当地气象预报。如果需要了解天气相关问题，可以提供具体地点，我会尽力帮助您分析。",
+     "asr_error": null,
+     "asr_cer_vs_llm": 0.0,
+     "asr_exact_norm_vs_llm": true,
+     "response_source": "soak_E",
+     "asr_text": "我无法获取实时天气信息。建议您查看当地气象预报。如果需要了解天气相关问题，可以提供具体地点，我会尽力帮助您分析。"
+    },
+    {
+     "label": "soak/soak_t24_e07_rapid_4_math_q.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218/results/soak/pcm_soak/soak_t24_e07_rapid_4_math_q.pcm",
+     "category": "soak",
+     "duration_s": 1.35,
+     "bytes": 64800,
+     "peak_dbfs": -7.91,
+     "clip_frac": 0.0,
+     "rms_dbfs": -25.17,
+     "dc_offset": 1.6e-05,
+     "silence_ratio": 0.1642,
+     "leading_silence_ms": 20,
+     "trailing_silence_ms": 60,
+     "internal_pauses_ms": {
+      "min": 20.0,
+      "p50": 70.0,
+      "p90": 120.0,
+      "max": 120.0,
+      "mean": 70.0,
+      "n": 2
+     },
+     "internal_gap_count_ge_300ms": 0,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": "三加五等于八。",
+     "asr_error": null,
+     "asr_cer_vs_llm": 0.0,
+     "asr_exact_norm_vs_llm": true,
+     "response_source": "soak_E",
+     "asr_text": "三加五等于八。"
+    },
+    {
+     "label": "soak/soak_t30_e11_code_switch.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218/results/soak/pcm_soak/soak_t30_e11_code_switch.pcm",
+     "category": "soak",
+     "duration_s": 35.81,
+     "bytes": 1718880,
+     "peak_dbfs": -2.41,
+     "clip_frac": 0.0,
+     "rms_dbfs": -22.41,
+     "dc_offset": 3.8e-05,
+     "silence_ratio": 0.114,
+     "leading_silence_ms": 0,
+     "trailing_silence_ms": 40,
+     "internal_pauses_ms": {
+      "min": 20.0,
+      "p50": 60.0,
+      "p90": 200.0,
+      "max": 620.0,
+      "mean": 101.0,
+      "n": 40
+     },
+     "internal_gap_count_ge_300ms": 4,
+     "expected_text_vs_llm": "好的，先调整 GPU 的时钟频率到 2.4 GHz。然后计算 1024 字节（Byte）等于多少 GB。  \n1 GB = 1024 MB，1 MB = 1024 KB，1 KB = 1024 Byte，所以 1 GB = 1024 × 1024 × 1024 Byte。  \n因此，1024 Byte = 1024 / (1024 × 1024 × 1024) GB = 1 / (1024³) GB ≈ 9.31 × 10�。  \n所以 1024 Byte 非常小，大约是 0.00000000931 GB。",
+     "asr_error": "<HTTPError 400: 'Bad Request'>",
+     "asr_cer_vs_llm": null,
+     "asr_exact_norm_vs_llm": null,
+     "response_source": "soak_E",
+     "asr_text": null
+    },
+    {
+     "label": "soak/soak_t35_e15_base_weather_q.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218/results/soak/pcm_soak/soak_t35_e15_base_weather_q.pcm",
+     "category": "soak",
+     "duration_s": 9.33,
+     "bytes": 447840,
+     "peak_dbfs": -1.85,
+     "clip_frac": 0.0,
+     "rms_dbfs": -21.76,
+     "dc_offset": 5.1e-05,
+     "silence_ratio": 0.1137,
+     "leading_silence_ms": 20,
+     "trailing_silence_ms": 0,
+     "internal_pauses_ms": {
+      "min": 20.0,
+      "p50": 80.0,
+      "p90": 140.0,
+      "max": 360.0,
+      "mean": 104.0,
+      "n": 10
+     },
+     "internal_gap_count_ge_300ms": 1,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": "我无法获取实时天气信息，建议您查看当地气象预报。如果需要了解天气相关问题，可以提供具体地点，我会尽力帮助您分析。",
+     "asr_error": null,
+     "asr_cer_vs_llm": 0.0,
+     "asr_exact_norm_vs_llm": true,
+     "response_source": "soak_E",
+     "asr_text": "我无法获取实时天气信息。建议您查看当地气象预报。如果需要了解天气相关问题，可以提供具体地点，我会尽力帮助您分析。"
+    },
+    {
+     "label": "edge_E/e06_ultralong_35s_pauses300.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218/results/part1/pcm_E/e06_ultralong_35s_pauses300.pcm",
+     "category": "edge",
+     "duration_s": 8.32,
+     "bytes": 399360,
+     "peak_dbfs": -2.36,
+     "clip_frac": 0.0,
+     "rms_dbfs": -22.63,
+     "dc_offset": 3e-05,
+     "silence_ratio": 0.0938,
+     "leading_silence_ms": 0,
+     "trailing_silence_ms": 60,
+     "internal_pauses_ms": {
+      "min": 20.0,
+      "p50": 80.0,
+      "p90": 100.0,
+      "max": 120.0,
+      "mean": 72.0,
+      "n": 10
+     },
+     "internal_gap_count_ge_300ms": 0,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": "好的，要确保你准备好周五的汇报。我们可以先梳理一下需要准备的材料和内容，然后安排好时间，确保一切顺利进行。",
+     "asr_error": null,
+     "asr_cer_vs_llm": 0.0,
+     "asr_exact_norm_vs_llm": true,
+     "response_source": "edge_E",
+     "asr_text": "好的，要确保你准备好周五的汇报。我们可以先梳理一下需要准备的材料和内容，然后安排好时间，确保一切顺利进行。"
+    },
+    {
+     "label": "edge_E/e08_two_q_contig.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218/results/part1/pcm_E/e08_two_q_contig.pcm",
+     "category": "edge",
+     "duration_s": 7.48,
+     "bytes": 359040,
+     "peak_dbfs": -6.65,
+     "clip_frac": 0.0,
+     "rms_dbfs": -22.22,
+     "dc_offset": 3.8e-05,
+     "silence_ratio": 0.0802,
+     "leading_silence_ms": 20,
+     "trailing_silence_ms": 0,
+     "internal_pauses_ms": {
+      "min": 40.0,
+      "p50": 90.0,
+      "p90": 360.0,
+      "max": 360.0,
+      "mean": 145.0,
+      "n": 4
+     },
+     "internal_gap_count_ge_300ms": 1,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": "我无法提供实时天气信息，建议您查看当地天气预报服务或天气应用。如果您需要其他帮助，请告诉我。",
+     "asr_error": null,
+     "asr_cer_vs_llm": 0.0,
+     "asr_exact_norm_vs_llm": true,
+     "response_source": "edge_E",
+     "asr_text": "我无法提供实时天气信息。建议您查看当地天气预报服务或天气应用。如果您需要其他帮助，请告诉我。"
+    },
+    {
+     "label": "edge_E/e09_two_q_pause400.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218/results/part1/pcm_E/e09_two_q_pause400.pcm",
+     "category": "edge",
+     "duration_s": 6.38,
+     "bytes": 306240,
+     "peak_dbfs": -3.97,
+     "clip_frac": 0.0,
+     "rms_dbfs": -21.9,
+     "dc_offset": 6.2e-05,
+     "silence_ratio": 0.0564,
+     "leading_silence_ms": 20,
+     "trailing_silence_ms": 20,
+     "internal_pauses_ms": {
+      "min": 20.0,
+      "p50": 90.0,
+      "p90": 120.0,
+      "max": 120.0,
+      "mean": 80.0,
+      "n": 4
+     },
+     "internal_gap_count_ge_300ms": 0,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": "我无法提供明天的具体天气信息。建议你查看当地气象服务或天气预报应用获取实时数据。",
+     "asr_error": null,
+     "asr_cer_vs_llm": 0.0,
+     "asr_exact_norm_vs_llm": true,
+     "response_source": "edge_E",
+     "asr_text": "我无法提供明天的具体天气信息。建议你查看当地气象服务或天气预报应用，获取实时数据。"
+    },
+    {
+     "label": "edge_E/e10_self_correct_natural.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218/results/part1/pcm_E/e10_self_correct_natural.pcm",
+     "category": "edge",
+     "duration_s": 7.26,
+     "bytes": 348480,
+     "peak_dbfs": -3.82,
+     "clip_frac": 0.0,
+     "rms_dbfs": -22.18,
+     "dc_offset": 2.8e-05,
+     "silence_ratio": 0.0441,
+     "leading_silence_ms": 0,
+     "trailing_silence_ms": 60,
+     "internal_pauses_ms": {
+      "min": 80.0,
+      "p50": 80.0,
+      "p90": 100.0,
+      "max": 100.0,
+      "mean": 86.67,
+      "n": 3
+     },
+     "internal_gap_count_ge_300ms": 0,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": "好的，我可以帮您查询后天去北京的机票信息。请提供您的出发城市和具体日期，我将为您查找可选航班。",
+     "asr_error": null,
+     "asr_cer_vs_llm": 0.0,
+     "asr_exact_norm_vs_llm": true,
+     "response_source": "edge_E",
+     "asr_text": "好的，我可以帮您查询后天去北京的机票信息。请提供您的出发城市和具体日期，我将为您查找可选航班。"
+    },
+    {
+     "label": "edge_E/e11_code_switch.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218/results/part1/pcm_E/e11_code_switch.pcm",
+     "category": "edge",
+     "duration_s": 35.81,
+     "bytes": 1718880,
+     "peak_dbfs": -2.41,
+     "clip_frac": 0.0,
+     "rms_dbfs": -22.41,
+     "dc_offset": 3.8e-05,
+     "silence_ratio": 0.114,
+     "leading_silence_ms": 0,
+     "trailing_silence_ms": 40,
+     "internal_pauses_ms": {
+      "min": 20.0,
+      "p50": 60.0,
+      "p90": 200.0,
+      "max": 620.0,
+      "mean": 101.0,
+      "n": 40
+     },
+     "internal_gap_count_ge_300ms": 4,
+     "expected_text_vs_llm": "好的，先调整 GPU 的时钟频率到 2.4 GHz。然后计算 1024 字节（Byte）等于多少 GB。  \n1 GB = 1024 MB，1 MB = 1024 KB，1 KB = 1024 Byte，所以 1 GB = 1024 × 1024 × 1024 Byte。  \n因此，1024 Byte = 1024 / (1024 × 1024 × 1024) GB = 1 / (1024³) GB ≈ 9.31 × 10�。  \n所以 1024 Byte 非常小，大约是 0.00000000931 GB。",
+     "asr_error": "<HTTPError 400: 'Bad Request'>",
+     "asr_cer_vs_llm": null,
+     "asr_exact_norm_vs_llm": null,
+     "response_source": "edge_E",
+     "asr_text": null
+    },
+    {
+     "label": "edge_E/e15_base_weather_q.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218/results/part1/pcm_E/e15_base_weather_q.pcm",
+     "category": "edge",
+     "duration_s": 9.33,
+     "bytes": 447840,
+     "peak_dbfs": -1.85,
+     "clip_frac": 0.0,
+     "rms_dbfs": -21.76,
+     "dc_offset": 5.1e-05,
+     "silence_ratio": 0.1137,
+     "leading_silence_ms": 20,
+     "trailing_silence_ms": 0,
+     "internal_pauses_ms": {
+      "min": 20.0,
+      "p50": 80.0,
+      "p90": 140.0,
+      "max": 360.0,
+      "mean": 104.0,
+      "n": 10
+     },
+     "internal_gap_count_ge_300ms": 1,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": "我无法获取实时天气信息，建议您查看当地气象预报。如果需要了解天气相关问题，可以提供具体地点，我会尽力帮助您分析。",
+     "asr_error": null,
+     "asr_cer_vs_llm": 0.0,
+     "asr_exact_norm_vs_llm": true,
+     "response_source": "edge_E",
+     "asr_text": "我无法获取实时天气信息。建议您查看当地气象预报。如果需要了解天气相关问题，可以提供具体地点，我会尽力帮助您分析。"
+    },
+    {
+     "label": "edge_E/e17_clip_x8.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218/results/part1/pcm_E/e17_clip_x8.pcm",
+     "category": "edge",
+     "duration_s": 9.33,
+     "bytes": 447840,
+     "peak_dbfs": -1.85,
+     "clip_frac": 0.0,
+     "rms_dbfs": -21.76,
+     "dc_offset": 5.1e-05,
+     "silence_ratio": 0.1137,
+     "leading_silence_ms": 20,
+     "trailing_silence_ms": 0,
+     "internal_pauses_ms": {
+      "min": 20.0,
+      "p50": 80.0,
+      "p90": 140.0,
+      "max": 360.0,
+      "mean": 104.0,
+      "n": 10
+     },
+     "internal_gap_count_ge_300ms": 1,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": "我无法获取实时天气信息，建议您查看当地气象预报。如果需要了解天气相关问题，可以提供具体地点，我会尽力帮助您分析。",
+     "asr_error": null,
+     "asr_cer_vs_llm": 0.0,
+     "asr_exact_norm_vs_llm": true,
+     "response_source": "edge_E",
+     "asr_text": "我无法获取实时天气信息。建议您查看当地气象预报。如果需要了解天气相关问题，可以提供具体地点，我会尽力帮助您分析。"
+    },
+    {
+     "label": "edge_G/e06_ultralong_35s_pauses300.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218/results/part1/pcm_G/e06_ultralong_35s_pauses300.pcm",
+     "category": "edge_fix",
+     "duration_s": 5.45,
+     "bytes": 261600,
+     "peak_dbfs": -2.5,
+     "clip_frac": 0.0,
+     "rms_dbfs": -21.22,
+     "dc_offset": 4.7e-05,
+     "silence_ratio": 0.0588,
+     "leading_silence_ms": 0,
+     "trailing_silence_ms": 0,
+     "internal_pauses_ms": {
+      "min": 20.0,
+      "p50": 80.0,
+      "p90": 80.0,
+      "max": 80.0,
+      "mean": 64.0,
+      "n": 5
+     },
+     "internal_gap_count_ge_300ms": 0,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": "好的，先整理好资料，再规划汇报内容。记得留出时间预留缓冲，避免赶进度。",
+     "asr_error": null,
+     "asr_cer_vs_llm": 0.0,
+     "asr_exact_norm_vs_llm": true,
+     "response_source": "edge_G",
+     "asr_text": "好的，先整理好资料，再规划汇报内容。记得留出时间预留缓冲，避免赶进度。"
+    },
+    {
+     "label": "edge_G/e08_two_q_contig.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218/results/part1/pcm_G/e08_two_q_contig.pcm",
+     "category": "edge_fix",
+     "duration_s": 7.48,
+     "bytes": 359040,
+     "peak_dbfs": -6.65,
+     "clip_frac": 0.0,
+     "rms_dbfs": -22.22,
+     "dc_offset": 3.8e-05,
+     "silence_ratio": 0.0802,
+     "leading_silence_ms": 20,
+     "trailing_silence_ms": 0,
+     "internal_pauses_ms": {
+      "min": 40.0,
+      "p50": 90.0,
+      "p90": 360.0,
+      "max": 360.0,
+      "mean": 145.0,
+      "n": 4
+     },
+     "internal_gap_count_ge_300ms": 1,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": "我无法提供实时天气信息，建议您查看当地天气预报服务或天气应用。如果您需要其他帮助，请告诉我。",
+     "asr_error": null,
+     "asr_cer_vs_llm": 0.0,
+     "asr_exact_norm_vs_llm": true,
+     "response_source": "edge_G",
+     "asr_text": "我无法提供实时天气信息。建议您查看当地天气预报服务或天气应用。如果您需要其他帮助，请告诉我。"
+    },
+    {
+     "label": "edge_G/e09_two_q_pause400.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218/results/part1/pcm_G/e09_two_q_pause400.pcm",
+     "category": "edge_fix",
+     "duration_s": 6.38,
+     "bytes": 306240,
+     "peak_dbfs": -3.97,
+     "clip_frac": 0.0,
+     "rms_dbfs": -21.9,
+     "dc_offset": 6.2e-05,
+     "silence_ratio": 0.0564,
+     "leading_silence_ms": 20,
+     "trailing_silence_ms": 20,
+     "internal_pauses_ms": {
+      "min": 20.0,
+      "p50": 90.0,
+      "p90": 120.0,
+      "max": 120.0,
+      "mean": 80.0,
+      "n": 4
+     },
+     "internal_gap_count_ge_300ms": 0,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": "我无法提供明天的具体天气信息。建议你查看当地气象服务或天气预报应用获取实时数据。",
+     "asr_error": null,
+     "asr_cer_vs_llm": 0.0,
+     "asr_exact_norm_vs_llm": true,
+     "response_source": "edge_G",
+     "asr_text": "我无法提供明天的具体天气信息。建议你查看当地气象服务或天气预报应用，获取实时数据。"
+    },
+    {
+     "label": "edge_G/e15_base_weather_q.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218/results/part1/pcm_G/e15_base_weather_q.pcm",
+     "category": "edge_fix",
+     "duration_s": 9.33,
+     "bytes": 447840,
+     "peak_dbfs": -1.85,
+     "clip_frac": 0.0,
+     "rms_dbfs": -21.76,
+     "dc_offset": 5.1e-05,
+     "silence_ratio": 0.1137,
+     "leading_silence_ms": 20,
+     "trailing_silence_ms": 0,
+     "internal_pauses_ms": {
+      "min": 20.0,
+      "p50": 80.0,
+      "p90": 140.0,
+      "max": 360.0,
+      "mean": 104.0,
+      "n": 10
+     },
+     "internal_gap_count_ge_300ms": 1,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": "我无法获取实时天气信息，建议您查看当地气象预报。如果需要了解天气相关问题，可以提供具体地点，我会尽力帮助您分析。",
+     "asr_error": null,
+     "asr_cer_vs_llm": 0.0,
+     "asr_exact_norm_vs_llm": true,
+     "response_source": "edge_G",
+     "asr_text": "我无法获取实时天气信息。建议您查看当地气象预报。如果需要了解天气相关问题，可以提供具体地点，我会尽力帮助您分析。"
+    },
+    {
+     "label": "existing/cells/default_p1_ABE_A_i0/pcm/default_p1_ABE_A_i0_cold_t01.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2_ep/cells/default_p1_ABE_A_i0/pcm/default_p1_ABE_A_i0_cold_t01.pcm",
+     "category": "existing_readonly",
+     "duration_s": 9.62,
+     "bytes": 461760,
+     "peak_dbfs": -2.59,
+     "clip_frac": 0.0,
+     "rms_dbfs": -21.79,
+     "dc_offset": 5.6e-05,
+     "silence_ratio": 0.1455,
+     "leading_silence_ms": 20,
+     "trailing_silence_ms": 60,
+     "internal_pauses_ms": {
+      "min": 20.0,
+      "p50": 100.0,
+      "p90": 160.0,
+      "max": 300.0,
+      "mean": 110.0,
+      "n": 12
+     },
+     "internal_gap_count_ge_300ms": 1,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": null,
+     "asr_error": null,
+     "asr_cer_vs_llm": null,
+     "asr_exact_norm_vs_llm": null,
+     "response_source": null,
+     "asr_text": "我无法获取实时天气信息。建议您查看当地气象预报。如果需要了解天气相关问题，可以提供具体地点，我会尽力帮助您分析。"
+    },
+    {
+     "label": "existing/cells/default_p1_ABE_A_i0/pcm/default_p1_ABE_A_i0_warm_t01.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2_ep/cells/default_p1_ABE_A_i0/pcm/default_p1_ABE_A_i0_warm_t01.pcm",
+     "category": "existing_readonly",
+     "duration_s": 9.62,
+     "bytes": 461760,
+     "peak_dbfs": -2.59,
+     "clip_frac": 0.0,
+     "rms_dbfs": -21.79,
+     "dc_offset": 5.6e-05,
+     "silence_ratio": 0.1455,
+     "leading_silence_ms": 20,
+     "trailing_silence_ms": 60,
+     "internal_pauses_ms": {
+      "min": 20.0,
+      "p50": 100.0,
+      "p90": 160.0,
+      "max": 300.0,
+      "mean": 110.0,
+      "n": 12
+     },
+     "internal_gap_count_ge_300ms": 1,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": null,
+     "asr_error": null,
+     "asr_cer_vs_llm": null,
+     "asr_exact_norm_vs_llm": null,
+     "response_source": null,
+     "asr_text": "我无法获取实时天气信息。建议您查看当地气象预报。如果需要了解天气相关问题，可以提供具体地点，我会尽力帮助您分析。"
+    },
+    {
+     "label": "existing/cells/default_p1_ABE_A_i0/pcm/default_p1_ABE_A_i0_cold_t01.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/cells/default_p1_ABE_A_i0/pcm/default_p1_ABE_A_i0_cold_t01.pcm",
+     "category": "existing_readonly",
+     "duration_s": 9.62,
+     "bytes": 461760,
+     "peak_dbfs": -2.59,
+     "clip_frac": 0.0,
+     "rms_dbfs": -21.79,
+     "dc_offset": 5.6e-05,
+     "silence_ratio": 0.1455,
+     "leading_silence_ms": 20,
+     "trailing_silence_ms": 60,
+     "internal_pauses_ms": {
+      "min": 20.0,
+      "p50": 100.0,
+      "p90": 160.0,
+      "max": 300.0,
+      "mean": 110.0,
+      "n": 12
+     },
+     "internal_gap_count_ge_300ms": 1,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": null,
+     "asr_error": null,
+     "asr_cer_vs_llm": null,
+     "asr_exact_norm_vs_llm": null,
+     "response_source": null,
+     "asr_text": "我无法获取实时天气信息。建议您查看当地气象预报。如果需要了解天气相关问题，可以提供具体地点，我会尽力帮助您分析。"
+    },
+    {
+     "label": "existing/cells/default_p1_ABE_A_i0/pcm/default_p1_ABE_A_i0_warm_t01.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/cells/default_p1_ABE_A_i0/pcm/default_p1_ABE_A_i0_warm_t01.pcm",
+     "category": "existing_readonly",
+     "duration_s": 9.62,
+     "bytes": 461760,
+     "peak_dbfs": -2.59,
+     "clip_frac": 0.0,
+     "rms_dbfs": -21.79,
+     "dc_offset": 5.6e-05,
+     "silence_ratio": 0.1455,
+     "leading_silence_ms": 20,
+     "trailing_silence_ms": 60,
+     "internal_pauses_ms": {
+      "min": 20.0,
+      "p50": 100.0,
+      "p90": 160.0,
+      "max": 300.0,
+      "mean": 110.0,
+      "n": 12
+     },
+     "internal_gap_count_ge_300ms": 1,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": null,
+     "asr_error": null,
+     "asr_cer_vs_llm": null,
+     "asr_exact_norm_vs_llm": null,
+     "response_source": null,
+     "asr_text": "我无法获取实时天气信息。建议您查看当地气象预报。如果需要了解天气相关问题，可以提供具体地点，我会尽力帮助您分析。"
+    },
+    {
+     "label": "existing/cells/greedy_p1_ADE_A_i0/pcm/greedy_p1_ADE_A_i0_cold_t01.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T122907Z_ttsfix/cells/greedy_p1_ADE_A_i0/pcm/greedy_p1_ADE_A_i0_cold_t01.pcm",
+     "category": "existing_readonly",
+     "duration_s": 2.77,
+     "bytes": 132960,
+     "peak_dbfs": -5.43,
+     "clip_frac": 0.0,
+     "rms_dbfs": -22.22,
+     "dc_offset": 6e-06,
+     "silence_ratio": 0.2029,
+     "leading_silence_ms": 20,
+     "trailing_silence_ms": 60,
+     "internal_pauses_ms": {
+      "min": 120.0,
+      "p50": 240.0,
+      "p90": 360.0,
+      "max": 360.0,
+      "mean": 240.0,
+      "n": 2
+     },
+     "internal_gap_count_ge_300ms": 1,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": null,
+     "asr_error": null,
+     "asr_cer_vs_llm": null,
+     "asr_exact_norm_vs_llm": null,
+     "response_source": null,
+     "asr_text": "好的，那我们改个时间吧，或者换个地点。"
+    },
+    {
+     "label": "existing/cells/greedy_p1_ADE_A_i0/pcm/greedy_p1_ADE_A_i0_warm_t01.pcm",
+     "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T122907Z_ttsfix/cells/greedy_p1_ADE_A_i0/pcm/greedy_p1_ADE_A_i0_warm_t01.pcm",
+     "category": "existing_readonly",
+     "duration_s": 2.77,
+     "bytes": 132960,
+     "peak_dbfs": -5.43,
+     "clip_frac": 0.0,
+     "rms_dbfs": -22.22,
+     "dc_offset": 6e-06,
+     "silence_ratio": 0.2029,
+     "leading_silence_ms": 20,
+     "trailing_silence_ms": 60,
+     "internal_pauses_ms": {
+      "min": 120.0,
+      "p50": 240.0,
+      "p90": 360.0,
+      "max": 360.0,
+      "mean": 240.0,
+      "n": 2
+     },
+     "internal_gap_count_ge_300ms": 1,
+     "dup_prefix": {
+      "dup_prefix": false,
+      "period_chars": 0,
+      "prefix": ""
+     },
+     "expected_text_vs_llm": null,
+     "asr_error": null,
+     "asr_cer_vs_llm": null,
+     "asr_exact_norm_vs_llm": null,
+     "response_source": null,
+     "asr_text": "好的，那我们改个时间吧，或者换个地点。"
+    }
+   ]
+  }
+ },
+ "audio_deliverables": [
+  "docs/assets/audio/edge_protocol/E_e15_base_weather_q.wav",
+  "docs/assets/audio/edge_protocol/E_e08_two_q_contig.wav",
+  "docs/assets/audio/edge_protocol/E_e10_self_correct_natural.wav",
+  "docs/assets/audio/edge_protocol/E_e09_two_q_pause400_false_cut.wav",
+  "docs/assets/audio/edge_protocol/G_e06_ultralong_capped.wav"
+ ],
+ "result_files": {
+  "report": "docs/REPORT-2026-1218-NX-edge-protocol-soak.md",
+  "patch": "docs/patches/nx-robustness-edge/gateway_edge_robustness.patch",
+  "patch_readme": "docs/patches/nx-robustness-edge/README.md",
+  "audio": "docs/assets/audio/edge_protocol/"
+ },
+ "scripts_provenance": {
+  "edge_gen.py": {
+   "bytes": 10814,
+   "sha256": "5f15981df832f25f581ec39e1b32bb2765ee2f3347e1a91b59ef183668c86bb8"
+  },
+  "edge_probe.py": {
+   "bytes": 19497,
+   "sha256": "72a35623a805e6b73479372506269e40131639d5f7193b17904fc67e2ed182eb"
+  },
+  "edge_matrix.py": {
+   "bytes": 16834,
+   "sha256": "45424aec29c33bb41c4715a8a178a6d2d83615adc7bb6c8c917c2d443262924f"
+  },
+  "protocol_tests.py": {
+   "bytes": 23890,
+   "sha256": "2bcc86122f6b943ccbff478765ff843ac064c3758a51ca6a54c49daf66e9ec6c"
+  },
+  "soak.py": {
+   "bytes": 15801,
+   "sha256": "054e1193565e0fbc84d49aafdc5edc3a1d4a4db928d43f478bbd1cd63831a352"
+  },
+  "audio_analysis.py": {
+   "bytes": 7934,
+   "sha256": "e7408199b74ea5506a05372c6c11f534f1156d5c2001ed8e11a24a45e0818a17"
+  },
+  "edge_driver.py": {
+   "bytes": 19689,
+   "sha256": "d42a045764592eedadb0802491e1b9b19eb3f15a9158d7c1ff81be3df4075702"
+  },
+  "combined_text_endpoint_ttsfix.patch": {
+   "bytes": 11895,
+   "sha256": "cdee2975e020af0379a3fe03122f4b23841603b999d59750d3d0fe0da5b6ddd9"
+  },
+  "gateway_edge_followup.patch": {
+   "bytes": 9100,
+   "sha256": "5d01bcbd32496db8844e09db569c9233971f09958a287ed012121303b8235970"
+  },
+  "followup_matrix.py": {
+   "bytes": 14684,
+   "sha256": "f4f04782a50329335e13a45dfb4c42993f5077db4f975d1dfefebfff4d741130"
+  },
+  "chunked_readback.py": {
+   "bytes": 6572,
+   "sha256": "465a24f590ebafa3b8fb61dea169e29a3a2062c6c82cebad213bda2d9d7f61d0"
+  },
+  "followup_driver.py": {
+   "bytes": 15178,
+   "sha256": "b557974f6bf630f633818075ad9f3322ef6a8657fab3f8bf9d84bd483e728ef3"
+  },
+  "followup_cleanup.py": {
+   "bytes": 4603,
+   "sha256": "75a3002d1e0b7119bc9cb4fcf74d265fa0020e47ae31d4b4808f1b793ffc5e50"
+  },
+  "analyze_followup.py": {
+   "bytes": 14166,
+   "sha256": "78c135cbc83731ae7bc2bbf34530d3cbe281081cdb0ffb2f499675c696b5730c"
+  },
+  "update_manifest.py": {
+   "bytes": 22813,
+   "sha256": "11eaa969adf791ea788997a9a82dcf00fce05465640751a8c19be33a9c4fb036"
+  },
+  "README.md": {
+   "bytes": 8660,
+   "sha256": "b4658697090bca203c35aa32d251de77771d55d0f7851cd14eeb68a9d7c8a031"
+  }
+ },
+ "cleanup_evidence": {
+  "timestamp": "2026-12-18T05:07:08Z",
+  "stack_pids": {},
+  "stack_pids_alive": {},
+  "n_stack_pids_alive": 0,
+  "active_run_markers_our_dirs": [],
+  "active_run_markers_global_head": [],
+  "processes_matching_our_dirs": [],
+  "isolated_ports_bindable": {
+   "18400": true,
+   "18401": true,
+   "18402": true,
+   "18403": true,
+   "18404": true,
+   "18405": true,
+   "18406": true,
+   "18407": true,
+   "18408": true,
+   "18409": true
+  },
+  "isolated_ports_all_free": true,
+  "prod_ports_snapshot_8100_8104": [],
+  "removed_dirs": [
+   "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218",
+   "/tmp/nx_edge_20261218"
+  ],
+  "exists_after_delete": {
+   "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218": false,
+   "/tmp/nx_edge_20261218": false
+  },
+  "isolated_ports_all_free_after_delete": true
+ },
+ "followup_20261218": {
+  "date": "2026-12-18",
+  "phase": "followup bounded fix pass (e02 noise guard, e09 question window, soak replay prebuffer tradeoff, e11 chunked readback)",
+  "platform": "Orin NX 16GB (ssh nx, nx_locked.sh serialized lock)",
+  "patch": "docs/patches/nx-robustness-edge/gateway_edge_followup.patch",
+  "patch_base": "app_G = pipeline E + gateway_edge_robustness.patch; app_H = app_G + gateway_edge_followup.patch (gateway/session_orchestrator.py only)",
+  "patch_applies_dry_run": true,
+  "env_defaults_unchanged": {
+   "EDGE_NOISE_GUARD": "0",
+   "EDGE_TTS_PREBUFFER_MS": "0",
+   "VAD_TEXT_QUESTION_FRAMES": "12"
+  },
+  "isolated_ports": [
+   18400,
+   18401,
+   18402,
+   18403,
+   18404
+  ],
+  "work_root_remote": "/tmp/nx_edge2_20261218",
+  "state_root_remote": "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218b",
+  "reserved_production_ports_untouched": [
+   8100,
+   8101,
+   8102,
+   8103,
+   8104
+  ],
+  "variants": {
+   "H_guard": {
+    "app": "app_H",
+    "env": {
+     "EDGE_NOISE_GUARD": "1"
+    }
+   },
+   "H_q30": {
+    "app": "app_H",
+    "env": {
+     "VAD_TEXT_QUESTION_FRAMES": "30"
+    }
+   },
+   "H_prebuf500": {
+    "app": "app_H",
+    "env": {
+     "EDGE_TTS_PREBUFFER_MS": "500"
+    }
+   }
+  },
+  "stages": {
+   "E_baseline": {
+    "variant": "E_baseline",
+    "n_wavs": 17,
+    "n_gate_pass": 15,
+    "n_error": 0,
+    "n_final_received": 12,
+    "n_no_turn": 5,
+    "n_replay_strict_pass": 7,
+    "elapsed_s": 157.57,
+    "metrics": {
+     "client_ttfa_ms": {
+      "min": -1898.9,
+      "p50": 688.1,
+      "p90": 1102.4,
+      "max": 1308.7,
+      "mean": 582.2,
+      "n": 14
+     },
+     "ttfb_text_ms": {
+      "min": -2194.8,
+      "p50": 346.4,
+      "p90": 815.7,
+      "max": 1306.0,
+      "mean": 328.5,
+      "n": 14
+     },
+     "max_gap_ms": {
+      "min": 0.0,
+      "p50": 625.0,
+      "p90": 1590.8,
+      "max": 2524.1,
+      "mean": 789.1,
+      "n": 17
+     },
+     "max_underrun_ms": {
+      "min": 0.0,
+      "p50": 75.2,
+      "p90": 1011.8,
+      "max": 1418.9,
+      "mean": 333.2,
+      "n": 17
+     },
+     "clause_audio_mismatch_ms": {
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 0.0,
+      "max": 1400.0,
+      "mean": 103.5,
+      "n": 17
+     },
+     "min_arrival_margin_ms": {
+      "min": -1410.9,
+      "p50": -148.9,
+      "p90": 206.9,
+      "max": 207.9,
+      "mean": -304.7,
+      "n": 13
+     }
+    },
+    "log_delta_totals": {
+     "tts_retry": 10,
+     "tts_tail_cut": 1,
+     "q3_warning_no_eos": 0,
+     "q3_request_failed": 14,
+     "edge_guard": 0,
+     "edge_noise_guard": 0,
+     "gw_turn_end": 15,
+     "gw_asr_spec": 15,
+     "gw_ttfa": 14,
+     "gw_traceback": 0,
+     "asr_error": 0
+    }
+   },
+   "H_guard": {
+    "variant": "H_guard",
+    "n_wavs": 10,
+    "n_gate_pass": 10,
+    "n_error": 0,
+    "n_final_received": 4,
+    "n_no_turn": 6,
+    "n_replay_strict_pass": 7,
+    "elapsed_s": 91.3,
+    "metrics": {
+     "client_ttfa_ms": {
+      "min": 660.9,
+      "p50": 746.5,
+      "p90": 802.9,
+      "max": 1103.2,
+      "mean": 788.2,
+      "n": 6
+     },
+     "ttfb_text_ms": {
+      "min": 206.1,
+      "p50": 339.0,
+      "p90": 800.7,
+      "max": 818.2,
+      "mean": 462.6,
+      "n": 6
+     },
+     "max_gap_ms": {
+      "min": 0.0,
+      "p50": 441.6,
+      "p90": 662.1,
+      "max": 2515.6,
+      "mean": 530.8,
+      "n": 10
+     },
+     "max_underrun_ms": {
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 391.2,
+      "max": 1397.2,
+      "mean": 186.2,
+      "n": 10
+     },
+     "clause_audio_mismatch_ms": {
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 360.0,
+      "max": 1400.0,
+      "mean": 176.0,
+      "n": 10
+     },
+     "min_arrival_margin_ms": {
+      "min": -1388.8,
+      "p50": 204.5,
+      "p90": 209.1,
+      "max": 209.1,
+      "mean": -116.9,
+      "n": 5
+     }
+    },
+    "log_delta_totals": {
+     "tts_retry": 7,
+     "tts_tail_cut": 1,
+     "q3_warning_no_eos": 0,
+     "q3_request_failed": 10,
+     "edge_guard": 0,
+     "edge_noise_guard": 1,
+     "gw_turn_end": 6,
+     "gw_asr_spec": 6,
+     "gw_ttfa": 6,
+     "gw_traceback": 0,
+     "asr_error": 0
+    }
+   },
+   "H_q30": {
+    "variant": "H_q30",
+    "n_wavs": 7,
+    "n_gate_pass": 7,
+    "n_error": 0,
+    "n_final_received": 6,
+    "n_no_turn": 1,
+    "n_replay_strict_pass": 3,
+    "elapsed_s": 57.32,
+    "metrics": {
+     "client_ttfa_ms": {
+      "min": 617.1,
+      "p50": 648.0,
+      "p90": 710.8,
+      "max": 712.1,
+      "mean": 660.6,
+      "n": 7
+     },
+     "ttfb_text_ms": {
+      "min": 459.8,
+      "p50": 491.7,
+      "p90": 491.9,
+      "max": 492.1,
+      "mean": 487.1,
+      "n": 7
+     },
+     "max_gap_ms": {
+      "min": 300.2,
+      "p50": 582.4,
+      "p90": 635.5,
+      "max": 1328.7,
+      "mean": 662.2,
+      "n": 7
+     },
+     "max_underrun_ms": {
+      "min": 0.0,
+      "p50": 72.9,
+      "p90": 73.3,
+      "max": 1012.7,
+      "mean": 176.0,
+      "n": 7
+     },
+     "clause_audio_mismatch_ms": {
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 0.0,
+      "max": 360.0,
+      "mean": 51.4,
+      "n": 7
+     },
+     "min_arrival_margin_ms": {
+      "min": -1004.9,
+      "p50": 183.8,
+      "p90": 204.3,
+      "max": 204.8,
+      "mean": 2.7,
+      "n": 7
+     }
+    },
+    "log_delta_totals": {
+     "tts_retry": 1,
+     "tts_tail_cut": 0,
+     "q3_warning_no_eos": 0,
+     "q3_request_failed": 2,
+     "edge_guard": 0,
+     "edge_noise_guard": 0,
+     "gw_turn_end": 7,
+     "gw_asr_spec": 7,
+     "gw_ttfa": 7,
+     "gw_traceback": 0,
+     "asr_error": 0
+    }
+   },
+   "H_prebuf500": {
+    "variant": "H_prebuf500",
+    "n_wavs": 7,
+    "n_gate_pass": 6,
+    "n_error": 0,
+    "n_final_received": 7,
+    "n_no_turn": 0,
+    "n_replay_strict_pass": 3,
+    "elapsed_s": 95.69,
+    "metrics": {
+     "client_ttfa_ms": {
+      "min": 844.9,
+      "p50": 968.8,
+      "p90": 1441.6,
+      "max": 1671.9,
+      "mean": 1108.5,
+      "n": 7
+     },
+     "ttfb_text_ms": {
+      "min": 264.8,
+      "p50": 784.8,
+      "p90": 785.6,
+      "max": 1306.6,
+      "mean": 650.9,
+      "n": 7
+     },
+     "max_gap_ms": {
+      "min": 476.6,
+      "p50": 1331.3,
+      "p90": 1703.3,
+      "max": 2529.7,
+      "mean": 1294.3,
+      "n": 7
+     },
+     "max_underrun_ms": {
+      "min": 0.0,
+      "p50": 344.2,
+      "p90": 1143.3,
+      "max": 1431.9,
+      "mean": 517.1,
+      "n": 7
+     },
+     "clause_audio_mismatch_ms": {
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "n": 7
+     },
+     "min_arrival_margin_ms": {
+      "min": -1424.7,
+      "p50": -324.2,
+      "p90": 437.4,
+      "max": 478.1,
+      "mean": -361.5,
+      "n": 7
+     }
+    },
+    "log_delta_totals": {
+     "tts_retry": 10,
+     "tts_tail_cut": 1,
+     "q3_warning_no_eos": 0,
+     "q3_request_failed": 12,
+     "edge_guard": 0,
+     "edge_noise_guard": 0,
+     "gw_turn_end": 8,
+     "gw_asr_spec": 8,
+     "gw_ttfa": 7,
+     "gw_traceback": 0,
+     "asr_error": 0
+    }
+   }
+  },
+  "e02_noise_guard": {
+   "env_opt_in": {
+    "EDGE_NOISE_GUARD": "1"
+   },
+   "env_default": {
+    "EDGE_NOISE_GUARD": "0"
+   },
+   "root_cause": "-40 dBFS broadband white noise triggers VAD false speech (~0.30 s); provisional ASR hallucinates '嗯。' and full LLM/TTS turn (131520 B PCM).",
+   "baseline_E": {
+    "gate_pass": false,
+    "no_turn": false,
+    "final_received": true,
+    "asr_text": "嗯。",
+    "asr_final_count": 1,
+    "asr_final_texts": [
+     {
+      "t_ms": 888.9,
+      "text": "嗯。",
+      "trigger": "text_neutral(sil=48)"
+     }
+    ],
+    "trigger": "text_neutral(sil=48)",
+    "llm_text": "好的，没问题。有什么我可以帮你的吗？",
+    "client_ttfa_ms": -1898.9,
+    "pcm_bytes": 131520,
+    "pcm_audio_ms": 2740.0,
+    "gateway_turn_end": 1,
+    "gateway_asr_spec": 1,
+    "edge_noise_guard_drops": 0,
+    "gateway_traceback": 0,
+    "asr_error": 0,
+    "wall_s": 4.03
+   },
+   "post_H_guard": {
+    "gate_pass": true,
+    "no_turn": true,
+    "final_received": null,
+    "asr_text": "",
+    "asr_final_count": 0,
+    "asr_final_texts": [],
+    "trigger": null,
+    "llm_text": "",
+    "client_ttfa_ms": null,
+    "pcm_bytes": null,
+    "pcm_audio_ms": 0.0,
+    "gateway_turn_end": 0,
+    "gateway_asr_spec": 0,
+    "edge_noise_guard_drops": 1,
+    "gateway_traceback": 0,
+    "asr_error": 0,
+    "wall_s": 6.11
+   },
+   "post_gateway_log_line": "[gw] edge_noise_guard drop speech=0.30s flat=0.566 zcr=0.500 active=18 trigger=text_no_asr(sil=12)",
+   "other_9_rows_no_regression": [
+    {
+     "name": "e01_silence_3s",
+     "gate_pass_base": true,
+     "gate_pass_post": true,
+     "asr_text_same": true,
+     "llm_text_same": true,
+     "pcm_bytes_delta": null,
+     "client_ttfa_delta_ms": null,
+     "edge_noise_guard_drops": 0
+    },
+    {
+     "name": "e03_click_30ms",
+     "gate_pass_base": true,
+     "gate_pass_post": true,
+     "asr_text_same": true,
+     "llm_text_same": true,
+     "pcm_bytes_delta": null,
+     "client_ttfa_delta_ms": null,
+     "edge_noise_guard_drops": 0
+    },
+    {
+     "name": "e04_cough_180ms",
+     "gate_pass_base": true,
+     "gate_pass_post": true,
+     "asr_text_same": true,
+     "llm_text_same": true,
+     "pcm_bytes_delta": null,
+     "client_ttfa_delta_ms": null,
+     "edge_noise_guard_drops": 0
+    },
+    {
+     "name": "e05_word_short_lt300ms",
+     "gate_pass_base": true,
+     "gate_pass_post": true,
+     "asr_text_same": true,
+     "llm_text_same": true,
+     "pcm_bytes_delta": 0.0,
+     "client_ttfa_delta_ms": 0.8,
+     "edge_noise_guard_drops": 0
+    },
+    {
+     "name": "e08_two_q_contig",
+     "gate_pass_base": true,
+     "gate_pass_post": true,
+     "asr_text_same": true,
+     "llm_text_same": true,
+     "pcm_bytes_delta": 0.0,
+     "client_ttfa_delta_ms": -2.3,
+     "edge_noise_guard_drops": 0
+    },
+    {
+     "name": "e12_homophones",
+     "gate_pass_base": true,
+     "gate_pass_post": true,
+     "asr_text_same": true,
+     "llm_text_same": true,
+     "pcm_bytes_delta": 0.0,
+     "client_ttfa_delta_ms": 14.2,
+     "edge_noise_guard_drops": 0
+    },
+    {
+     "name": "e15_base_weather_q",
+     "gate_pass_base": true,
+     "gate_pass_post": true,
+     "asr_text_same": true,
+     "llm_text_same": true,
+     "pcm_bytes_delta": 0.0,
+     "client_ttfa_delta_ms": 85.1,
+     "edge_noise_guard_drops": 0
+    },
+    {
+     "name": "e16_quiet_x0p03",
+     "gate_pass_base": true,
+     "gate_pass_post": true,
+     "asr_text_same": true,
+     "llm_text_same": true,
+     "pcm_bytes_delta": 0.0,
+     "client_ttfa_delta_ms": 6.4,
+     "edge_noise_guard_drops": 0
+    },
+    {
+     "name": "e17_clip_x8",
+     "gate_pass_base": true,
+     "gate_pass_post": true,
+     "asr_text_same": true,
+     "llm_text_same": true,
+     "pcm_bytes_delta": 0.0,
+     "client_ttfa_delta_ms": 6.9,
+     "edge_noise_guard_drops": 0
+    }
+   ],
+   "regression_summary": {
+    "n_other": 9,
+    "all_gate_pass_post": true,
+    "all_asr_same": true,
+    "all_llm_same": true,
+    "any_guard_trigger_on_speech": false,
+    "ttfa_delta_ms": {
+     "min": -2.3,
+     "p50": 6.9,
+     "max": 85.1,
+     "mean": 18.5
+    }
+   }
+  },
+  "e09_question_window": {
+   "env_opt_in": {
+    "VAD_TEXT_QUESTION_FRAMES": "30"
+   },
+   "env_default": {
+    "VAD_TEXT_QUESTION_FRAMES": "12"
+   },
+   "root_cause": "With VAD_TEXT_ENDPOINT=1 and default VAD_TEXT_QUESTION_FRAMES=12 (~192 ms nominal; triggers sil=15-17), a ~420 ms pause after the first question mark finalizes the turn early; only the second question is answered (2 ASR finals, CER 0.5, barge_in=1).",
+   "baseline_E_e09": {
+    "gate_pass": false,
+    "asr_cer": 0.5,
+    "asr_exact_norm": false,
+    "multi_asr_final": true,
+    "covers_both_questions": true,
+    "client_ttfa_ms": 515.0,
+    "ttfb_text_ms": 264.6,
+    "asr_final_count": 2,
+    "asr_final_texts": [
+     {
+      "t_ms": 1902.2,
+      "text": "今天天气怎么样？",
+      "trigger": "text_question(sil=17)"
+     },
+     {
+      "t_ms": 3932.3,
+      "text": "明天天气怎么样？",
+      "trigger": "text_question(sil=16)"
+     }
+    ],
+    "asr_text": "明天天气怎么样？",
+    "llm_text": "我无法提供明天的具体天气信息。建议你查看当地气象服务或天气预报应用获取实时数据。",
+    "barge_in_count": 1,
+    "max_gap_ms": 845.9,
+    "min_arrival_margin_ms": -148.9,
+    "pcm_bytes": 306240
+   },
+   "post_H_q30_e09": {
+    "gate_pass": true,
+    "asr_cer": 0.0,
+    "asr_exact_norm": true,
+    "multi_asr_final": false,
+    "covers_both_questions": true,
+    "client_ttfa_ms": 635.3,
+    "ttfb_text_ms": 491.3,
+    "asr_final_count": 1,
+    "asr_final_texts": [
+     {
+      "t_ms": 4153.9,
+      "text": "今天天气怎么样？明天天气怎么样？",
+      "trigger": "text_question(sil=30)"
+     }
+    ],
+    "asr_text": "今天天气怎么样？明天天气怎么样？",
+    "llm_text": "我无法提供实时天气信息，建议您查看当地天气预报服务或天气应用。如果您需要其他帮助，请告诉我。",
+    "barge_in_count": 0,
+    "max_gap_ms": 581.8,
+    "min_arrival_margin_ms": 185.0,
+    "pcm_bytes": 359040
+   },
+   "focused_7_rows": [
+    {
+     "name": "e07_rapid_2_time_q",
+     "gate_pass_base": true,
+     "gate_pass_post": true,
+     "client_ttfa_ms_base": 704.5,
+     "client_ttfa_ms_post": 710.8,
+     "client_ttfa_delta_ms": 6.3,
+     "ttfb_text_ms_base": 264.7,
+     "ttfb_text_ms_post": 491.9,
+     "ttfb_text_delta_ms": 227.2,
+     "trigger_post": "text_question(sil=30)",
+     "asr_text_post": "现在几点了？",
+     "multi_asr_final_base": null,
+     "multi_asr_final_post": null,
+     "covers_both_base": null,
+     "covers_both_post": null,
+     "asr_cer_post": 0.0,
+     "barge_in_count_base": 0,
+     "barge_in_count_post": 0,
+     "pcm_bytes_delta": 0.0,
+     "llm_text_same": true
+    },
+    {
+     "name": "e07_rapid_4_math_q",
+     "gate_pass_base": true,
+     "gate_pass_post": true,
+     "client_ttfa_ms_base": 648.5,
+     "client_ttfa_ms_post": 617.1,
+     "client_ttfa_delta_ms": -31.4,
+     "ttfb_text_ms_base": 329.7,
+     "ttfb_text_ms_post": 491.8,
+     "ttfb_text_delta_ms": 162.1,
+     "trigger_post": "text_question(sil=30)",
+     "asr_text_post": "三加五等于几？",
+     "multi_asr_final_base": null,
+     "multi_asr_final_post": null,
+     "covers_both_base": null,
+     "covers_both_post": null,
+     "asr_cer_post": 0.0,
+     "barge_in_count_base": 0,
+     "barge_in_count_post": 0,
+     "pcm_bytes_delta": 0.0,
+     "llm_text_same": true
+    },
+    {
+     "name": "e08_two_q_contig",
+     "gate_pass_base": true,
+     "gate_pass_post": true,
+     "client_ttfa_ms_base": 671.8,
+     "client_ttfa_ms_post": 666.7,
+     "client_ttfa_delta_ms": -5.1,
+     "ttfb_text_ms_base": 363.1,
+     "ttfb_text_ms_post": 492.1,
+     "ttfb_text_delta_ms": 129.0,
+     "trigger_post": "text_question(sil=30)",
+     "asr_text_post": "今天天气怎么样？明天天气怎么样？",
+     "multi_asr_final_base": false,
+     "multi_asr_final_post": false,
+     "covers_both_base": true,
+     "covers_both_post": true,
+     "asr_cer_post": 0.0,
+     "barge_in_count_base": 0,
+     "barge_in_count_post": 0,
+     "pcm_bytes_delta": 0.0,
+     "llm_text_same": true
+    },
+    {
+     "name": "e08b_two_q_pause80",
+     "gate_pass_base": true,
+     "gate_pass_post": true,
+     "client_ttfa_ms_base": 665.9,
+     "client_ttfa_ms_post": 633.9,
+     "client_ttfa_delta_ms": -32.0,
+     "ttfb_text_ms_base": 363.6,
+     "ttfb_text_ms_post": 491.3,
+     "ttfb_text_delta_ms": 127.7,
+     "trigger_post": "text_question(sil=30)",
+     "asr_text_post": "今天天气怎么样？明天天气怎么样？",
+     "multi_asr_final_base": false,
+     "multi_asr_final_post": false,
+     "covers_both_base": true,
+     "covers_both_post": true,
+     "asr_cer_post": 0.0,
+     "barge_in_count_base": 0,
+     "barge_in_count_post": 0,
+     "pcm_bytes_delta": 0.0,
+     "llm_text_same": true
+    },
+    {
+     "name": "e09_two_q_pause400",
+     "gate_pass_base": false,
+     "gate_pass_post": true,
+     "client_ttfa_ms_base": 515.0,
+     "client_ttfa_ms_post": 635.3,
+     "client_ttfa_delta_ms": 120.3,
+     "ttfb_text_ms_base": 264.6,
+     "ttfb_text_ms_post": 491.3,
+     "ttfb_text_delta_ms": 226.7,
+     "trigger_post": "text_question(sil=30)",
+     "asr_text_post": "今天天气怎么样？明天天气怎么样？",
+     "multi_asr_final_base": true,
+     "multi_asr_final_post": false,
+     "covers_both_base": true,
+     "covers_both_post": true,
+     "asr_cer_post": 0.0,
+     "barge_in_count_base": 1,
+     "barge_in_count_post": 0,
+     "pcm_bytes_delta": 52800.0,
+     "llm_text_same": false
+    },
+    {
+     "name": "e15_base_weather_q",
+     "gate_pass_base": true,
+     "gate_pass_post": true,
+     "client_ttfa_ms_base": 644.9,
+     "client_ttfa_ms_post": 648.0,
+     "client_ttfa_delta_ms": 3.1,
+     "ttfb_text_ms_base": 231.9,
+     "ttfb_text_ms_post": 459.8,
+     "ttfb_text_delta_ms": 227.9,
+     "trigger_post": "text_question(sil=30)",
+     "asr_text_post": "今天天气怎么样？",
+     "multi_asr_final_base": null,
+     "multi_asr_final_post": null,
+     "covers_both_base": null,
+     "covers_both_post": null,
+     "asr_cer_post": 0.0,
+     "barge_in_count_base": 0,
+     "barge_in_count_post": 0,
+     "pcm_bytes_delta": 0.0,
+     "llm_text_same": true
+    },
+    {
+     "name": "e16_quiet_x0p03",
+     "gate_pass_base": true,
+     "gate_pass_post": true,
+     "client_ttfa_ms_base": 756.6,
+     "client_ttfa_ms_post": 712.1,
+     "client_ttfa_delta_ms": -44.5,
+     "ttfb_text_ms_base": 297.5,
+     "ttfb_text_ms_post": 491.7,
+     "ttfb_text_delta_ms": 194.2,
+     "trigger_post": "text_question(sil=30)",
+     "asr_text_post": "今天天气怎么样？",
+     "multi_asr_final_base": null,
+     "multi_asr_final_post": null,
+     "covers_both_base": null,
+     "covers_both_post": null,
+     "asr_cer_post": 0.0,
+     "barge_in_count_base": 0,
+     "barge_in_count_post": 0,
+     "pcm_bytes_delta": 0.0,
+     "llm_text_same": true
+    }
+   ],
+   "ttfa_delta_ms_summary": {
+    "n_common": 7,
+    "n_ttfa_delta": 7,
+    "ttfa_delta_ms": {
+     "min": -44.5,
+     "p50": -5.1,
+     "max": 120.3,
+     "mean": 2.4
+    }
+   },
+   "tradeoff_note": "Option is env-gated/opt-in only; default remains 12. Question turns end after ~30 frames (~480 ms; observed ttfb_text 459.8-492.1 ms, delta +127.7..+227.9 ms, e09 +226.7 ms). Observed first-audio TTFA delta -44.5..+120.3 ms (p50 -5.1 ms, e09 +120.3 ms) because speculative LLM/TTS overlaps the added silence wait in this spec-turn stack; stacks without spec pre-synthesis would see the full added endpoint delay."
+  },
+  "soak_replay": {
+   "original_soak_E": {
+    "n_turns": 36,
+    "n_replay_strict_pass": 14,
+    "n_replay_strict_fail": 22,
+    "n_gate_pass": 34,
+    "n_gate_fail": 2,
+    "fail_min_margin_ms": -1407.9,
+    "classification": {
+     "retry_related_rows": 12,
+     "retry_related_names": [
+      "e07_rapid_4_math_q",
+      "e11_code_switch",
+      "e12_homophones",
+      "e13_no_punct_statement",
+      "e13b_punct_statement",
+      "e14_trailing_open"
+     ],
+     "retry_related_rows_detail": [
+      {
+       "turn": 3,
+       "name": "e07_rapid_4_math_q",
+       "tts_retry": 1,
+       "tts_tail_cut": 0,
+       "min_arrival_margin_ms": -997.2,
+       "replay_n_gaps": 2,
+       "replay_n_gaps_ge_50": 2,
+       "max_gap_ms": 1322.6,
+       "max_underrun_ms": 1005.2,
+       "clauses_seen": 2,
+       "client_ttfa_ms": 639.5
+      },
+      {
+       "turn": 9,
+       "name": "e11_code_switch",
+       "tts_retry": 2,
+       "tts_tail_cut": 0,
+       "min_arrival_margin_ms": -163.2,
+       "replay_n_gaps": 2,
+       "replay_n_gaps_ge_50": 2,
+       "max_gap_ms": 1158.0,
+       "max_underrun_ms": 183.2,
+       "clauses_seen": 12,
+       "client_ttfa_ms": 909.8
+      },
+      {
+       "turn": 10,
+       "name": "e12_homophones",
+       "tts_retry": 7,
+       "tts_tail_cut": 1,
+       "min_arrival_margin_ms": -1407.9,
+       "replay_n_gaps": 4,
+       "replay_n_gaps_ge_50": 3,
+       "max_gap_ms": 2526.4,
+       "max_underrun_ms": 1416.2,
+       "clauses_seen": 13,
+       "client_ttfa_ms": 787.7
+      },
+      {
+       "turn": 11,
+       "name": "e13_no_punct_statement",
+       "tts_retry": 1,
+       "tts_tail_cut": 0,
+       "min_arrival_margin_ms": -1214.5,
+       "replay_n_gaps": 1,
+       "replay_n_gaps_ge_50": 1,
+       "max_gap_ms": 1698.0,
+       "max_underrun_ms": 1234.5,
+       "clauses_seen": 7,
+       "client_ttfa_ms": 786.6
+      },
+      {
+       "turn": 12,
+       "name": "e13b_punct_statement",
+       "tts_retry": 1,
+       "tts_tail_cut": 0,
+       "min_arrival_margin_ms": -1140.8,
+       "replay_n_gaps": 1,
+       "replay_n_gaps_ge_50": 1,
+       "max_gap_ms": 1698.9,
+       "max_underrun_ms": 1160.8,
+       "clauses_seen": 7,
+       "client_ttfa_ms": 788.5
+      },
+      {
+       "turn": 13,
+       "name": "e14_trailing_open",
+       "tts_retry": 1,
+       "tts_tail_cut": 0,
+       "min_arrival_margin_ms": -768.1,
+       "replay_n_gaps": 2,
+       "replay_n_gaps_ge_50": 1,
+       "max_gap_ms": 1726.2,
+       "max_underrun_ms": 788.1,
+       "clauses_seen": 5,
+       "client_ttfa_ms": 947.7
+      },
+      {
+       "turn": 24,
+       "name": "e07_rapid_4_math_q",
+       "tts_retry": 1,
+       "tts_tail_cut": 0,
+       "min_arrival_margin_ms": -1002.6,
+       "replay_n_gaps": 2,
+       "replay_n_gaps_ge_50": 2,
+       "max_gap_ms": 1327.2,
+       "max_underrun_ms": 1010.7,
+       "clauses_seen": 2,
+       "client_ttfa_ms": 636.4
+      },
+      {
+       "turn": 30,
+       "name": "e11_code_switch",
+       "tts_retry": 2,
+       "tts_tail_cut": 0,
+       "min_arrival_margin_ms": -164.3,
+       "replay_n_gaps": 2,
+       "replay_n_gaps_ge_50": 2,
+       "max_gap_ms": 1160.7,
+       "max_underrun_ms": 184.2,
+       "clauses_seen": 12,
+       "client_ttfa_ms": 977.9
+      },
+      {
+       "turn": 31,
+       "name": "e12_homophones",
+       "tts_retry": 7,
+       "tts_tail_cut": 1,
+       "min_arrival_margin_ms": -1401.2,
+       "replay_n_gaps": 4,
+       "replay_n_gaps_ge_50": 3,
+       "max_gap_ms": 2520.6,
+       "max_underrun_ms": 1408.9,
+       "clauses_seen": 13,
+       "client_ttfa_ms": 787.6
+      },
+      {
+       "turn": 32,
+       "name": "e13_no_punct_statement",
+       "tts_retry": 1,
+       "tts_tail_cut": 0,
+       "min_arrival_margin_ms": -1207.0,
+       "replay_n_gaps": 1,
+       "replay_n_gaps_ge_50": 1,
+       "max_gap_ms": 1696.2,
+       "max_underrun_ms": 1227.0,
+       "clauses_seen": 7,
+       "client_ttfa_ms": 790.5
+      },
+      {
+       "turn": 33,
+       "name": "e13b_punct_statement",
+       "tts_retry": 1,
+       "tts_tail_cut": 0,
+       "min_arrival_margin_ms": -1150.3,
+       "replay_n_gaps": 1,
+       "replay_n_gaps_ge_50": 1,
+       "max_gap_ms": 1698.9,
+       "max_underrun_ms": 1170.3,
+       "clauses_seen": 7,
+       "client_ttfa_ms": 787.1
+      },
+      {
+       "turn": 34,
+       "name": "e14_trailing_open",
+       "tts_retry": 1,
+       "tts_tail_cut": 0,
+       "min_arrival_margin_ms": -725.1,
+       "replay_n_gaps": 2,
+       "replay_n_gaps_ge_50": 1,
+       "max_gap_ms": 1724.9,
+       "max_underrun_ms": 745.1,
+       "clauses_seen": 5,
+       "client_ttfa_ms": 948.7
+      }
+     ],
+     "non_retry_rows": 10,
+     "non_retry_names": [
+      "e08_two_q_contig",
+      "e08b_two_q_pause80",
+      "e09_two_q_pause400",
+      "e10_self_correct_natural",
+      "e10b_self_correct_pause300"
+     ],
+     "non_retry_rows_detail": [
+      {
+       "turn": 4,
+       "name": "e08_two_q_contig",
+       "tts_retry": 0,
+       "tts_tail_cut": 0,
+       "min_arrival_margin_ms": 185.9,
+       "replay_n_gaps": 1,
+       "replay_n_gaps_ge_50": 1,
+       "max_gap_ms": 582.0,
+       "max_underrun_ms": 75.4,
+       "clauses_seen": 5,
+       "client_ttfa_ms": 673.2
+      },
+      {
+       "turn": 5,
+       "name": "e08b_two_q_pause80",
+       "tts_retry": 0,
+       "tts_tail_cut": 0,
+       "min_arrival_margin_ms": 184.4,
+       "replay_n_gaps": 1,
+       "replay_n_gaps_ge_50": 1,
+       "max_gap_ms": 585.7,
+       "max_underrun_ms": 73.0,
+       "clauses_seen": 5,
+       "client_ttfa_ms": 665.3
+      },
+      {
+       "turn": 6,
+       "name": "e09_two_q_pause400",
+       "tts_retry": 0,
+       "tts_tail_cut": 0,
+       "min_arrival_margin_ms": -141.9,
+       "replay_n_gaps": 3,
+       "replay_n_gaps_ge_50": 2,
+       "max_gap_ms": 844.9,
+       "max_underrun_ms": 161.9,
+       "clauses_seen": 3,
+       "client_ttfa_ms": 514.9
+      },
+      {
+       "turn": 7,
+       "name": "e10_self_correct_natural",
+       "tts_retry": 0,
+       "tts_tail_cut": 0,
+       "min_arrival_margin_ms": -296.2,
+       "replay_n_gaps": 2,
+       "replay_n_gaps_ge_50": 1,
+       "max_gap_ms": 585.9,
+       "max_underrun_ms": 316.2,
+       "clauses_seen": 4,
+       "client_ttfa_ms": 787.1
+      },
+      {
+       "turn": 8,
+       "name": "e10b_self_correct_pause300",
+       "tts_retry": 0,
+       "tts_tail_cut": 0,
+       "min_arrival_margin_ms": -297.1,
+       "replay_n_gaps": 2,
+       "replay_n_gaps_ge_50": 2,
+       "max_gap_ms": 586.8,
+       "max_underrun_ms": 317.1,
+       "clauses_seen": 4,
+       "client_ttfa_ms": 787.1
+      },
+      {
+       "turn": 25,
+       "name": "e08_two_q_contig",
+       "tts_retry": 0,
+       "tts_tail_cut": 0,
+       "min_arrival_margin_ms": 184.7,
+       "replay_n_gaps": 1,
+       "replay_n_gaps_ge_50": 1,
+       "max_gap_ms": 582.9,
+       "max_underrun_ms": 74.1,
+       "clauses_seen": 5,
+       "client_ttfa_ms": 632.2
+      },
+      {
+       "turn": 26,
+       "name": "e08b_two_q_pause80",
+       "tts_retry": 0,
+       "tts_tail_cut": 0,
+       "min_arrival_margin_ms": 186.7,
+       "replay_n_gaps": 1,
+       "replay_n_gaps_ge_50": 1,
+       "max_gap_ms": 583.9,
+       "max_underrun_ms": 73.0,
+       "clauses_seen": 5,
+       "client_ttfa_ms": 646.8
+      },
+      {
+       "turn": 27,
+       "name": "e09_two_q_pause400",
+       "tts_retry": 0,
+       "tts_tail_cut": 0,
+       "min_arrival_margin_ms": -145.5,
+       "replay_n_gaps": 3,
+       "replay_n_gaps_ge_50": 2,
+       "max_gap_ms": 845.1,
+       "max_underrun_ms": 165.5,
+       "clauses_seen": 3,
+       "client_ttfa_ms": 547.7
+      },
+      {
+       "turn": 28,
+       "name": "e10_self_correct_natural",
+       "tts_retry": 0,
+       "tts_tail_cut": 0,
+       "min_arrival_margin_ms": -298.6,
+       "replay_n_gaps": 2,
+       "replay_n_gaps_ge_50": 2,
+       "max_gap_ms": 587.3,
+       "max_underrun_ms": 318.6,
+       "clauses_seen": 4,
+       "client_ttfa_ms": 786.9
+      },
+      {
+       "turn": 29,
+       "name": "e10b_self_correct_pause300",
+       "tts_retry": 0,
+       "tts_tail_cut": 0,
+       "min_arrival_margin_ms": -297.1,
+       "replay_n_gaps": 2,
+       "replay_n_gaps_ge_50": 2,
+       "max_gap_ms": 586.9,
+       "max_underrun_ms": 317.0,
+       "clauses_seen": 4,
+       "client_ttfa_ms": 791.8
+      }
+     ],
+     "summary": "12/22 failures have TTS retry>0 (mostly no-speech-onset/abort stalls 0.7-1.5 s, e12 7 retries + tail-cut); 10/22 have zero retries: 4x e08/e08b intra-clause startup underrun (~75 ms; clause margins +184..+187 ms) with max_gap ~582 ms covered, 2x e09 clause-boundary/intra-clause (margin -142/-146 ms), 4x e10/e10b LLM-hold clause gap (~297-299 ms negative margin) plus ~105 ms intra-clause gap."
+    }
+   },
+   "prebuf500_focused_7": {
+    "env_opt_in": {
+     "EDGE_TTS_PREBUFFER_MS": "500"
+    },
+    "env_default": {
+     "EDGE_TTS_PREBUFFER_MS": "0"
+    },
+    "summary": {
+     "baseline_replay_strict_pass": 0,
+     "post_replay_strict_pass": 3,
+     "baseline_gate_pass": 6,
+     "post_gate_pass": 6,
+     "fixed_replay_rows": [
+      "e08_two_q_contig",
+      "e09_two_q_pause400",
+      "e10_self_correct_natural"
+     ],
+     "unfixed_replay_rows": [
+      "e07_rapid_4_math_q",
+      "e12_homophones",
+      "e13b_punct_statement",
+      "e14_trailing_open"
+     ],
+     "ttfa_delta_ms": {
+      "n_common": 7,
+      "n_ttfa_delta": 7,
+      "ttfa_delta_ms": {
+       "min": 74.8,
+       "p50": 297.0,
+       "max": 870.8,
+       "mean": 319.8
+      }
+     }
+    },
+    "rows": [
+     {
+      "name": "e07_rapid_4_math_q",
+      "base": {
+       "gate_pass": true,
+       "replay_strict_pass": false,
+       "replay_n_gaps": 2,
+       "replay_n_gaps_ge_50": 2,
+       "min_arrival_margin_ms": -1008.0,
+       "client_ttfa_ms": 648.5,
+       "max_gap_ms": 1327.0,
+       "max_underrun_ms": 1011.8,
+       "clauses_seen": 2,
+       "barge_in_count": 0
+      },
+      "post": {
+       "gate_pass": true,
+       "replay_strict_pass": false,
+       "replay_n_gaps": 2,
+       "replay_n_gaps_ge_50": 2,
+       "min_arrival_margin_ms": -680.6,
+       "client_ttfa_ms": 967.4,
+       "max_gap_ms": 1331.3,
+       "max_underrun_ms": 700.6,
+       "clauses_seen": 2,
+       "barge_in_count": 0
+      },
+      "delta": {
+       "gate_pass_changed": false,
+       "client_ttfa_ms": 318.9,
+       "ttfb_text_ms": -31.7,
+       "max_gap_ms": 4.3,
+       "max_underrun_ms": -311.2,
+       "min_arrival_margin_ms": 327.4,
+       "replay_n_gaps": 0.0,
+       "replay_n_gaps_ge_50": 0.0,
+       "clause_audio_mismatch_ms": 0.0,
+       "pcm_bytes": 0.0,
+       "llm_text_same": true,
+       "asr_text_same": true
+      },
+      "base_tts_retry": 1,
+      "post_tts_retry": 1,
+      "base_largest_replay_gaps": [
+       {
+        "gap_ms": 1028.0,
+        "chunk_idx": 4,
+        "arrival_rel_ms": 2386.5,
+        "prev_play_end_ms": 1378.5,
+        "cum_samples_before": 17040,
+        "clause_at_next_chunk": 1
+       },
+       {
+        "gap_ms": 82.2,
+        "chunk_idx": 5,
+        "arrival_rel_ms": 2548.7,
+        "prev_play_end_ms": 2486.5,
+        "cum_samples_before": 18960,
+        "clause_at_next_chunk": 1
+       }
+      ],
+      "post_largest_replay_gaps": [
+       {
+        "gap_ms": 700.6,
+        "chunk_idx": 2,
+        "arrival_rel_ms": 2378.0,
+        "prev_play_end_ms": 1697.4,
+        "cum_samples_before": 17040,
+        "clause_at_next_chunk": 1
+       },
+       {
+        "gap_ms": 83.2,
+        "chunk_idx": 3,
+        "arrival_rel_ms": 2541.2,
+        "prev_play_end_ms": 2478.0,
+        "cum_samples_before": 18960,
+        "clause_at_next_chunk": 1
+       }
+      ],
+      "base_clause_margins": [
+       {
+        "clause": 1,
+        "prev_play_end_ms": 1378.5,
+        "next_first_arrival_ms": 2386.5,
+        "arrival_margin_ms": -1008.0
+       }
+      ],
+      "post_clause_margins": [
+       {
+        "clause": 1,
+        "prev_play_end_ms": 1697.4,
+        "next_first_arrival_ms": 2378.0,
+        "arrival_margin_ms": -680.6
+       }
+      ]
+     },
+     {
+      "name": "e08_two_q_contig",
+      "base": {
+       "gate_pass": true,
+       "replay_strict_pass": false,
+       "replay_n_gaps": 1,
+       "replay_n_gaps_ge_50": 1,
+       "min_arrival_margin_ms": 181.8,
+       "client_ttfa_ms": 671.8,
+       "max_gap_ms": 582.3,
+       "max_underrun_ms": 75.2,
+       "clauses_seen": 5,
+       "barge_in_count": 0
+      },
+      "post": {
+       "gate_pass": true,
+       "replay_strict_pass": true,
+       "replay_n_gaps": 0,
+       "replay_n_gaps_ge_50": 0,
+       "min_arrival_margin_ms": 437.4,
+       "client_ttfa_ms": 968.8,
+       "max_gap_ms": 583.2,
+       "max_underrun_ms": 0.0,
+       "clauses_seen": 5,
+       "barge_in_count": 0
+      },
+      "delta": {
+       "gate_pass_changed": false,
+       "client_ttfa_ms": 297.0,
+       "ttfb_text_ms": -32.0,
+       "max_gap_ms": 0.9,
+       "max_underrun_ms": -75.2,
+       "min_arrival_margin_ms": 255.6,
+       "replay_n_gaps": -1.0,
+       "replay_n_gaps_ge_50": -1.0,
+       "clause_audio_mismatch_ms": 0.0,
+       "pcm_bytes": 0.0,
+       "llm_text_same": true,
+       "asr_text_same": true
+      },
+      "base_tts_retry": 0,
+      "post_tts_retry": 0,
+      "base_largest_replay_gaps": [
+       {
+        "gap_ms": 75.3,
+        "chunk_idx": 1,
+        "arrival_rel_ms": 837.1,
+        "prev_play_end_ms": 781.8,
+        "cum_samples_before": 2160,
+        "clause_at_next_chunk": 0
+       }
+      ],
+      "post_largest_replay_gaps": [],
+      "base_clause_margins": [
+       {
+        "clause": 1,
+        "prev_play_end_ms": 1657.1,
+        "next_first_arrival_ms": 1475.3,
+        "arrival_margin_ms": 181.8
+       },
+       {
+        "clause": 2,
+        "prev_play_end_ms": 3257.1,
+        "next_first_arrival_ms": 2917.2,
+        "arrival_margin_ms": 339.9
+       },
+       {
+        "clause": 3,
+        "prev_play_end_ms": 6147.1,
+        "next_first_arrival_ms": 5659.5,
+        "arrival_margin_ms": 487.6
+       },
+       {
+        "clause": 4,
+        "prev_play_end_ms": 7617.1,
+        "next_first_arrival_ms": 6754.2,
+        "arrival_margin_ms": 862.9
+       }
+      ],
+      "post_clause_margins": [
+       {
+        "clause": 1,
+        "prev_play_end_ms": 1878.8,
+        "next_first_arrival_ms": 1441.4,
+        "arrival_margin_ms": 437.4
+       },
+       {
+        "clause": 2,
+        "prev_play_end_ms": 3478.8,
+        "next_first_arrival_ms": 2883.6,
+        "arrival_margin_ms": 595.2
+       },
+       {
+        "clause": 3,
+        "prev_play_end_ms": 6368.8,
+        "next_first_arrival_ms": 5627.2,
+        "arrival_margin_ms": 741.6
+       },
+       {
+        "clause": 4,
+        "prev_play_end_ms": 7838.8,
+        "next_first_arrival_ms": 6720.7,
+        "arrival_margin_ms": 1118.1
+       }
+      ]
+     },
+     {
+      "name": "e09_two_q_pause400",
+      "base": {
+       "gate_pass": false,
+       "replay_strict_pass": false,
+       "replay_n_gaps": 3,
+       "replay_n_gaps_ge_50": 2,
+       "min_arrival_margin_ms": -148.9,
+       "client_ttfa_ms": 515.0,
+       "max_gap_ms": 845.9,
+       "max_underrun_ms": 168.9,
+       "clauses_seen": 3,
+       "barge_in_count": 1
+      },
+      "post": {
+       "gate_pass": false,
+       "replay_strict_pass": true,
+       "replay_n_gaps": 0,
+       "replay_n_gaps_ge_50": 0,
+       "min_arrival_margin_ms": 106.9,
+       "client_ttfa_ms": 844.9,
+       "max_gap_ms": 845.1,
+       "max_underrun_ms": 0.0,
+       "clauses_seen": 3,
+       "barge_in_count": 1
+      },
+      "delta": {
+       "gate_pass_changed": false,
+       "client_ttfa_ms": 329.9,
+       "ttfb_text_ms": 0.2,
+       "max_gap_ms": -0.8,
+       "max_underrun_ms": -168.9,
+       "min_arrival_margin_ms": 255.8,
+       "replay_n_gaps": -3.0,
+       "replay_n_gaps_ge_50": -2.0,
+       "clause_audio_mismatch_ms": 0.0,
+       "pcm_bytes": 0.0,
+       "llm_text_same": true,
+       "asr_text_same": true
+      },
+      "base_tts_retry": 0,
+      "post_tts_retry": 0,
+      "base_largest_replay_gaps": [
+       {
+        "gap_ms": 168.9,
+        "chunk_idx": 12,
+        "arrival_rel_ms": 3247.0,
+        "prev_play_end_ms": 3098.1,
+        "cum_samples_before": 59760,
+        "clause_at_next_chunk": 2
+       },
+       {
+        "gap_ms": 73.1,
+        "chunk_idx": 1,
+        "arrival_rel_ms": 678.1,
+        "prev_play_end_ms": 625.0,
+        "cum_samples_before": 2160,
+        "clause_at_next_chunk": 0
+       }
+      ],
+      "post_largest_replay_gaps": [],
+      "base_clause_margins": [
+       {
+        "clause": 1,
+        "prev_play_end_ms": 1498.1,
+        "next_first_arrival_ms": 1370.5,
+        "arrival_margin_ms": 127.6
+       },
+       {
+        "clause": 2,
+        "prev_play_end_ms": 3098.1,
+        "next_first_arrival_ms": 3247.0,
+        "arrival_margin_ms": -148.9
+       }
+      ],
+      "post_clause_margins": [
+       {
+        "clause": 1,
+        "prev_play_end_ms": 1754.9,
+        "next_first_arrival_ms": 1371.1,
+        "arrival_margin_ms": 383.8
+       },
+       {
+        "clause": 2,
+        "prev_play_end_ms": 3354.9,
+        "next_first_arrival_ms": 3248.0,
+        "arrival_margin_ms": 106.9
+       }
+      ]
+     },
+     {
+      "name": "e10_self_correct_natural",
+      "base": {
+       "gate_pass": true,
+       "replay_strict_pass": false,
+       "replay_n_gaps": 2,
+       "replay_n_gaps_ge_50": 2,
+       "min_arrival_margin_ms": -299.1,
+       "client_ttfa_ms": 801.1,
+       "max_gap_ms": 588.1,
+       "max_underrun_ms": 319.1,
+       "clauses_seen": 4,
+       "barge_in_count": 0
+      },
+      "post": {
+       "gate_pass": true,
+       "replay_strict_pass": true,
+       "replay_n_gaps": 0,
+       "replay_n_gaps_ge_50": 0,
+       "min_arrival_margin_ms": 478.1,
+       "client_ttfa_ms": 1671.9,
+       "max_gap_ms": 476.6,
+       "max_underrun_ms": 0.0,
+       "clauses_seen": 4,
+       "barge_in_count": 0
+      },
+      "delta": {
+       "gate_pass_changed": false,
+       "client_ttfa_ms": 870.8,
+       "ttfb_text_ms": -0.9,
+       "max_gap_ms": -111.5,
+       "max_underrun_ms": -319.1,
+       "min_arrival_margin_ms": 777.2,
+       "replay_n_gaps": -2.0,
+       "replay_n_gaps_ge_50": -2.0,
+       "clause_audio_mismatch_ms": 0.0,
+       "pcm_bytes": 0.0,
+       "llm_text_same": true,
+       "asr_text_same": true
+      },
+      "base_tts_retry": 0,
+      "post_tts_retry": 0,
+      "base_largest_replay_gaps": [
+       {
+        "gap_ms": 319.1,
+        "chunk_idx": 3,
+        "arrival_rel_ms": 1684.9,
+        "prev_play_end_ms": 1385.8,
+        "cum_samples_before": 11040,
+        "clause_at_next_chunk": 1
+       },
+       {
+        "gap_ms": 104.7,
+        "chunk_idx": 1,
+        "arrival_rel_ms": 965.8,
+        "prev_play_end_ms": 881.1,
+        "cum_samples_before": 1440,
+        "clause_at_next_chunk": 0
+       }
+      ],
+      "post_largest_replay_gaps": [],
+      "base_clause_margins": [
+       {
+        "clause": 1,
+        "prev_play_end_ms": 1385.8,
+        "next_first_arrival_ms": 1684.9,
+        "arrival_margin_ms": -299.1
+       },
+       {
+        "clause": 2,
+        "prev_play_end_ms": 4394.9,
+        "next_first_arrival_ms": 3973.8,
+        "arrival_margin_ms": 421.1
+       },
+       {
+        "clause": 3,
+        "prev_play_end_ms": 6774.9,
+        "next_first_arrival_ms": 6172.9,
+        "arrival_margin_ms": 602.0
+       }
+      ],
+      "post_clause_margins": [
+       {
+        "clause": 1,
+        "prev_play_end_ms": 2151.9,
+        "next_first_arrival_ms": 1673.8,
+        "arrival_margin_ms": 478.1
+       },
+       {
+        "clause": 2,
+        "prev_play_end_ms": 4841.9,
+        "next_first_arrival_ms": 3962.3,
+        "arrival_margin_ms": 879.6
+       },
+       {
+        "clause": 3,
+        "prev_play_end_ms": 7221.9,
+        "next_first_arrival_ms": 6162.3,
+        "arrival_margin_ms": 1059.6
+       }
+      ]
+     },
+     {
+      "name": "e12_homophones",
+      "base": {
+       "gate_pass": true,
+       "replay_strict_pass": false,
+       "replay_n_gaps": 4,
+       "replay_n_gaps_ge_50": 3,
+       "min_arrival_margin_ms": -1410.9,
+       "client_ttfa_ms": 788.7,
+       "max_gap_ms": 2524.1,
+       "max_underrun_ms": 1418.9,
+       "clauses_seen": 13,
+       "barge_in_count": 0
+      },
+      "post": {
+       "gate_pass": true,
+       "replay_strict_pass": false,
+       "replay_n_gaps": 4,
+       "replay_n_gaps_ge_50": 3,
+       "min_arrival_margin_ms": -1424.7,
+       "client_ttfa_ms": 1002.8,
+       "max_gap_ms": 2529.7,
+       "max_underrun_ms": 1431.9,
+       "clauses_seen": 13,
+       "barge_in_count": 0
+      },
+      "delta": {
+       "gate_pass_changed": false,
+       "client_ttfa_ms": 214.1,
+       "ttfb_text_ms": -1.0,
+       "max_gap_ms": 5.6,
+       "max_underrun_ms": 13.0,
+       "min_arrival_margin_ms": -13.8,
+       "replay_n_gaps": 0.0,
+       "replay_n_gaps_ge_50": 0.0,
+       "clause_audio_mismatch_ms": 0.0,
+       "pcm_bytes": 0.0,
+       "llm_text_same": true,
+       "asr_text_same": true
+      },
+      "base_tts_retry": 7,
+      "post_tts_retry": 7,
+      "base_largest_replay_gaps": [
+       {
+        "gap_ms": 1430.9,
+        "chunk_idx": 99,
+        "arrival_rel_ms": 24107.9,
+        "prev_play_end_ms": 22697.0,
+        "cum_samples_before": 516720,
+        "clause_at_next_chunk": 10
+       },
+       {
+        "gap_ms": 358.3,
+        "chunk_idx": 76,
+        "arrival_rel_ms": 17637.0,
+        "prev_play_end_ms": 17298.7,
+        "cum_samples_before": 395760,
+        "clause_at_next_chunk": 8
+       }
+      ],
+      "post_largest_replay_gaps": [
+       {
+        "gap_ms": 1444.7,
+        "chunk_idx": 97,
+        "arrival_rel_ms": 24100.5,
+        "prev_play_end_ms": 22675.8,
+        "cum_samples_before": 516720,
+        "clause_at_next_chunk": 10
+       },
+       {
+        "gap_ms": 123.0,
+        "chunk_idx": 74,
+        "arrival_rel_ms": 17615.8,
+        "prev_play_end_ms": 17512.8,
+        "cum_samples_before": 395760,
+        "clause_at_next_chunk": 8
+       }
+      ],
+      "base_clause_margins": [
+       {
+        "clause": 1,
+        "prev_play_end_ms": 1448.7,
+        "next_first_arrival_ms": 1394.7,
+        "arrival_margin_ms": 54.0
+       },
+       {
+        "clause": 2,
+        "prev_play_end_ms": 3718.7,
+        "next_first_arrival_ms": 3303.8,
+        "arrival_margin_ms": 414.9
+       },
+       {
+        "clause": 3,
+        "prev_play_end_ms": 5398.7,
+        "next_first_arrival_ms": 4674.7,
+        "arrival_margin_ms": 724.0
+       },
+       {
+        "clause": 4,
+        "prev_play_end_ms": 6038.7,
+        "next_first_arrival_ms": 5355.2,
+        "arrival_margin_ms": 683.5
+       },
+       {
+        "clause": 5,
+        "prev_play_end_ms": 10898.7,
+        "next_first_arrival_ms": 10187.5,
+        "arrival_margin_ms": 711.2
+       },
+       {
+        "clause": 6,
+        "prev_play_end_ms": 12098.7,
+        "next_first_arrival_ms": 11144.7,
+        "arrival_margin_ms": 954.0
+       },
+       {
+        "clause": 7,
+        "prev_play_end_ms": 12818.7,
+        "next_first_arrival_ms": 11834.4,
+        "arrival_margin_ms": 984.3
+       },
+       {
+        "clause": 8,
+        "prev_play_end_ms": 17298.7,
+        "next_first_arrival_ms": 17637.0,
+        "arrival_margin_ms": -338.3
+       },
+       {
+        "clause": 9,
+        "prev_play_end_ms": 20847.0,
+        "next_first_arrival_ms": 20244.5,
+        "arrival_margin_ms": 602.5
+       },
+       {
+        "clause": 10,
+        "prev_play_end_ms": 22697.0,
+        "next_first_arrival_ms": 24107.9,
+        "arrival_margin_ms": -1410.9
+       },
+       {
+        "clause": 11,
+        "prev_play_end_ms": 25650.5,
+        "next_first_arrival_ms": 25659.8,
+        "arrival_margin_ms": -9.3
+       },
+       {
+        "clause": 12,
+        "prev_play_end_ms": 27139.8,
+        "next_first_arrival_ms": 26803.2,
+        "arrival_margin_ms": 336.6
+       }
+      ],
+      "post_clause_margins": [
+       {
+        "clause": 1,
+        "prev_play_end_ms": 1662.8,
+        "next_first_arrival_ms": 1356.0,
+        "arrival_margin_ms": 306.8
+       },
+       {
+        "clause": 2,
+        "prev_play_end_ms": 3932.8,
+        "next_first_arrival_ms": 3270.8,
+        "arrival_margin_ms": 662.0
+       },
+       {
+        "clause": 3,
+        "prev_play_end_ms": 5612.8,
+        "next_first_arrival_ms": 4646.4,
+        "arrival_margin_ms": 966.4
+       },
+       {
+        "clause": 4,
+        "prev_play_end_ms": 6252.8,
+        "next_first_arrival_ms": 5327.6,
+        "arrival_margin_ms": 925.2
+       },
+       {
+        "clause": 5,
+        "prev_play_end_ms": 11112.8,
+        "next_first_arrival_ms": 10158.5,
+        "arrival_margin_ms": 954.3
+       },
+       {
+        "clause": 6,
+        "prev_play_end_ms": 12312.8,
+        "next_first_arrival_ms": 11116.8,
+        "arrival_margin_ms": 1196.0
+       },
+       {
+        "clause": 7,
+        "prev_play_end_ms": 13032.8,
+        "next_first_arrival_ms": 11807.1,
+        "arrival_margin_ms": 1225.7
+       },
+       {
+        "clause": 8,
+        "prev_play_end_ms": 17512.8,
+        "next_first_arrival_ms": 17615.8,
+        "arrival_margin_ms": -103.0
+       },
+       {
+        "clause": 9,
+        "prev_play_end_ms": 20825.8,
+        "next_first_arrival_ms": 20229.5,
+        "arrival_margin_ms": 596.3
+       },
+       {
+        "clause": 10,
+        "prev_play_end_ms": 22675.8,
+        "next_first_arrival_ms": 24100.5,
+        "arrival_margin_ms": -1424.7
+       },
+       {
+        "clause": 11,
+        "prev_play_end_ms": 25643.6,
+        "next_first_arrival_ms": 25656.2,
+        "arrival_margin_ms": -12.6
+       },
+       {
+        "clause": 12,
+        "prev_play_end_ms": 27136.2,
+        "next_first_arrival_ms": 26801.4,
+        "arrival_margin_ms": 334.8
+       }
+      ]
+     },
+     {
+      "name": "e13b_punct_statement",
+      "base": {
+       "gate_pass": true,
+       "replay_strict_pass": false,
+       "replay_n_gaps": 1,
+       "replay_n_gaps_ge_50": 1,
+       "min_arrival_margin_ms": -1148.2,
+       "client_ttfa_ms": 787.3,
+       "max_gap_ms": 1700.3,
+       "max_underrun_ms": 1168.2,
+       "clauses_seen": 7,
+       "barge_in_count": 0
+      },
+      "post": {
+       "gate_pass": true,
+       "replay_strict_pass": false,
+       "replay_n_gaps": 1,
+       "replay_n_gaps_ge_50": 1,
+       "min_arrival_margin_ms": -1123.4,
+       "client_ttfa_ms": 862.1,
+       "max_gap_ms": 1703.3,
+       "max_underrun_ms": 1143.3,
+       "clauses_seen": 7,
+       "barge_in_count": 0
+      },
+      "delta": {
+       "gate_pass_changed": false,
+       "client_ttfa_ms": 74.8,
+       "ttfb_text_ms": -0.3,
+       "max_gap_ms": 3.0,
+       "max_underrun_ms": -24.9,
+       "min_arrival_margin_ms": 24.8,
+       "replay_n_gaps": 0.0,
+       "replay_n_gaps_ge_50": 0.0,
+       "clause_audio_mismatch_ms": 0.0,
+       "pcm_bytes": 0.0,
+       "llm_text_same": true,
+       "asr_text_same": true
+      },
+      "base_tts_retry": 1,
+      "post_tts_retry": 1,
+      "base_largest_replay_gaps": [
+       {
+        "gap_ms": 1168.2,
+        "chunk_idx": 3,
+        "arrival_rel_ms": 2515.5,
+        "prev_play_end_ms": 1367.3,
+        "cum_samples_before": 13440,
+        "clause_at_next_chunk": 1
+       }
+      ],
+      "post_largest_replay_gaps": [
+       {
+        "gap_ms": 1143.4,
+        "chunk_idx": 1,
+        "arrival_rel_ms": 2565.5,
+        "prev_play_end_ms": 1442.1,
+        "cum_samples_before": 13440,
+        "clause_at_next_chunk": 1
+       }
+      ],
+      "base_clause_margins": [
+       {
+        "clause": 1,
+        "prev_play_end_ms": 1367.3,
+        "next_first_arrival_ms": 2515.5,
+        "arrival_margin_ms": -1148.2
+       },
+       {
+        "clause": 2,
+        "prev_play_end_ms": 4025.5,
+        "next_first_arrival_ms": 3785.3,
+        "arrival_margin_ms": 240.2
+       },
+       {
+        "clause": 3,
+        "prev_play_end_ms": 6425.5,
+        "next_first_arrival_ms": 5765.2,
+        "arrival_margin_ms": 660.3
+       },
+       {
+        "clause": 4,
+        "prev_play_end_ms": 8105.5,
+        "next_first_arrival_ms": 7166.9,
+        "arrival_margin_ms": 938.6
+       },
+       {
+        "clause": 5,
+        "prev_play_end_ms": 10245.5,
+        "next_first_arrival_ms": 9171.7,
+        "arrival_margin_ms": 1073.8
+       },
+       {
+        "clause": 6,
+        "prev_play_end_ms": 12305.5,
+        "next_first_arrival_ms": 10845.7,
+        "arrival_margin_ms": 1459.8
+       }
+      ],
+      "post_clause_margins": [
+       {
+        "clause": 1,
+        "prev_play_end_ms": 1442.1,
+        "next_first_arrival_ms": 2565.5,
+        "arrival_margin_ms": -1123.4
+       },
+       {
+        "clause": 2,
+        "prev_play_end_ms": 4075.5,
+        "next_first_arrival_ms": 3836.0,
+        "arrival_margin_ms": 239.5
+       },
+       {
+        "clause": 3,
+        "prev_play_end_ms": 6475.5,
+        "next_first_arrival_ms": 5817.1,
+        "arrival_margin_ms": 658.4
+       },
+       {
+        "clause": 4,
+        "prev_play_end_ms": 8155.5,
+        "next_first_arrival_ms": 7220.9,
+        "arrival_margin_ms": 934.6
+       },
+       {
+        "clause": 5,
+        "prev_play_end_ms": 10295.5,
+        "next_first_arrival_ms": 9225.3,
+        "arrival_margin_ms": 1070.2
+       },
+       {
+        "clause": 6,
+        "prev_play_end_ms": 12355.5,
+        "next_first_arrival_ms": 10899.5,
+        "arrival_margin_ms": 1456.0
+       }
+      ]
+     },
+     {
+      "name": "e14_trailing_open",
+      "base": {
+       "gate_pass": true,
+       "replay_strict_pass": false,
+       "replay_n_gaps": 2,
+       "replay_n_gaps_ge_50": 1,
+       "min_arrival_margin_ms": -459.1,
+       "client_ttfa_ms": 1308.7,
+       "max_gap_ms": 1590.8,
+       "max_underrun_ms": 479.1,
+       "clauses_seen": 5,
+       "barge_in_count": 0
+      },
+      "post": {
+       "gate_pass": true,
+       "replay_strict_pass": false,
+       "replay_n_gaps": 2,
+       "replay_n_gaps_ge_50": 1,
+       "min_arrival_margin_ms": -324.2,
+       "client_ttfa_ms": 1441.6,
+       "max_gap_ms": 1590.7,
+       "max_underrun_ms": 344.2,
+       "clauses_seen": 5,
+       "barge_in_count": 0
+      },
+      "delta": {
+       "gate_pass_changed": false,
+       "client_ttfa_ms": 132.9,
+       "ttfb_text_ms": 0.6,
+       "max_gap_ms": -0.1,
+       "max_underrun_ms": -134.9,
+       "min_arrival_margin_ms": 134.9,
+       "replay_n_gaps": 0.0,
+       "replay_n_gaps_ge_50": 0.0,
+       "clause_audio_mismatch_ms": 0.0,
+       "pcm_bytes": 0.0,
+       "llm_text_same": true,
+       "asr_text_same": true
+      },
+      "base_tts_retry": 1,
+      "post_tts_retry": 1,
+      "base_largest_replay_gaps": [
+       {
+        "gap_ms": 479.1,
+        "chunk_idx": 15,
+        "arrival_rel_ms": 4657.8,
+        "prev_play_end_ms": 4198.7,
+        "cum_samples_before": 68880,
+        "clause_at_next_chunk": 3
+       },
+       {
+        "gap_ms": 32.8,
+        "chunk_idx": 16,
+        "arrival_rel_ms": 4820.6,
+        "prev_play_end_ms": 4807.8,
+        "cum_samples_before": 72000,
+        "clause_at_next_chunk": 3
+       }
+      ],
+      "post_largest_replay_gaps": [
+       {
+        "gap_ms": 344.2,
+        "chunk_idx": 13,
+        "arrival_rel_ms": 4655.8,
+        "prev_play_end_ms": 4331.6,
+        "cum_samples_before": 68880,
+        "clause_at_next_chunk": 3
+       },
+       {
+        "gap_ms": 32.5,
+        "chunk_idx": 14,
+        "arrival_rel_ms": 4818.3,
+        "prev_play_end_ms": 4805.8,
+        "cum_samples_before": 72000,
+        "clause_at_next_chunk": 3
+       }
+      ],
+      "base_clause_margins": [
+       {
+        "clause": 1,
+        "prev_play_end_ms": 1788.7,
+        "next_first_arrival_ms": 1441.6,
+        "arrival_margin_ms": 347.1
+       },
+       {
+        "clause": 2,
+        "prev_play_end_ms": 2918.7,
+        "next_first_arrival_ms": 2292.4,
+        "arrival_margin_ms": 626.3
+       },
+       {
+        "clause": 3,
+        "prev_play_end_ms": 4198.7,
+        "next_first_arrival_ms": 4657.8,
+        "arrival_margin_ms": -459.1
+       },
+       {
+        "clause": 4,
+        "prev_play_end_ms": 6280.6,
+        "next_first_arrival_ms": 6050.3,
+        "arrival_margin_ms": 230.3
+       }
+      ],
+      "post_clause_margins": [
+       {
+        "clause": 1,
+        "prev_play_end_ms": 1921.6,
+        "next_first_arrival_ms": 1442.4,
+        "arrival_margin_ms": 479.2
+       },
+       {
+        "clause": 2,
+        "prev_play_end_ms": 3051.6,
+        "next_first_arrival_ms": 2289.6,
+        "arrival_margin_ms": 762.0
+       },
+       {
+        "clause": 3,
+        "prev_play_end_ms": 4331.6,
+        "next_first_arrival_ms": 4655.8,
+        "arrival_margin_ms": -324.2
+       },
+       {
+        "clause": 4,
+        "prev_play_end_ms": 6278.3,
+        "next_first_arrival_ms": 6049.4,
+        "arrival_margin_ms": 228.9
+       }
+      ]
+     }
+    ],
+    "conclusion": "Prebuffer 500 ms fixes only e08 (intra-clause startup) and e10 (LLM-hold clause gap); makes e09 replay-strict but e09 still fails gate text-cut (needs question window); leaves retry rows e07_rapid_4, e12, e13b, e14 failing (margins -681/-1425/-1123/-324 ms); costs TTFA median +297.0 ms, mean +319.8 ms, max +870.8 ms (e10 460 ms lead clause < 500 ms threshold waits for clause 1). Not safe as default; full 36-turn soak not rerun with prebuffer. Retry gaps need TTS retry-side work (different scope); fixing max -1425 ms gap via naive prebuffer would need >1.4 s prebuffer/TTFA."
+   }
+  },
+  "chunked_readback_e11": {
+   "root_cause": "35.81 s 24 kHz PCM exceeds Qwen3-ASR single-request ~30 s limit -> HTTP 400 in original audio_analysis; split at quietest 100 ms window near 18 s into 0-19.85 s and 19.85-35.81 s, resampled to 16 kHz, POST /transcribe_pcm separately.",
+   "asr_url_isolated": "http://127.0.0.1:18401",
+   "http_errors": [],
+   "valid_readback_chunks_200_both_outputs": true,
+   "rows": [
+    {
+     "label": "edge_E/e11_code_switch.pcm",
+     "duration_s": 35.81,
+     "chunk_seconds": 18.0,
+     "n_chunks": 2,
+     "chunks": [
+      {
+       "idx": 0,
+       "start_s": 0.0,
+       "end_s": 19.85,
+       "duration_s": 19.85,
+       "text": "好的，先调整GPU的时钟频率到二点四千兆赫兹。然后计算一千零二十四字节（byte）等于多少GB。一GB等于一千零二十四兆Byte。一兆Byte等于一千零二十四KB。一千Byte等于一千零二十四Byte。所以一GB等于一千零二十四乘以一千零二十四乘以一千零二十四Byte。",
+       "error": null,
+       "http_ms": 1294.7
+      },
+      {
+       "idx": 1,
+       "start_s": 19.85,
+       "end_s": 35.81,
+       "duration_s": 15.96,
+       "text": "因此，一千零二十四byte等于一千零二十四除以一千零二十四GB等于一。一千零二十四太番GB约等于九点三一乘以十，所以一零二四byte非常小，大约是零点零零零零零九三一GB。",
+       "error": null,
+       "http_ms": 939.1
+      }
+     ],
+     "text": "好的，先调整GPU的时钟频率到二点四千兆赫兹。然后计算一千零二十四字节（byte）等于多少GB。一GB等于一千零二十四兆Byte。一兆Byte等于一千零二十四KB。一千Byte等于一千零二十四Byte。所以一GB等于一千零二十四乘以一千零二十四乘以一千零二十四Byte。因此，一千零二十四byte等于一千零二十四除以一千零二十四GB等于一。一千零二十四太番GB约等于九点三一乘以十，所以一零二四byte非常小，大约是零点零零零零零九三一GB。",
+     "expected_text_from_llm_text": "好的，先调整 GPU 的时钟频率到 2.4 GHz。然后计算 1024 字节（Byte）等于多少 GB。  \n1 GB = 1024 MB，1 MB = 1024 KB，1 KB = 1024 Byte，所以 1 GB = 1024 × 1024 × 1024 Byte。  \n因此，1024 Byte = 1024 / (1024 × 1024 × 1024) GB = 1 / (1024³) GB ≈ 9.31 × 10�。  \n所以 1024 Byte 非常小，大约是 0.00000000931 GB。",
+     "cer_raw_vs_llm_text": 0.7943,
+     "exact_norm": false,
+     "norm_ref_len": 175,
+     "norm_hyp_len": 207,
+     "edit_distance": 139
+    },
+    {
+     "label": "soak/soak_t30_e11_code_switch.pcm",
+     "duration_s": 35.81,
+     "chunk_seconds": 18.0,
+     "n_chunks": 2,
+     "chunks": [
+      {
+       "idx": 0,
+       "start_s": 0.0,
+       "end_s": 19.85,
+       "duration_s": 19.85,
+       "text": "好的，先调整GPU的时钟频率到二点四千兆赫兹。然后计算一千零二十四字节（byte）等于多少GB。一GB等于一千零二十四兆Byte。一兆Byte等于一千零二十四KB。一千Byte等于一千零二十四Byte。所以一GB等于一千零二十四乘以一千零二十四乘以一千零二十四Byte。",
+       "error": null,
+       "http_ms": 1257.0
+      },
+      {
+       "idx": 1,
+       "start_s": 19.85,
+       "end_s": 35.81,
+       "duration_s": 15.96,
+       "text": "因此，一千零二十四byte等于一千零二十四除以一千零二十四GB等于一。一千零二十四太番GB约等于九点三一乘以十，所以一零二四byte非常小，大约是零点零零零零零九三一GB。",
+       "error": null,
+       "http_ms": 936.0
+      }
+     ],
+     "text": "好的，先调整GPU的时钟频率到二点四千兆赫兹。然后计算一千零二十四字节（byte）等于多少GB。一GB等于一千零二十四兆Byte。一兆Byte等于一千零二十四KB。一千Byte等于一千零二十四Byte。所以一GB等于一千零二十四乘以一千零二十四乘以一千零二十四Byte。因此，一千零二十四byte等于一千零二十四除以一千零二十四GB等于一。一千零二十四太番GB约等于九点三一乘以十，所以一零二四byte非常小，大约是零点零零零零零九三一GB。",
+     "expected_text_from_llm_text": "好的，先调整 GPU 的时钟频率到 2.4 GHz。然后计算 1024 字节（Byte）等于多少 GB。  \n1 GB = 1024 MB，1 MB = 1024 KB，1 KB = 1024 Byte，所以 1 GB = 1024 × 1024 × 1024 Byte。  \n因此，1024 Byte = 1024 / (1024 × 1024 × 1024) GB = 1 / (1024³) GB ≈ 9.31 × 10�。  \n所以 1024 Byte 非常小，大约是 0.00000000931 GB。",
+     "cer_raw_vs_llm_text": 0.7943,
+     "exact_norm": false,
+     "norm_ref_len": 175,
+     "norm_hyp_len": 207,
+     "edit_distance": 139
+    }
+   ],
+   "both_outputs_text_identical": true,
+   "cer_caveat": "Raw CER 0.7943 (exact_norm false) against llm_text is dominated by TTS verbalizing numeric/formula content in Chinese numerals/symbols (e.g. 1024 -> 一千零二十四, ×, /, ≈) and the source llm_text itself containing U+FFFD ('10�'), so it is not a meaningful quality score. Readback is complete/coherent across all 35.81 s; no MOS claimed."
+  },
+  "stage_cleanups": {
+   "cleanup_E_baseline": {
+    "app": "app_E",
+    "tag": "baseline",
+    "stop_rc": 0,
+    "pids_before": {
+     "gateway": 141138,
+     "asr": 141119,
+     "tts": 141100,
+     "llm": 141082
+    },
+    "pids_alive_after": {
+     "gateway": false,
+     "asr": false,
+     "tts": false,
+     "llm": false
+    },
+    "isolated_ports_free": {
+     "ok": true,
+     "elapsed_s": 60.05
+    },
+    "isolated_ports": [
+     18400,
+     18401,
+     18402,
+     18403,
+     18404
+    ],
+    "active_run_marker_created": false
+   },
+   "cleanup_H_guard": {
+    "app": "app_H",
+    "tag": "guard",
+    "stop_rc": 0,
+    "pids_before": {
+     "gateway": 141449,
+     "asr": 141430,
+     "tts": 141402,
+     "llm": 141392
+    },
+    "pids_alive_after": {
+     "gateway": false,
+     "asr": false,
+     "tts": false,
+     "llm": false
+    },
+    "isolated_ports_free": {
+     "ok": true,
+     "elapsed_s": 58.05
+    },
+    "isolated_ports": [
+     18400,
+     18401,
+     18402,
+     18403,
+     18404
+    ],
+    "active_run_marker_created": false
+   },
+   "cleanup_H_q30": {
+    "app": "app_H",
+    "tag": "q30",
+    "stop_rc": 0,
+    "pids_before": {
+     "gateway": 141843,
+     "asr": 141824,
+     "tts": 141772,
+     "llm": 141631
+    },
+    "pids_alive_after": {
+     "gateway": false,
+     "asr": false,
+     "tts": false,
+     "llm": false
+    },
+    "isolated_ports_free": {
+     "ok": true,
+     "elapsed_s": 59.54
+    },
+    "isolated_ports": [
+     18400,
+     18401,
+     18402,
+     18403,
+     18404
+    ],
+    "active_run_marker_created": false
+   },
+   "cleanup_H_prebuf500": {
+    "app": "app_H",
+    "tag": "prebuf500",
+    "stop_rc": 0,
+    "pids_before": {
+     "gateway": 142313,
+     "asr": 142294,
+     "tts": 142229,
+     "llm": 142220
+    },
+    "pids_alive_after": {
+     "gateway": false,
+     "asr": false,
+     "tts": false,
+     "llm": false
+    },
+    "isolated_ports_free": {
+     "ok": true,
+     "elapsed_s": 58.04
+    },
+    "isolated_ports": [
+     18400,
+     18401,
+     18402,
+     18403,
+     18404
+    ],
+    "active_run_marker_created": false
+   }
+  },
+  "final_cleanup_evidence": {
+   "timestamp": "2026-12-18T06:53:52Z",
+   "stack_pids": {},
+   "stack_pids_alive": {},
+   "n_stack_pids_alive": 0,
+   "active_run_markers_our_dirs": [],
+   "active_run_markers_global_head": [],
+   "processes_matching_our_dirs": [],
+   "isolated_ports_bindable": {
+    "18400": true,
+    "18401": true,
+    "18402": true,
+    "18403": true,
+    "18404": true,
+    "18405": true,
+    "18406": true,
+    "18407": true,
+    "18408": true,
+    "18409": true
+   },
+   "isolated_ports_all_free": true,
+   "prod_ports_snapshot_8100_8104": [],
+   "removed_dirs": [
+    "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218b",
+    "/tmp/nx_edge2_20261218"
+   ],
+   "exists_after_delete": {
+    "/home/wwxq/apxopt/results/nx_system/final_v2/edge_20261218b": false,
+    "/tmp/nx_edge2_20261218": false
+   },
+   "isolated_ports_all_free_after_delete": true
+  },
+  "first_attempt_note": "First isolated-NX attempt failed during stack startup (ASR ModuleNotFoundError soundfile) because driver was launched with /usr/bin/python3 instead of the harness venv Python; fixed by running driver with /home/wwxq/Projects/users/wangchaofan/apxinf-voice/.venv/bin/python and rerunning cleanly (rc=0).",
+  "residual_summary": [
+   "Default env remains unchanged (EDGE_NOISE_GUARD=0, EDGE_TTS_PREBUFFER_MS=0, VAD_TEXT_QUESTION_FRAMES=12); e02/e09 fixes require explicit opt-in env.",
+   "Full 36-turn 1290 s soak not rerun after prebuffer; original soak replay strict remains 14/36. Prebuffer500 focused 7-row replay strict 3/7 (fixes e08/e10 only; e09 still gate-fails text-cut; retry rows fail).",
+   "Retry-induced gaps (12/22 soak replay failures; up to -1407.9 ms) are not solved by prebuffer; require TTS retry-side optimization handled in separate scope.",
+   "e11 chunked readback avoids HTTP 400 (both chunks HTTP 200) but raw CER 0.7943 vs formula-heavy llm_text is dominated by verbalization and a U+FFFD in source text; no MOS claimed.",
+   "No new audio WAVs added in follow-up; existing 5 WAV deliverables untouched."
+  ]
+ }
+}

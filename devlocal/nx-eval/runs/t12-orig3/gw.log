@@ -1,0 +1,63 @@
+INFO:     Started server process [471628]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18400 (Press CTRL+C to quit)
+INFO:     127.0.0.1:48796 - "WebSocket /ws/voice" [accepted]
+INFO:     connection open
+[gw] turn_end lag=1.3ms trigger=vad_hangover speech=3.15s
+[gw] asr spec=True wait=508.7ms used=True
+[gw] llm_start at=508.7ms
+[gw] ttfa=1213.3 | asr_wait=508.6 asr_ms=653.7 llm_ttft=270.2 first_clause_ready=925.7 tts_first=287.1 | clause='今天天气不错'
+[gw] turn_end lag=1.0ms trigger=vad_hangover speech=2.66s
+[gw] asr spec=True wait=493.5ms used=True
+[gw] llm_start at=493.6ms
+[gw] ttfa=1330.2 | asr_wait=493.5 asr_ms=634.6 llm_ttft=269.7 first_clause_ready=1041.5 tts_first=288.3 | clause='《小王子》'
+[gw] turn_end lag=0.7ms trigger=vad_hangover speech=1.33s
+[gw] asr spec=True wait=297.4ms used=True
+[gw] llm_start at=297.5ms
+[gw] ttfa=1133.7 | asr_wait=297.4 asr_ms=440.3 llm_ttft=274.3 first_clause_ready=847.8 tts_first=285.4 | clause='一加一等于二'
+[gw] turn_end lag=0.9ms trigger=vad_hangover speech=2.29s
+[gw] asr spec=True wait=338.4ms used=True
+[gw] llm_start at=338.4ms
+[gw] ttfa=1049.2 | asr_wait=338.4 asr_ms=487.8 llm_ttft=282.2 first_clause_ready=762.1 tts_first=286.7 | clause='杭州有很多好'
+[gw] turn_end lag=0.6ms trigger=vad_hangover speech=1.38s
+[gw] asr spec=True wait=291.9ms used=True
+[gw] llm_start at=291.9ms
+[gw] ttfa=1066.5 | asr_wait=291.9 asr_ms=449.8 llm_ttft=274.8 first_clause_ready=779.4 tts_first=286.6 | clause='保持规律作息'
+[gw] turn_end lag=0.5ms trigger=vad_hangover speech=1.74s
+[gw] asr spec=True wait=370.3ms used=True
+[gw] llm_start at=370.4ms
+[gw] ttfa=1005.5 | asr_wait=370.4 asr_ms=528.1 llm_ttft=271.4 first_clause_ready=716.8 tts_first=288.2 | clause='有一天，'
+[gw] turn_end lag=0.9ms trigger=vad_hangover speech=2.75s
+[gw] asr spec=True wait=298.6ms used=True
+[gw] llm_start at=298.7ms
+[gw] ttfa=938.0 | asr_wait=298.6 asr_ms=446.9 llm_ttft=275.1 first_clause_ready=648.9 tts_first=288.6 | clause='我是Deep'
+[gw] turn_end lag=0.8ms trigger=vad_hangover speech=0.88s
+[gw] asr spec=True wait=112.1ms used=False
+[gw] turn_end lag=0.9ms trigger=vad_hangover speech=2.14s
+[gw] asr spec=True wait=266.5ms used=True
+[gw] llm_start at=266.6ms
+[gw] ttfa=906.0 | asr_wait=266.5 asr_ms=415.3 llm_ttft=275.4 first_clause_ready=617.2 tts_first=288.4 | clause='苹果、'
+[gw] turn_end lag=1.0ms trigger=vad_hangover speech=2.59s
+[gw] asr spec=True wait=404.7ms used=True
+[gw] llm_start at=404.8ms
+[gw] ttfa=1177.8 | asr_wait=404.7 asr_ms=545.8 llm_ttft=276.2 first_clause_ready=891.3 tts_first=286.1 | clause='多听多说，'
+[gw] turn_end lag=0.7ms trigger=vad_hangover speech=2.24s
+[gw] asr spec=True wait=347.9ms used=True
+[gw] llm_start at=347.9ms
+[gw] ttfa=1053.8 | asr_wait=347.9 asr_ms=496.7 llm_ttft=275.4 first_clause_ready=766.6 tts_first=286.7 | clause='在家可以阅读'
+[gw] turn_end lag=0.9ms trigger=vad_hangover speech=2.96s
+[gw] asr spec=True wait=748.1ms used=True
+[gw] llm_start at=748.1ms
+[gw] ttfa=1498.6 | asr_wait=748.1 asr_ms=453.7 llm_ttft=251.3 first_clause_ready=1211.1 tts_first=287.1 | clause='你刚才问'
+[gw] turn_end lag=0.8ms trigger=vad_hangover speech=0.88s
+[gw] asr spec=True wait=200.5ms used=True
+[gw] llm_start at=200.5ms
+[gw] turn_end lag=0.5ms trigger=vad_hangover speech=0.96s
+[gw] asr spec=True wait=306.1ms used=True
+[gw] llm_start at=306.1ms
+[gw] ttfa=922.9 | asr_wait=306.1 asr_ms=233.1 llm_ttft=253.9 first_clause_ready=635.8 tts_first=286.6 | clause='再见！'
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [471628]

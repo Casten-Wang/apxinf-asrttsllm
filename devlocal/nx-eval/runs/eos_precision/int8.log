@@ -1,0 +1,75 @@
+[qwen3-tts] INT8 talker projections: 196 channel-scale vectors from /home/wwxq/models/Qwen3-TTS-12Hz-1.7B-int8/model.scales.safetensors (3.846662ms)
+[qwen3-tts] weights load: read=1.865838889s convert=2.179634147s
+[switches] qkv_pack=0 qk_pack=0 qk_norm_rope=1 qk_rope_pair=1 loaded_bytes=2426360320 loaded_tensors=371
+[qwen3-tts] talker weights loaded: 2426360320 bytes, 371 tensors (consumed 404 HF keys, skipped 76)
+[qwen3-tts] pre-uploaded 371 weights
+[qwen3-tts] INT8: 168 projections, 0 on the canonical layout (extra packed device copy)
+[qwen3-tts] code2wav weights load: read=453.62324ms convert=183.971533ms
+[qwen3-tts] code2wav weights loaded: 228056450 bytes in 253 tensors (269 HF keys consumed, 2 skipped)
+[qwen3-tts] voice pack: /home/wwxq/.nx16g/vp_17 (fixed_zh, 67 reference frames)
+[qwen3-tts] prefill graph bucket=128 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=439
+[qwen3-tts] predictor graph captured: 734 nodes, workspace 0/4194304 bytes (0%)
+[qwen3-tts] predictor first frame: prepare [1429, 1991, 553, 1211, 1406, 1111, 1369, 289, 352, 191, 914, 1200, 1906, 373, 264] replay [1429, 1991, 553, 1211, 1406, 1111, 1369, 289, 352, 191, 914, 1200, 1906, 373, 264]
+[qwen3-tts] frame0 codes: [439, 1429, 1991, 553, 1211, 1406, 1111, 1369, 289, 352, 191, 914, 1200, 1906, 373, 264]
+[qwen3-tts] decode graph captured: 341 nodes, workspace 0/4194304 bytes
+[qwen3-tts] codec graph 4 frames captured: 267 nodes, workspace 47795968/645922816 bytes
+[qwen3-tts] codec graph 16 frames captured: 265 nodes, workspace 190441216/645922816 bytes
+[qwen3-tts] codec graph 48 frames captured: 249 nodes, workspace 570828544/645922816 bytes
+[qwen3-tts] prompt=93.82ms prefill=128.33ms decode=5526.70ms codec=3025.43ms frames=48 rows=112 samples=0 first_chunk=1404.5425730000002ms first_frame=455.88263ms pred=1645.48ms embed=2.55ms talker=901.32ms stream=3
+[q3tts] ready in 16.56s sr=24000
+[q3tts] listening on 127.0.0.1:18405
+[qwen3-tts] prefill graph bucket=192 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=468
+[qwen3-tts] frame0 codes: [468, 506, 682, 1196, 1016, 1506, 1636, 108, 249, 1360, 743, 1615, 783, 1860, 812, 803]
+[qwen3-tts] prompt=4.82ms prefill=68.57ms decode=15276.16ms codec=3840.01ms frames=240 rows=130 samples=0 first_chunk=158.986998ms first_frame=121.461708ms pred=7201.92ms embed=12.09ms talker=4246.83ms stream=3
+[q3tts] WARNING no EOS: text='傍晚，守塔人照例擦亮了玻璃，等到浓雾渐渐散去，他' chars=41 budget=20.0s audio=15.40s -> truncated (runaway guard)
+[q3tts] text='傍晚，守塔人照例擦亮了玻璃，等到浓雾渐渐散去，他' chunks=81 first=159.5ms total=15399.7ms complete=False
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 1227, 1386, 900, 1191, 1115, 1557, 1296, 1878, 522, 1017, 684, 363, 1020, 441, 145]
+[qwen3-tts] prompt=4.00ms prefill=26.65ms decode=7534.35ms codec=1861.06ms frames=120 rows=111 samples=0 first_chunk=115.861051ms first_frame=78.322639ms pred=3599.09ms embed=6.09ms talker=2105.65ms stream=3
+[q3tts] WARNING no EOS: text='重庆的嘉陵江大桥上亮起了路灯。' chars=15 budget=10.0s audio=7.62s -> truncated (runaway guard)
+[q3tts] text='重庆的嘉陵江大桥上亮起了路灯。' chunks=41 first=116.3ms total=7615.2ms complete=False
+[qwen3-tts] prefill code=468
+[qwen3-tts] frame0 codes: [468, 506, 682, 279, 1531, 2010, 725, 739, 1789, 38, 743, 1162, 527, 1484, 82, 803]
+[qwen3-tts] prompt=3.11ms prefill=26.03ms decode=7536.44ms codec=1861.99ms frames=120 rows=111 samples=0 first_chunk=114.350485ms first_frame=76.88097ms pred=3599.90ms embed=6.01ms talker=2106.66ms stream=3
+[q3tts] WARNING no EOS: text='你能帮我把晾干的毛巾收进来吗？' chars=15 budget=10.0s audio=7.62s -> truncated (runaway guard)
+[q3tts] text='你能帮我把晾干的毛巾收进来吗？' chunks=41 first=114.7ms total=7615.8ms complete=False
+[qwen3-tts] prefill code=468
+[qwen3-tts] frame0 codes: [468, 506, 682, 1196, 1016, 1506, 1636, 580, 1304, 266, 743, 1615, 1108, 1838, 85, 1978]
+[qwen3-tts] prompt=4.45ms prefill=40.59ms decode=15255.06ms codec=3838.44ms frames=240 rows=132 samples=0 first_chunk=130.462792ms first_frame=92.98169200000001ms pred=7196.51ms embed=11.70ms talker=4235.96ms stream=3
+[q3tts] WARNING no EOS: text='奶奶每年都会把桂花晒干，装进带盖的瓷罐，等到冬天' chars=42 budget=20.0s audio=15.35s -> truncated (runaway guard)
+[q3tts] text='奶奶每年都会把桂花晒干，装进带盖的瓷罐，等到冬天' chunks=81 first=130.9ms total=15350.3ms complete=False
+[qwen3-tts] prefill code=468
+[qwen3-tts] frame0 codes: [468, 506, 682, 1196, 1016, 1506, 1048, 1034, 1440, 1179, 743, 1047, 1108, 2027, 812, 803]
+[qwen3-tts] prompt=4.15ms prefill=26.09ms decode=12703.04ms codec=3146.90ms frames=200 rows=122 samples=0 first_chunk=115.477339ms first_frame=77.95585200000001ms pred=5999.22ms embed=10.15ms talker=3526.66ms stream=3
+[q3tts] WARNING no EOS: text='柜子里有三样东西：一把尺子、一卷胶带，还有一枚纽' chars=26 budget=16.6s audio=12.73s -> truncated (runaway guard)
+[q3tts] text='柜子里有三样东西：一把尺子、一卷胶带，还有一枚纽' chunks=67 first=115.9ms total=12733.7ms complete=False
+[qwen3-tts] prefill code=468
+[qwen3-tts] frame0 codes: [468, 506, 604, 1336, 1016, 121, 1640, 812, 1440, 2030, 743, 1615, 1108, 1700, 85, 803]
+[qwen3-tts] prompt=4.72ms prefill=40.20ms decode=15276.97ms codec=3841.33ms frames=240 rows=131 samples=0 first_chunk=130.300333ms first_frame=92.83458999999999ms pred=7202.40ms embed=12.38ms talker=4246.36ms stream=3
+[q3tts] WARNING no EOS: text='那只小刺猬在篱笆旁转了好几圈，终于从落叶底下钻了' chars=40 budget=20.0s audio=15.37s -> truncated (runaway guard)
+[q3tts] text='那只小刺猬在篱笆旁转了好几圈，终于从落叶底下钻了' chunks=81 first=130.7ms total=15372.1ms complete=False
+[qwen3-tts] prefill code=468
+[qwen3-tts] frame0 codes: [468, 506, 682, 1093, 1531, 2010, 1636, 1034, 1253, 455, 743, 1162, 1677, 1956, 1772, 803]
+[qwen3-tts] prompt=4.45ms prefill=26.09ms decode=13582.21ms codec=3396.96ms frames=214 rows=120 samples=0 first_chunk=115.75393100000001ms first_frame=78.24690600000001ms pred=6421.46ms embed=11.05ms talker=3779.88ms stream=3
+[q3tts] WARNING no EOS: text='“谁把伞拿走了？”妹妹问。“是我！”哥哥从楼上探' chars=28 budget=17.8s audio=13.66s -> truncated (runaway guard)
+[q3tts] text='“谁把伞拿走了？”妹妹问。“是我！”哥哥从楼上探' chunks=72 first=116.2ms total=13663.0ms complete=False
+[qwen3-tts] prefill code=468
+[qwen3-tts] frame0 codes: [468, 506, 928, 1336, 735, 1372, 944, 1034, 1440, 38, 18, 1047, 527, 781, 1772, 901]
+[qwen3-tts] prompt=4.40ms prefill=26.31ms decode=10388.98ms codec=2554.53ms frames=164 rows=116 samples=0 first_chunk=116.164026ms first_frame=78.630567ms pred=4919.40ms embed=8.64ms talker=2889.11ms stream=3
+[q3tts] WARNING no EOS: text='听，雨停了……屋檐下还有水滴落下来的声音。' chars=21 budget=13.6s audio=10.42s -> truncated (runaway guard)
+[q3tts] text='听，雨停了……屋檐下还有水滴落下来的声音。' chunks=55 first=116.6ms total=10420.1ms complete=False
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 105, 1386, 1515, 1191, 104, 512, 1296, 1266, 26, 1093, 392, 1524, 1968, 991, 127]
+[qwen3-tts] prompt=4.25ms prefill=26.05ms decode=9424.29ms codec=2309.29ms frames=149 rows=115 samples=0 first_chunk=115.495435ms first_frame=78.007352ms pred=4471.11ms embed=7.61ms talker=2621.87ms stream=3
+[q3tts] WARNING no EOS: text='除了标着红点的那盒，其余的都不用冷藏。' chars=19 budget=12.4s audio=9.45s -> truncated (runaway guard)
+[q3tts] text='除了标着红点的那盒，其余的都不用冷藏。' chunks=50 first=115.9ms total=9455.0ms complete=False
+[qwen3-tts] prefill code=468
+[qwen3-tts] frame0 codes: [468, 506, 928, 1336, 735, 1372, 944, 1034, 1440, 38, 743, 1047, 527, 1484, 82, 1978]
+[qwen3-tts] prompt=4.45ms prefill=26.16ms decode=3495.02ms codec=824.25ms frames=57 rows=116 samples=0 first_chunk=115.946683ms first_frame=78.432006ms pred=1711.47ms embed=3.10ms talker=1000.03ms stream=3
+[q3tts] text='末班渡轮将在 18:42 离港。' chunks=20 first=116.3ms total=3575.8ms complete=True
+[qwen3-tts] prefill code=468
+[qwen3-tts] frame0 codes: [468, 506, 682, 279, 1531, 804, 1452, 108, 1440, 1673, 743, 1382, 1160, 1484, 85, 1978]
+[qwen3-tts] prompt=3.51ms prefill=26.03ms decode=425.52ms codec=44.71ms frames=8 rows=103 samples=0 first_chunk=114.929535ms first_frame=77.365289ms pred=239.95ms embed=0.47ms talker=139.16ms stream=3
+[q3tts] text='慢点！' chunks=3 first=115.3ms total=455.5ms complete=True

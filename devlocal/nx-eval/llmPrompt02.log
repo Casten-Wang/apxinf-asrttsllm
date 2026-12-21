@@ -1,0 +1,79 @@
+===== [START] 2026-12-18T12:35:28Z (epoch 1797597328) =====
+  uptime:  20:35:28 up 1 day,  9:41,  0 users,  load average: 0.38, 0.50, 0.68
+  loadavg: 0.38 0.50 0.68 3/418 206258
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2772        8152          43        4718       12449
+    交换：       7821         355        7466
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=71218 tj_temp_mC=72968 cpu_temp_mC=72968
+  tegrastats: 12-18-2026 20:35:29 RAM 2880/15644MB (lfb 189x4MB) SWAP 356/7822MB (cached 1MB) CPU [5%@729,0%@729,0%@729,0%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@67.968C cpu@72.062C soc2@66.281C soc0@68.875C cv1@68.656C gpu@70.281C tj@72.062C soc1@67.718C cv2@64.406C VDD_IN 5858mW/6165mW VDD_CPU_GPU_CV 925mW/1002mW VDD_SOC 1695mW/1849mW
+llm before MiB 12447
+llm ready 10.82 MiB 10394
+RUN llm/common.py
+outing 1 63.74 reset 苏州。
+outing 2 43.67 hit 具体时间需要确认，建议您查看通知或联系小林。
+outing 3 37.39 hit 第一站是拙政园。
+outing 4 36.85 hit 建议点松鼠桂鱼。
+outing 5 43.75 hit 你和小林一起去苏州。
+outing 6 43.06 hit 现在是上午八点半。
+outing 7 42.63 hit 下午可以去平江路散步。
+outing 8 37.95 hit 雨天改去博物馆。
+outing 9 43.63 hit 你们周六出门。
+outing 10 43.07 hit 晚上六点坐车回来。
+outing 11 38.51 hit 松鼠桂鱼。
+outing 12 38.69 hit 上午八点半在北站集合。
+birthday 1 39.39 reset 我无法获取你的个人信息或家庭记录。建议你直接与妈妈沟通确认
+birthday 2 35.73 hit 草莓口味。
+birthday 3 35.86 hit 花园路。
+birthday 4 36.29 hit 六人桌。
+birthday 5 41.93 hit 不能放花生。
+birthday 6 37.55 hit 芒果味。
+birthday 7 37.48 hit 小王。
+birthday 8 37.7 hit 算上妹妹一共七位。
+birthday 9 44.58 hit 要提醒餐厅避开花生。
+birthday 10 38.23 hit 小王要去花园路，下午三点取蛋糕。
+birthday 11 39.21 hit 是周日。
+birthday 12 38.94 hit 最终口味是芒果味，用餐人数是七位。
+{"n": 24, "correct": 23, "accuracy": 0.9583333333333334, "ttft_ms": {"n": 24, "p50": 38.815209503809456, "p95": 44.57640799228102, "mean": 40.65963733410172}, "server_ttft_ms": {"n": 24, "p50": 34.894999999999996, "p95": 41.4, "mean": 37.38791666666667}, "total_ms": {"n": 24, "p50": 206.38375800626818, "p95": 409.43442699790467, "mean": 216.90400875013438}, "decode_tok_s": {"n": 24, "p50": 30.215, "p95": 33.42, "mean": 28.981666666666666}, "chars_s": 42.64559264395923, "wall_tok_s": 29.582978680944695, "indexed_wall_tok_s_lower_bound": 29.582978680944695, "kv_hits": 22, "kv_reported": 24, "kv_cached_tokens": 4293}
+RUN llm/kv_diff.py --require-ids --out runs/llmPrompt02/kv.json
+chat-0-1           reset          reused=0/43 TTFT=37.89/36.99 ms 
+chat-0-2           hit            reused=43/62 TTFT=37.51/37.13 ms 
+chat-0-3           hit            reused=62/92 TTFT=43.49/33.33 ms 
+chat-0-4           hit            reused=92/119 TTFT=43.19/33.25 ms 
+chat-1-1           reset          reused=0/99 TTFT=43.17/43.07 ms 
+chat-1-2           hit            reused=99/141 TTFT=59.39/41.14 ms 
+chat-1-3           hit            reused=141/183 TTFT=58.43/34.39 ms 
+chat-1-4           hit            reused=183/211 TTFT=58.47/34.09 ms 
+chat-2-1           reset          reused=0/176 TTFT=58.41/58.46 ms 
+chat-2-2           hit            reused=176/218 TTFT=58.44/34.85 ms 
+chat-2-3           hit            reused=218/258 TTFT=103.41/37.94 ms 
+chat-2-4           hit            reused=258/286 TTFT=103.11/34.34 ms 
+new                reset          reused=0/27 TTFT=37.07/36.99 ms 
+cross-session      session        reused=0/52 TTFT=37.04/37.01 ms 
+duplicate          sequence       reused=0/75 TTFT=42.95/42.93 ms 
+reseed             cold           reused=0/27 TTFT=37.04/36.99 ms 
+gap                sequence       reused=0/52 TTFT=37.03/37.02 ms 
+reseed-2           cold           reused=0/27 TTFT=36.98/37.00 ms 
+rewind             sequence       reused=0/52 TTFT=37.00/37.18 ms 
+reseed-3           cold           reused=0/27 TTFT=36.99/37.18 ms 
+edited             history        reused=0/54 TTFT=37.34/37.00 ms 
+trimmed            history        reused=0/27 TTFT=37.02/37.17 ms 
+explicit-reset     reset          reused=0/52 TTFT=37.12/37.02 ms 
+unkeyed            unkeyed        reused=0/75 TTFT=43.11/42.93 ms 
+after-cancel       cold           reused=0/42 TTFT=36.99/37.05 ms 
+{"hits": 9, "expected_hits": 9, "ids_checked": 25, "failures": [], "a": {"server_ttft_ms_p50": 58.44, "stream_ttft_ms_p50": 61.457, "decode_tok_s_p50": 32.31, "wall_tok_s": 29.568}, "b": {"server_ttft_ms_p50": 34.39, "stream_ttft_ms_p50": 37.753, "decode_tok_s_p50": 32.3, "wall_tok_s": 32.15}}
+RUN llm/stream_check.py --tokenizer auto --common --require-split --require-kv
+{"mode": "paired", "cases": 33, "tokenizer": true, "split_prefixes": 14, "ids_checked": 33, "kv_hits": 26, "replacements": 1, "intentional_cut_suffixes": 1, "failures": {}}
+min MiB 8213 reaped ['llm', 'probe']
+===== [END] 2026-12-18T12:36:15Z (epoch 1797597375) =====
+  uptime:  20:36:15 up 1 day,  9:42,  0 users,  load average: 0.56, 0.53, 0.68
+  loadavg: 0.56 0.53 0.68 2/420 206386
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2768        8156          43        4718       12453
+    交换：       7821         355        7466
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=612000000 gpu_temp_mC=74437 tj_temp_mC=77093 cpu_temp_mC=77093
+  tegrastats: 12-18-2026 20:36:16 RAM 2883/15644MB (lfb 203x4MB) SWAP 356/7822MB (cached 1MB) CPU [0%@1984,1%@1984,0%@1984,0%@1984,1%@729,0%@729,1%@729,0%@729] GR3D_FREQ 0% cv0@70.625C cpu@74.687C soc2@68.75C soc0@71.312C cv1@71.218C gpu@72.812C tj@74.687C soc1@70.375C cv2@66.812C VDD_IN 7545mW/8386mW VDD_CPU_GPU_CV 1231mW/1769mW VDD_SOC 2770mW/2922mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T120418Z_201538.log 2026-12-18T12:36:16Z =====

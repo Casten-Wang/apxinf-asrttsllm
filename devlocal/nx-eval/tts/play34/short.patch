@@ -1,0 +1,20 @@
+--- a/web/index.html
++++ b/web/index.html
+@@ -203,7 +203,16 @@
+   src.buffer = buf;
+   src.connect(c.ctx.destination);
+   const now = c.ctx.currentTime;
+-  if (c.head === null || c.head < now) c.head = now + 0.02;
++  if (c.head === null) {
++    c.head = now + 0.02;
++  } else if (c.head < now) {
++    // Optional for 2/3-frame streaming only. Avoid replaying a tiny burst
++    // between two stalls. Do not extend an already long interruption.
++    const restart = now + 0.180 - buf.duration;
++    const refill = c.shortRefill === true && rate === 24000 &&
++      buf.duration <= 0.100 && restart - c.head <= 0.240;
++    c.head = refill ? restart : now + 0.02;
++  }
+   src.start(c.head);
+   c.head += buf.duration;
+   c.sources.add(src);

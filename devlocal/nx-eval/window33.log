@@ -1,0 +1,25 @@
+===== [START] 2026-12-18T17:11:09Z (epoch 1797613869) =====
+  uptime:  01:11:09 up 1 day, 14:16,  0 users,  load average: 0.20, 0.31, 0.33
+  loadavg: 0.20 0.31 0.33 5/429 249373
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2787        9059          58        3796       12521
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=72218 tj_temp_mC=74000 cpu_temp_mC=73968
+  tegrastats: 12-19-2026 01:11:10 RAM 2894/15644MB (lfb 269x4MB) SWAP 362/7822MB (cached 1MB) CPU [7%@729,0%@729,3%@729,0%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@69.375C cpu@73.468C soc2@67.468C soc0@70.218C cv1@69.937C gpu@71.406C tj@73.468C soc1@69.375C cv2@65.75C VDD_IN 5704mW/5858mW VDD_CPU_GPU_CV 925mW/1002mW VDD_SOC 1695mW/1695mW
+asr before MiB 12520
+asr ready 3.38 MiB 11707
+RUN integration32/windows.py
+min MiB 10309 reaped ['asr', 'probe']
+===== [END] 2026-12-18T17:11:21Z (epoch 1797613881) =====
+  uptime:  01:11:21 up 1 day, 14:17,  0 users,  load average: 0.25, 0.31, 0.33
+  loadavg: 0.25 0.31 0.33 2/429 249458
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2780        9035          58        3827       12529
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=71156 tj_temp_mC=73437 cpu_temp_mC=73437
+  tegrastats: 12-19-2026 01:11:22 RAM 2885/15644MB (lfb 270x4MB) SWAP 362/7822MB (cached 1MB) CPU [1%@729,0%@729,1%@729,0%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@68.25C cpu@72.281C soc2@66.468C soc0@69.156C cv1@69C gpu@70.781C tj@72.281C soc1@68.156C cv2@64.718C VDD_IN 6318mW/6932mW VDD_CPU_GPU_CV 1079mW/1540mW VDD_SOC 1695mW/1771mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T162528Z_244275.log 2026-12-18T17:11:23Z =====

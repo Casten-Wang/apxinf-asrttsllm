@@ -1,0 +1,379 @@
+--- a/workers/qwen3_tts_server.py
++++ b/workers/qwen3_tts_server.py
+@@ -7,7 +7,8 @@
+ 
+ Only when TTS_COMPLETION_V1=1 and the client requests completion_v1=true,
+ the final zero has a four-byte trailer: Q1OK (EOS), Q1NO (no EOS), Q1ER
+-(error) or Q1ST (silence stop). No extra round trip or PCM format change.
++(error) or Q1ST (silence stop). A negotiated memo41 request appends one additional
++source byte after that status (H/M/B). Plain clients keep their old format.
+ 
+ Frames are written from the synthesis thread itself, so audio leaves the box
+ while the talker is still generating: the first frame is the earliest audio a
+@@ -29,6 +30,7 @@
+ import time
+ 
+ import numpy as np
++from memo41 import Memo, Attempt
+ 
+ LIB_DIR = os.environ.get("QWEN3_TTS_LIB_DIR", "/tmp/q3t")
+ MODEL_DIR = os.environ.get(
+@@ -114,9 +116,9 @@
+     try:
+         request = json.loads(buf.split(b"\n", 1)[0] or b"{}")
+     except ValueError:
+-        return "", None, False
++        return "", None, False, {}
+     if not isinstance(request, dict) or not isinstance(request.get("text"), str):
+-        return "", None, False
++        return "", None, False, {}
+     options = request.get("stop_silence_v1")
+     limit = None
+     if (os.environ.get("TTS_STOP_SILENCE") == "1"
+@@ -126,7 +128,7 @@
+         limit = SilenceLimit(*options)
+     completion = (os.environ.get("TTS_COMPLETION_V1") == "1"
+                   and request.get("completion_v1") is True)
+-    return request["text"].strip(), limit, completion
++    return request["text"].strip(), limit, completion, request
+ 
+ 
+ def budget_seconds(text: str) -> float:
+@@ -170,21 +172,35 @@
+         return self.payload[:n]
+ 
+ 
+-def serve_one(runner, conn: socket.socket, writer=None) -> bytes:
+-    text, limit, completion = read_request(conn)
+-    if not text:
+-        return b"Q1ER" if completion else b""
+-    try:
+-        status = synthesize(runner, conn, writer, text, limit)
++def handle(runner, conn, writer, memo):
++    txn = Attempt(memo) if memo is not None else None
++    status, completion, limit = b"Q1ER", False, None
++    try:
++        text, limit, completion, request = read_request(conn)
++        if txn is not None:
++            txn.begin(request, runner, limit, completion, budget_seconds(text))
++        if text:
++            if txn is not None and txn.hit is not None:
++                try:
++                    status = txn.replay(conn, limit)
++                except GatewayCut:
++                    status = b"Q1ST"
++            else:
++                status = synthesize(runner, conn, writer, text, limit, txn)
+     except Exception as error:
+-        if not completion:
+-            raise
+-        print(f"[q3tts] request failed: {error!r}", flush=True)
+-        return b"Q1ER"
+-    return status if completion else b""
+-
+-
+-def synthesize(runner, conn, writer, text, limit) -> bytes:
++        print(f"[q3tts] request failed: {type(error).__name__}", flush=True)
++    trailer = status + (txn.marker if txn else b"") if completion else b""
++    trailer_sent = False
++    try:
++        conn.sendall(struct.pack("<I", 0) + trailer)
++        trailer_sent = True
++    except OSError:
++        pass
++    if txn is not None:
++        txn.finish(status, trailer_sent, limit)
++
++
++def synthesize(runner, conn, writer, text, limit, txn=None) -> bytes:
+     stamps = []
+     t0 = time.perf_counter()
+ 
+@@ -202,6 +218,8 @@
+             # Send the complete triggering packet first. The gateway independently
+             # applies its own normal retry / tail-cut policy to that same packet.
+             limit.observe(sent)
++            if txn is not None:
++                txn.observe(sent, arr)
+ 
+     budget = budget_seconds(text)
+     try:
+@@ -211,20 +229,21 @@
+         print(f"[q3tts] gateway stop={exc} chunks={len(stamps)} total={elapsed:.1f}ms", flush=True)
+         return b"Q1ST"
+     total = time.perf_counter() - t0
++    if txn is not None and audio.get("complete") is not True:
++        txn.key = None
+     if not audio.get("complete"):
+         print(
+-            "[q3tts] WARNING no EOS: text=%r chars=%d budget=%.1fs audio=%.2fs "
+-            "-> truncated (runaway guard)" % (text[:24], len(text), budget, total),
++            "[q3tts] WARNING no EOS: chars=%d budget=%.1fs audio=%.2fs "
++            "-> truncated (runaway guard)" % (len(text), budget, total),
+             flush=True,
+         )
+     print(
+-        "[q3tts] text=%r chunks=%d first=%.1fms total=%.1fms complete=%s"
++        "[q3tts] chunks=%d first=%.1fms total=%.1fms complete=%s"
+         % (
+-            text[:24],
+             len(stamps),
+             stamps[0] * 1e3 if stamps else float("nan"),
+             total * 1e3,
+-            audio.get("complete"),
++            bool(audio.get("complete")),
+         ),
+         flush=True,
+     )
+@@ -234,13 +253,21 @@
+ def main() -> None:
+     writer = PcmWriter() if os.environ.get("QWEN3_TTS_REUSE_PCM") == "1" else None
+     runner = load()
++    memo = Memo(runner) if os.getenv("TTS_MEMO41") == "1" else None
+     srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+     srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+     srv.bind((HOST, PORT))
+     srv.listen(8)
+     print(f"[q3tts] listening on {HOST}:{PORT}", flush=True)
++    if memo is not None:
++        srv.settimeout(5.0)
+     while True:
+-        conn, _ = srv.accept()
++        if memo is not None:
++            memo.expire()
++        try:
++            conn, _ = srv.accept()
++        except socket.timeout:
++            continue
+         # Frames are small (one codec window) and written back-to-back from the
+         # synthesis thread; keep Nagle/delayed-ACK from adding up to ~40 ms to
+         # the first (and every small) PCM frame.
+@@ -249,16 +276,11 @@
+         except OSError:
+             pass
+         conn.settimeout(120.0)
+-        trailer = b""
+         try:
+-            trailer = serve_one(runner, conn, writer)
+-        except Exception as error:  # keep serving after a bad request
+-            print(f"[q3tts] request failed: {error!r}", flush=True)
++            handle(runner, conn, writer, memo)
++        except Exception as error:
++            print(f"[q3tts] handler failed: {type(error).__name__}", flush=True)
+         finally:
+-            try:
+-                conn.sendall(struct.pack("<I", 0) + trailer)
+-            except OSError:
+-                pass
+             try:
+                 conn.close()
+             except OSError:
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -8,6 +8,7 @@
+ import os
+ import re
+ import socket
++import secrets
+ import uuid
+ import struct
+ import time
+@@ -253,6 +254,20 @@
+         self.first_pcm_text = ""
+ 
+ 
++def _memo41_scope():
++    return secrets.token_hex(16) if os.getenv("TTS_MEMO41") == "1" else None
++
++
++def _memo41_fields(meta):
++    sources = meta.get("memo41_sources")
++    if not sources:
++        return {}
++    # Existing attempts/tts_ms fields describe gateway transport and wall time.
++    # If cancellation or early cutoff lost a marker, don't infer a model count.
++    count = None if "unknown" in sources else sum(s != "hit" for s in sources)
++    return {"memo41_sources": sources, "inference_attempts": count}
++
++
+ class VoiceSession:
+     """Per-connection full-duplex voice pipeline orchestrator."""
+ 
+@@ -270,6 +285,7 @@
+         system_prompt: str = DEFAULT_SYSTEM_PROMPT,
+     ) -> None:
+         self.ws = ws
++        self._memo41 = _memo41_scope()
+         self.td = turn_detector
+         self.asr_url = asr_url.rstrip("/")
+         self.llm_url = llm_url.rstrip("/")
+@@ -714,6 +730,7 @@
+         return [system_msg] + rest
+ 
+     async def close(self) -> None:
++        self._memo41 = None
+         await self._cancel_active(reason="close")
+         # Never leave the LLM SIGSTOPped if the client disconnects while a
+         # first-clause TTS request holds the pause.
+@@ -1103,6 +1120,7 @@
+             return
+         mtype = msg.get("type")
+         if mtype == "reset":
++            self._memo41 = _memo41_scope()
+             self.epoch += 1
+             await self._cancel_active("reset")
+             await self._drop_spec(reason="reset")
+@@ -2123,6 +2141,7 @@
+                             float(os.environ.get("TTS_TRIM_THRESHOLD", "0.010")),
+                         )
+                         spec_clause_extra = {
++                            **_memo41_fields(spec_clause_meta),
+                             "failed": spec_failed,
+                             "speech_ms": round(spec_speech_ms, 1),
+                             "attempts": int(spec_clause_meta.get("attempts") or 0),
+@@ -2311,7 +2330,7 @@
+                         metrics["llm_ttft_ms"] or 0.0,
+                         metrics.get("first_clause_ready_ms") or 0.0,
+                         metrics["tts_first_ms"] or 0.0,
+-                        (spec.first_pcm_text or "")[:16],
++                        "<redacted>",
+                         metrics.get("spec_lead_ms") or 0.0,
+                     ),
+                     flush=True,
+@@ -3383,12 +3402,14 @@
+         preroll_windows = max(0, int(round(preroll_ms / win_ms)))
+         completion = os.environ.get("TTS_COMPLETION_V1") == "1"
+         candidates = self._tts_robust_candidates(clause)
++        scope = getattr(self, "_memo41", None) if completion and sr == 24000 else None
+         if meta is None:
+             meta = {}
+         meta["failed"] = True
+         meta["tail_cut"] = False
+         meta["attempts"] = 0
+         meta["candidates"] = list(candidates)
++        meta.pop("memo41_sources", None)
+         meta.pop("error", None)
+         inc = getattr(self, "_tts_inc", None)
+         dec = getattr(self, "_tts_dec", None)
+@@ -3399,6 +3420,8 @@
+         try:
+             for attempt, tts_text in enumerate(candidates):
+                 meta["attempts"] = attempt + 1
++                if scope:
++                    meta.setdefault("memo41_sources", []).append("unknown")
+                 sock = None
+                 emitted = False
+                 # Buffer until at least 20 ms of active windows have accumulated.
+@@ -3421,6 +3444,10 @@
+                         loop.sock_connect(sock, (host, port)), timeout=30.0
+                     )
+                     request = {"text": tts_text}
++                    if scope:
++                        if self._memo41 != scope:
++                            raise asyncio.CancelledError
++                        request["memo41"] = {"scope": scope, "attempt": attempt}
+                     if completion:
+                         request["completion_v1"] = True
+                     # Opt in only for this exact 24 kHz robust stream contract.
+@@ -3478,6 +3505,17 @@
+                                         b"Q1OK": None, b"Q1NO": "worker_incomplete",
+                                         b"Q1ER": "worker_error", b"Q1ST": "worker_stop",
+                                     }.get(bytes(buf[:4]), "invalid_status")
++                                    if scope:
++                                        # Optional metadata never replaces the Q1 status.
++                                        tag = bytes(buf[4:5])
++                                        if not tag:
++                                            try:
++                                                tag = await asyncio.wait_for(loop.sock_recv(sock, 1), timeout=0.2)
++                                            except (OSError, asyncio.TimeoutError):
++                                                pass
++                                        meta["memo41_sources"][-1] = {
++                                            b"H": "hit", b"M": "miss", b"B": "bypass",
++                                        }.get(tag, "unknown")
+                             break
+                         if completion and (n % 2 or n > 16 * 1024 * 1024):
+                             failed_error = "invalid_frame_length"
+@@ -3494,6 +3532,12 @@
+                             if completion:
+                                 failed_error = "short_body"
+                             break
++                        if scope:
++                            # Cached packets may all arrive in one recv. Let cancellation,
++                            # reset and barge-in run even without further socket awaits.
++                            await asyncio.sleep(0)
++                            if self._memo41 != scope:
++                                raise asyncio.CancelledError
+                         body = bytes(buf[:n])
+                         del buf[:n]
+                         chunk_idx += 1
+@@ -3625,7 +3669,7 @@
+                                 clause_idx,
+                                 attempt + 1,
+                                 len(candidates),
+-                                tts_text,
++                                "<redacted>",
+                             ),
+                             flush=True,
+                         )
+@@ -3638,7 +3682,7 @@
+                             clause_idx,
+                             attempt + 1,
+                             len(candidates),
+-                            tts_text,
++                            "<redacted>",
+                         ),
+                         flush=True,
+                     )
+@@ -3648,7 +3692,7 @@
+                 meta["tts_text"] = tts_text
+                 print(
+                     "[gw-tts] FAILED clause=%d attempts=%d text=%r (%s)"
+-                    % (clause_idx, len(candidates), tts_text, meta["error"]),
++                    % (clause_idx, len(candidates), "<redacted>", meta["error"]),
+                     flush=True,
+                 )
+                 return
+@@ -3843,7 +3887,7 @@
+                     if tail_aborted:
+                         print(
+                             "[gw-tts] tail-cut clause=%d attempt=%d/%d text=%r"
+-                            % (clause_idx, attempt + 1, len(candidates), tts_text),
++                            % (clause_idx, attempt + 1, len(candidates), "<redacted>"),
+                             flush=True,
+                         )
+                     return
+@@ -3856,7 +3900,7 @@
+                                 clause_idx,
+                                 attempt + 1,
+                                 len(candidates),
+-                                tts_text,
++                                "<redacted>",
+                                 int(tail_abort_ms),
+                             ),
+                             flush=True,
+@@ -3864,7 +3908,7 @@
+                     else:
+                         print(
+                             "[gw-tts] retry clause=%d attempt=%d/%d text=%r (no speech onset)"
+-                            % (clause_idx, attempt + 1, len(candidates), tts_text),
++                            % (clause_idx, attempt + 1, len(candidates), "<redacted>"),
+                             flush=True,
+                         )
+                     continue
+@@ -4067,7 +4111,7 @@
+                                             "local" if local else "%.1f" % (metrics["llm_ttft_ms"] or 0.0),
+                                             metrics["first_clause_ready_ms"],
+                                             first_ms,
+-                                            clause[:16],
++                                            "<redacted>",
+                                         )
+                                         + spec_log,
+                                         flush=True,
+@@ -4153,6 +4197,7 @@
+                         sr,
+                         float(os.environ.get("TTS_TRIM_THRESHOLD", "0.010")),
+                     )
++                    clause_payload.update(_memo41_fields(clause_meta))
+                     clause_payload["failed"] = failed
+                     clause_payload["speech_ms"] = round(speech_ms, 1)
+                     clause_payload["attempts"] = int(clause_meta.get("attempts") or 0)

@@ -1,0 +1,236 @@
+--- a/crates/apxinf-model/src/qwen3_tts/code2wav.rs
++++ b/crates/apxinf-model/src/qwen3_tts/code2wav.rs
+@@ -602,6 +602,23 @@
+ 
+     /// Rewrite the graph's fixed inputs, then replay its captured traversal.
+     fn decode_captured(&self, codes: &[i32], frames: usize) -> Result<Tensor> {
++        if codec_profile_enabled() {
++            // Profile the same padded bucket shape the captured graph runs so
++            // the per-stage breakdown reflects baseline bucket work (uncaptured
++            // plus a device sync at every stage boundary).
++            let graph_frames = bucket_frames(frames);
++            let mut padded: Vec<i32> = Vec::new();
++            let graph_codes: &[i32] = if graph_frames == frames {
++                codes
++            } else {
++                padded.extend_from_slice(codes);
++                padded.resize(graph_frames * N_Q, 0);
++                &padded
++            };
++            let indices = prepare_indices(&self.ctx, graph_codes, graph_frames)?;
++            let mut weights = self.weights.borrow_mut();
++            return forward_uploaded(&self.ctx, &mut weights, &indices, graph_frames, None);
++        }
+         // A window past the bucket ceiling cannot be captured (its arena would
+         // be several GB) and padding down to the ceiling would drop frames, so
+         // take the uncaptured path: slower, but correct.
+@@ -849,6 +866,15 @@
+     *ENABLED.get_or_init(|| {
+         super::int8_ckpt::env_flag_opt("APXINF_QWEN3TTS_CODEC_GATE_UP_FUSE").unwrap_or(false)
+     })
++}
++
++/// Opt-in per-stage codec timing (`APXINF_QWEN3TTS_CODEC_PROFILE=1`): bypasses
++/// the captured graph and synchronizes after every stage boundary so the
++/// printed line shows which kernel families dominate a window.
++fn codec_profile_enabled() -> bool {
++    use std::sync::OnceLock;
++    static ENABLED: OnceLock<bool> = OnceLock::new();
++    *ENABLED.get_or_init(|| std::env::var_os("APXINF_QWEN3TTS_CODEC_PROFILE").is_some())
+ }
+ 
+ fn forward(
+@@ -945,6 +971,22 @@
+     mut tap: Option<&mut Tap>,
+ ) -> Result<Tensor> {
+     let DecodeIndices { ids, positions } = indices;
++    let profile = codec_profile_enabled() && tap.is_none();
++    let mut prof_last = std::time::Instant::now();
++    let mut prof_marks: Vec<(String, f64)> = Vec::new();
++    macro_rules! mark {
++        ($name:expr) => {{
++            if profile {
++                ctx.synchronize().map_err(Error::Cuda)?;
++                let now = std::time::Instant::now();
++                prof_marks.push((
++                    $name.to_string(),
++                    (now - prof_last).as_secs_f64() * 1e3,
++                ));
++                prof_last = now;
++            }
++        }};
++    }
+ 
+     // ---- S0: split residual vector quantizer ------------------------------
+     let first = alloc(ctx, &[frames, CB_DIM])?;
+@@ -1025,6 +1067,7 @@
+     capture!(tap, ctx, "quantizer.rvq_rest.output_proj", &rest_projection);
+     let quantized = alloc(ctx, &[frames, CODEBOOK_DIM])?;
+     add(ctx, &first_projection, &rest_projection, &quantized)?;
++    mark!("s0");
+     if halts(&tap, "s0-quantizer") {
+         return Ok(quantized);
+     }
+@@ -1043,6 +1086,7 @@
+         1,
+     )?;
+     capture!(tap, ctx, "pre_conv.conv", &latent);
++    mark!("s1-preconv");
+     if halts(&tap, "s1-pre-conv") {
+         return Ok(latent);
+     }
+@@ -1295,6 +1339,7 @@
+         &mut projected,
+     )?;
+     capture!(tap, ctx, "pre_transformer.output_proj", &projected);
++    mark!("s2-pretf");
+     if halts(&tap, "s2-pre-transformer") {
+         return Ok(projected);
+     }
+@@ -1318,6 +1363,7 @@
+         )?;
+         rows *= factor;
+         capture!(tap, ctx, &format!("{source}.0.conv"), &upsampled);
++        mark!(format!("s{}-tc", 3 + index));
+ 
+         let depthwise = causal_conv(
+             ctx,
+@@ -1332,6 +1378,7 @@
+             LATENT_DIM,
+         )?;
+         capture!(tap, ctx, &format!("{source}.1.dwconv.conv"), &depthwise);
++        mark!(format!("s{}-dw", 3 + index));
+ 
+         let normalised = alloc(ctx, &[rows, LATENT_DIM])?;
+         layer_norm(
+@@ -1342,6 +1389,7 @@
+             &normalised,
+         )?;
+         capture!(tap, ctx, &format!("{source}.1.norm"), &normalised);
++        mark!(format!("s{}-ln", 3 + index));
+ 
+         let mut wide = alloc(ctx, &[rows, 4 * LATENT_DIM])?;
+         gemm_major(
+@@ -1352,8 +1400,10 @@
+             &mut wide,
+         )?;
+         capture!(tap, ctx, &format!("{source}.1.pwconv1"), &wide);
++        mark!(format!("s{}-pw1", 3 + index));
+         let activated = gelu_exact(ctx, &wide)
+             .map_err(|error| Error::Other(format!("code2wav exact gelu: {error}")))?;
++        mark!(format!("s{}-gelu", 3 + index));
+         let mut narrow = alloc(ctx, &[rows, LATENT_DIM])?;
+         gemm_major(
+             ctx,
+@@ -1363,6 +1413,7 @@
+             &mut narrow,
+         )?;
+         capture!(tap, ctx, &format!("{source}.1.pwconv2"), &narrow);
++        mark!(format!("s{}-pw2", 3 + index));
+         let block = alloc(ctx, &[rows, LATENT_DIM])?;
+         if tap.is_none() && codec_scale_add() {
+             channel_scale_add(
+@@ -1382,6 +1433,7 @@
+             )?;
+             add(ctx, &upsampled, &gamma_scaled, &block)?;
+         }
++        mark!(format!("s{}-add", 3 + index));
+         hidden = block;
+         let stage = if index == 0 {
+             "s3-upsample-0"
+@@ -1409,6 +1461,7 @@
+         1,
+     )?;
+     capture!(tap, ctx, "decoder.0.conv", &block_input);
++    mark!("s5-stem");
+     if halts(&tap, "s5-decoder-0") {
+         return Ok(block_input);
+     }
+@@ -1449,6 +1502,7 @@
+             capture!(tap, ctx, &format!("{source}.0"), &activated);
+             activated
+         };
++        mark!(format!("b{}-act0", block));
+ 
+         let tc_bias = weights.get(ctx, &format!("{prefix}.tc.b"))?;
+         let mut current = transpose_conv(
+@@ -1464,6 +1518,7 @@
+         )?;
+         rows *= rate;
+         capture!(tap, ctx, &format!("{source}.1.conv"), &current);
++        mark!(format!("b{}-tc", block));
+ 
+         let mut pending_first_activation: Option<Tensor> = None;
+         for (slot, dilation) in RESIDUAL_DILATIONS.iter().enumerate() {
+@@ -1496,6 +1551,7 @@
+                 capture!(tap, ctx, &format!("{unit}.act1"), &first_activation);
+                 first_activation
+             };
++            mark!(format!("b{}.u{}-act1", block, slot));
+ 
+             let c1_bias = weights.get(ctx, &format!("{residual_prefix}.c1.b"))?;
+             let dilated = causal_conv(
+@@ -1511,6 +1567,7 @@
+                 1,
+             )?;
+             capture!(tap, ctx, &format!("{unit}.conv1.conv"), &dilated);
++            mark!(format!("b{}.u{}-c1", block, slot));
+ 
+             let second_activation = alloc(ctx, &[rows, out_channels])?;
+             snake_bias(
+@@ -1522,6 +1579,7 @@
+                 &second_activation,
+             )?;
+             capture!(tap, ctx, &format!("{unit}.act2"), &second_activation);
++            mark!(format!("b{}.u{}-act2", block, slot));
+ 
+             let mut pointwise = alloc(ctx, &[rows, out_channels])?;
+             let source_view = second_activation.reshape(Shape::new(vec![1, rows, out_channels]))?;
+@@ -1540,6 +1598,7 @@
+                 &mut destination,
+             )?;
+             capture!(tap, ctx, &format!("{unit}.conv2.conv"), &pointwise);
++            mark!(format!("b{}.u{}-c2", block, slot));
+ 
+             if fuse_snake {
+                 let current_bias = if current_is_raw {
+@@ -1614,8 +1673,10 @@
+                 }
+                 current = residual;
+             }
++            mark!(format!("b{}.u{}-res", block, slot));
+         }
+         block_input = current;
++        mark!(format!("b{}-end", block));
+         let stage = format!("s{}-decoder-{}", 5 + block, block);
+         if halts(&tap, &stage) {
+             return Ok(block_input);
+@@ -1638,6 +1699,7 @@
+         tail
+     };
+     capture!(tap, ctx, "decoder.5", &tail);
++    mark!("s10-tail");
+     if halts(&tap, "s10-decoder-5") {
+         return Ok(tail);
+     }
+@@ -1680,6 +1742,20 @@
+             )
+             .map_err(|error| Error::Other(format!("code2wav dec6 bias clamp: {error}")))?;
+         }
++        mark!("s11-dec6");
++        if profile {
++            let total: f64 = prof_marks.iter().map(|(_, v)| *v).sum();
++            let text: Vec<String> = prof_marks
++                .iter()
++                .map(|(k, v)| format!("{k}={v:.3}"))
++                .collect();
++            eprintln!(
++                "[codec-prof] frames={} total_ms={:.3} {}",
++                frames,
++                total,
++                text.join(" ")
++            );
++        }
+         return Ok(clamped);
+     }
+ 

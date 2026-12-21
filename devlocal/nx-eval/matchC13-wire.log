@@ -1,0 +1,41 @@
+===== [START] 2026-12-18T15:46:25Z (epoch 1797608785) =====
+  uptime:  23:46:25 up 1 day, 12:52,  0 users,  load average: 0.61, 0.49, 0.41
+  loadavg: 0.61 0.49 0.41 2/407 238977
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2752        7772          50        5118       12557
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=71593 tj_temp_mC=73750 cpu_temp_mC=73406
+  tegrastats: 12-18-2026 23:46:26 RAM 2890/15644MB (lfb 219x4MB) SWAP 361/7822MB (cached 1MB) CPU [5%@729,4%@729,4%@729,9%@729,5%@729,3%@729,2%@729,9%@729] GR3D_FREQ 0% cv0@68.25C cpu@72.375C soc2@66.5C soc0@69.312C cv1@69.031C gpu@70.656C tj@72.375C soc1@68.156C cv2@64.812C VDD_IN 6164mW/6394mW VDD_CPU_GPU_CV 1232mW/1309mW VDD_SOC 1694mW/1771mW
+llm before MiB 12544
+llm ready 12.77 MiB 10832
+tts before MiB 10832
+tts ready 18.18 MiB 5931
+asr before MiB 5931
+asr ready 5.22 MiB 3512
+gw before MiB 3512
+gw ready 1.23 MiB 3455
+RUN wire.py
+sentinel_pre True [] 4866.253
+odd True [] 4590.182
+jitter True [] 4574.978
+pause True [] 4826.942
+burst True [] 4570.344
+silence True [] 2695.724
+odd_reset True [] 4820.85
+reset_active True [] 4005.569
+reconnect True [] 4579.755
+sentinel_post True [] 4578.874
+min MiB 3148 reaped ['llm', 'tts', 'asr', 'gw', 'probe']
+===== [END] 2026-12-18T15:47:48Z (epoch 1797608868) =====
+  uptime:  23:47:48 up 1 day, 12:53,  0 users,  load average: 0.64, 0.55, 0.44
+  loadavg: 0.64 0.55 0.44 2/409 239182
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2769       10175          50        2698       12512
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=68656 tj_temp_mC=70906 cpu_temp_mC=70906
+  tegrastats: 12-18-2026 23:47:50 RAM 2898/15644MB (lfb 301x4MB) SWAP 361/7822MB (cached 1MB) CPU [0%@729,0%@729,0%@729,0%@729,0%@729,1%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@64.656C cpu@69.062C soc2@63.187C soc0@65.937C cv1@65.593C gpu@67.375C tj@69.062C soc1@64.687C cv2@61.625C VDD_IN 6472mW/7467mW VDD_CPU_GPU_CV 1078mW/1539mW VDD_SOC 2002mW/2462mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T150317Z_234677.log 2026-12-18T15:47:50Z =====

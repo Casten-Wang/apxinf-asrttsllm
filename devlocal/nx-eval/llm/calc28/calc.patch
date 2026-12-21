@@ -1,0 +1,145 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -50,6 +50,81 @@
+      "我无法设置闹钟，请在手机上设置。"),
+     ("sms", rf"(?:{_TO}{_SMS}|{_SMS}(?:{_TO})?)", "我无法发送短信，请在手机上发送。"),
+ )
++
++
++# Single, explicit integer question. Never normalize punctuation away: a
++# quotation, unit, sign, correction, or second request must reach the model.
++_CALC_DIGITS = "零一二三四五六七八九"
++_CALC_NUMBER = r"(?:0|[1-9][0-9]{0,3}|[零一二三四五六七八九十百千]{1,7})"
++_CALC_QUERY = re.compile(
++    r"(?:(?:请问|请你|请|麻烦你|麻烦)?(?:帮我|给我)?(?P<ask>计算一下|计算|算一下|算算|算)?)[ ]*"
++    rf"(?P<a>{_CALC_NUMBER})[ ]*(?P<op>加上|加|减去|减|乘以|乘|除以|[+＋\-−×*/÷])[ ]*"
++    rf"(?P<b>{_CALC_NUMBER})[ ]*(?P<query>(?:等于|是|=|＝)?(?:多少|几)|[=＝])?[？?。！!]?"
++)
++
++
++def _calc_spoken(n: int) -> str:
++    """Canonical Mandarin cardinal for the full result range (abs(n) < 10**8)."""
++    if n < 0:
++        return "负" + _calc_spoken(-n)
++    if n == 0:
++        return "零"
++    high, low = divmod(n, 10000)
++    out = _calc_spoken(high) + "万" if high else ""
++    gap = False
++    for place, unit in ((1000, "千"), (100, "百"), (10, "十"), (1, "")):
++        digit, low = divmod(low, place)
++        if not digit:
++            gap = bool(out)
++            continue
++        if gap:
++            out += "零"
++            gap = False
++        if out or digit != 1 or place != 10:
++            out += _CALC_DIGITS[digit]
++        out += unit
++    return out
++
++
++def _calc_operand(token: str) -> Optional[int]:
++    # Round-trip rejects shorthand, sequences of digits and malformed units.
++    if token.isascii():
++        return int(token)
++    n = digit = 0
++    for char in token:
++        if char in _CALC_DIGITS:
++            digit = _CALC_DIGITS.index(char)
++        else:
++            n += (digit or 1) * {"十": 10, "百": 100, "千": 1000}[char]
++            digit = 0
++    n += digit
++    return n if n <= 9999 and _calc_spoken(n) == token else None
++
++
++def _calculation_reply(text: str) -> Optional[Tuple[str, str]]:
++    if not 3 <= len(text) <= 64:
++        return None
++    match = _CALC_QUERY.fullmatch(text.strip())
++    if not match:
++        return None
++    op = match["op"]
++    # A bare numeric range, date, fraction, or dimension is not a request.
++    if op in "-−/×*" and not (match["ask"] or match["query"]):
++        return None
++    left, right = _calc_operand(match["a"]), _calc_operand(match["b"])
++    if left is None or right is None:
++        return None
++    if op in ("加", "加上", "+", "＋"):
++        kind, result = "add", left + right
++    elif op in ("减", "减去", "-", "−"):
++        kind, result = "subtract", left - right
++    elif op in ("乘", "乘以", "×", "*"):
++        kind, result = "multiply", left * right
++    elif op in ("除以", "÷", "/") and right and left % right == 0:
++        kind, result = "divide", left // right
++    else:
++        return None
++    return kind, "等于" + _calc_spoken(result) + "。"
+ 
+ 
+ def _no_tool_reply(text: str) -> Optional[Tuple[str, str]]:
+@@ -215,6 +290,10 @@
+         self._barge_route = (_barge_reply if system_prompt == DEFAULT_SYSTEM_PROMPT
+                              and os.environ.get("GW_BARGE_REPLY") == "1" else None)
+         self._cut_epoch = None
++        self._calc = (_calculation_reply if system_prompt == DEFAULT_SYSTEM_PROMPT
++                      and os.environ.get("GW_LOCAL_CALC") == "1"
++                      and os.environ.get("GW_DIALOGUE_PROMPT") in (None, "", DEFAULT_SYSTEM_PROMPT)
++                      else None)
+         self._no_tool = (_no_tool_reply if system_prompt == DEFAULT_SYSTEM_PROMPT
+                          and os.environ.get("GW_NO_TOOL_REPLY") == "1" else None)
+         if os.environ.get("GW_VOICE_BRIEF") == "1" and system_prompt == DEFAULT_SYSTEM_PROMPT:
+@@ -1770,6 +1849,9 @@
+         if barge and self._cut_epoch == self.epoch and barge(provisional_text):
+             return
+         if route and route(provisional_text):
++            return
++        calc = getattr(self, "_calc", None)
++        if calc and calc(provisional_text):
+             return
+         norm = _norm_text(provisional_text)
+         if not provisional_text or not norm or len(norm) < 2:
+@@ -2104,6 +2186,9 @@
+         route = getattr(self, "_no_tool", None)
+         if route and route(user_text):
+             return False, "local_no_tool"
++        calc = getattr(self, "_calc", None)
++        if calc and calc(user_text):
++            return False, "local_calculation"
+         if spec.state not in (SPEC_S1_RUNNING, SPEC_S2_READY):
+             return False, f"state_{spec.state}"
+         if spec.llm_error_pre is not None or spec.tts_error_pre is not None:
+@@ -2938,7 +3023,9 @@
+             route = getattr(self, "_no_tool", None)
+             barge = getattr(self, "_barge_route", None) if interrupted else None
+             ack = barge(user_text) if barge else None
+-            stage = "local_reply" if ack or (route and route(user_text)) else "llm_start"
++            calc = getattr(self, "_calc", None)
++            stage = ("local_reply" if ack or (route and route(user_text)) or (calc and calc(user_text))
++                     else "llm_start")
+             print(
+                 "[gw] %s at=%.1fms"
+                 % (stage, (time.perf_counter() - t_turn_end) * 1000.0),
+@@ -3839,6 +3926,9 @@
+ 
+         route = getattr(self, "_no_tool", None)
+         local = barge_ack or (route(user_text) if route else None)
++        calc = getattr(self, "_calc", None)
++        calculation = calc(user_text) if calc and not local else None
++        local = local or calculation
+         source = {}
+         if local:
+             # llm_delta / llm_final are the existing UI text envelopes. Do not
+@@ -3846,6 +3936,8 @@
+             source = dict(llm_generated=False, tool_executed=False)
+             if barge_ack:
+                 source.update(reply_source="local_barge", barge_action=local[0])
++            elif calculation:
++                source.update(reply_source="local_calculation", calculation_op=calculation[0])
+             else:
+                 source.update(reply_source="local_no_tool", unavailable_action=local[0])
+             metrics.update(source)

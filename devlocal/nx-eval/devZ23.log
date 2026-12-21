@@ -1,0 +1,38 @@
+===== [START] 2026-12-18T12:51:36Z (epoch 1797598296) =====
+  uptime:  20:51:36 up 1 day,  9:57,  0 users,  load average: 0.33, 0.54, 0.61
+  loadavg: 0.33 0.54 0.61 4/419 209109
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2769       10955          43        1918       12552
+    交换：       7821         358        7463
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=72718 tj_temp_mC=74812 cpu_temp_mC=75000
+  tegrastats: 12-18-2026 20:51:37 RAM 2880/15644MB (lfb 299x4MB) SWAP 358/7822MB (cached 1MB) CPU [1%@1984,3%@1984,0%@1984,0%@1984,1%@729,0%@729,0%@729,1%@729] GR3D_FREQ 0% cv0@70.218C cpu@74.187C soc2@68.156C soc0@71.031C cv1@70.781C gpu@72.218C tj@74.187C soc1@70.125C cv2@66.5C VDD_IN 5858mW/5858mW VDD_CPU_GPU_CV 925mW/925mW VDD_SOC 1695mW/1695mW
+llm before MiB 12549
+llm ready 12.27 MiB 10658
+tts before MiB 10658
+tts ready 19.1 MiB 5921
+asr before MiB 5921
+asr ready 5.44 MiB 3532
+gw before MiB 3532
+gw ready 1.03 MiB 3481
+RUN voice.py w06_long_input w04_story n04_q_pause350 n05_s_pause600 s1_t01 s1_t02 s1_t03
+w06_long_input_w06_long_input 868.01 712.6199999999993 235 None None
+w04_story_w04_story 763.78 97.95000000000005 46 None None
+n04_q_pause350_n04_q_pause350 1543.94 0 34 None None
+n05_s_pause600_n05_s_pause600 820.02 61.61000000000013 20 None None
+s1_t01_s1_t01 1016.42 298.05999999999995 21 None None
+s1_t02_s1_t02 891.36 383.5899999999999 16 None None
+s1_t03_s1_t03 1061.59 229.2900000000002 59 None None
+min MiB 3169 reaped ['llm', 'tts', 'asr', 'gw', 'probe']
+===== [END] 2026-12-18T12:53:55Z (epoch 1797598435) =====
+  uptime:  20:53:55 up 1 day,  9:59,  0 users,  load average: 0.19, 0.45, 0.57
+  loadavg: 0.19 0.45 0.57 2/420 209483
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2773        9623          43        3246       12498
+    交换：       7821         358        7463
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=72312 tj_temp_mC=74937 cpu_temp_mC=75156
+  tegrastats: 12-18-2026 20:53:56 RAM 2891/15644MB (lfb 250x4MB) SWAP 358/7822MB (cached 1MB) CPU [1%@729,0%@729,0%@729,0%@729,0%@729,1%@729,0%@729,3%@729] GR3D_FREQ 0% cv0@69.093C cpu@73.187C soc2@67.25C soc0@69.843C cv1@69.75C gpu@71.218C tj@73.187C soc1@68.937C cv2@65.437C VDD_IN 6012mW/6549mW VDD_CPU_GPU_CV 1079mW/1387mW VDD_SOC 1695mW/1848mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T123459Z_206160.log 2026-12-18T12:53:56Z =====

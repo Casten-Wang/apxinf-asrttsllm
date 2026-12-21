@@ -1,0 +1,169 @@
+===== [START] 2026-12-18T15:44:49Z (epoch 1797608689) =====
+  uptime:  23:44:49 up 1 day, 12:50,  0 users,  load average: 0.41, 0.39, 0.37
+  loadavg: 0.41 0.39 0.37 3/414 238694
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2765        9338          50        3540       12437
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=68875 tj_temp_mC=71156 cpu_temp_mC=70906
+  tegrastats: 12-18-2026 23:44:50 RAM 2901/15644MB (lfb 328x4MB) SWAP 361/7822MB (cached 1MB) CPU [1%@1984,5%@1984,0%@1984,1%@1984,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@65.843C cpu@70.5C soc2@64.343C soc0@67.125C cv1@66.75C gpu@68.406C tj@70.5C soc1@65.937C cv2@62.781C VDD_IN 5704mW/5858mW VDD_CPU_GPU_CV 771mW/925mW VDD_SOC 1695mW/1695mW
+asr before MiB 12431
+asr ready 5.32 MiB 11488
+RUN readback/readback.py --tts runs/hold08B --tts runs/hold08T23 --tts runs/hold08A
+tts:runs/hold08B h_daily01_0 ok 0.0
+tts:runs/hold08B h_short01_0 ok 0.0
+tts:runs/hold08B h_story01_0 ok 1.0
+tts:runs/hold08B h_pause01_0 ok 0.0625
+tts:runs/hold08B h_neg01_0 ok 0.0
+tts:runs/hold08B h_num01_0 ok 0.4117647058823529
+tts:runs/hold08B h_entity01_0 ok 1.0
+tts:runs/hold08B h_mix01_0 ok 0.0
+tts:runs/hold08B h_daily02_0 ok 1.0
+tts:runs/hold08B h_short02_0 ok 0.0
+tts:runs/hold08B h_story02_0 ok 1.0
+tts:runs/hold08B h_pause02_0 ok 1.0
+tts:runs/hold08B h_neg02_0 ok 0.0
+tts:runs/hold08B h_num02_0 ok 0.3333333333333333
+tts:runs/hold08B h_entity02_0 ok 0.0
+tts:runs/hold08B h_mix02_0 ok 0.0
+tts:runs/hold08B h_daily03_0 ok 0.0
+tts:runs/hold08B h_short03_0 ok 0.0
+tts:runs/hold08B h_story03_0 ok 1.0
+tts:runs/hold08B h_pause03_0 ok 0.55
+tts:runs/hold08B h_neg03_0 ok 0.0
+tts:runs/hold08B h_num03_0 ok 0.46153846153846156
+tts:runs/hold08B h_entity03_0 ok 0.0
+tts:runs/hold08B h_mix03_0 ok 0.05263157894736842
+tts:runs/hold08B h_daily04_0 ok 0.0
+tts:runs/hold08B h_short04_0 ok 0.0
+tts:runs/hold08B h_story04_0 ok 0.0
+tts:runs/hold08B h_pause04_0 ok 1.0
+tts:runs/hold08B h_neg04_0 ok 1.0
+tts:runs/hold08B h_num04_0 ok 0.5
+tts:runs/hold08B h_entity04_0 ok 0.07142857142857142
+tts:runs/hold08B h_mix04_0 ok 0.0
+tts:runs/hold08B h_daily05_0 ok 0.0
+tts:runs/hold08B h_short05_0 ok 0.0
+tts:runs/hold08B h_story05_0 ok 0.0
+tts:runs/hold08B h_pause05_0 ok 0.0
+tts:runs/hold08B h_neg05_0 ok 0.0
+tts:runs/hold08B h_num05_0 ok 0.5
+tts:runs/hold08B h_entity05_0 ok 0.07142857142857142
+tts:runs/hold08B h_mix05_0 ok 0.14285714285714285
+tts:runs/hold08B h_daily06_0 ok 0.3333333333333333
+tts:runs/hold08B h_short06_0 ok 0.0
+tts:runs/hold08B h_story06_0 ok 0.07692307692307693
+tts:runs/hold08B h_pause06_0 ok 0.0
+tts:runs/hold08B h_neg06_0 ok 0.0
+tts:runs/hold08B h_num06_0 ok 0.4666666666666667
+tts:runs/hold08B h_entity06_0 ok 0.15384615384615385
+tts:runs/hold08B h_mix06_0 ok 0.0
+tts:runs/hold08T23 h_daily01_0 ok 0.0
+tts:runs/hold08T23 h_short01_0 ok 0.0
+tts:runs/hold08T23 h_story01_0 ok 1.0
+tts:runs/hold08T23 h_pause01_0 ok 0.0625
+tts:runs/hold08T23 h_neg01_0 ok 0.0
+tts:runs/hold08T23 h_num01_0 ok 0.4117647058823529
+tts:runs/hold08T23 h_entity01_0 ok 1.0
+tts:runs/hold08T23 h_mix01_0 ok 0.0
+tts:runs/hold08T23 h_daily02_0 ok 1.0
+tts:runs/hold08T23 h_short02_0 ok 0.0
+tts:runs/hold08T23 h_story02_0 ok 1.0
+tts:runs/hold08T23 h_pause02_0 ok 1.0
+tts:runs/hold08T23 h_neg02_0 ok 0.0
+tts:runs/hold08T23 h_num02_0 ok 0.25
+tts:runs/hold08T23 h_entity02_0 ok 0.0
+tts:runs/hold08T23 h_mix02_0 ok 0.0
+tts:runs/hold08T23 h_daily03_0 ok 0.0
+tts:runs/hold08T23 h_short03_0 ok 0.0
+tts:runs/hold08T23 h_story03_0 ok 1.0
+tts:runs/hold08T23 h_pause03_0 ok 0.55
+tts:runs/hold08T23 h_neg03_0 ok 0.0
+tts:runs/hold08T23 h_num03_0 ok 0.46153846153846156
+tts:runs/hold08T23 h_entity03_0 ok 0.0
+tts:runs/hold08T23 h_mix03_0 ok 0.05263157894736842
+tts:runs/hold08T23 h_daily04_0 ok 0.0
+tts:runs/hold08T23 h_short04_0 ok 0.0
+tts:runs/hold08T23 h_story04_0 ok 0.0
+tts:runs/hold08T23 h_pause04_0 ok 1.0
+tts:runs/hold08T23 h_neg04_0 ok 1.0
+tts:runs/hold08T23 h_num04_0 ok 0.5
+tts:runs/hold08T23 h_entity04_0 ok 0.07142857142857142
+tts:runs/hold08T23 h_mix04_0 ok 0.0
+tts:runs/hold08T23 h_daily05_0 ok 0.0
+tts:runs/hold08T23 h_short05_0 ok 0.0
+tts:runs/hold08T23 h_story05_0 ok 0.0
+tts:runs/hold08T23 h_pause05_0 ok 0.0
+tts:runs/hold08T23 h_neg05_0 ok 0.0
+tts:runs/hold08T23 h_num05_0 ok 0.5
+tts:runs/hold08T23 h_entity05_0 ok 0.07142857142857142
+tts:runs/hold08T23 h_mix05_0 ok 0.14285714285714285
+tts:runs/hold08T23 h_daily06_0 ok 0.3333333333333333
+tts:runs/hold08T23 h_short06_0 ok 0.0
+tts:runs/hold08T23 h_story06_0 ok 0.07692307692307693
+tts:runs/hold08T23 h_pause06_0 ok 0.0
+tts:runs/hold08T23 h_neg06_0 ok 0.0
+tts:runs/hold08T23 h_num06_0 ok 0.4666666666666667
+tts:runs/hold08T23 h_entity06_0 ok 0.15384615384615385
+tts:runs/hold08T23 h_mix06_0 ok 0.0
+tts:runs/hold08A h_daily01_0 ok 0.0
+tts:runs/hold08A h_short01_0 ok 0.0
+tts:runs/hold08A h_story01_0 ok 1.0
+tts:runs/hold08A h_pause01_0 ok 0.0625
+tts:runs/hold08A h_neg01_0 ok 0.0
+tts:runs/hold08A h_num01_0 ok 0.4117647058823529
+tts:runs/hold08A h_entity01_0 ok 1.0
+tts:runs/hold08A h_mix01_0 ok 0.0
+tts:runs/hold08A h_daily02_0 ok 1.0
+tts:runs/hold08A h_short02_0 ok 0.0
+tts:runs/hold08A h_story02_0 ok 1.0
+tts:runs/hold08A h_pause02_0 ok 1.0
+tts:runs/hold08A h_neg02_0 ok 0.0
+tts:runs/hold08A h_num02_0 ok 0.16666666666666666
+tts:runs/hold08A h_entity02_0 ok 0.0
+tts:runs/hold08A h_mix02_0 ok 0.0
+tts:runs/hold08A h_daily03_0 ok 0.0
+tts:runs/hold08A h_short03_0 ok 0.0
+tts:runs/hold08A h_story03_0 ok 1.0
+tts:runs/hold08A h_pause03_0 ok 0.55
+tts:runs/hold08A h_neg03_0 ok 0.0
+tts:runs/hold08A h_num03_0 ok 0.46153846153846156
+tts:runs/hold08A h_entity03_0 ok 0.0
+tts:runs/hold08A h_mix03_0 ok 0.05263157894736842
+tts:runs/hold08A h_daily04_0 ok 0.0
+tts:runs/hold08A h_short04_0 ok 0.0
+tts:runs/hold08A h_story04_0 ok 0.0
+tts:runs/hold08A h_pause04_0 ok 1.0
+tts:runs/hold08A h_neg04_0 ok 1.0
+tts:runs/hold08A h_num04_0 ok 0.5
+tts:runs/hold08A h_entity04_0 ok 0.07142857142857142
+tts:runs/hold08A h_mix04_0 ok 0.0
+tts:runs/hold08A h_daily05_0 ok 0.0
+tts:runs/hold08A h_short05_0 ok 0.0
+tts:runs/hold08A h_story05_0 ok 0.0
+tts:runs/hold08A h_pause05_0 ok 0.0
+tts:runs/hold08A h_neg05_0 ok 0.0
+tts:runs/hold08A h_num05_0 ok 0.5
+tts:runs/hold08A h_entity05_0 ok 0.07142857142857142
+tts:runs/hold08A h_mix05_0 ok 0.14285714285714285
+tts:runs/hold08A h_daily06_0 ok 0.3333333333333333
+tts:runs/hold08A h_short06_0 ok 0.0
+tts:runs/hold08A h_story06_0 ok 0.07692307692307693
+tts:runs/hold08A h_pause06_0 ok 0.0
+tts:runs/hold08A h_neg06_0 ok 0.0
+tts:runs/hold08A h_num06_0 ok 0.4666666666666667
+tts:runs/hold08A h_entity06_0 ok 0.15384615384615385
+tts:runs/hold08A h_mix06_0 ok 0.0
+min MiB 10161 reaped ['asr', 'probe']
+===== [END] 2026-12-18T15:45:39Z (epoch 1797608739) =====
+  uptime:  23:45:39 up 1 day, 12:51,  0 users,  load average: 0.67, 0.47, 0.39
+  loadavg: 0.67 0.47 0.39 2/411 238815
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2761        9305          50        3576       12441
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=71062 tj_temp_mC=73218 cpu_temp_mC=73218
+  tegrastats: 12-18-2026 23:45:40 RAM 2899/15644MB (lfb 329x4MB) SWAP 361/7822MB (cached 1MB) CPU [0%@729,3%@729,0%@729,1%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@67.343C cpu@71.875C soc2@65.687C soc0@68.5C cv1@68.125C gpu@69.812C tj@71.875C soc1@67.281C cv2@64.031C VDD_IN 6778mW/7697mW VDD_CPU_GPU_CV 1078mW/1539mW VDD_SOC 2310mW/2616mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T145926Z_234175.log 2026-12-18T15:45:40Z =====

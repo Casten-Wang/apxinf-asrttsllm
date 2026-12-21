@@ -1,0 +1,73 @@
+===== [START] 2026-12-18T17:14:33Z (epoch 1797614073) =====
+  uptime:  01:14:33 up 1 day, 14:20,  0 users,  load average: 0.32, 0.34, 0.35
+  loadavg: 0.32 0.34 0.35 5/427 249807
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2773       10023          58        2847       12477
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=70812 tj_temp_mC=72750 cpu_temp_mC=72625
+  tegrastats: 12-19-2026 01:14:34 RAM 2885/15644MB (lfb 249x4MB) SWAP 362/7822MB (cached 1MB) CPU [7%@1984,0%@1984,0%@1984,5%@1984,3%@729,0%@729,0%@729,31%@729] GR3D_FREQ 0% cv0@67.812C cpu@72.437C soc2@66.25C soc0@68.875C cv1@68.781C gpu@70.656C tj@72.437C soc1@67.968C cv2@64.562C VDD_IN 6318mW/6548mW VDD_CPU_GPU_CV 1387mW/1618mW VDD_SOC 1695mW/1695mW
+asr before MiB 12471
+asr ready 8.28 MiB 11661
+RUN readback/readback.py --tts runs/exact16C11
+tts:runs/exact16C11 h_daily01_0 ok 0.0
+tts:runs/exact16C11 h_short01_0 ok 0.0
+tts:runs/exact16C11 h_story01_0 ok 0.02702702702702703
+tts:runs/exact16C11 h_pause01_0 ok 0.0625
+tts:runs/exact16C11 h_neg01_0 ok 0.0
+tts:runs/exact16C11 h_num01_0 ok 0.4117647058823529
+tts:runs/exact16C11 h_entity01_0 ok 0.0
+tts:runs/exact16C11 h_mix01_0 ok 0.0
+tts:runs/exact16C11 h_daily02_0 ok 0.0
+tts:runs/exact16C11 h_short02_0 ok 0.0
+tts:runs/exact16C11 h_story02_0 ok 0.0
+tts:runs/exact16C11 h_pause02_0 ok 0.0
+tts:runs/exact16C11 h_neg02_0 ok 0.0
+tts:runs/exact16C11 h_num02_0 ok 0.5833333333333334
+tts:runs/exact16C11 h_entity02_0 ok 0.0
+tts:runs/exact16C11 h_mix02_0 ok 0.0
+tts:runs/exact16C11 h_daily03_0 ok 0.0
+tts:runs/exact16C11 h_short03_0 ok 0.0
+tts:runs/exact16C11 h_story03_0 ok 0.0
+tts:runs/exact16C11 h_pause03_0 ok 0.0
+tts:runs/exact16C11 h_neg03_0 ok 0.0
+tts:runs/exact16C11 h_num03_0 ok 0.46153846153846156
+tts:runs/exact16C11 h_entity03_0 ok 0.0
+tts:runs/exact16C11 h_mix03_0 ok 0.05263157894736842
+tts:runs/exact16C11 h_daily04_0 ok 0.0
+tts:runs/exact16C11 h_short04_0 ok 0.0
+tts:runs/exact16C11 h_story04_0 ok 0.0
+tts:runs/exact16C11 h_pause04_0 ok 0.0
+tts:runs/exact16C11 h_neg04_0 ok 0.11764705882352941
+tts:runs/exact16C11 h_num04_0 ok 0.5
+tts:runs/exact16C11 h_entity04_0 ok 0.07142857142857142
+tts:runs/exact16C11 h_mix04_0 ok 0.0
+tts:runs/exact16C11 h_daily05_0 ok 0.0
+tts:runs/exact16C11 h_short05_0 ok 0.0
+tts:runs/exact16C11 h_story05_0 ok 0.0
+tts:runs/exact16C11 h_pause05_0 ok 0.0
+tts:runs/exact16C11 h_neg05_0 ok 0.0
+tts:runs/exact16C11 h_num05_0 ok 0.5
+tts:runs/exact16C11 h_entity05_0 ok 0.2857142857142857
+tts:runs/exact16C11 h_mix05_0 ok 0.14285714285714285
+tts:runs/exact16C11 h_daily06_0 ok 0.3333333333333333
+tts:runs/exact16C11 h_short06_0 ok 0.0
+tts:runs/exact16C11 h_story06_0 ok 0.07692307692307693
+tts:runs/exact16C11 h_pause06_0 ok 0.0
+tts:runs/exact16C11 h_neg06_0 ok 0.0
+tts:runs/exact16C11 h_num06_0 ok 0.4666666666666667
+tts:runs/exact16C11 h_entity06_0 ok 0.15384615384615385
+tts:runs/exact16C11 h_mix06_0 ok 0.0
+min MiB 10195 reaped ['asr', 'probe']
+===== [END] 2026-12-18T17:14:59Z (epoch 1797614099) =====
+  uptime:  01:14:59 up 1 day, 14:20,  0 users,  load average: 0.33, 0.35, 0.35
+  loadavg: 0.33 0.35 0.35 2/428 249940
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2781        9520          58        3341       12469
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=71218 tj_temp_mC=73125 cpu_temp_mC=73125
+  tegrastats: 12-19-2026 01:15:00 RAM 2888/15644MB (lfb 252x4MB) SWAP 362/7822MB (cached 1MB) CPU [0%@729,1%@729,1%@729,0%@729,0%@729,0%@729,1%@729,0%@729] GR3D_FREQ 0% cv0@67.593C cpu@71.843C soc2@65.937C soc0@68.656C cv1@68.406C gpu@70.343C tj@71.843C soc1@67.375C cv2@64.093C VDD_IN 7086mW/8003mW VDD_CPU_GPU_CV 1232mW/1693mW VDD_SOC 2310mW/2693mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T162854Z_244688.log 2026-12-18T17:15:00Z =====

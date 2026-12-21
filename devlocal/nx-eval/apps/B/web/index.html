@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ApxInf Voice — 全双工实时语音对话</title>
+  <style>
+    :root {
+      --bg: #0b0f17; --card: #131a26; --border: #222d40;
+      --text: #e6edf7; --muted: #8b9bb4; --accent: #4f8cff;
+      --ok: #22c55e; --warn: #f59e0b; --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100vh;
+    }
+    header {
+      padding: 14px 24px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; background: var(--card);
+    }
+    .brand { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 10px; }
+    .badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #1e293b; color: var(--accent); }
+    .status-pill { font-size: 13px; padding: 4px 12px; border-radius: 999px; background: #1e293b; }
+    .status-pill.listening { background: rgba(34, 197, 94, 0.18); color: var(--ok); }
+    .status-pill.thinking { background: rgba(245, 158, 11, 0.18); color: var(--warn); }
+    .status-pill.speaking { background: rgba(79, 140, 255, 0.18); color: var(--accent); }
+    main { flex: 1; display: grid; grid-template-columns: 1fr 340px; gap: 16px; padding: 16px 24px; overflow: hidden; }
+    .chat-box, .side-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .chat-log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .msg { max-width: 82%; padding: 10px 14px; border-radius: 12px; line-height: 1.5; font-size: 14px; white-space: pre-wrap; }
+    .msg.user { align-self: flex-end; background: #1d4ed8; color: #fff; }
+    .msg.assistant { align-self: flex-start; background: #1e293b; color: var(--text); }
+    .msg.sys { align-self: center; font-size: 12px; color: var(--muted); }
+    .controls {
+      padding: 14px 16px; border-top: 1px solid var(--border);
+      display: flex; gap: 10px; align-items: center;
+    }
+    button {
+      border: 0; border-radius: 8px; padding: 10px 16px; font-size: 14px; font-weight: 600;
+      cursor: pointer; background: var(--accent); color: #fff;
+    }
+    button.secondary { background: #233046; color: var(--text); }
+    button.danger { background: var(--danger); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    input[type="text"] {
+      flex: 1; background: #0d131d; border: 1px solid var(--border); color: var(--text);
+      padding: 10px 12px; border-radius: 8px; font-size: 14px; outline: none;
+    }
+    .side-box { padding: 16px; gap: 14px; overflow-y: auto; }
+    .side-title { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .metric-card { background: #0d131d; border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+    .metric-val { font-size: 18px; font-weight: 700; margin-top: 4px; }
+    .metric-lbl { font-size: 11px; color: var(--muted); }
+    .arch-note { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>ApxInf Voice</span>
+      <span class="badge">100% ApxInf 全栈自研</span>
+    </div>
+    <div id="statePill" class="status-pill">未连接</div>
+  </header>
+  <main>
+    <section class="chat-box">
+      <div id="chatLog" class="chat-log">
+        <div class="msg sys">点击「开始全双工通话」授权麦克风（浏览器原生 WebRTC AEC 回声消除），说话随时可打断 AI。</div>
+      </div>
+      <div class="controls">
+        <button id="btnCall">开始全双工通话</button>
+        <button id="btnBarge" class="secondary" disabled>手动打断</button>
+        <button id="btnReset" class="secondary" disabled>清空上下文</button>
+        <input id="txtInput" type="text" placeholder="或直接输入文字测试 LLM+TTS..." />
+        <button id="btnSend" class="secondary" disabled>发送</button>
+      </div>
+    </section>
+    <aside class="side-box">
+      <div class="side-title">端到端延迟瀑布 (ms)</div>
+      <div class="metric-grid">
+        <div class="metric-card"><div class="metric-lbl">E2E TTFA</div><div id="mTtfa" class="metric-val">--</div></div>
+        <div class="metric-card"><div class="metric-lbl">ASR (Whisper)</div><div id="mAsr" class="metric-val">--</div></div>
+        <div class="metric-card"><div class="metric-lbl">LLM TTFT</div><div id="mTtft" class="metric-val">--</div></div>
+        <div class="metric-card"><div class="metric-lbl">TTS 首句</div><div id="mTts" class="metric-val">--</div></div>
+      </div>
+      <div class="side-title">推理栈</div>
+      <div class="arch-note">
+        • VAD + Turn: ten-vad + smart-turn v3 (CPU ONNX)<br/>
+        • ASR: Whisper-large-v3-turbo (ApxInf CUDA)<br/>
+        • LLM: Qwen3.8-27B-NVFP4 (ApxInf CUDA)<br/>
+        • TTS: GPT-SoVITS V5 (ApxInf CUDA, 48kHz)<br/>
+        • Epoch Turn-ID 毫秒级 Barge-in 取消
+      </div>
+    </aside>
+  </main>
+
+<script>
+const statePill = document.getElementById("statePill");
+const chatLog = document.getElementById("chatLog");
+const btnCall = document.getElementById("btnCall");
+const btnBarge = document.getElementById("btnBarge");
+const btnReset = document.getElementById("btnReset");
+const txtInput = document.getElementById("txtInput");
+const btnSend = document.getElementById("btnSend");
+
+let ws = null;
+let audioCtx = null;
+let micStream = null;
+let workletNode = null;
+let currentEpoch = 0;
+let playHead = 0;
+let activeSources = [];
+let activeAssistantBubble = null;
+
+function addMsg(cls, text) {
+  const el = document.createElement("div");
+  el.className = "msg " + cls;
+  el.textContent = text;
+  chatLog.appendChild(el);
+  chatLog.scrollTop = chatLog.scrollHeight;
+  return el;
+}
+
+function setState(st) {
+  statePill.textContent = st;
+  statePill.className = "status-pill " + st;
+}
+
+function stopPlayback() {
+  for (const s of activeSources) {
+    try { s.stop(); } catch (_) {}
+  }
+  activeSources = [];
+  if (audioCtx) playHead = audioCtx.currentTime;
+}
+
+function enqueuePcm(pcmBuffer, sampleRate, epoch) {
+  if (epoch !== currentEpoch || !audioCtx) return;
+  const int16 = new Int16Array(pcmBuffer);
+  const float32 = new Float32Array(int16.length);
+  for (let i = 0; i < int16.length; i++) float32[i] = int16[i] / 32768.0;
+  const buf = audioCtx.createBuffer(1, float32.length, sampleRate);
+  buf.getChannelData(0).set(float32);
+  const src = audioCtx.createBufferSource();
+  src.buffer = buf;
+  src.connect(audioCtx.destination);
+  const now = audioCtx.currentTime;
+  if (playHead < now) playHead = now + 0.02;
+  src.start(playHead);
+  playHead += buf.duration;
+  activeSources.push(src);
+  src.onended = () => {
+    activeSources = activeSources.filter(x => x !== src);
+  };
+}
+
+async function startCall() {
+  if (ws) {
+    stopCall();
+    return;
+  }
+  const proto = location.protocol === "https:" ? "wss:" : "ws:";
+  ws = new WebSocket(`${proto}//${location.host}/ws/voice`);
+  ws.binaryType = "arraybuffer";
+
+  ws.onopen = async () => {
+    btnCall.textContent = "结束通话";
+    btnCall.classList.add("danger");
+    btnBarge.disabled = false;
+    btnReset.disabled = false;
+    btnSend.disabled = false;
+    setState("idle");
+
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 48000 });
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+          channelCount: 1,
+          sampleRate: 16000
+        }
+      });
+    } catch (err) {
+      addMsg("sys", "麦克风不可用: " + ((err && err.message) || err));
+      stopCall();
+      return;
+    }
+    const srcNode = audioCtx.createMediaStreamSource(micStream);
+    // Downsample to 16kHz s16le via ScriptProcessor (broad compatibility)
+    const proc = audioCtx.createScriptProcessor(2048, 1, 1);
+    const ratio = audioCtx.sampleRate / 16000;
+    proc.onaudioprocess = (ev) => {
+      if (!ws || ws.readyState !== 1) return;
+      const inp = ev.inputBuffer.getChannelData(0);
+      const outLen = Math.floor(inp.length / ratio);
+      const out = new Int16Array(outLen);
+      for (let i = 0; i < outLen; i++) {
+        const s = Math.max(-1, Math.min(1, inp[Math.floor(i * ratio)]));
+        out[i] = s < 0 ? s * 32768 : s * 32767;
+      }
+      ws.send(out.buffer);
+    };
+    srcNode.connect(proc);
+    const muteGain = audioCtx.createGain();
+    muteGain.gain.value = 0;
+    proc.connect(muteGain);
+    muteGain.connect(audioCtx.destination);
+    workletNode = proc;
+  };
+
+  ws.onmessage = (ev) => {
+    if (typeof ev.data === "string") {
+      const msg = JSON.parse(ev.data);
+      if (msg.epoch !== undefined && msg.epoch >= currentEpoch) {
+        currentEpoch = msg.epoch;
+      }
+      if (msg.type === "state") {
+        setState(msg.state);
+      } else if (msg.type === "barge_in") {
+        stopPlayback();
+        activeAssistantBubble = null;
+      } else if (msg.type === "asr_final") {
+        addMsg("user", msg.text);
+        activeAssistantBubble = addMsg("assistant", "");
+      } else if (msg.type === "llm_delta") {
+        if (!activeAssistantBubble) activeAssistantBubble = addMsg("assistant", "");
+        activeAssistantBubble.textContent += msg.delta;
+        chatLog.scrollTop = chatLog.scrollHeight;
+      } else if (msg.type === "metrics") {
+        document.getElementById("mTtfa").textContent = msg.ttfa_ms ?? "--";
+        document.getElementById("mAsr").textContent = msg.asr_ms ?? "--";
+        document.getElementById("mTtft").textContent = msg.llm_ttft_ms ?? "--";
+        document.getElementById("mTts").textContent = msg.tts_first_ms ?? "--";
+      } else if (msg.type === "error") {
+        addMsg("sys", "错误: " + msg.message);
+      }
+    } else {
+      const view = new DataView(ev.data);
+      const epoch = view.getUint32(0, true);
+      const sr = view.getUint32(4, true);
+      enqueuePcm(ev.data.slice(8), sr, epoch);
+    }
+  };
+
+  ws.onclose = () => stopCall();
+}
+
+function stopCall() {
+  stopPlayback();
+  if (workletNode) { try { workletNode.disconnect(); } catch (_) {} workletNode = null; }
+  if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+  if (audioCtx) { try { audioCtx.close(); } catch (_) {} audioCtx = null; }
+  if (ws) { try { ws.close(); } catch (_) {} ws = null; }
+  btnCall.textContent = "开始全双工通话";
+  btnCall.classList.remove("danger");
+  btnBarge.disabled = true;
+  btnReset.disabled = true;
+  btnSend.disabled = true;
+  setState("未连接");
+}
+
+btnCall.onclick = startCall;
+btnBarge.onclick = () => {
+  stopPlayback();
+  if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "barge_in" }));
+};
+btnReset.onclick = () => {
+  stopPlayback();
+  activeAssistantBubble = null;
+  if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "reset" }));
+  addMsg("sys", "对话上下文已清空");
+};
+btnSend.onclick = () => {
+  const text = txtInput.value.trim();
+  if (!text || !ws || ws.readyState !== 1) return;
+  txtInput.value = "";
+  addMsg("user", text);
+  activeAssistantBubble = addMsg("assistant", "");
+  ws.send(JSON.stringify({ type: "text_turn", text }));
+};
+txtInput.onkeydown = (e) => { if (e.key === "Enter") btnSend.click(); };
+</script>
+</body>
+</html>

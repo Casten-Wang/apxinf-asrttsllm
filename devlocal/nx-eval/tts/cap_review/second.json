@@ -1,0 +1,476 @@
+{
+  "patch": "04496603db8da6b24c2a0ce33122f443a32896f185b7f4ad3648cc2e424d91c9",
+  "base": "b765ca699d96bb37bcae36bbdd1ba6f596ad283e60a9adc1f6c9b17196800d7e",
+  "target": "8e3cf122da9c7cb7a836e0c11c4f03eab59cade067d0f9bea80b6310bedb3cc0",
+  "gateway": "480248aaf0332fa271325f691806f5fce157f48790a52979387a8193a60932ad",
+  "script": "1affec033973ddc500497696963536fb81d9269e6cc7dab16023e67c186fa26b",
+  "config": "46d101bf7e0868a16689c7b9e937786e2db7e2ed69e07e0d302a6cfb627199e8",
+  "env": "1e88b4abb287917912d375d046902513a3942eff33c552051dbeac78fdd059ea",
+  "release": true,
+  "runs": {
+    "refB-common": {
+      "voice_sha": "e17c47dc374dd2836e404295d384f86043561fa7bc80af91e59fe76581ae6943",
+      "n": 25,
+      "unique_replies": 21,
+      "skipped": [],
+      "unchanged": 25,
+      "baseline_text_matches": 1,
+      "second_ready_by_first_done_given_text_match": 0,
+      "before_calls": 154,
+      "after_calls": 154,
+      "changed": [],
+      "broad_changes": [
+        "w02_sky",
+        "w03_fruits",
+        "w05_cpu_gpu",
+        "q_y03",
+        "n01_short_statement",
+        "n04_q_pause350"
+      ],
+      "broad_calls": 163
+    },
+    "devJS": {
+      "voice_sha": "23bee4fc934ca7e719aaeef0dee0aa240f07d40d979ec825524efa1d0759e8ec",
+      "n": 10,
+      "unique_replies": 10,
+      "skipped": [
+        "b_dui",
+        "b_en",
+        "b_haode",
+        "noise_babble_m18dbfs_3s",
+        "noise_white_m12dbfs_3s",
+        "p_cancel",
+        "p_stop",
+        "p_switch_weather",
+        "p_wrong_wait",
+        "echo"
+      ],
+      "unchanged": 9,
+      "baseline_text_matches": 0,
+      "second_ready_by_first_done_given_text_match": 0,
+      "before_calls": 38,
+      "after_calls": 38,
+      "changed": [
+        {
+          "id": "s1_t01",
+          "input_sha": "e54aca1af85206c003de80b3c45055b2268ef840eff81f1cf16c32892993e19c",
+          "reply": "好的，小明。记得你住在北京，喜欢芒果哦。有什么需要帮忙的吗？",
+          "matches_recorded_split": false,
+          "before": [
+            {
+              "text": "好的，小明。",
+              "delta": 4,
+              "continued": false,
+              "candidates": [
+                "好的，小明。",
+                "好的，小明！",
+                "好的，小明，。",
+                "好的，小明。，。",
+                "好的小明。"
+              ]
+            },
+            {
+              "text": "记得你住在北京，喜欢芒果哦。",
+              "delta": 13,
+              "continued": false,
+              "candidates": [
+                "记得你住在北京，喜欢芒果哦。",
+                "记得你住在北京，喜欢芒果哦！",
+                "记得你住在北京，喜欢芒果哦，。",
+                "记得你住在北京，喜欢芒果哦。，。",
+                "记得你住在北京喜欢芒果哦。"
+              ]
+            },
+            {
+              "text": "有什么需要帮忙的吗？",
+              "delta": 18,
+              "continued": false,
+              "candidates": [
+                "有什么需要帮忙的吗？",
+                "有什么需要帮忙的吗！",
+                "有什么需要帮忙的吗。",
+                "有什么需要帮忙的吗，。",
+                "有什么需要帮忙的吗。，。"
+              ]
+            }
+          ],
+          "after": [
+            {
+              "text": "好的，小明。",
+              "delta": 4,
+              "continued": false,
+              "candidates": [
+                "好的，小明。",
+                "好的，小明！",
+                "好的，小明，。",
+                "好的，小明。，。",
+                "好的小明。"
+              ]
+            },
+            {
+              "text": "记得你住在北京，",
+              "delta": 9,
+              "continued": false,
+              "candidates": [
+                "记得你住在北京。",
+                "记得你住在北京！",
+                "记得你住在北京，。",
+                "记得你住在北京。，。"
+              ]
+            },
+            {
+              "text": "喜欢芒果哦。有什么需要帮忙的吗？",
+              "delta": 18,
+              "continued": false,
+              "candidates": [
+                "喜欢芒果哦，有什么需要帮忙的吗？",
+                "喜欢芒果哦，有什么需要帮忙的吗！",
+                "喜欢芒果哦，有什么需要帮忙的吗。",
+                "喜欢芒果哦，有什么需要帮忙的吗，。",
+                "喜欢芒果哦，有什么需要帮忙的吗。，。"
+              ]
+            }
+          ],
+          "before_calls": 3,
+          "after_calls": 3,
+          "before_second_delta": 13,
+          "after_second_delta": 9,
+          "short_new_tail": []
+        }
+      ],
+      "broad_changes": [
+        "w02_sky",
+        "n02_short_command",
+        "n04_q_pause350",
+        "s1_t01"
+      ],
+      "broad_calls": 41
+    },
+    "devJS23": {
+      "voice_sha": "aee81e47f86e34c7679f641d1f63d8b29822170cc50c1b04d14819a9418c4180",
+      "n": 10,
+      "unique_replies": 10,
+      "skipped": [
+        "b_dui",
+        "b_en",
+        "b_haode",
+        "noise_babble_m18dbfs_3s",
+        "noise_white_m12dbfs_3s",
+        "p_cancel",
+        "p_stop",
+        "p_switch_weather",
+        "p_wrong_wait",
+        "echo"
+      ],
+      "unchanged": 9,
+      "baseline_text_matches": 0,
+      "second_ready_by_first_done_given_text_match": 0,
+      "before_calls": 38,
+      "after_calls": 38,
+      "changed": [
+        {
+          "id": "s1_t01",
+          "input_sha": "e54aca1af85206c003de80b3c45055b2268ef840eff81f1cf16c32892993e19c",
+          "reply": "好的，小明。记得你住在北京，喜欢芒果哦。有什么需要帮忙的吗？",
+          "matches_recorded_split": false,
+          "before": [
+            {
+              "text": "好的，小明。",
+              "delta": 4,
+              "continued": false,
+              "candidates": [
+                "好的，小明。",
+                "好的，小明！",
+                "好的，小明，。",
+                "好的，小明。，。",
+                "好的小明。"
+              ]
+            },
+            {
+              "text": "记得你住在北京，喜欢芒果哦。",
+              "delta": 13,
+              "continued": false,
+              "candidates": [
+                "记得你住在北京，喜欢芒果哦。",
+                "记得你住在北京，喜欢芒果哦！",
+                "记得你住在北京，喜欢芒果哦，。",
+                "记得你住在北京，喜欢芒果哦。，。",
+                "记得你住在北京喜欢芒果哦。"
+              ]
+            },
+            {
+              "text": "有什么需要帮忙的吗？",
+              "delta": 18,
+              "continued": false,
+              "candidates": [
+                "有什么需要帮忙的吗？",
+                "有什么需要帮忙的吗！",
+                "有什么需要帮忙的吗。",
+                "有什么需要帮忙的吗，。",
+                "有什么需要帮忙的吗。，。"
+              ]
+            }
+          ],
+          "after": [
+            {
+              "text": "好的，小明。",
+              "delta": 4,
+              "continued": false,
+              "candidates": [
+                "好的，小明。",
+                "好的，小明！",
+                "好的，小明，。",
+                "好的，小明。，。",
+                "好的小明。"
+              ]
+            },
+            {
+              "text": "记得你住在北京，",
+              "delta": 9,
+              "continued": false,
+              "candidates": [
+                "记得你住在北京。",
+                "记得你住在北京！",
+                "记得你住在北京，。",
+                "记得你住在北京。，。"
+              ]
+            },
+            {
+              "text": "喜欢芒果哦。有什么需要帮忙的吗？",
+              "delta": 18,
+              "continued": false,
+              "candidates": [
+                "喜欢芒果哦，有什么需要帮忙的吗？",
+                "喜欢芒果哦，有什么需要帮忙的吗！",
+                "喜欢芒果哦，有什么需要帮忙的吗。",
+                "喜欢芒果哦，有什么需要帮忙的吗，。",
+                "喜欢芒果哦，有什么需要帮忙的吗。，。"
+              ]
+            }
+          ],
+          "before_calls": 3,
+          "after_calls": 3,
+          "before_second_delta": 13,
+          "after_second_delta": 9,
+          "short_new_tail": []
+        }
+      ],
+      "broad_changes": [
+        "w02_sky",
+        "n02_short_command",
+        "n04_q_pause350",
+        "s1_t01"
+      ],
+      "broad_calls": 41
+    },
+    "fitZP04": {
+      "voice_sha": "154ec819514a868ab606bd57e0d990939da218dd5145beb4c64a1a9496b972ca",
+      "n": 9,
+      "unique_replies": 9,
+      "skipped": [],
+      "unchanged": 8,
+      "baseline_text_matches": 1,
+      "second_ready_by_first_done_given_text_match": 0,
+      "before_calls": 18,
+      "after_calls": 18,
+      "changed": [
+        {
+          "id": "s1_t01",
+          "input_sha": "e54aca1af85206c003de80b3c45055b2268ef840eff81f1cf16c32892993e19c",
+          "reply": "好的，小明。记得你住在北京，喜欢芒果哦。有什么需要帮忙的吗？",
+          "matches_recorded_split": false,
+          "before": [
+            {
+              "text": "好的，小明。",
+              "delta": 4,
+              "continued": false,
+              "candidates": [
+                "好的，小明。",
+                "好的，小明！",
+                "好的，小明，。",
+                "好的，小明。，。",
+                "好的小明。"
+              ]
+            },
+            {
+              "text": "记得你住在北京，喜欢芒果哦。",
+              "delta": 13,
+              "continued": false,
+              "candidates": [
+                "记得你住在北京，喜欢芒果哦。",
+                "记得你住在北京，喜欢芒果哦！",
+                "记得你住在北京，喜欢芒果哦，。",
+                "记得你住在北京，喜欢芒果哦。，。",
+                "记得你住在北京喜欢芒果哦。"
+              ]
+            },
+            {
+              "text": "有什么需要帮忙的吗？",
+              "delta": 18,
+              "continued": false,
+              "candidates": [
+                "有什么需要帮忙的吗？",
+                "有什么需要帮忙的吗！",
+                "有什么需要帮忙的吗。",
+                "有什么需要帮忙的吗，。",
+                "有什么需要帮忙的吗。，。"
+              ]
+            }
+          ],
+          "after": [
+            {
+              "text": "好的，小明。",
+              "delta": 4,
+              "continued": false,
+              "candidates": [
+                "好的，小明。",
+                "好的，小明！",
+                "好的，小明，。",
+                "好的，小明。，。",
+                "好的小明。"
+              ]
+            },
+            {
+              "text": "记得你住在北京，",
+              "delta": 9,
+              "continued": false,
+              "candidates": [
+                "记得你住在北京。",
+                "记得你住在北京！",
+                "记得你住在北京，。",
+                "记得你住在北京。，。"
+              ]
+            },
+            {
+              "text": "喜欢芒果哦。有什么需要帮忙的吗？",
+              "delta": 18,
+              "continued": false,
+              "candidates": [
+                "喜欢芒果哦，有什么需要帮忙的吗？",
+                "喜欢芒果哦，有什么需要帮忙的吗！",
+                "喜欢芒果哦，有什么需要帮忙的吗。",
+                "喜欢芒果哦，有什么需要帮忙的吗，。",
+                "喜欢芒果哦，有什么需要帮忙的吗。，。"
+              ]
+            }
+          ],
+          "before_calls": 3,
+          "after_calls": 3,
+          "before_second_delta": 13,
+          "after_second_delta": 9,
+          "short_new_tail": []
+        }
+      ],
+      "broad_changes": [
+        "n02_short_command",
+        "s1_t01"
+      ],
+      "broad_calls": 19
+    },
+    "devZ23": {
+      "voice_sha": "d0fc42c85055f82f2fa89ce704048848b259e086c7639f523744870943fb9564",
+      "n": 7,
+      "unique_replies": 7,
+      "skipped": [],
+      "unchanged": 6,
+      "baseline_text_matches": 0,
+      "second_ready_by_first_done_given_text_match": 0,
+      "before_calls": 33,
+      "after_calls": 34,
+      "changed": [
+        {
+          "id": "s1_t01",
+          "input_sha": "e54aca1af85206c003de80b3c45055b2268ef840eff81f1cf16c32892993e19c",
+          "reply": "好的，小明！记得你住在北京，最喜欢芒果哦。",
+          "matches_recorded_split": false,
+          "before": [
+            {
+              "text": "好的，小明！",
+              "delta": 4,
+              "continued": false,
+              "candidates": [
+                "好的，小明！",
+                "好的，小明。",
+                "好的，小明，。",
+                "好的，小明。，。",
+                "好的小明。"
+              ]
+            },
+            {
+              "text": "记得你住在北京，最喜欢芒果哦。",
+              "delta": 14,
+              "continued": false,
+              "candidates": [
+                "记得你住在北京，最喜欢芒果哦。",
+                "记得你住在北京，最喜欢芒果哦！",
+                "记得你住在北京，最喜欢芒果哦，。",
+                "记得你住在北京，最喜欢芒果哦。，。",
+                "记得你住在北京最喜欢芒果哦。"
+              ]
+            }
+          ],
+          "after": [
+            {
+              "text": "好的，小明！",
+              "delta": 4,
+              "continued": false,
+              "candidates": [
+                "好的，小明！",
+                "好的，小明。",
+                "好的，小明，。",
+                "好的，小明。，。",
+                "好的小明。"
+              ]
+            },
+            {
+              "text": "记得你住在北京，",
+              "delta": 9,
+              "continued": false,
+              "candidates": [
+                "记得你住在北京。",
+                "记得你住在北京！",
+                "记得你住在北京，。",
+                "记得你住在北京。，。"
+              ]
+            },
+            {
+              "text": "最喜欢芒果哦。",
+              "delta": null,
+              "continued": false,
+              "candidates": [
+                "最喜欢芒果哦。",
+                "最喜欢芒果哦！",
+                "最喜欢芒果哦，。",
+                "最喜欢芒果哦。，。"
+              ]
+            }
+          ],
+          "before_calls": 2,
+          "after_calls": 3,
+          "before_second_delta": 14,
+          "after_second_delta": 9,
+          "short_new_tail": []
+        }
+      ],
+      "broad_changes": [
+        "w06_long_input",
+        "s1_t01"
+      ],
+      "broad_calls": 36
+    },
+    "fitCap06": {
+      "voice_sha": "9a5cd4b4f6c1eddfe7abe67d5f07a960eadce196575b1187e6fc60bcccfb55b1",
+      "n": 4,
+      "unique_replies": 4,
+      "skipped": [],
+      "unchanged": 4,
+      "baseline_text_matches": 1,
+      "second_ready_by_first_done_given_text_match": 0,
+      "before_calls": 8,
+      "after_calls": 8,
+      "changed": [],
+      "broad_changes": [],
+      "broad_calls": 8
+    }
+  }
+}

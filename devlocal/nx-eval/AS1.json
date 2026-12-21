@@ -1,0 +1,5 @@
+{
+  "APP_VARIANT": "H",
+  "APXINF_ASR_PACKED_GEMV": "lm_single",
+  "ASR_SO_DIR": "/home/wwxq/apxopt/results/nx_eval_953de4/builds/asr/lib"
+}

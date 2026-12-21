@@ -1,0 +1,145 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -937,10 +937,8 @@
+             try:
+                 await self.ws.send_text(json.dumps(payload, ensure_ascii=False))
+             except Exception:
+-                # Local and audio-notice history are committed after this write.
+-                if (payload.get("type") == "llm_final" and
+-                        (payload.get("reply_source") == "local_no_tool" or
+-                         (payload.get("metrics") or {}).get("history_status") == "user_with_audio_notice")):
++                # A failed final write cannot commit conversation history.
++                if payload.get("type") == "llm_final":
+                     raise
+ 
+     def _send_json_bg(self, payload: Dict[str, Any]) -> None:
+@@ -950,16 +948,20 @@
+         task.add_done_callback(self._bg_tasks.discard)
+ 
+     async def send_audio(self, pcm_bytes: bytes, sample_rate: int, epoch: int, clause_idx: int) -> bool:
+-        if self._echo_guard:
+-            self._echo_append_audio(pcm_bytes, sample_rate)
+         async with self._ws_lock:
++            if epoch != self.epoch:
++                return False
+             try:
+                 # 8-byte header: [epoch: u32][sample_rate: u32] + s16le PCM
+                 header = struct.pack("<II", int(epoch), int(sample_rate))
+                 await self.ws.send_bytes(header + pcm_bytes)
+-                return True
+             except Exception:
+                 return False
++            if epoch != self.epoch:
++                return False
++            if self._echo_guard:
++                self._echo_append_audio(pcm_bytes, sample_rate)
++            return True
+ 
+     def _set_state_nowait(self, new_state: str, **extra: Any) -> None:
+         """Flip local state and queue the WS notification off the hot path."""
+@@ -2137,7 +2139,8 @@
+                     max(0.0, (t_turn_end - ready_ts) * 1000.0), 2
+                 )
+                 metrics["ttfa_ms"] = round((now_pcm - t_turn_end) * 1000.0, 2)
+-            await self.send_audio(pcm, sr, epoch, clause_idx)
++            if await self.send_audio(pcm, sr, epoch, clause_idx) is False:
++                raise ConnectionError("audio write failed")
+             if first_pcm:
+                 await self.send_json({"type": "metrics", **metrics})
+                 print(
+@@ -2278,6 +2281,7 @@
+                 retain_user = False
+                 if os.environ.get("TTS_COMPLETION_V1") == "1" and (
+                     metrics.get("tts_failed_clauses") or metrics.get("tts_tail_cuts_clauses")
++                    or (getattr(self, "tts_stream_addr", None) and not metrics["clauses"])
+                 ):
+                     if os.environ.get("TTS_HISTORY_AUDIO_NOTICE") == "1":
+                         if (not llm_done or not user_text.strip() or not pending_history
+@@ -2288,11 +2292,6 @@
+                         metrics["history_status"] = "user_with_audio_notice"
+                     else:
+                         metrics["history_uncommitted"] = True
+-                else:
+-                    self.history = self._trim_history_copy(
+-                        [*pending_history, {"role": "assistant", "content": full_reply}]
+-                    )
+-                    committed = True
+                 await self.send_json(
+                     {
+                         "type": "llm_final",
+@@ -2307,6 +2306,14 @@
+                     if not self._audio_history_current(epoch, spec.kv_request, spec):
+                         return
+                     self._record_audio_notice(pending_history, spec.kv_request)
++                elif not metrics.get("history_uncommitted"):
++                    if (os.environ.get("TTS_HISTORY_AUDIO_NOTICE") == "1"
++                            and not self._audio_history_current(epoch, spec.kv_request, spec)):
++                        return
++                    self.history = self._trim_history_copy(
++                        [*pending_history, {"role": "assistant", "content": full_reply}]
++                    )
++                    committed = True
+             if epoch == self.epoch:
+                 await self._set_state("idle")
+             self._emit_metrics_jsonl(metrics)
+@@ -3852,8 +3859,8 @@
+                                 # gets the first PCM without waiting for a JSON
+                                 # serialization/WS frame ahead of it.
+                                 sent = await self.send_audio(pcm, sr, epoch, clause_idx)
+-                                if local and sent is False:
+-                                    raise ConnectionError("local audio write failed")
++                                if sent is False:
++                                    raise ConnectionError("local audio write failed" if local else "audio write failed")
+                                 if first_pcm and awaiting_audio:
+                                     await self.send_json({"type": "metrics", **metrics})
+                                     spec_log = ""
+@@ -3927,8 +3934,8 @@
+                             if local and not audio_bytes:
+                                 raise RuntimeError("local reply TTS produced no audio")
+                             sent = await self.send_audio(audio_bytes, sr, epoch, clause_idx)
+-                            if local and sent is False:
+-                                raise ConnectionError("local audio write failed")
++                            if sent is False:
++                                raise ConnectionError("local audio write failed" if local else "audio write failed")
+                         finally:
+                             self._tts_dec()
+                 finally:
+@@ -4094,6 +4101,7 @@
+                 retain_user = False
+                 if (local or os.environ.get("TTS_COMPLETION_V1") == "1") and (
+                     metrics.get("tts_failed_clauses") or metrics.get("tts_tail_cuts_clauses")
++                    or (getattr(self, "tts_stream_addr", None) and not metrics["clauses"])
+                 ):
+                     if os.environ.get("TTS_HISTORY_AUDIO_NOTICE") == "1":
+                         if (not (local or llm_done) or not user_text.strip() or not pending_history
+@@ -4104,11 +4112,6 @@
+                         metrics["history_status"] = "user_with_audio_notice"
+                     else:
+                         metrics["history_uncommitted"] = True
+-                elif not local:
+-                    self.history = self._trim_history_copy(
+-                        [*pending_history, {"role": "assistant", "content": full_reply}]
+-                    )
+-                    committed = True
+                 await self.send_json(
+                     {"type": "llm_final", "epoch": epoch, "text": full_reply, "metrics": metrics, **source}
+                 )
+@@ -4118,13 +4121,15 @@
+                     if not self._audio_history_current(epoch, kv_request):
+                         return
+                     self._record_audio_notice(pending_history, kv_request)
+-                elif local and not metrics.get("history_uncommitted"):
+-                    if not self._audio_history_current(epoch, kv_request):
++                elif not metrics.get("history_uncommitted"):
++                    if ((local or os.environ.get("TTS_HISTORY_AUDIO_NOTICE") == "1")
++                            and not self._audio_history_current(epoch, kv_request)):
+                         return
+                     self.history = self._trim_history_copy(
+                         [*pending_history, {"role": "assistant", "content": full_reply}]
+                     )
+-                    self._abort_kv_request(kv_request)
++                    if local:
++                        self._abort_kv_request(kv_request)
+                     committed = True
+             if epoch == self.epoch:
+                 await self._set_state("idle")

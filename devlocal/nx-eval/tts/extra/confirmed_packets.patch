@@ -1,0 +1,59 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -3172,8 +3172,10 @@
+                 emitted = False
+                 # Buffer until at least 20 ms of active windows have accumulated.
+                 # Preserve the original PCM, including weak initial consonants.
+-                pending_onset = bytearray()
+-                onset_windows = 0
++                pending_onset = []
++                onset_windows = []
++                checked_windows = 0
++                confirmed = False
+                 confirm_onset = os.getenv("TTS_CONFIRM_ONSET") == "1"
+                 tail_aborted = False
+                 failed_error: Optional[str] = None
+@@ -3290,8 +3292,12 @@
+                         for wi in range(nwin):
+                             w = data[wi * win_bytes : (wi + 1) * win_bytes]
+                             act = float(rms[wi]) > threshold
+-                            if confirm_onset and not emitted and act:
+-                                onset_windows += 1
++                            if confirm_onset and not confirmed:
++                                checked_windows += 1
++                                onset_windows.append(act)
++                                if len(onset_windows) > 10:
++                                    onset_windows.pop(0)
++                                confirmed = sum(onset_windows) >= 4
+                             if trimming:
+                                 if not act:
+                                     lead_ms += win_ms
+@@ -3328,18 +3334,19 @@
+                                     elif len(held_sil) < cap_windows * win_bytes:
+                                         held_sil.extend(w)
+                         if not emitted and confirm_onset:
+-                            pending_onset.extend(out)
+-                            if onset_windows >= 4:
+-                                out = pending_onset
+-                            elif tail_aborted or lead_ms >= abort_ms or (not trimming and tail_sil_ms >= abort_ms):
+-                                # No PCM escaped. A retry cannot duplicate the onset.
+-                                break
+-                            else:
++                            if out:
++                                pending_onset.append(bytes(out))
++                            if not confirmed:
++                                if tail_aborted or checked_windows * win_ms >= abort_ms:
++                                    break
+                                 continue
+-                        if out:
++                            emitted = True
++                            for packet in pending_onset:
++                                yield packet
++                            pending_onset.clear()
++                        elif out:
+                             emitted = True
+                             yield bytes(out)
+-                            pending_onset.clear()
+                         if tail_aborted:
+                             break
+                         if trimming and lead_ms >= abort_ms:

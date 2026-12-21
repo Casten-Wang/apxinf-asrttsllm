@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="850" viewBox="0 0 1560 850">
+<rect width="1560" height="850" fill="#ffffff"/>
+<text x="40" y="52" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="23" font-weight="700" fill="#1f2937">一轮语音对话的时间线（优化前，同机同输入实测）</text>
+<text x="40" y="82" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="13.5" fill="#7b8794">输入 1.04 秒语音 → 回复 43 字、2 句、共 6.96 秒语音　|　TTFA 1869 ms　|　整轮 9040 ms　|　横轴以「开始上传」为 0；TTFA 从 VAD 收句（hangover 到点）算起</text>
+<line x1="176.0" y1="176" x2="176.0" y2="698" stroke="#e2e8f0" stroke-width="1"/>
+<text x="176.0" y="722" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12" fill="#7b8794" text-anchor="middle">0</text>
+<line x1="234.9" y1="176" x2="234.9" y2="698" stroke="#eef1f5" stroke-width="1"/>
+<line x1="293.9" y1="176" x2="293.9" y2="698" stroke="#e2e8f0" stroke-width="1"/>
+<text x="293.9" y="722" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12" fill="#7b8794" text-anchor="middle">1</text>
+<line x1="352.8" y1="176" x2="352.8" y2="698" stroke="#eef1f5" stroke-width="1"/>
+<line x1="411.8" y1="176" x2="411.8" y2="698" stroke="#e2e8f0" stroke-width="1"/>
+<text x="411.8" y="722" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12" fill="#7b8794" text-anchor="middle">2</text>
+<line x1="470.7" y1="176" x2="470.7" y2="698" stroke="#eef1f5" stroke-width="1"/>
+<line x1="529.7" y1="176" x2="529.7" y2="698" stroke="#e2e8f0" stroke-width="1"/>
+<text x="529.7" y="722" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12" fill="#7b8794" text-anchor="middle">3</text>
+<line x1="588.6" y1="176" x2="588.6" y2="698" stroke="#eef1f5" stroke-width="1"/>
+<line x1="647.5" y1="176" x2="647.5" y2="698" stroke="#e2e8f0" stroke-width="1"/>
+<text x="647.5" y="722" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12" fill="#7b8794" text-anchor="middle">4</text>
+<line x1="706.5" y1="176" x2="706.5" y2="698" stroke="#eef1f5" stroke-width="1"/>
+<line x1="765.4" y1="176" x2="765.4" y2="698" stroke="#e2e8f0" stroke-width="1"/>
+<text x="765.4" y="722" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12" fill="#7b8794" text-anchor="middle">5</text>
+<line x1="824.4" y1="176" x2="824.4" y2="698" stroke="#eef1f5" stroke-width="1"/>
+<line x1="883.3" y1="176" x2="883.3" y2="698" stroke="#e2e8f0" stroke-width="1"/>
+<text x="883.3" y="722" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12" fill="#7b8794" text-anchor="middle">6</text>
+<line x1="942.2" y1="176" x2="942.2" y2="698" stroke="#eef1f5" stroke-width="1"/>
+<line x1="1001.2" y1="176" x2="1001.2" y2="698" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1001.2" y="722" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12" fill="#7b8794" text-anchor="middle">7</text>
+<line x1="1060.1" y1="176" x2="1060.1" y2="698" stroke="#eef1f5" stroke-width="1"/>
+<line x1="1119.1" y1="176" x2="1119.1" y2="698" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1119.1" y="722" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12" fill="#7b8794" text-anchor="middle">8</text>
+<line x1="1178.0" y1="176" x2="1178.0" y2="698" stroke="#eef1f5" stroke-width="1"/>
+<line x1="1237.0" y1="176" x2="1237.0" y2="698" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1237.0" y="722" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12" fill="#7b8794" text-anchor="middle">9</text>
+<line x1="1295.9" y1="176" x2="1295.9" y2="698" stroke="#eef1f5" stroke-width="1"/>
+<line x1="1354.8" y1="176" x2="1354.8" y2="698" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1354.8" y="722" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12" fill="#7b8794" text-anchor="middle">10</text>
+<line x1="1413.8" y1="176" x2="1413.8" y2="698" stroke="#eef1f5" stroke-width="1"/>
+<text x="1488" y="722" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12" fill="#7b8794">秒</text>
+<text x="132" y="237.0" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#475569" text-anchor="end">ASR</text>
+<text x="132" y="357.0" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#475569" text-anchor="end">LLM</text>
+<text x="132" y="487.0" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#475569" text-anchor="end">TTS</text>
+<text x="132" y="647.0" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#475569" text-anchor="end">播放</text>
+<rect x="176.0" y="210" width="152.6" height="44" rx="10" fill="#20c997" fill-opacity="0.22" stroke="none" stroke-width="1.4"/>
+<rect x="328.6" y="210" width="20.2" height="44" rx="10" fill="#20c997" fill-opacity="0.95" stroke="none" stroke-width="1.4"/>
+<text x="190.1" y="198" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#334155" text-anchor="start" font-weight="normal">输入 1.04 s + 尾静音 + hangover 288 ms（浅色）；ASR 171 ms 串行跑在收句之后（深色）</text>
+<text x="360.6" y="237" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#b45309" text-anchor="start" font-weight="normal">没有 spec：这 171 ms 全部落在用户能感知的首响里</text>
+<text x="319.1" y="271" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#0f766e" text-anchor="end" font-weight="600">171 ms</text>
+<rect x="348.8" y="330" width="1.2" height="44" rx="10" fill="#8b5cf6" fill-opacity="0.35" stroke="none" stroke-width="1.4"/>
+<rect x="336.8" y="330" width="41.1" height="44" rx="10" fill="#8b5cf6" fill-opacity="1.0" stroke="none" stroke-width="1.4"/>
+<rect x="378.0" y="330" width="77.1" height="44" rx="10" fill="#8b5cf6" fill-opacity="0.55" stroke="none" stroke-width="1.4"/>
+<text x="348.8" y="317" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#334155" text-anchor="start" font-weight="normal">首 token +70 ms（在 ASR 171 ms 之后）；第 1 句写完 +419 ms；无 SIGSTOP，继续和 TTS 抢 GPU</text>
+<text x="464.5" y="357" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#6d4fc4" text-anchor="start" font-weight="normal">生成结束 2.37 s（43 字，24.7 tok/s）</text>
+<rect x="378.0" y="460" width="170.9" height="44" rx="10" fill="#93c5fd" fill-opacity="1.0" stroke="none" stroke-width="1.4"/>
+<rect x="548.9" y="460" width="217.8" height="44" rx="10" fill="#3b82f6" fill-opacity="1.0" stroke="none" stroke-width="1.4"/>
+<rect x="766.8" y="460" width="662.0" height="44" rx="10" fill="#3b82f6" fill-opacity="1.0" stroke="none" stroke-width="1.4"/>
+<text x="657.8" y="487" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12" fill="#fff" text-anchor="middle" font-weight="600">余下 1.85 s</text>
+<text x="1097.8" y="487" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12" fill="#fff" text-anchor="middle" font-weight="600">句2 5.62 s（RTF 1.11）</text>
+<text x="378.0" y="447" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#334155" text-anchor="start" font-weight="normal">句1 分两段：首包 1449 ms 后即可播；整句合成 3.30 s</text>
+<text x="766.8" y="522" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#1d4ed8" text-anchor="start" font-weight="normal">单卡串行：句2 必须等句1 整句合成完才开始（RTF 1.72 → 1.11）</text>
+<rect x="548.9" y="620" width="820.5" height="44" rx="10" fill="#22c55e" fill-opacity="1.0" stroke="none" stroke-width="1.4"/>
+<text x="662.1" y="647" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12" fill="#fff" text-anchor="middle" font-weight="600">句1 1.92 s</text>
+<text x="1072.3" y="647" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12" fill="#fff" text-anchor="middle" font-weight="600">句2 5.04 s</text>
+<rect x="775.2" y="620" width="162.4" height="44" rx="3" fill="#fee2e2" fill-opacity="1.0" stroke="#ef4444" stroke-width="2.0" stroke-dasharray="7 5"/>
+<text x="548.9" y="682" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#b91c1c" text-anchor="start" font-weight="normal">推算欠载 1378 ms（1 处）：首包即起播时前 0.9 s 会听到断缝</text>
+<text x="548.9" y="606" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#15803d" text-anchor="start" font-weight="normal">句2 首块音频 5.01 s 到，比句1 播完 5.08 s 早 0.07 s → 句间无空档</text>
+<line x1="548.9" y1="322" x2="548.9" y2="670" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="4 4"/>
+<rect x="464.9" y="574" width="168" height="28" rx="14" fill="#ef4444"/>
+<text x="548.9" y="593" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="600">首段语音 1869 ms</text>
+<text x="328.6" y="300" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="1" fill="#334155" text-anchor="start" font-weight="normal"></text>
+<rect x="46" y="726" width="22" height="12" rx="4" fill="#20c997"/>
+<text x="74" y="737" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#475569">ASR</text>
+<rect x="178" y="726" width="22" height="12" rx="4" fill="#8b5cf6"/>
+<text x="206" y="737" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#475569">LLM 生成</text>
+<rect x="310" y="726" width="22" height="12" rx="4" fill="#3b82f6"/>
+<text x="338" y="737" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#475569">TTS 合成</text>
+<text x="46" y="780" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1f2937">· 首响 1869 ms = ASR 171 + TTFT 70 + 等第一个逗号 349 + TTS 首包 1449 + 首帧回传 1 ms。</text>
+<text x="46" y="806" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1f2937">· 句间：句2 首块 5.01 s 到，比句1 播完 5.08 s 早 0.07 s，流式跟得上播放，没有空档。</text>
+<text x="46" y="832" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#1f2937">· 推算欠载 1378 ms（1 处）：前几包是 160/320/640 ms 突发，首包即起播会听到断缝，预缓冲 ≥ 1378 ms 即可消除。</text>
+</svg>

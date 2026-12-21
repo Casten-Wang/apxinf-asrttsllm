@@ -1,0 +1,68 @@
+[qwen3-tts] weights load: read=1.72282463s convert=14.77972952s
+[switches] qkv_pack=0 qk_pack=0 qk_norm_rope=1 qk_rope_pair=1 loaded_bytes=3833352704 loaded_tensors=371
+[qwen3-tts] talker weights loaded: 3833352704 bytes, 371 tensors (consumed 404 HF keys, skipped 76)
+[qwen3-tts] pre-uploaded 371 weights
+[qwen3-tts] code2wav weights load: read=237.301524ms convert=182.521154ms
+[qwen3-tts] code2wav weights loaded: 228056450 bytes in 253 tensors (269 HF keys consumed, 2 skipped)
+[qwen3-tts] voice pack: /home/wwxq/.nx16g/vp_17 (fixed_zh, 67 reference frames)
+[qwen3-tts] prefill graph bucket=128 captured: 478 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=439
+[qwen3-tts] predictor graph captured: 734 nodes, workspace 0/4194304 bytes (0%)
+[qwen3-tts] predictor first frame: prepare [105, 175, 1064, 796, 55, 779, 1491, 909, 938, 661, 1149, 1653, 18, 695, 925] replay [105, 175, 1064, 796, 55, 779, 1491, 909, 938, 661, 1149, 1653, 18, 695, 925]
+[qwen3-tts] frame0 codes: [439, 105, 175, 1064, 796, 55, 779, 1491, 909, 938, 661, 1149, 1653, 18, 695, 925]
+[qwen3-tts] decode graph captured: 397 nodes, workspace 0/4194304 bytes
+[qwen3-tts] codec graph 4 frames captured: 267 nodes, workspace 47795968/645922816 bytes
+[qwen3-tts] codec graph 16 frames captured: 265 nodes, workspace 190441216/645922816 bytes
+[qwen3-tts] codec graph 48 frames captured: 249 nodes, workspace 570828544/645922816 bytes
+[qwen3-tts] prompt=92.88ms prefill=180.09ms decode=6183.30ms codec=2974.83ms frames=48 rows=112 samples=0 first_chunk=1509.732411ms first_frame=552.9754829999999ms pred=1650.60ms embed=2.55ms talker=1603.57ms stream=3
+[q3tts] ready in 26.29s sr=24000
+[q3tts] listening on 127.0.0.1:18405
+[qwen3-tts] prefill graph bucket=192 captured: 450 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=468
+[qwen3-tts] frame0 codes: [468, 506, 928, 677, 735, 407, 1155, 1034, 993, 844, 1657, 1158, 914, 1700, 82, 803]
+[qwen3-tts] prompt=5.51ms prefill=133.71ms decode=18542.64ms codec=3843.56ms frames=240 rows=130 samples=0 first_chunk=238.42863ms first_frame=200.739541ms pred=7177.23ms embed=11.67ms talker=7530.82ms stream=3
+[q3tts] WARNING no EOS: text='傍晚，守塔人照例擦亮了玻璃，等到浓雾渐渐散去，他' chars=41 budget=20.0s audio=18.73s -> truncated (runaway guard)
+[q3tts] text='傍晚，守塔人照例擦亮了玻璃，等到浓雾渐渐散去，他' chunks=81 first=242.6ms total=18732.0ms complete=False
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 105, 175, 621, 1193, 872, 1463, 247, 1508, 1164, 1005, 254, 891, 1252, 515, 1214]
+[qwen3-tts] prompt=4.04ms prefill=51.98ms decode=2343.45ms codec=380.04ms frames=32 rows=111 samples=0 first_chunk=155.464139ms first_frame=117.696998ms pred=958.76ms embed=1.76ms talker=999.07ms stream=3
+[q3tts] text='重庆的嘉陵江大桥上亮起了路灯。' chunks=11 first=155.9ms total=2399.9ms complete=True
+[qwen3-tts] prefill code=468
+[qwen3-tts] frame0 codes: [468, 506, 928, 1336, 735, 1372, 944, 1034, 1440, 38, 743, 1047, 527, 1700, 812, 901]
+[qwen3-tts] prompt=3.87ms prefill=51.74ms decode=9187.02ms codec=1866.85ms frames=120 rows=111 samples=0 first_chunk=154.23044199999998ms first_frame=116.736781ms pred=3593.78ms embed=5.92ms talker=3756.93ms stream=3
+[q3tts] WARNING no EOS: text='你能帮我把晾干的毛巾收进来吗？' chars=15 budget=10.0s audio=9.29s -> truncated (runaway guard)
+[q3tts] text='你能帮我把晾干的毛巾收进来吗？' chunks=41 first=154.6ms total=9292.9ms complete=False
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 105, 175, 1687, 238, 818, 531, 761, 370, 307, 1014, 860, 1672, 2035, 146, 73]
+[qwen3-tts] prompt=4.26ms prefill=96.24ms decode=7146.47ms codec=1420.66ms frames=94 rows=132 samples=0 first_chunk=199.324858ms first_frame=161.94847900000002ms pred=2814.74ms embed=5.13ms talker=2945.51ms stream=3
+[q3tts] text='奶奶每年都会把桂花晒干，装进带盖的瓷罐，等到冬天' chunks=32 first=199.7ms total=7297.2ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 105, 1697, 621, 1345, 1308, 2037, 528, 734, 69, 743, 362, 1713, 201, 2012, 413]
+[qwen3-tts] prompt=4.52ms prefill=51.99ms decode=4271.57ms codec=825.09ms frames=57 rows=122 samples=0 first_chunk=155.407343ms first_frame=118.025395ms pred=1704.53ms embed=3.13ms talker=1782.00ms stream=3
+[q3tts] text='柜子里有三样东西：一把尺子、一卷胶带，还有一枚纽' chunks=20 first=155.8ms total=4378.3ms complete=True
+[qwen3-tts] prefill code=468
+[qwen3-tts] frame0 codes: [468, 85, 1402, 238, 1569, 985, 576, 108, 249, 1625, 743, 1162, 1108, 1759, 812, 803]
+[qwen3-tts] prompt=4.73ms prefill=95.81ms decode=6547.45ms codec=1270.10ms frames=86 rows=131 samples=0 first_chunk=199.264797ms first_frame=161.916226ms pred=2572.31ms embed=4.71ms talker=2691.01ms stream=3
+[q3tts] text='那只小刺猬在篱笆旁转了好几圈，终于从落叶底下钻了' chunks=29 first=199.7ms total=6648.4ms complete=True
+[qwen3-tts] prefill code=468
+[qwen3-tts] frame0 codes: [468, 506, 928, 1336, 735, 1372, 944, 1034, 1440, 38, 743, 1047, 914, 1529, 586, 803]
+[qwen3-tts] prompt=4.15ms prefill=51.64ms decode=16490.96ms codec=3399.27ms frames=214 rows=120 samples=0 first_chunk=154.617917ms first_frame=116.951993ms pred=6399.85ms embed=11.21ms talker=6707.39ms stream=3
+[q3tts] WARNING no EOS: text='“谁把伞拿走了？”妹妹问。“是我！”哥哥从楼上探' chars=28 budget=17.8s audio=16.60s -> truncated (runaway guard)
+[q3tts] text='“谁把伞拿走了？”妹妹问。“是我！”哥哥从楼上探' chunks=72 first=155.0ms total=16596.9ms complete=False
+[qwen3-tts] prefill code=468
+[qwen3-tts] frame0 codes: [468, 506, 928, 1336, 735, 1372, 944, 1034, 1440, 38, 743, 1047, 527, 1700, 812, 901]
+[qwen3-tts] prompt=4.14ms prefill=51.86ms decode=12622.86ms codec=2558.91ms frames=164 rows=116 samples=0 first_chunk=155.282004ms first_frame=117.82737999999999ms pred=4903.94ms embed=8.06ms talker=5134.30ms stream=3
+[q3tts] WARNING no EOS: text='听，雨停了……屋檐下还有水滴落下来的声音。' chars=21 budget=13.6s audio=12.68s -> truncated (runaway guard)
+[q3tts] text='听，雨停了……屋檐下还有水滴落下来的声音。' chunks=55 first=155.7ms total=12679.3ms complete=False
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 105, 864, 891, 1050, 189, 355, 1148, 307, 1535, 178, 175, 327, 1200, 233, 457]
+[qwen3-tts] prompt=3.84ms prefill=52.00ms decode=2921.29ms codec=527.04ms frames=40 rows=115 samples=0 first_chunk=154.373438ms first_frame=117.00956799999999ms pred=1193.50ms embed=2.12ms talker=1244.05ms stream=3
+[q3tts] text='除了标着红点的那盒，其余的都不用冷藏。' chunks=14 first=154.8ms total=3027.2ms complete=True
+[qwen3-tts] prefill code=468
+[qwen3-tts] frame0 codes: [468, 506, 928, 1336, 735, 1372, 1759, 1034, 1440, 871, 743, 1047, 1160, 781, 1213, 1978]
+[qwen3-tts] prompt=3.84ms prefill=51.60ms decode=2924.30ms codec=527.27ms frames=40 rows=116 samples=0 first_chunk=153.896306ms first_frame=116.570325ms pred=1194.20ms embed=2.16ms talker=1245.97ms stream=3
+[q3tts] text='末班渡轮将在 18:42 离港。' chunks=14 first=154.3ms total=3029.9ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 105, 1386, 1515, 1191, 104, 512, 768, 307, 162, 690, 814, 99, 693, 704, 1052]
+[qwen3-tts] prompt=3.70ms prefill=51.79ms decode=453.18ms codec=44.65ms frames=7 rows=103 samples=0 first_chunk=153.91265900000002ms first_frame=116.61951099999999ms pred=208.90ms embed=0.38ms talker=216.93ms stream=3
+[q3tts] text='慢点！' chunks=3 first=154.3ms total=528.0ms complete=True

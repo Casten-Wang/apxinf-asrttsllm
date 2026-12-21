@@ -1,0 +1,577 @@
+{
+  "session_sha": "4c208f6f06677a22725aa469d8ad461b3050d34d3f3d070f6a6156b8003ce37f",
+  "patch_sha": "9b6cffb5c9570e61e61c18f170d7a7801ce6093f30dd0ce723f968a15316b34d",
+  "numpy": "2.0.2",
+  "client": "noise_white_s00_w_10s",
+  "board_events": [
+    [
+      82.63,
+      {
+        "type": "state",
+        "state": "listening",
+        "epoch": 0,
+        "vad_prob": 0.537
+      }
+    ],
+    [
+      1182.98,
+      {
+        "type": "state",
+        "state": "thinking",
+        "epoch": 1,
+        "trigger": "text_no_asr(sil=12)"
+      }
+    ],
+    [
+      1369.03,
+      {
+        "type": "asr_final",
+        "epoch": 1,
+        "text": "这个人。",
+        "asr_ms": 176.42,
+        "trigger": "text_no_asr(sil=12)"
+      }
+    ],
+    [
+      1517.61,
+      {
+        "type": "state",
+        "state": "speaking",
+        "epoch": 1
+      }
+    ],
+    [
+      1702.69,
+      {
+        "type": "state",
+        "state": "listening",
+        "epoch": 2,
+        "vad_prob": 0.634
+      }
+    ],
+    [
+      4444.96,
+      {
+        "type": "state",
+        "state": "thinking",
+        "epoch": 3,
+        "trigger": "text_neutral(sil=46)"
+      }
+    ],
+    [
+      4445.3,
+      {
+        "type": "asr_final",
+        "epoch": 3,
+        "text": "年收入八万四千美元，两套房子。",
+        "asr_ms": 271.55,
+        "trigger": "text_neutral(sil=46)"
+      }
+    ],
+    [
+      4451.5,
+      {
+        "type": "state",
+        "state": "speaking",
+        "epoch": 3
+      }
+    ],
+    [
+      6968.1,
+      {
+        "type": "state",
+        "state": "listening",
+        "epoch": 4,
+        "vad_prob": 0.638
+      }
+    ],
+    [
+      10801.26,
+      {
+        "type": "state",
+        "state": "thinking",
+        "epoch": 5,
+        "trigger": "text_neutral(sil=46)"
+      }
+    ],
+    [
+      10801.87,
+      {
+        "type": "asr_final",
+        "epoch": 5,
+        "text": "换你，这那套评论区打一个字：大不知小。",
+        "asr_ms": 351.14,
+        "trigger": "text_neutral(sil=46)"
+      }
+    ],
+    [
+      10807.5,
+      {
+        "type": "state",
+        "state": "speaking",
+        "epoch": 5
+      }
+    ],
+    [
+      11156.65,
+      {
+        "type": "state",
+        "state": "idle",
+        "epoch": 5
+      }
+    ]
+  ],
+  "summary": {
+    "target": {
+      "n": 1,
+      "base": {
+        "none": 0,
+        "multi": 1,
+        "early": 1,
+        "pending": 0,
+        "spec": 12,
+        "single_near_end": 0
+      },
+      "on": {
+        "none": 0,
+        "multi": 0,
+        "early": 0,
+        "pending": 0,
+        "spec": 0,
+        "single_near_end": 1
+      },
+      "paired_single_delta_ms": null,
+      "changed": 1
+    },
+    "clean10": {
+      "n": 1,
+      "base": {
+        "none": 0,
+        "multi": 0,
+        "early": 0,
+        "pending": 0,
+        "spec": 11,
+        "single_near_end": 1
+      },
+      "on": {
+        "none": 0,
+        "multi": 0,
+        "early": 0,
+        "pending": 0,
+        "spec": 11,
+        "single_near_end": 1
+      },
+      "paired_single_delta_ms": [
+        1,
+        0.0,
+        0
+      ],
+      "changed": 0
+    },
+    "base": {
+      "n": 24,
+      "base": {
+        "none": 0,
+        "multi": 1,
+        "early": 1,
+        "pending": 0,
+        "spec": 75,
+        "single_near_end": 23
+      },
+      "on": {
+        "none": 0,
+        "multi": 1,
+        "early": 1,
+        "pending": 0,
+        "spec": 75,
+        "single_near_end": 23
+      },
+      "paired_single_delta_ms": [
+        23,
+        0.0,
+        0
+      ],
+      "changed": 0
+    },
+    "pause": {
+      "n": 10,
+      "base": {
+        "none": 0,
+        "multi": 3,
+        "early": 3,
+        "pending": 0,
+        "spec": 24,
+        "single_near_end": 7
+      },
+      "on": {
+        "none": 0,
+        "multi": 3,
+        "early": 3,
+        "pending": 0,
+        "spec": 24,
+        "single_near_end": 7
+      },
+      "paired_single_delta_ms": [
+        7,
+        0.0,
+        0
+      ],
+      "changed": 0
+    },
+    "hard": {
+      "n": 44,
+      "base": {
+        "none": 1,
+        "multi": 1,
+        "early": 2,
+        "pending": 0,
+        "spec": 78,
+        "single_near_end": 41
+      },
+      "on": {
+        "none": 1,
+        "multi": 1,
+        "early": 2,
+        "pending": 0,
+        "spec": 78,
+        "single_near_end": 41
+      },
+      "paired_single_delta_ms": [
+        41,
+        0.0,
+        0
+      ],
+      "changed": 0
+    },
+    "extra": {
+      "n": 86,
+      "base": {
+        "none": 1,
+        "multi": 1,
+        "early": 1,
+        "pending": 0,
+        "spec": 135,
+        "single_near_end": 84
+      },
+      "on": {
+        "none": 1,
+        "multi": 1,
+        "early": 1,
+        "pending": 0,
+        "spec": 135,
+        "single_near_end": 84
+      },
+      "paired_single_delta_ms": [
+        84,
+        0.0,
+        0
+      ],
+      "changed": 0
+    },
+    "white0": {
+      "n": 8,
+      "base": {
+        "none": 0,
+        "multi": 8,
+        "early": 8,
+        "pending": 0,
+        "spec": 87,
+        "single_near_end": 0
+      },
+      "on": {
+        "none": 0,
+        "multi": 5,
+        "early": 5,
+        "pending": 0,
+        "spec": 52,
+        "single_near_end": 3
+      },
+      "paired_single_delta_ms": null,
+      "changed": 8
+    },
+    "continued0": {
+      "n": 8,
+      "base": {
+        "none": 0,
+        "multi": 8,
+        "early": 8,
+        "pending": 0,
+        "spec": 88,
+        "single_near_end": 0
+      },
+      "on": {
+        "none": 0,
+        "multi": 5,
+        "early": 5,
+        "pending": 0,
+        "spec": 53,
+        "single_near_end": 3
+      },
+      "paired_single_delta_ms": null,
+      "changed": 8
+    },
+    "white5": {
+      "n": 8,
+      "base": {
+        "none": 0,
+        "multi": 7,
+        "early": 7,
+        "pending": 0,
+        "spec": 123,
+        "single_near_end": 1
+      },
+      "on": {
+        "none": 0,
+        "multi": 3,
+        "early": 3,
+        "pending": 0,
+        "spec": 31,
+        "single_near_end": 5
+      },
+      "paired_single_delta_ms": [
+        1,
+        0.0,
+        0
+      ],
+      "changed": 7
+    },
+    "continued5": {
+      "n": 8,
+      "base": {
+        "none": 0,
+        "multi": 7,
+        "early": 7,
+        "pending": 0,
+        "spec": 124,
+        "single_near_end": 1
+      },
+      "on": {
+        "none": 0,
+        "multi": 3,
+        "early": 3,
+        "pending": 0,
+        "spec": 32,
+        "single_near_end": 5
+      },
+      "paired_single_delta_ms": [
+        1,
+        0.0,
+        0
+      ],
+      "changed": 7
+    },
+    "white10": {
+      "n": 8,
+      "base": {
+        "none": 0,
+        "multi": 5,
+        "early": 5,
+        "pending": 0,
+        "spec": 104,
+        "single_near_end": 3
+      },
+      "on": {
+        "none": 0,
+        "multi": 5,
+        "early": 5,
+        "pending": 0,
+        "spec": 60,
+        "single_near_end": 3
+      },
+      "paired_single_delta_ms": [
+        3,
+        0.0,
+        0
+      ],
+      "changed": 5
+    },
+    "continued10": {
+      "n": 8,
+      "base": {
+        "none": 0,
+        "multi": 5,
+        "early": 5,
+        "pending": 0,
+        "spec": 105,
+        "single_near_end": 3
+      },
+      "on": {
+        "none": 0,
+        "multi": 5,
+        "early": 5,
+        "pending": 0,
+        "spec": 61,
+        "single_near_end": 3
+      },
+      "paired_single_delta_ms": [
+        3,
+        0.0,
+        0
+      ],
+      "changed": 5
+    },
+    "white20": {
+      "n": 8,
+      "base": {
+        "none": 0,
+        "multi": 3,
+        "early": 3,
+        "pending": 0,
+        "spec": 77,
+        "single_near_end": 5
+      },
+      "on": {
+        "none": 0,
+        "multi": 3,
+        "early": 3,
+        "pending": 0,
+        "spec": 67,
+        "single_near_end": 5
+      },
+      "paired_single_delta_ms": [
+        5,
+        0.0,
+        0
+      ],
+      "changed": 2
+    },
+    "continued20": {
+      "n": 8,
+      "base": {
+        "none": 0,
+        "multi": 3,
+        "early": 3,
+        "pending": 0,
+        "spec": 77,
+        "single_near_end": 5
+      },
+      "on": {
+        "none": 0,
+        "multi": 3,
+        "early": 3,
+        "pending": 0,
+        "spec": 67,
+        "single_near_end": 5
+      },
+      "paired_single_delta_ms": [
+        5,
+        0.0,
+        0
+      ],
+      "changed": 2
+    },
+    "other_tails": {
+      "n": 28,
+      "base": {
+        "none": 0,
+        "multi": 3,
+        "early": 3,
+        "pending": 0,
+        "spec": 48,
+        "single_near_end": 25
+      },
+      "on": {
+        "none": 0,
+        "multi": 3,
+        "early": 3,
+        "pending": 0,
+        "spec": 48,
+        "single_near_end": 25
+      },
+      "paired_single_delta_ms": [
+        25,
+        0.0,
+        0
+      ],
+      "changed": 0
+    },
+    "two_turns": {
+      "n": 12,
+      "base": {
+        "none": 0,
+        "multi": 12,
+        "early": 12,
+        "pending": 0,
+        "spec": 25,
+        "single_near_end": 0
+      },
+      "on": {
+        "none": 0,
+        "multi": 12,
+        "early": 12,
+        "pending": 0,
+        "spec": 25,
+        "single_near_end": 0
+      },
+      "paired_single_delta_ms": null,
+      "changed": 0
+    },
+    "silence": {
+      "n": 1,
+      "base": {
+        "none": 1,
+        "multi": 0,
+        "early": 0,
+        "pending": 0,
+        "spec": 0,
+        "single_near_end": 0
+      },
+      "on": {
+        "none": 1,
+        "multi": 0,
+        "early": 0,
+        "pending": 0,
+        "spec": 0,
+        "single_near_end": 0
+      },
+      "paired_single_delta_ms": null,
+      "changed": 0
+    },
+    "noise": {
+      "n": 20,
+      "base": {
+        "none": 20,
+        "multi": 0,
+        "early": 0,
+        "pending": 0,
+        "spec": 0,
+        "single_near_end": 0
+      },
+      "on": {
+        "none": 20,
+        "multi": 0,
+        "early": 0,
+        "pending": 0,
+        "spec": 0,
+        "single_near_end": 0
+      },
+      "paired_single_delta_ms": null,
+      "changed": 0
+    },
+    "noise27": {
+      "n": 26,
+      "base": {
+        "none": 24,
+        "multi": 0,
+        "early": 1,
+        "pending": 0,
+        "spec": 2,
+        "single_near_end": 1
+      },
+      "on": {
+        "none": 24,
+        "multi": 0,
+        "early": 1,
+        "pending": 0,
+        "spec": 2,
+        "single_near_end": 1
+      },
+      "paired_single_delta_ms": [
+        1,
+        0.0,
+        0
+      ],
+      "changed": 0
+    }
+  }
+}

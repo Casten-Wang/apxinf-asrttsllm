@@ -1,0 +1,25 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -2055,6 +2055,11 @@
+         host, port = self._tts_stream_host, self._tts_stream_port
+         sr = int(getattr(self, "tts_stream_sr", 24000) or 24000)
+         retry_silent = os.environ.get("TTS_RETRY_SILENT", "0") == "1"
++        # Default OFF: after a clause has already emitted audible PCM, a
++        # tail-silence abort on a non-final punctuation candidate falls through
++        # to the retry path and yields the same prefix a second time.  When ON,
++        # never retry a candidate that already emitted audio (accept the cut).
++        no_dup_prefix = os.environ.get("TTS_RETRY_NO_DUP_PREFIX", "0") == "1"
+         trim_lead = os.environ.get("TTS_TRIM_LEAD", "0") == "1" or retry_silent
+         threshold = float(os.environ.get("TTS_TRIM_THRESHOLD", "0.010"))
+         preroll_bytes = int(float(os.environ.get("TTS_TRIM_PREROLL_MS", "30")) * sr / 1000.0) * 2
+@@ -2189,7 +2194,9 @@
+                             sock.close()
+                         except OSError:
+                             pass
+-                if emitted and not (tail_aborted and not last_attempt):
++                if emitted and (
++                    no_dup_prefix or not (tail_aborted and not last_attempt)
++                ):
+                     if tail_aborted:
+                         print(
+                             "[gw-tts] tail-cut clause=%d attempt=%d/%d text=%r"

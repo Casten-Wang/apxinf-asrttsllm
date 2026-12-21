@@ -1,0 +1,13 @@
+{
+  "assess.py": "5c02966d7d93def0554ffc36fe14486c92fe7bdbd89b32eb45a7bcb6fe63bfc3",
+  "catalog.json": "8df46384f28351c87e7bc73077d9d0f937e4331506943e13e3b45b4f8c223f2a",
+  "llm/kv_review/long09_review.py": "4d68f5a40fa8bba395c59326691f8a91470c62c12834eec53320ab40b404e965",
+  "llm/kv_review/pair15/compare.py": "29ba86cee5d8e39b514e77e1213401d61917ed173650da09e30524399c6f3376",
+  "llm/kv_review/voice_turns.py": "81299059ddbd11303dc9b6cccf200c1f7b27669c13ea8a363b232433cddb79a2",
+  "playout.py": "61569f815105924cdba29c1c140716c4c2b0dcfe81005e1ad5a26afd7bd5e2ef",
+  "quality_review/semantic_audit.py": "0b672b0f812c550de376195b5a5dbf75ff3f9db6430482c112b3ab17ea05e21d",
+  "readback/readback.py": "96470202ad29ec9306969ddc9539382f39d7449e82b3e48bca7fedb91121c374",
+  "readback/score.py": "fed61959fa5b2cae78c5680d0664743ff67363564d5cf9be91f0334e60c7109a",
+  "voice_readback.py": "316140aa299733535fd6b5b0d9ecc31c62c9ce256fcaa6932b8cba263872bf72",
+  "voice_report.py": "f6c42d797c06331bec8d7df89f142ef8e51db6b36b8e425045a43abf203890a5"
+}

@@ -1,0 +1,29 @@
+--- a/gateway/clause_splitter.py
++++ b/gateway/clause_splitter.py
+@@ -64,6 +64,7 @@
+             self._second_soft_min = int(os.getenv("CLAUSE_SECOND_SOFT_MIN_CHARS", "0"))
+         except ValueError:
+             self._second_soft_min = 0
++        self._quote_first = os.getenv("CLAUSE_QUOTE_FIRST") == "1"
+         self._url_notice = os.getenv("TTS_URL_NOTICE") == "1"
+         self._url_pending = ""
+         self._in_url = False
+@@ -203,6 +204,18 @@
+                         split_idx = pos
+                         break
+ 
++            if self._quote_first and not self.first_emitted:
++                # At most six extra Han characters after an opening quote near
++                # the first cut. Stop deferring as soon as the pattern fails.
++                quoted = re.match(r'^[\u3400-\u9fff]{2,6}“', self.buf)
++                if quoted and quoted.end() <= max_c + 1:
++                    rest = self.buf[quoted.end():]
++                    if re.fullmatch(r'[\u3400-\u9fff]{0,6}”?', rest):
++                        break
++                    end = re.match(r'[\u3400-\u9fff]{1,6}”[。，？！、；]', rest)
++                    if end:
++                        split_idx = quoted.end() + end.end()
++
+             hard_c = max_c
+             if split_idx == -1 and self.punct_only and len(self.buf) >= max_c:
+                 hard_c = max_c + self.hard_extra

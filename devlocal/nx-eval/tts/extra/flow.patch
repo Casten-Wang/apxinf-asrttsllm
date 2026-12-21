@@ -1,0 +1,171 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -128,7 +128,7 @@
+         self.tts_start0_ts: Optional[float] = None
+         self.first_pcm_ts: Optional[float] = None
+         self.tts_first_ms: Optional[float] = None
+-        self.clause0_text = ""
++        self.first_pcm_text = ""
+ 
+ 
+ class VoiceSession:
+@@ -1638,7 +1638,6 @@
+                     return
+                 if clause_idx == 0:
+                     spec.first_clause_ready_ts = time.perf_counter()
+-                    spec.clause0_text = clause
+                 # Gate on the serial single-request TTS worker: never open a
+                 # new socket while a previous (e.g. slow-cancelled) request is
+                 # still in flight.
+@@ -1680,9 +1679,10 @@
+                                 if is_first:
+                                     now_pcm = time.perf_counter()
+                                     first_ms = (now_pcm - t_tts0) * 1000.0
+-                                    spec.first_pcm_ts = now_pcm
+-                                    if clause_idx == 0:
++                                    if spec.first_pcm_ts is None:
++                                        spec.first_pcm_ts = now_pcm
+                                         spec.tts_first_ms = round(first_ms, 2)
++                                        spec.first_pcm_text = clause
+                                 audio_parts.append(pcm)
+                                 # Give TTS a head start, then let the LLM prepare
+                                 # the following phrase before the current one ends.
+@@ -1729,12 +1729,13 @@
+                             sr = int(tts_resp.headers.get("X-Sample-Rate", "48000"))
+                             tts_ms = (time.perf_counter() - t_tts0) * 1000.0
+                             first_ms = tts_ms
+-                            spec.first_pcm_ts = time.perf_counter()
+-                            if clause_idx == 0:
+-                                spec.tts_first_ms = round(tts_ms, 2)
+                             audio_bytes = tts_resp.content
+                             audio_parts = [audio_bytes]
+                             if audio_bytes:
++                                if spec.first_pcm_ts is None:
++                                    spec.first_pcm_ts = time.perf_counter()
++                                    spec.tts_first_ms = round(tts_ms, 2)
++                                    spec.first_pcm_text = clause
+                                 if spec.live:
+                                     await spec.out_q.put(("pcm", audio_bytes, clause_idx, sr))
+                                 elif not spec.overflow:
+@@ -1891,8 +1892,8 @@
+             self._set_state_nowait("speaking")
+             speaking_sent = True
+ 
+-        edge_prebuf_active = self._edge_tts_prebuffer_ms > 0.0
+         edge_prebuf_buf = bytearray()
++        edge_prebuf_idx = -1
+         edge_prebuf_sr = 0
+ 
+         async def emit_pcm_now(pcm: bytes, clause_idx: int, sr: int) -> None:
+@@ -1900,7 +1901,7 @@
+             if not speaking_sent:
+                 self._set_state_nowait("speaking")
+                 speaking_sent = True
+-            first_pcm = clause_idx == 0 and metrics["ttfa_ms"] is None
++            first_pcm = metrics["ttfa_ms"] is None
+             if first_pcm:
+                 now_pcm = time.perf_counter()
+                 if metrics["llm_ttft_ms"] is None and spec.llm_ttft_ms is not None:
+@@ -1932,36 +1933,42 @@
+                         metrics["llm_ttft_ms"] or 0.0,
+                         metrics.get("first_clause_ready_ms") or 0.0,
+                         metrics["tts_first_ms"] or 0.0,
+-                        (spec.clause0_text or "")[:16],
++                        (spec.first_pcm_text or "")[:16],
+                         metrics.get("spec_lead_ms") or 0.0,
+                     ),
+                     flush=True,
+                 )
+ 
++        async def flush_prebuffer() -> None:
++            if edge_prebuf_buf and epoch == self.epoch:
++                out = bytes(edge_prebuf_buf)
++                edge_prebuf_buf.clear()
++                await emit_pcm_now(out, edge_prebuf_idx, edge_prebuf_sr)
++
+         async def emit_pcm(pcm: bytes, clause_idx: int, sr: int) -> None:
+-            nonlocal edge_prebuf_active, edge_prebuf_sr
+-            if edge_prebuf_active:
+-                if clause_idx == 0:
+-                    edge_prebuf_sr = sr
+-                    edge_prebuf_buf.extend(pcm)
+-                    need = int(self._edge_tts_prebuffer_ms / 1000.0 * sr) * 2
+-                    if len(edge_prebuf_buf) < need:
+-                        return
+-                    out = bytes(edge_prebuf_buf)
+-                    edge_prebuf_buf.clear()
+-                    edge_prebuf_active = False
+-                    await emit_pcm_now(out, 0, sr)
+-                    return
+-                edge_prebuf_active = False
+-                if edge_prebuf_buf:
+-                    out = bytes(edge_prebuf_buf)
+-                    edge_prebuf_buf.clear()
+-                    await emit_pcm_now(out, 0, edge_prebuf_sr or sr)
+-                await emit_pcm_now(pcm, clause_idx, sr)
++            nonlocal edge_prebuf_idx, edge_prebuf_sr
++            if not pcm:
++                return
++            if edge_prebuf_buf and (edge_prebuf_idx, edge_prebuf_sr) != (clause_idx, sr):
++                await flush_prebuffer()
++            if epoch != self.epoch:
++                return
++            # A failed clause without onset doesn't count as the first audio.
++            if self._edge_tts_prebuffer_ms > 0.0 and metrics["ttfa_ms"] is None:
++                edge_prebuf_idx, edge_prebuf_sr = clause_idx, sr
++                edge_prebuf_buf.extend(pcm)
++                need = int(self._edge_tts_prebuffer_ms / 1000.0 * sr) * 2
++                if len(edge_prebuf_buf) >= need:
++                    await flush_prebuffer()
+                 return
+             await emit_pcm_now(pcm, clause_idx, sr)
+ 
+         async def emit_clause_done(ev: Tuple[Any, ...]) -> None:
++            # Short clauses cannot reach the threshold after their stream ends.
++            if edge_prebuf_buf and ev[1] == edge_prebuf_idx:
++                await flush_prebuffer()
++            if epoch != self.epoch:
++                return
+             if len(ev) >= 8:
+                 (
+                     _,
+@@ -2045,10 +2052,7 @@
+                     raise ev[1]
+                 elif kind == "tts_error":
+                     raise ev[1]
+-            if edge_prebuf_buf and epoch == self.epoch:
+-                out = bytes(edge_prebuf_buf)
+-                edge_prebuf_buf.clear()
+-                await emit_pcm_now(out, 0, edge_prebuf_sr or self.tts_stream_sr)
++            await flush_prebuffer()
+             if full_reply and epoch == self.epoch:
+                 self.history.append({"role": "assistant", "content": full_reply})
+                 self._trim_history()
+@@ -3323,7 +3327,8 @@
+                             clause_idx,
+                             meta=clause_meta if robust_mode else None,
+                         )
+-                        if self._edge_tts_prebuffer_ms > 0.0 and clause_idx == 0:
++                        awaiting_audio = metrics["ttfa_ms"] is None
++                        if self._edge_tts_prebuffer_ms > 0.0 and awaiting_audio:
+                             pcm_gen = self._edge_prebuffer_pcm(pcm_gen, sr)
+                         try:
+                             async for pcm in pcm_gen:
+@@ -3335,7 +3340,7 @@
+                                     if held and not hold_whole:
+                                         self._resume_llm()
+                                         held = False
+-                                    if clause_idx == 0:
++                                    if awaiting_audio:
+                                         metrics["tts_first_ms"] = round(first_ms, 2)
+                                         metrics["ttfa_ms"] = round(
+                                             (time.perf_counter() - t_turn_end) * 1000.0, 2
+@@ -3363,7 +3368,7 @@
+                                 # gets the first PCM without waiting for a JSON
+                                 # serialization/WS frame ahead of it.
+                                 await self.send_audio(pcm, sr, epoch, clause_idx)
+-                                if first_pcm and clause_idx == 0:
++                                if first_pcm and awaiting_audio:
+                                     await self.send_json({"type": "metrics", **metrics})
+                                     spec_log = ""
+                                     if spec_fields:

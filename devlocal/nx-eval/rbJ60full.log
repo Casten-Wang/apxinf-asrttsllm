@@ -1,0 +1,130 @@
+===== [START] 2026-12-21T03:55:55Z (epoch 1797825355) =====
+  uptime:  11:55:55 up 4 days,  1:01,  0 users,  load average: 0.23, 0.37, 0.33
+  loadavg: 0.23 0.37 0.33 1/376 449518
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2801        9959          94        2882       12453
+    交换：       7821         282        7539
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=306000000 gpu_temp_mC=68875 tj_temp_mC=71093 cpu_temp_mC=70812
+  tegrastats: 12-21-2026 11:55:56 RAM 2898/15644MB (lfb 241x4MB) SWAP 282/7822MB (cached 1MB) CPU [3%@729,0%@729,3%@729,18%@729,1%@729,0%@729,1%@729,1%@729] GR3D_FREQ 0% cv0@65.781C cpu@70.125C soc2@64.218C soc0@67.187C cv1@66.593C gpu@68.343C tj@70.125C soc1@65.906C cv2@62.656C VDD_IN 5704mW/5781mW VDD_CPU_GPU_CV 925mW/925mW VDD_SOC 1541mW/1541mW
+asr before MiB 12442
+asr ready 7.06 MiB 11591
+RUN readback/readback.py --voice runs/joint60-common --voice runs/joint60-turns --voice runs/joint60-hard --voice runs/joint60-controls
+voice:runs/joint60-common w00_weather_w00_weather ok 0.0
+voice:runs/joint60-common w01_greet_w01_greet ok 0.0
+voice:runs/joint60-common w02_sky_w02_sky ok 0.0
+voice:runs/joint60-common w03_fruits_w03_fruits ok 0.0
+voice:runs/joint60-common w04_story_w04_story ok 0.0
+voice:runs/joint60-common w05_cpu_gpu_w05_cpu_gpu ok 0.004878048780487805
+voice:runs/joint60-common w06_long_input_w06_long_input ok 0.0
+voice:runs/joint60-common q_e08_q_e08 ok 0.0
+voice:runs/joint60-common q_f02_q_f02 ok 0.044444444444444446
+voice:runs/joint60-common q_f09_q_f09 ok 0.010101010101010102
+voice:runs/joint60-common q_y03_q_y03 ok 0.0
+voice:runs/joint60-common w_10s_w_10s ok 0.0
+voice:runs/joint60-common w_1s_w_1s ok 0.0
+voice:runs/joint60-common w_1s_boundary_w_1s_boundary ok 0.0
+voice:runs/joint60-common w_2s_w_2s ok 0.0
+voice:runs/joint60-common w_30s_w_30s ok 0.0
+voice:runs/joint60-common n01_short_statement_n01_short_statement ok 0.0
+voice:runs/joint60-common n02_short_command_n02_short_command ok 0.0
+voice:runs/joint60-common n03_math_question_n03_math_question ok 0.0
+voice:runs/joint60-common n04_q_pause350_n04_q_pause350 ok 0.0
+voice:runs/joint60-common n05_s_pause600_n05_s_pause600 ok 0.0
+voice:runs/joint60-common n06_open_pause1000_n06_open_pause1000 ok 0.0
+voice:runs/joint60-common n07_open_trailing_n07_open_trailing ok 0.0
+voice:runs/joint60-common p01_qf09_pause660_p01_qf09_pause660 ok 0.010101010101010102
+voice:runs/joint60-common p04_long_pause600_p04_long_pause600 ok 0.0
+voice:runs/joint60-turns s1_t01_s1_t01 ok 0.0625
+voice:runs/joint60-turns s1_t02_s1_t02 ok 0.07692307692307693
+voice:runs/joint60-turns s1_t03_s1_t03 ok 0.0
+voice:runs/joint60-turns s1_t04_s1_t04 ok 0.0
+voice:runs/joint60-turns s1_t05_s1_t05 ok 0.0
+voice:runs/joint60-turns s1_t06_s1_t06 ok 0.0
+voice:runs/joint60-turns s1_t07_s1_t07 ok 0.0
+voice:runs/joint60-turns s1_t08_s1_t08 ok 0.0
+voice:runs/joint60-turns s1_t09_s1_t09 ok 0.0
+voice:runs/joint60-turns s1_t10_s1_t10 ok 0.0
+voice:runs/joint60-turns s1_t11_s1_t11 ok 0.25
+voice:runs/joint60-turns s1_t12_s1_t12 ok 0.0
+voice:runs/joint60-turns s1_t13_s1_t13 ok 0.0
+voice:runs/joint60-turns s1_t14_s1_t14 ok 0.0
+voice:runs/joint60-turns s2_t01_s2_t01 ok 0.0
+voice:runs/joint60-turns s2_t02_s2_t02 ok 0.0
+voice:runs/joint60-turns s2_t03_s2_t03 ok 0.0
+voice:runs/joint60-turns s2_t04_s2_t04 ok 0.0
+voice:runs/joint60-turns s2_t05_s2_t05 ok 0.0
+voice:runs/joint60-turns s2_t06_s2_t06 ok 0.0
+voice:runs/joint60-turns s2_t07_s2_t07 ok 0.0
+voice:runs/joint60-turns s2_t08_s2_t08 ok 0.1
+voice:runs/joint60-turns s2_t09_s2_t09 ok 0.0
+voice:runs/joint60-turns s2_t10_s2_t10 ok 0.09090909090909091
+voice:runs/joint60-turns s2_t11_s2_t11 ok 0.0
+voice:runs/joint60-turns s2_t12_s2_t12 ok 0.0
+voice:runs/joint60-turns s2_t13_s2_t13 ok 0.0
+voice:runs/joint60-turns s2_t14_s2_t14 ok 0.0
+voice:runs/joint60-hard noise_white_s10_w00_noise_white_s10_w00 ok 0.0
+voice:runs/joint60-hard noise_babble_s00_w03_fruits_noise_babble_s00_w03_fruits ok 0.05194805194805195
+voice:runs/joint60-hard noise_tv_s05_w00_noise_tv_s05_w00 ok 0.0
+voice:runs/joint60-hard noise_music_s00_n01_short_statement_noise_music_s00_n01_short_statement ok 0.0
+voice:runs/joint60-hard reverb_rt80_w00_weather_reverb_rt80_w00_weather ok 0.0
+voice:runs/joint60-hard echo_delay80ms_09db_w03_fruits_echo_delay80ms_09db_w03_fruits ok 0.0
+voice:runs/joint60-hard gain_m30db_w03_fruits_gain_m30db_w03_fruits ok 0.0
+voice:runs/joint60-hard clip_hard20db_w00_weather_clip_hard20db_w00_weather ok 0.0
+voice:runs/joint60-hard band_telephone_q_f09_band_telephone_q_f09 ok 0.010101010101010102
+voice:runs/joint60-hard drop_w03_fruits_150ms_drop_w03_fruits_150ms ok 0.0
+voice:runs/joint60-hard gap_900ms_at450ms_w00_weather_gap_900ms_at450ms_w00_weather ok ['interruption_or_mixed_epochs']
+voice:runs/joint60-hard hum_60hz_m18db_q_f09_hum_60hz_m18db_q_f09 ok 0.010101010101010102
+voice:runs/joint60-hard SSB07460029_clean_SSB07460029_clean ok 0.017857142857142856
+voice:runs/joint60-hard SSB07460029_lp800_SSB07460029_lp800 ok 0.0
+voice:runs/joint60-hard SSB07460029_noise0_SSB07460029_noise0 no_output ['source_error', 'ambiguous_or_missing_reply']
+voice:runs/joint60-hard SSB07460029_mixed_SSB07460029_mixed ok 0.0
+voice:runs/joint60-hard SSB07490091_clean_SSB07490091_clean ok 0.017543859649122806
+voice:runs/joint60-hard SSB07490091_lp800_SSB07490091_lp800 ok 0.0
+voice:runs/joint60-hard SSB07490091_noise0_SSB07490091_noise0 ok 0.014084507042253521
+voice:runs/joint60-hard SSB07490091_mixed_SSB07490091_mixed ok 0.0
+voice:runs/joint60-hard SSB04070406_clean_SSB04070406_clean ok 0.0
+voice:runs/joint60-hard SSB04070406_lp800_SSB04070406_lp800 ok 0.0
+voice:runs/joint60-hard SSB04070406_noise0_SSB04070406_noise0 ok 0.0
+voice:runs/joint60-hard SSB04070406_mixed_SSB04070406_mixed ok 0.0
+voice:runs/joint60-hard SSB01390365_clean_SSB01390365_clean ok 0.0
+voice:runs/joint60-hard SSB01390365_lp800_SSB01390365_lp800 ok 0.0
+voice:runs/joint60-hard SSB01390365_noise0_SSB01390365_noise0 ok 0.0
+voice:runs/joint60-hard SSB01390365_mixed_SSB01390365_mixed ok 0.0
+voice:runs/joint60-hard SSB05390268_clean_SSB05390268_clean ok 0.0
+voice:runs/joint60-hard SSB05390268_lp800_SSB05390268_lp800 ok 0.0
+voice:runs/joint60-hard SSB05390268_noise0_SSB05390268_noise0 ok 0.0
+voice:runs/joint60-hard SSB05390268_mixed_SSB05390268_mixed ok 0.041666666666666664
+voice:runs/joint60-hard SSB01970030_clean_SSB01970030_clean ok 0.0
+voice:runs/joint60-hard SSB01970030_lp800_SSB01970030_lp800 ok 0.0
+voice:runs/joint60-hard SSB01970030_noise0_SSB01970030_noise0 ok 0.0
+voice:runs/joint60-hard SSB01970030_mixed_SSB01970030_mixed ok 0.0
+voice:runs/joint60-hard SSB04340422_clean_SSB04340422_clean ok 0.0
+voice:runs/joint60-hard SSB04340422_lp800_SSB04340422_lp800 ok 0.0
+voice:runs/joint60-hard SSB04340422_noise0_SSB04340422_noise0 ok 0.0
+voice:runs/joint60-hard SSB04340422_mixed_SSB04340422_mixed ok 0.0
+voice:runs/joint60-hard SSB03750348_clean_SSB03750348_clean ok 0.0
+voice:runs/joint60-hard SSB03750348_lp800_SSB03750348_lp800 ok 0.0
+voice:runs/joint60-hard SSB03750348_noise0_SSB03750348_noise0 ok 0.0
+voice:runs/joint60-hard SSB03750348_mixed_SSB03750348_mixed ok 0.0
+voice:runs/joint60-controls eos-w00_weather_w00_weather ok 0.0
+voice:runs/joint60-controls eos-w03_fruits_w03_fruits ok 0.0
+voice:runs/joint60-controls eos-n02_short_command_n02_short_command ok 0.0
+voice:runs/joint60-controls eos-n04_q_pause350_n04_q_pause350 ok 0.0
+voice:runs/joint60-controls eos-n05_s_pause600_n05_s_pause600 ok 0.0
+voice:runs/joint60-controls eos-n06_open_pause1000_n06_open_pause1000 ok 0.0
+voice:runs/joint60-controls eos-n07_open_trailing_n07_open_trailing ok 0.0
+voice:runs/joint60-controls eos-p01_qf09_pause660_p01_qf09_pause660 ok 0.010101010101010102
+min MiB 10167 reaped ['asr', 'probe']
+===== [END] 2026-12-21T03:57:07Z (epoch 1797825427) =====
+  uptime:  11:57:07 up 4 days,  1:02,  0 users,  load average: 0.26, 0.35, 0.33
+  loadavg: 0.26 0.35 0.33 3/378 449619
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2803        9558          94        3282       12452
+    交换：       7821         282        7539
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=72250 tj_temp_mC=74375 cpu_temp_mC=74187
+  tegrastats: 12-21-2026 11:57:08 RAM 2898/15644MB (lfb 241x4MB) SWAP 282/7822MB (cached 1MB) CPU [2%@729,37%@729,7%@729,0%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@68.718C cpu@73.062C soc2@67C soc0@69.75C cv1@69.562C gpu@71.312C tj@73.062C soc1@68.562C cv2@65.218C VDD_IN 7542mW/8231mW VDD_CPU_GPU_CV 1231mW/1692mW VDD_SOC 2770mW/2923mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261221T035555Z_449509.log 2026-12-21T03:57:08Z =====

@@ -1,0 +1,8 @@
+{
+  "APP_VARIANT": "B",
+  "APXINF_LLM_KV_DEBUG": "1",
+  "APXINF_LLM_KV_PROMPT_ONLY": "1",
+  "APXINF_LLM_KV_REUSE": "1",
+  "APXINF_MINICPM5_PREFILL_LIVE_BUCKETS": "1",
+  "LLM_BIN": "/home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/utf8/apxinf-llm-server"
+}

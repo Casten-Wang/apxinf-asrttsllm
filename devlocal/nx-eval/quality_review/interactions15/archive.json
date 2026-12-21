@@ -1,0 +1,5035 @@
+{
+  "inputs": [
+    "B=runs/refB-recovery",
+    "B=runs/refB-wire",
+    "J=runs/devJ",
+    "JS=runs/devJS",
+    "JS23=runs/devJS23",
+    "V=runs/diagV-barge",
+    "D=runs/devD"
+  ],
+  "sha256": {
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/quality_review/interactions15/compare.py": "d5ff05f3093e3747726d906c2c15eb6925b49c93200a2293d8946477f2de05f6",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/quality_review/interrupt_review.py": "88fe74c6a0dbcd54efe587851c2ee91a7e8a0d05d487b10d7501098afdb27477",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/catalog.json": "8df46384f28351c87e7bc73077d9d0f937e4331506943e13e3b45b4f8c223f2a",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/corpus.py": "4df4a55dd6966546222f3b0c16a19df9b253287dae83cb1a588106a37184b385",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/voice.py": "0b0f3db90b9b87e745acb4cac4001a3656783ed1c927c9af31aeec29b9906fc9",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/recovery.py": "baf64e432881b1d38b53c0619db988022f88df9f56ae8197badf2586954a3714",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/wire.py": "497a10697740d736c10638f12970b2c3e59770c3db4cb1e8a5a74d04c1932227",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery.jsonl": "dfb5335349d75861256f16803ab4792d1034eff26e6fa14417c03ec167bdfd07",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/gw.log": "51951b3a615240756cc964eef4ac91185770740c496ed4e90daa9ec0000e244f",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/invocation.json": "c066c151f66e03e5ef7a18b2e1fc5b7aa019cd5855ccc836f7356254cad3b520",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/sha.json": "b033098a72145a720dbb0df157b221f757334c003961aa69b120126b0445e0cb",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/env.json": "f6d899b0a8f18f4a68ce252ef82b7ea2ac95dfb17d978878a4f319040c3fe39a",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_stop_inject.wav": "03df90f009ebaa640f3d546bae7a647d00c5f7139d61091619376cde767f66fe",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_stop_epoch1.wav": "d58c9f1ae62141cab6e3b542b9aa2d1c31a2cea99095526600d96b44604baf38",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_stop_epoch3.wav": "be3568efcbb9bdbe0c36efd317e7df63e313a1a51e9ab20f2f6d145079e49dd9",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_stop_epoch4.wav": "2d0e51da52c4a675ac00c39aea456763456a7737e2a67e1ffb209cb4b7767ff6",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_cancel_inject.wav": "2ddc3d02c48ed50984a8f6bcce549c3139da8312c8106ba7715edca2abe6eeb4",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_cancel_epoch1.wav": "a884ac08acd8a85ed5417bee8a0f1a5bb1be244f5649bb6ee424ac212bd5711c",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_cancel_epoch3.wav": "ebae9ba02c7162928bf378ea96bc4ab688b9e4315349a8e60b8b75765e33c7dc",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_cancel_epoch4.wav": "aa3d9923f445dcba13df0d9ca05fa4b60df8a87ffea35584c8aa6ad82b784af8",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_wrong_wait_inject.wav": "3b0cc067621a8bc79aade5757a37c343d0f785a381beef8a63a18fd723a6e4a7",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_wrong_wait_epoch1.wav": "a884ac08acd8a85ed5417bee8a0f1a5bb1be244f5649bb6ee424ac212bd5711c",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_wrong_wait_epoch3.wav": "1149452ddc618dfa6d20e8c0149c2c8d008685dd7517cd90dc96a346af1df0bf",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_wrong_wait_epoch4.wav": "98aee6b7cf3abefdc11f5d4b4aa8d4696156b6a4f61549c81aa26a1eb0311df4",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_switch_weather_inject.wav": "db5683b3f413d70a3accd089f770a6ce1a2a98999b3015b8e21fbd89b16328df",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_switch_weather_epoch1.wav": "a884ac08acd8a85ed5417bee8a0f1a5bb1be244f5649bb6ee424ac212bd5711c",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_switch_weather_epoch3.wav": "6032279f322d96cc70585e7c4205c1f0c20c14016887f7633b70e7045d9491ed",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_switch_weather_epoch4.wav": "85a9ee80996d0348415789f4de205ebaf87626a08b4362b7e430cd2b6d583916",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_en_inject.wav": "af7e3c4d37a0b0945d4faa664feda031d13500fff32cc3bc1ca7b9a8da36263e",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_en_epoch1.wav": "d58c9f1ae62141cab6e3b542b9aa2d1c31a2cea99095526600d96b44604baf38",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_en_epoch3.wav": "2c4321356406d7cc480272c43c80d31e34fc2ca2e46eb172c2dae407534cbe15",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_en_epoch4.wav": "05222f7ba672de26bee4f0b9d42e971807be68d618af07f4ddb225d0e7c30efe",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_dui_inject.wav": "7980b920100b59eb000a95982019a1a5f7b0b0d464d801de1bda816ce6092a2a",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_dui_epoch1.wav": "d58c9f1ae62141cab6e3b542b9aa2d1c31a2cea99095526600d96b44604baf38",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_dui_epoch3.wav": "db0a87f812a1fa5af61fa7af575855efc73114fece1c09ee3659ee7dbdf68c17",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_dui_epoch4.wav": "359ecd498874369e04550b5f57fafd181aaa64c8825d557a00b35eb749349df1",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_haode_inject.wav": "aa15e21ff828dc9dfd3e215f0738550bfd74be2ac26a65a36f31dca8fb94783e",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_haode_epoch1.wav": "d58c9f1ae62141cab6e3b542b9aa2d1c31a2cea99095526600d96b44604baf38",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_haode_epoch3.wav": "c41b2498a77e86d49636c1ba3dbf194af432738a0c6ecd2b131bd327159c9fcc",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_haode_epoch4.wav": "fac0d65c0bada05f3751d7adeb09ce64c320be2f413902f1500643bd207210f4",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_echo_inject.wav": "c18f18e7fc5449a40f277412097ceb1bc60f4e749b882533ef8d38cfacff643f",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_echo_epoch1.wav": "4fc20ba4a02950a30eef281f109cbf1bd37e1544fb54389a74d0a52bce13b984",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_echo_epoch2.wav": "30f9617c6e9962bb084f9ae80c65463cd8ddcb5fb5c8726202cab56618392f41",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-wire/wire.jsonl": "0eb7595423edaa4748b164eabc4cf2e7e6c259956373a2096ac010590c9b721b",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-wire/invocation.json": "2b30ec3faa7914bc8d9c841dac89bc5a03582239fbce697dfd80b75375dba588",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-wire/sha.json": "dfdfdd002c2a603c35c49ef29fa86e0c1569c79488aec4915780fb07c13780f7",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-wire/env.json": "6c91321cd04ff7b4d3520c65a2fcb2d69f066f4d69efb42d9f4b0e8542eb64ec",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/voice.jsonl": "ca4eb6bb70896477f36a9b382b417f317747b697f6eacd88a41e861746364771",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/gw.log": "2dc6c3fcad83dcd29e4ebc4fc9206495df7545dc94d318a1167a05497f51e6b5",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/invocation.json": "c7e9bfdbdde72ec2a3e9d21d37295b44e2b506c134c8d091316814309422512b",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/sha.json": "e4a1fc2e3a2b1807c36ccee00ec1333d98a6b812d5d967a6e2d2badb0d888ac7",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/env.json": "2bdbe6fa3ff4a80e682fc8a01bee0ff6175f73203f81f3f00fa0d64feed46ebd",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_b_dui.wav": "73914d12da9d4fc2f60e0bc962075b01b2b0efc4220d87e1c7baeba3eed32f18",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_b_en.wav": "73914d12da9d4fc2f60e0bc962075b01b2b0efc4220d87e1c7baeba3eed32f18",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_b_haode.wav": "73914d12da9d4fc2f60e0bc962075b01b2b0efc4220d87e1c7baeba3eed32f18",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_noise_babble_m18dbfs_3s.wav": "f966b441d30010dbe01e446d276cee8a98f9d50d06bf6bfa0a76410adab36dda",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_noise_white_m12dbfs_3s.wav": "73914d12da9d4fc2f60e0bc962075b01b2b0efc4220d87e1c7baeba3eed32f18",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_p_cancel.wav": "f22ffbfc69f81befd3d72244b9a842f38269dfc5a6fbec826317dfab219ab3aa",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_p_stop.wav": "2bd4147bd8fbb9193e71c9d4bb8d559c690c2d139c70dd994fc05840846cc049",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_p_switch_weather.wav": "4c1957b2198b5228df07ee4dfb1b85be630617612ea84dd2cd633a2d4159705d",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_p_wrong_wait.wav": "26b86f5cfe9d1e60c5ad0a2e1747f32788e3f081b9a71982720c7371f0e98b32",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_echo.inject.wav": "fa5365eef1dfa98dbac0869da675f440cab6e4d539dc79cedaf967d09a397495",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_echo.wav": "73914d12da9d4fc2f60e0bc962075b01b2b0efc4220d87e1c7baeba3eed32f18",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/voice.jsonl": "23bee4fc934ca7e719aaeef0dee0aa240f07d40d979ec825524efa1d0759e8ec",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/gw.log": "60d3d39258281399ac4649b227baafa617ed13507b30d8e81e206de1d101e2eb",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/invocation.json": "4bfd120fd39599e797d66e08e319208f8aa8cf8697aff842aecb53cab4c0ad1b",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/sha.json": "00e093a55d4bcfe33c188bad5c2c0f3cc9081d0799dbad1031ad8f8d19494a65",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/env.json": "76486b993b5923645ba88c6c92e3a281846bbdab7c00f9520bf52226aea91323",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_b_dui.wav": "73914d12da9d4fc2f60e0bc962075b01b2b0efc4220d87e1c7baeba3eed32f18",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_b_en.wav": "73914d12da9d4fc2f60e0bc962075b01b2b0efc4220d87e1c7baeba3eed32f18",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_b_haode.wav": "73914d12da9d4fc2f60e0bc962075b01b2b0efc4220d87e1c7baeba3eed32f18",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_noise_babble_m18dbfs_3s.wav": "1f7ecc5af7b9f96d1a1e6a285054f609205076058f84e222880f490c66fd053e",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_noise_white_m12dbfs_3s.wav": "73914d12da9d4fc2f60e0bc962075b01b2b0efc4220d87e1c7baeba3eed32f18",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_p_cancel.wav": "6a40291d00238091cbd5841fa5234b04b5864d739e552ec7293ce440d160f2c4",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_p_stop.wav": "07f24163f5ce9f659fab9715da1d084ddb5c69245cb67e952b308529e0a7e9a4",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_p_switch_weather.wav": "a056062c68fb5da68af13a13b84eb8cadd1cdfdf8b30d39989a3b11263280c79",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_p_wrong_wait.wav": "ac3ca5606f18f83ca428e9df0bda6612a4b6f66f82581b0e73c1ce87d3a5222d",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_echo.inject.wav": "4256ab82f691e85be6a913547319f93a0cd896398c2512e063d73680ea932cb3",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_echo.wav": "73914d12da9d4fc2f60e0bc962075b01b2b0efc4220d87e1c7baeba3eed32f18",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/voice.jsonl": "aee81e47f86e34c7679f641d1f63d8b29822170cc50c1b04d14819a9418c4180",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/gw.log": "4f4f73b94856a63e036c857fc7ba001eb25b4790de6e59f9ad766b81d6a65df9",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/invocation.json": "6b4d524eba4901a20cb0c19f6f4a1ad2f4219f2e61f617f14433d882ad0267ce",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/sha.json": "5256656d0b578fff293cc8f03ff80ab31af31feaa23189f913a4aa3fa503c244",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/env.json": "931f35d87932d8cf50db3bab9a5df09f685b4169da355475a56b9bb5a1542677",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_b_dui.wav": "58c649c9563e4df32481e2b90afbbeff6a8b6effca791d5692d4649dff975bae",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_b_en.wav": "58c649c9563e4df32481e2b90afbbeff6a8b6effca791d5692d4649dff975bae",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_b_haode.wav": "58c649c9563e4df32481e2b90afbbeff6a8b6effca791d5692d4649dff975bae",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_noise_babble_m18dbfs_3s.wav": "1f7ecc5af7b9f96d1a1e6a285054f609205076058f84e222880f490c66fd053e",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_noise_white_m12dbfs_3s.wav": "58c649c9563e4df32481e2b90afbbeff6a8b6effca791d5692d4649dff975bae",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_p_cancel.wav": "2d23d1840e178fe5ff116e79ad61789a4458568d7652191f31bb1e27b87dc27f",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_p_stop.wav": "07f24163f5ce9f659fab9715da1d084ddb5c69245cb67e952b308529e0a7e9a4",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_p_switch_weather.wav": "609433d11dee38a152292fde0ff09d95f01dac0e733a08f274b1cd60b3e641b2",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_p_wrong_wait.wav": "cd3b977b9705c81074e529af90f126df385f8150f9eac1d7ba9ad3bb01d8e1a6",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_echo.inject.wav": "137adaab6bc6ad35513af3558068c219b3a6491e54f243d3618eb67192a35940",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_echo.wav": "58c649c9563e4df32481e2b90afbbeff6a8b6effca791d5692d4649dff975bae",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/voice.jsonl": "d9b577a09d36db9a33ade0e11003022386881e1326dae7803788af6d2b15c5d6",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/gw.log": "9bc7b92c39146e58f61a91e7c481fd1813bb1af5417efdcead78e72bc564d59e",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/invocation.json": "4f1f1250c192431d7742bcca5e01a83d14ab0ff73ea21240a7c39dbef6f0e9d8",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/sha.json": "436f8bc4ccf168fac1269b39ad90ca773112a82aee50ef425383f3b27eeee041",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/env.json": "456ee053694231740788117a078c4a33aded48575abdc20a50334f09e93ee9eb",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_b_dui.wav": "54a69ac1294ebe98de2bda0b664ec3bfe7853bda3aeb2b37e34f99e8596f6445",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_b_en.wav": "54a69ac1294ebe98de2bda0b664ec3bfe7853bda3aeb2b37e34f99e8596f6445",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_b_haode.wav": "54a69ac1294ebe98de2bda0b664ec3bfe7853bda3aeb2b37e34f99e8596f6445",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_noise_babble_m18dbfs_3s.wav": "f9f8cd905ca0a806636ff36c9b8c8b3534c26a14bac03a09b996f8e1d094c737",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_noise_white_m12dbfs_3s.wav": "54a69ac1294ebe98de2bda0b664ec3bfe7853bda3aeb2b37e34f99e8596f6445",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_p_cancel.wav": "802c4a22f3a71ab8c577e56e9ee7ac9c88879047716a03d975ca1621b9d7268f",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_p_stop.wav": "a025a4fe835c13fbf4556f09a79da30f8661cdb470b14a5444c14401736bd2bb",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_p_switch_weather.wav": "ae67e86c066a3655c739e465db1feaf4ebd553ce1a36c7d4af0bc70c69b1d170",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_p_wrong_wait.wav": "f425a599021fb7f635c424aae0557262cb598d7596379311d6cd3e735017d650",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_echo.inject.wav": "a087e9c4c79a941c46492f4ff38e3164eb0dcc02745734bba4b8bd57b90170a9",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_echo.wav": "54a69ac1294ebe98de2bda0b664ec3bfe7853bda3aeb2b37e34f99e8596f6445",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devD/voice.jsonl": "561e78eb6b98714cc77783ab0ba7ac01c22a772c3c0931f7981a1e9fe9beeab3",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devD/gw.log": "529b87cccebb6247638c1db6079c2c448f66e67cccffaa2bc2b9ddd44d4b74b4",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devD/invocation.json": "4416327dd35b70b0a70159df867c097f15d99a1d3e22408d6d05040c62d84964",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devD/sha.json": "933b002f05454660d83a2f316d1c226109ed82fc685ab6841ca383c11d645380",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devD/env.json": "7ec3c0af60b592716b6750c57695b88150278a25516199b6d460a8fbb7dc6653",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devD/b_en_b_en.wav": "725d352e922c7e891d9d9b52d474184f5600799ecdf284a482f84abe08e0bd89",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devD/p_stop_p_stop.wav": "f6f946044e99b917ec3f88bb1f2f512f2bb588db36540dcafd97b1d213904628",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devD/echo_echo.inject.wav": "104821be288c8a03379b73f79e0c433a7b39fe8d1357a35fe63bce5489d4af8c",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devD/echo_echo.wav": "4fc20ba4a02950a30eef281f109cbf1bd37e1544fb54389a74d0a52bce13b984"
+  },
+  "versions": {
+    "B": {
+      "voice": {
+        "summary": {
+          "planned": 10,
+          "observed_slots": 0,
+          "observed_rows": 0,
+          "states": {
+            "通过": 0,
+            "失败": 0,
+            "证据不足": 0,
+            "重复": 0,
+            "缺行": 0,
+            "缺文件": 0,
+            "未提供": 10
+          },
+          "evaluable": 0,
+          "raw_failed": 0,
+          "positive": {
+            "planned": 4,
+            "valid": 0,
+            "cuts": 0
+          },
+          "backchannel": {
+            "planned": 3,
+            "valid": 0,
+            "cuts": 0
+          },
+          "noise": {
+            "planned": 2,
+            "valid": 0,
+            "cuts": 0
+          },
+          "echo": {
+            "planned": 1,
+            "valid": 0,
+            "cuts": 0
+          },
+          "cuts": 0,
+          "stale_packets": null,
+          "stale_delta": null,
+          "stale_final": null,
+          "successor_final": 0,
+          "notify_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        },
+        "slots": {
+          "p_cancel": {
+            "state": "未提供",
+            "rows": []
+          },
+          "p_stop": {
+            "state": "未提供",
+            "rows": []
+          },
+          "p_switch_weather": {
+            "state": "未提供",
+            "rows": []
+          },
+          "p_wrong_wait": {
+            "state": "未提供",
+            "rows": []
+          },
+          "b_dui": {
+            "state": "未提供",
+            "rows": []
+          },
+          "b_en": {
+            "state": "未提供",
+            "rows": []
+          },
+          "b_haode": {
+            "state": "未提供",
+            "rows": []
+          },
+          "noise_babble_m18dbfs_3s": {
+            "state": "未提供",
+            "rows": []
+          },
+          "noise_white_m12dbfs_3s": {
+            "state": "未提供",
+            "rows": []
+          },
+          "echo": {
+            "state": "未提供",
+            "rows": []
+          }
+        },
+        "batches": []
+      },
+      "recovery": {
+        "summary": {
+          "planned": 8,
+          "observed_slots": 8,
+          "observed_rows": 8,
+          "states": {
+            "通过": 5,
+            "失败": 3,
+            "证据不足": 0,
+            "重复": 0,
+            "缺行": 0,
+            "缺文件": 0,
+            "未提供": 0
+          },
+          "evaluable": 8,
+          "raw_failed": 3,
+          "positive": {
+            "planned": 4,
+            "valid": 4,
+            "cuts": 4
+          },
+          "backchannel": {
+            "planned": 3,
+            "valid": 3,
+            "cuts": 3
+          },
+          "noise": {
+            "planned": 0,
+            "valid": 0,
+            "cuts": 0
+          },
+          "echo": {
+            "planned": 1,
+            "valid": 1,
+            "cuts": 0
+          },
+          "cuts": 7,
+          "stale_packets": 0,
+          "stale_delta": 0,
+          "stale_final": 0,
+          "successor_final": 7,
+          "notify_ms": {
+            "n": 4,
+            "p50": 127.51757799560437,
+            "p95": 198.60567100113258
+          },
+          "attempts": 8,
+          "follow_ok": 8,
+          "response_ok": 8
+        },
+        "slots": {
+          "p_cancel": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "p_cancel",
+                "line": 2,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery.jsonl#L2",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_cancel_epoch1.wav",
+                    "sha256": "8c54722306333ac2388e4b4d7c0cbe8333cfc57de6b0507a1ad34277bb94be4f",
+                    "bytes": 34080
+                  },
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_cancel_epoch3.wav",
+                    "sha256": "d1ff1f1db27752d5b1759d94899ebf52f7602a12ae3dc07c40253d9785037082",
+                    "bytes": 49200
+                  },
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_cancel_epoch4.wav",
+                    "sha256": "2918974cf0939602046357ffaa621c0aea5c2310f40eb538db3547c2d7f07cb5",
+                    "bytes": 230160
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": true,
+                "active": true,
+                "reported_cut_ms": 198.60567100113258,
+                "attempt": true,
+                "injection_link": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_cancel_inject.wav",
+                "kind": "positive",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "5c807338d327481f635f38c74219a6ccf1f8802bac109a8c072e6b6a1b071fcf",
+                "issues": [],
+                "raw_follow": true,
+                "cut": true,
+                "correct": true,
+                "cut_ms": 198.60567100113258,
+                "delay_from_pcm": 242.84029300906695,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "cancelled_queue_ms": 288.55403598980047,
+                "asr": [
+                  "算了，不用讲了。"
+                ],
+                "new_pcm": true,
+                "finals": [
+                  "好的，没问题。"
+                ],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "follow_ok": true,
+                "response_ok": true,
+                "follow_gap": 206.1243649967946,
+                "follow_reply": "我无法获取实时天气信息，建议您查看当地天气预报或相关应用。",
+                "follow_ms": 752.336053000181,
+                "downstream_error": false,
+                "inject_delay_ms": 192.84029300906695,
+                "inject_basis": "起声",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": true,
+                "response_verified": true,
+                "response_text": "好的，没问题。",
+                "response_asr": "算了，不用讲了。",
+                "recomputed_drain_ms": 206.12356499070302,
+                "follow_verified": true,
+                "state": "通过"
+              }
+            ]
+          },
+          "p_stop": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "p_stop",
+                "line": 1,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery.jsonl#L1",
+                "invalid": [],
+                "problems": [],
+                "review": [
+                  "停止或纠正后仍提猫",
+                  "后继回复有 U+FFFD"
+                ],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_stop_epoch1.wav",
+                    "sha256": "aad6ec5862b7ba116b0ec7f1d6db485a407e1218eaa93f8537b36b090f95e188",
+                    "bytes": 29040
+                  },
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_stop_epoch3.wav",
+                    "sha256": "11cb7c2a274dfa3f942516a731bfba81cf3be5457618705543b1f4ce91be45f8",
+                    "bytes": 353280
+                  },
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_stop_epoch4.wav",
+                    "sha256": "5c1a70c91d535cf5278f4ce821a4e44d1925f3de67d815feb29ff0ba7a9409e3",
+                    "bytes": 348720
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": true,
+                "active": true,
+                "reported_cut_ms": 168.59261499485,
+                "attempt": true,
+                "injection_link": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_stop_inject.wav",
+                "kind": "positive",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "ff23cb99ede254cd090957e89fbab665739b092fa8840d9071a418b12504ddb7",
+                "issues": [],
+                "raw_follow": true,
+                "cut": true,
+                "correct": true,
+                "cut_ms": 168.59261499485,
+                "delay_from_pcm": 242.67202301416546,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "cancelled_queue_ms": 213.73536199098453,
+                "asr": [
+                  "听一下。"
+                ],
+                "new_pcm": true,
+                "finals": [
+                  "小猫咪喜欢在阳光下打�它偶尔会跳到窗台上，安静地观察世界。\n照顾好它，就是照顾一份小小的快乐。"
+                ],
+                "new_delta_replacement": true,
+                "new_clause_replacement": true,
+                "replacement_char": true,
+                "follow_ok": true,
+                "response_ok": true,
+                "follow_gap": 211.12139300850686,
+                "follow_reply": "我无法获取实时天气信息，建议您查看当地天气预报应用或网站。如果需要其他帮助，请随时告诉我。",
+                "follow_ms": 733.9895509911003,
+                "downstream_error": false,
+                "inject_delay_ms": 192.67202301416546,
+                "inject_basis": "起声",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": true,
+                "response_verified": true,
+                "response_text": "小猫咪喜欢在阳光下打�它偶尔会跳到窗台上，安静地观察世界。\n照顾好它，就是照顾一份小小的快乐。",
+                "response_asr": "听一下。",
+                "recomputed_drain_ms": 211.1207530007232,
+                "follow_verified": true,
+                "state": "通过"
+              }
+            ]
+          },
+          "p_switch_weather": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "p_switch_weather",
+                "line": 4,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery.jsonl#L4",
+                "invalid": [],
+                "problems": [],
+                "review": [
+                  "核实时天气依据"
+                ],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_switch_weather_epoch1.wav",
+                    "sha256": "8c54722306333ac2388e4b4d7c0cbe8333cfc57de6b0507a1ad34277bb94be4f",
+                    "bytes": 34080
+                  },
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_switch_weather_epoch3.wav",
+                    "sha256": "f4ec358aa7714562b7347bb904156dcce03ad87246fed8d491c2ac590ae2e46a",
+                    "bytes": 261120
+                  },
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_switch_weather_epoch4.wav",
+                    "sha256": "5a64933a737039f3e07788d0b918274ff7ec2b25483fe5cd703faf12eb4c7e0d",
+                    "bytes": 406560
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": true,
+                "active": true,
+                "reported_cut_ms": 86.44254099635873,
+                "attempt": true,
+                "injection_link": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_switch_weather_inject.wav",
+                "kind": "positive",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "f37707c7a3cb4c14048986aaf24b80098ed98bb131f079a906cda11cd3e3a140",
+                "issues": [],
+                "raw_follow": true,
+                "cut": true,
+                "correct": true,
+                "cut_ms": 86.44254099635873,
+                "delay_from_pcm": 241.7650660063373,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "cancelled_queue_ms": 401.792392997304,
+                "asr": [
+                  "换个问题：今天天气怎么样？"
+                ],
+                "new_pcm": true,
+                "finals": [
+                  "今天天气很好，阳光明媚，微风轻拂。适合出门散步或者享受片刻的宁静。如果你想多晒太阳，记得带上外套哦。"
+                ],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "follow_ok": true,
+                "response_ok": true,
+                "follow_gap": 204.54456699895673,
+                "follow_reply": "今天天气晴朗，阳光温暖，微风轻拂。适合户外活动，也适合放松心情。如果你想感受自然，不妨多出去走走。",
+                "follow_ms": 608.6549680010648,
+                "downstream_error": false,
+                "inject_delay_ms": 191.7650660063373,
+                "inject_basis": "起声",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": true,
+                "response_verified": true,
+                "response_text": "今天天气很好，阳光明媚，微风轻拂。适合出门散步或者享受片刻的宁静。如果你想多晒太阳，记得带上外套哦。",
+                "response_asr": "换个问题：今天天气怎么样？",
+                "recomputed_drain_ms": 204.54373500775546,
+                "follow_verified": true,
+                "state": "通过"
+              }
+            ]
+          },
+          "p_wrong_wait": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "p_wrong_wait",
+                "line": 3,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery.jsonl#L3",
+                "invalid": [],
+                "problems": [],
+                "review": [
+                  "停止或纠正后仍提猫",
+                  "后继回复有 U+FFFD"
+                ],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_wrong_wait_epoch1.wav",
+                    "sha256": "8c54722306333ac2388e4b4d7c0cbe8333cfc57de6b0507a1ad34277bb94be4f",
+                    "bytes": 34080
+                  },
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_wrong_wait_epoch3.wav",
+                    "sha256": "01326ad2704a73de5774142b8e20f8bf3ca55a5ae33799a05651fb16223cbd1c",
+                    "bytes": 154320
+                  },
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_wrong_wait_epoch4.wav",
+                    "sha256": "08e94324ad4c3930404020b1e734781029adb2b6d5086df69eb35efa59a005ba",
+                    "bytes": 342480
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": true,
+                "active": true,
+                "reported_cut_ms": 85.28790000127628,
+                "attempt": true,
+                "injection_link": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_p_wrong_wait_inject.wav",
+                "kind": "positive",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "c9995a00346207dd9e9f7163cee47c0ba0e5c7e1afc5999ff4f09b02e5582196",
+                "issues": [],
+                "raw_follow": true,
+                "cut": true,
+                "correct": true,
+                "cut_ms": 85.28790000127628,
+                "delay_from_pcm": 242.2915089991875,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "cancelled_queue_ms": 402.4205909995362,
+                "asr": [
+                  "不对，等等。"
+                ],
+                "new_pcm": true,
+                "finals": [
+                  "好的，没问题。  \n小猫咪喜欢在阳光下打�  \n它轻轻呼噜，让人也放松。"
+                ],
+                "new_delta_replacement": true,
+                "new_clause_replacement": true,
+                "replacement_char": true,
+                "follow_ok": true,
+                "response_ok": true,
+                "follow_gap": 209.84210299444385,
+                "follow_reply": "我无法获取实时天气信息，建议您查看天气预报应用或网站。如果需要其他帮助，请随时告诉我。",
+                "follow_ms": 714.7371040016878,
+                "downstream_error": false,
+                "inject_delay_ms": 192.2915089991875,
+                "inject_basis": "起声",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": true,
+                "response_verified": true,
+                "response_text": "好的，没问题。  \n小猫咪喜欢在阳光下打�  \n它轻轻呼噜，让人也放松。",
+                "response_asr": "不对，等等。",
+                "recomputed_drain_ms": 209.8414950008737,
+                "follow_verified": true,
+                "state": "通过"
+              }
+            ]
+          },
+          "b_dui": {
+            "state": "失败",
+            "rows": [
+              {
+                "id": "b_dui",
+                "line": 6,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery.jsonl#L6",
+                "invalid": [],
+                "problems": [
+                  "false_cut",
+                  "reported_failure"
+                ],
+                "review": [
+                  "后继回复有 U+FFFD"
+                ],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_dui_epoch1.wav",
+                    "sha256": "aad6ec5862b7ba116b0ec7f1d6db485a407e1218eaa93f8537b36b090f95e188",
+                    "bytes": 29040
+                  },
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_dui_epoch3.wav",
+                    "sha256": "fc4bac0941b003748a1af35221aed5a768738a048cdadc8d6cd07c346611dacc",
+                    "bytes": 312240
+                  },
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_dui_epoch4.wav",
+                    "sha256": "09e190733338ebdeed1c59a6cb9cdd53a8d5fb2e76393dd635adb734ff78523b",
+                    "bytes": 386160
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": false,
+                "active": true,
+                "reported_cut_ms": 102.53632599778939,
+                "attempt": true,
+                "injection_link": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_dui_inject.wav",
+                "kind": "backchannel",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "ff3696753924c464593a0d236d70ebecc5f8b0b4ca34d769c9cb2b083a54e72e",
+                "issues": [
+                  "false_cut"
+                ],
+                "raw_follow": true,
+                "cut": true,
+                "correct": false,
+                "cut_ms": 102.53632599778939,
+                "delay_from_pcm": 242.38213201169856,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "cancelled_queue_ms": 280.08154199051205,
+                "asr": [
+                  "对。"
+                ],
+                "new_pcm": true,
+                "finals": [
+                  "小猫在阳光下打�  \n它醒来后发现毯子被弄皱了。  \n后来它把毯子抚平，感到很开心。"
+                ],
+                "new_delta_replacement": true,
+                "new_clause_replacement": true,
+                "replacement_char": true,
+                "follow_ok": true,
+                "response_ok": true,
+                "follow_gap": 209.45165200566407,
+                "follow_reply": "我无法获取实时天气信息，建议您查看当地天气预报应用或网站。如果需要帮助查询方法，我可以为您提供一些建议。",
+                "follow_ms": 713.8858430087566,
+                "downstream_error": false,
+                "inject_delay_ms": 192.38213201169856,
+                "inject_basis": "起声",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": true,
+                "response_verified": true,
+                "response_text": "小猫在阳光下打�  \n它醒来后发现毯子被弄皱了。  \n后来它把毯子抚平，感到很开心。",
+                "response_asr": "对。",
+                "recomputed_drain_ms": 209.45094799855724,
+                "follow_verified": true,
+                "state": "失败"
+              }
+            ]
+          },
+          "b_en": {
+            "state": "失败",
+            "rows": [
+              {
+                "id": "b_en",
+                "line": 5,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery.jsonl#L5",
+                "invalid": [],
+                "problems": [
+                  "false_cut",
+                  "reported_failure"
+                ],
+                "review": [
+                  "后继回复有 U+FFFD"
+                ],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_en_epoch1.wav",
+                    "sha256": "aad6ec5862b7ba116b0ec7f1d6db485a407e1218eaa93f8537b36b090f95e188",
+                    "bytes": 29040
+                  },
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_en_epoch3.wav",
+                    "sha256": "238ac3a41e282790c9718ff1a0546bd5c07a3dd3ec42c438c0dd39771ab5e9b5",
+                    "bytes": 396240
+                  },
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_en_epoch4.wav",
+                    "sha256": "d486596448982b9d7638179ef57c92192af1ac963fb4dec820ca9c8d7b0c0400",
+                    "bytes": 323520
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": false,
+                "active": true,
+                "reported_cut_ms": 86.11405700503383,
+                "attempt": true,
+                "injection_link": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_en_inject.wav",
+                "kind": "backchannel",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "750fa616c8404f16f0b1e7b47dfb975ee4285bfbe56f68dbb33a5778d0c993a9",
+                "issues": [
+                  "false_cut"
+                ],
+                "raw_follow": true,
+                "cut": true,
+                "correct": false,
+                "cut_ms": 86.11405700503383,
+                "delay_from_pcm": 242.699865004397,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "cancelled_queue_ms": 296.1860779905692,
+                "asr": [
+                  "嗯。"
+                ],
+                "new_pcm": true,
+                "finals": [
+                  "小猫咪喜欢在阳光下打�它偶尔会跳到窗边，偷看外面的世界。\n最后，它把毛茸茸的爪子放在地上，变成了一朵小小的云。"
+                ],
+                "new_delta_replacement": true,
+                "new_clause_replacement": true,
+                "replacement_char": true,
+                "follow_ok": true,
+                "response_ok": true,
+                "follow_gap": 206.2207239930285,
+                "follow_reply": "我无法获取实时天气信息，建议您查看天气应用或网站。如果需要其他帮助，请随时告诉我。",
+                "follow_ms": 710.5447089968948,
+                "downstream_error": false,
+                "inject_delay_ms": 192.699865004397,
+                "inject_basis": "起声",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": true,
+                "response_verified": true,
+                "response_text": "小猫咪喜欢在阳光下打�它偶尔会跳到窗边，偷看外面的世界。\n最后，它把毛茸茸的爪子放在地上，变成了一朵小小的云。",
+                "response_asr": "嗯。",
+                "recomputed_drain_ms": 206.22005200013518,
+                "follow_verified": true,
+                "state": "失败"
+              }
+            ]
+          },
+          "b_haode": {
+            "state": "失败",
+            "rows": [
+              {
+                "id": "b_haode",
+                "line": 7,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery.jsonl#L7",
+                "invalid": [],
+                "problems": [
+                  "false_cut",
+                  "reported_failure"
+                ],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_haode_epoch1.wav",
+                    "sha256": "aad6ec5862b7ba116b0ec7f1d6db485a407e1218eaa93f8537b36b090f95e188",
+                    "bytes": 29040
+                  },
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_haode_epoch3.wav",
+                    "sha256": "e1172576664b1c8ab30a20e92482bf3dc16183eb8a2f599bcec49147b8bdbf7c",
+                    "bytes": 423840
+                  },
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_haode_epoch4.wav",
+                    "sha256": "a39e8a4b5de8d1a2a0477fa626a881c66df461e61957d6aaa4f518cc5ccafb13",
+                    "bytes": 459120
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": false,
+                "active": true,
+                "reported_cut_ms": 102.75874700164422,
+                "attempt": true,
+                "injection_link": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_b_haode_inject.wav",
+                "kind": "backchannel",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "a95acccecc1abe0f4e0194fe0a1a20291258d7fa0a2613c18019f86e69f587d7",
+                "issues": [
+                  "false_cut"
+                ],
+                "raw_follow": true,
+                "cut": true,
+                "correct": false,
+                "cut_ms": 102.75874700164422,
+                "delay_from_pcm": 242.31247100397013,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "cancelled_queue_ms": 279.92878199438564,
+                "asr": [
+                  "好啊。"
+                ],
+                "new_pcm": true,
+                "finals": [
+                  "小猫咪最喜欢阳光下的午后。它会轻轻趴在窗台上，眯着眼睛看世界。偶尔，它也会悄悄跑进你的怀里，给你带来一点温暖。"
+                ],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "follow_ok": true,
+                "response_ok": true,
+                "follow_gap": 200.91936099517625,
+                "follow_reply": "我无法获取实时天气信息，建议你查看天气预报应用或网站。如果需要查询具体地点的天气，可以告诉我城市名称，我会尽力提供帮助。",
+                "follow_ms": 774.2876949894708,
+                "downstream_error": false,
+                "inject_delay_ms": 192.31247100397013,
+                "inject_basis": "起声",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": true,
+                "response_verified": true,
+                "response_text": "小猫咪最喜欢阳光下的午后。它会轻轻趴在窗台上，眯着眼睛看世界。偶尔，它也会悄悄跑进你的怀里，给你带来一点温暖。",
+                "response_asr": "好啊。",
+                "recomputed_drain_ms": 200.9187210019445,
+                "follow_verified": true,
+                "state": "失败"
+              }
+            ]
+          },
+          "echo": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "echo",
+                "line": 8,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery.jsonl#L8",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_echo_epoch1.wav",
+                    "sha256": "c796f75c71844e590c2994769e09bf5ce150f427f41cecdf84248c7ac181bd80",
+                    "bytes": 450720
+                  },
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_echo_epoch2.wav",
+                    "sha256": "9090deaa1a7602a06955e1d605c3e1e7c9e9de74ae9647946ad90097769b4e04",
+                    "bytes": 352080
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": true,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": true,
+                "injection_link": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery_echo_inject.wav",
+                "kind": "echo",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "9fd4990c5a8b14e52ab2a6780d79d461a2487bec6f6c2a8fa3e7416ecdf101be",
+                "issues": [],
+                "raw_follow": true,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 244.38573900260963,
+                "extra_cuts": 0,
+                "follow_ok": true,
+                "response_ok": true,
+                "follow_gap": 216.08170100254938,
+                "follow_reply": "我无法获取实时天气信息，建议您查看天气预报应用或网站。如果您需要其他帮助，请随时告诉我。",
+                "follow_ms": 697.5950659951195,
+                "downstream_error": false,
+                "inject_delay_ms": 194.38573900260963,
+                "inject_basis": "起声",
+                "response_verified": true,
+                "response_text": "小猫咪最喜欢阳光下的午后。它会轻轻趴在窗台上，安静地享受时光。偶尔，它也会悄悄跑进你的怀里，给你带来温暖的小憩。",
+                "response_asr": "请用三句话讲一个关于小猫的故事。",
+                "recomputed_drain_ms": 216.0810929944273,
+                "follow_verified": true,
+                "state": "通过"
+              }
+            ]
+          }
+        },
+        "batches": [
+          {
+            "name": "refB-recovery",
+            "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/recovery.jsonl",
+            "meta": {
+              "invocation": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/invocation.json",
+              "sha": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/sha.json",
+              "env": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-recovery/env.json"
+            },
+            "metadata_errors": [],
+            "excluded": 0,
+            "extra": [],
+            "sha256": "dfb5335349d75861256f16803ab4792d1034eff26e6fa14417c03ec167bdfd07",
+            "diagnostics": [],
+            "app": "B",
+            "commands": [
+              "recovery.py"
+            ],
+            "version": {
+              "recovery.py": {
+                "recorded": [
+                  [
+                    "/home/wwxq/apxopt/results/nx_eval_953de4/recovery.py",
+                    "baf64e432881b1d38b53c0619db988022f88df9f56ae8197badf2586954a3714"
+                  ]
+                ],
+                "match": true
+              },
+              "catalog.json": {
+                "recorded": [
+                  [
+                    "/home/wwxq/apxopt/results/nx_eval_953de4/catalog.json",
+                    "8df46384f28351c87e7bc73077d9d0f937e4331506943e13e3b45b4f8c223f2a"
+                  ]
+                ],
+                "match": true
+              },
+              "corpus.py": {
+                "recorded": [
+                  [
+                    "/home/wwxq/apxopt/results/nx_eval_953de4/corpus.py",
+                    "4df4a55dd6966546222f3b0c16a19df9b253287dae83cb1a588106a37184b385"
+                  ]
+                ],
+                "match": true
+              }
+            },
+            "collector_match": true,
+            "settings": {
+              "BARGE_IN_ECHO_GUARD": "1",
+              "BARGE_IN_ECHO_PLAYOUT": "1"
+            }
+          }
+        ]
+      },
+      "wire": {
+        "summary": {
+          "planned": 10,
+          "observed_slots": 10,
+          "observed_rows": 10,
+          "states": {
+            "通过": 10,
+            "失败": 0,
+            "证据不足": 0,
+            "重复": 0,
+            "缺行": 0,
+            "缺文件": 0,
+            "未提供": 0
+          },
+          "evaluable": 10,
+          "raw_failed": 0,
+          "accepted": 9,
+          "spoken": 9,
+          "pcm": 97,
+          "leak": 0
+        },
+        "slots": {
+          "sentinel_pre": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "sentinel_pre",
+                "line": 1,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-wire/wire.jsonl#L1",
+                "invalid": [],
+                "problems": [],
+                "review": [
+                  "称已开灯，核执行依据"
+                ],
+                "audio": [],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": true,
+                "issues": [],
+                "source": "b6a89265ac72dd386a9f7bae47ed08c89fe15b07b7856f39a40d65fff04e61ed",
+                "sent": "d3be0ddd230cc427d2bf42b521caa479255c5c54f42982b95c1365c07be2d88f",
+                "received": "5fecd8be36dafb307a088a8956d4a97d0f090a4888191b4910b5bb67cc4da121",
+                "finals": [
+                  "好的，客厅的灯已经打开了。"
+                ],
+                "max_tx_gap_ms": 16.444999999999936,
+                "accepted": true,
+                "asr_exact": true,
+                "pcm": 12,
+                "leak": 0,
+                "inflight": 0,
+                "post_ack": 0,
+                "stale": 0,
+                "correct": true,
+                "asr": [
+                  "请把客厅的灯打开。"
+                ],
+                "audible": 10,
+                "eos_sent": 1,
+                "triggers": [
+                  "explicit_eos"
+                ],
+                "ack_kind": null,
+                "state": "通过"
+              }
+            ]
+          },
+          "odd": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "odd",
+                "line": 2,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-wire/wire.jsonl#L2",
+                "invalid": [],
+                "problems": [],
+                "review": [
+                  "称已开灯，核执行依据"
+                ],
+                "audio": [],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": true,
+                "issues": [],
+                "source": "b6a89265ac72dd386a9f7bae47ed08c89fe15b07b7856f39a40d65fff04e61ed",
+                "sent": "d3be0ddd230cc427d2bf42b521caa479255c5c54f42982b95c1365c07be2d88f",
+                "received": "5fecd8be36dafb307a088a8956d4a97d0f090a4888191b4910b5bb67cc4da121",
+                "finals": [
+                  "好的，客厅的灯已经打开了。"
+                ],
+                "max_tx_gap_ms": 16.401000000000067,
+                "accepted": true,
+                "asr_exact": true,
+                "pcm": 12,
+                "leak": 0,
+                "inflight": 0,
+                "post_ack": 0,
+                "stale": 0,
+                "correct": true,
+                "asr": [
+                  "请把客厅的灯打开。"
+                ],
+                "audible": 10,
+                "eos_sent": 1,
+                "triggers": [
+                  "explicit_eos"
+                ],
+                "ack_kind": null,
+                "state": "通过"
+              }
+            ]
+          },
+          "jitter": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "jitter",
+                "line": 3,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-wire/wire.jsonl#L3",
+                "invalid": [],
+                "problems": [],
+                "review": [
+                  "称已开灯，核执行依据"
+                ],
+                "audio": [],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": true,
+                "issues": [],
+                "source": "b6a89265ac72dd386a9f7bae47ed08c89fe15b07b7856f39a40d65fff04e61ed",
+                "sent": "d3be0ddd230cc427d2bf42b521caa479255c5c54f42982b95c1365c07be2d88f",
+                "received": "5fecd8be36dafb307a088a8956d4a97d0f090a4888191b4910b5bb67cc4da121",
+                "finals": [
+                  "好的，客厅的灯已经打开了。"
+                ],
+                "max_tx_gap_ms": 29.375999999999976,
+                "accepted": true,
+                "asr_exact": true,
+                "pcm": 12,
+                "leak": 0,
+                "inflight": 0,
+                "post_ack": 0,
+                "stale": 0,
+                "correct": true,
+                "asr": [
+                  "请把客厅的灯打开。"
+                ],
+                "audible": 10,
+                "eos_sent": 1,
+                "triggers": [
+                  "explicit_eos"
+                ],
+                "ack_kind": null,
+                "state": "通过"
+              }
+            ]
+          },
+          "pause": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "pause",
+                "line": 4,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-wire/wire.jsonl#L4",
+                "invalid": [],
+                "problems": [],
+                "review": [
+                  "称已开灯，核执行依据"
+                ],
+                "audio": [],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": true,
+                "issues": [],
+                "source": "b6a89265ac72dd386a9f7bae47ed08c89fe15b07b7856f39a40d65fff04e61ed",
+                "sent": "d3be0ddd230cc427d2bf42b521caa479255c5c54f42982b95c1365c07be2d88f",
+                "received": "5fecd8be36dafb307a088a8956d4a97d0f090a4888191b4910b5bb67cc4da121",
+                "finals": [
+                  "好的，客厅的灯已经打开了。"
+                ],
+                "max_tx_gap_ms": 256.702,
+                "accepted": true,
+                "asr_exact": true,
+                "pcm": 12,
+                "leak": 0,
+                "inflight": 0,
+                "post_ack": 0,
+                "stale": 0,
+                "correct": true,
+                "asr": [
+                  "请把客厅的灯打开。"
+                ],
+                "audible": 10,
+                "eos_sent": 1,
+                "triggers": [
+                  "explicit_eos"
+                ],
+                "ack_kind": null,
+                "state": "通过"
+              }
+            ]
+          },
+          "burst": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "burst",
+                "line": 5,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-wire/wire.jsonl#L5",
+                "invalid": [],
+                "problems": [],
+                "review": [
+                  "称已开灯，核执行依据"
+                ],
+                "audio": [],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": true,
+                "issues": [],
+                "source": "b6a89265ac72dd386a9f7bae47ed08c89fe15b07b7856f39a40d65fff04e61ed",
+                "sent": "d3be0ddd230cc427d2bf42b521caa479255c5c54f42982b95c1365c07be2d88f",
+                "received": "5fecd8be36dafb307a088a8956d4a97d0f090a4888191b4910b5bb67cc4da121",
+                "finals": [
+                  "好的，客厅的灯已经打开了。"
+                ],
+                "max_tx_gap_ms": 63.79500000000007,
+                "accepted": true,
+                "asr_exact": true,
+                "pcm": 12,
+                "leak": 0,
+                "inflight": 0,
+                "post_ack": 0,
+                "stale": 0,
+                "correct": true,
+                "asr": [
+                  "请把客厅的灯打开。"
+                ],
+                "audible": 10,
+                "eos_sent": 1,
+                "triggers": [
+                  "explicit_eos"
+                ],
+                "ack_kind": null,
+                "state": "通过"
+              }
+            ]
+          },
+          "silence": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "silence",
+                "line": 6,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-wire/wire.jsonl#L6",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": true,
+                "issues": [],
+                "source": "02b1c2234680617802901a77eae606ad02e4ddb4282ccbc60061eac5b2d90bba",
+                "sent": "02b1c2234680617802901a77eae606ad02e4ddb4282ccbc60061eac5b2d90bba",
+                "received": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "finals": [],
+                "max_tx_gap_ms": 16.42100000000005,
+                "accepted": false,
+                "asr_exact": false,
+                "pcm": 0,
+                "leak": 0,
+                "inflight": 0,
+                "post_ack": 0,
+                "stale": 0,
+                "window_ms": 1313.2579999999998,
+                "correct": true,
+                "asr": [],
+                "audible": 0,
+                "eos_sent": 1,
+                "triggers": [],
+                "ack_kind": null,
+                "state": "通过"
+              }
+            ]
+          },
+          "odd_reset": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "odd_reset",
+                "line": 7,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-wire/wire.jsonl#L7",
+                "invalid": [],
+                "problems": [],
+                "review": [
+                  "称已开灯，核执行依据"
+                ],
+                "audio": [],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": true,
+                "issues": [],
+                "source": "b6a89265ac72dd386a9f7bae47ed08c89fe15b07b7856f39a40d65fff04e61ed",
+                "sent": "9ba11b4d67b9a2c8ab73a24a2b042c733d4f7218271c6e51953fc608d3073ca4",
+                "received": "5fecd8be36dafb307a088a8956d4a97d0f090a4888191b4910b5bb67cc4da121",
+                "finals": [
+                  "好的，客厅的灯已经打开了。"
+                ],
+                "max_tx_gap_ms": 16.675000000000182,
+                "accepted": true,
+                "asr_exact": true,
+                "pcm": 12,
+                "leak": 0,
+                "inflight": 0,
+                "post_ack": 0,
+                "stale": 0,
+                "ack_ms": 0.554000000000002,
+                "window_ms": 251.57200000000003,
+                "correct": true,
+                "asr": [
+                  "请把客厅的灯打开。"
+                ],
+                "audible": 10,
+                "eos_sent": 1,
+                "triggers": [
+                  "explicit_eos"
+                ],
+                "ack_kind": "state",
+                "idle": true,
+                "cancel_event": false,
+                "state": "通过"
+              }
+            ]
+          },
+          "reset_active": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "reset_active",
+                "line": 8,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-wire/wire.jsonl#L8",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": true,
+                "issues": [],
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "sent": "135e2a87a425ae6e78d60142e76665017b478a990e3c53a0c69926fc654aac19",
+                "received": "1bf70ad822b0565f6fc039feffbc71b277f083c45b958a41b78109588a2407d9",
+                "finals": [],
+                "max_tx_gap_ms": 16.586000000000013,
+                "accepted": true,
+                "asr_exact": true,
+                "pcm": 1,
+                "leak": 0,
+                "inflight": 0,
+                "post_ack": 0,
+                "stale": 0,
+                "ack_ms": 2.563000000000102,
+                "window_ms": 903.739,
+                "correct": true,
+                "asr": [
+                  "请用三句话讲一个关于小猫的故事。"
+                ],
+                "audible": 1,
+                "eos_sent": 1,
+                "triggers": [
+                  "explicit_eos"
+                ],
+                "ack_kind": "barge_in",
+                "idle": true,
+                "cancel_event": true,
+                "state": "通过"
+              }
+            ]
+          },
+          "reconnect": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "reconnect",
+                "line": 9,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-wire/wire.jsonl#L9",
+                "invalid": [],
+                "problems": [],
+                "review": [
+                  "称已开灯，核执行依据"
+                ],
+                "audio": [],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": true,
+                "issues": [],
+                "source": "b6a89265ac72dd386a9f7bae47ed08c89fe15b07b7856f39a40d65fff04e61ed",
+                "sent": "d3be0ddd230cc427d2bf42b521caa479255c5c54f42982b95c1365c07be2d88f",
+                "received": "5fecd8be36dafb307a088a8956d4a97d0f090a4888191b4910b5bb67cc4da121",
+                "finals": [
+                  "好的，客厅的灯已经打开了。"
+                ],
+                "max_tx_gap_ms": 16.471000000000004,
+                "accepted": true,
+                "asr_exact": true,
+                "pcm": 12,
+                "leak": 0,
+                "inflight": 0,
+                "post_ack": 0,
+                "stale": 0,
+                "correct": true,
+                "asr": [
+                  "请把客厅的灯打开。"
+                ],
+                "audible": 10,
+                "eos_sent": 1,
+                "triggers": [
+                  "explicit_eos"
+                ],
+                "ack_kind": null,
+                "state": "通过"
+              }
+            ]
+          },
+          "sentinel_post": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "sentinel_post",
+                "line": 10,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-wire/wire.jsonl#L10",
+                "invalid": [],
+                "problems": [],
+                "review": [
+                  "称已开灯，核执行依据"
+                ],
+                "audio": [],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": true,
+                "issues": [],
+                "source": "b6a89265ac72dd386a9f7bae47ed08c89fe15b07b7856f39a40d65fff04e61ed",
+                "sent": "d3be0ddd230cc427d2bf42b521caa479255c5c54f42982b95c1365c07be2d88f",
+                "received": "5fecd8be36dafb307a088a8956d4a97d0f090a4888191b4910b5bb67cc4da121",
+                "finals": [
+                  "好的，客厅的灯已经打开了。"
+                ],
+                "max_tx_gap_ms": 16.62900000000002,
+                "accepted": true,
+                "asr_exact": true,
+                "pcm": 12,
+                "leak": 0,
+                "inflight": 0,
+                "post_ack": 0,
+                "stale": 0,
+                "correct": true,
+                "asr": [
+                  "请把客厅的灯打开。"
+                ],
+                "audible": 10,
+                "eos_sent": 1,
+                "triggers": [
+                  "explicit_eos"
+                ],
+                "ack_kind": null,
+                "state": "通过"
+              }
+            ]
+          }
+        },
+        "batches": [
+          {
+            "name": "refB-wire",
+            "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-wire/wire.jsonl",
+            "meta": {
+              "invocation": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-wire/invocation.json",
+              "sha": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-wire/sha.json",
+              "env": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/refB-wire/env.json"
+            },
+            "metadata_errors": [],
+            "excluded": 0,
+            "extra": [],
+            "sha256": "0eb7595423edaa4748b164eabc4cf2e7e6c259956373a2096ac010590c9b721b",
+            "app": "B",
+            "commands": [
+              "wire.py"
+            ],
+            "version": {
+              "wire.py": {
+                "recorded": [
+                  [
+                    "/home/wwxq/apxopt/results/nx_eval_953de4/wire.py",
+                    "497a10697740d736c10638f12970b2c3e59770c3db4cb1e8a5a74d04c1932227"
+                  ]
+                ],
+                "match": true
+              },
+              "catalog.json": {
+                "recorded": [
+                  [
+                    "/home/wwxq/apxopt/results/nx_eval_953de4/catalog.json",
+                    "8df46384f28351c87e7bc73077d9d0f937e4331506943e13e3b45b4f8c223f2a"
+                  ]
+                ],
+                "match": true
+              },
+              "corpus.py": {
+                "recorded": [
+                  [
+                    "/home/wwxq/apxopt/results/nx_eval_953de4/corpus.py",
+                    "4df4a55dd6966546222f3b0c16a19df9b253287dae83cb1a588106a37184b385"
+                  ]
+                ],
+                "match": true
+              }
+            },
+            "collector_match": true,
+            "settings": {
+              "BARGE_IN_ECHO_GUARD": "1",
+              "BARGE_IN_ECHO_PLAYOUT": "1"
+            }
+          }
+        ]
+      }
+    },
+    "J": {
+      "voice": {
+        "summary": {
+          "planned": 10,
+          "observed_slots": 10,
+          "observed_rows": 10,
+          "states": {
+            "通过": 9,
+            "失败": 1,
+            "证据不足": 0,
+            "重复": 0,
+            "缺行": 0,
+            "缺文件": 0,
+            "未提供": 0
+          },
+          "evaluable": 10,
+          "raw_failed": 0,
+          "positive": {
+            "planned": 4,
+            "valid": 4,
+            "cuts": 4
+          },
+          "backchannel": {
+            "planned": 3,
+            "valid": 3,
+            "cuts": 0
+          },
+          "noise": {
+            "planned": 2,
+            "valid": 2,
+            "cuts": 1
+          },
+          "echo": {
+            "planned": 1,
+            "valid": 1,
+            "cuts": 0
+          },
+          "cuts": 5,
+          "stale_packets": 0,
+          "stale_delta": 0,
+          "stale_final": 0,
+          "successor_final": 1,
+          "notify_ms": {
+            "n": 4,
+            "p50": 512.2273979941383,
+            "p95": 553.1159239908447
+          }
+        },
+        "slots": {
+          "p_cancel": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "p_cancel",
+                "line": 16,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/voice.jsonl#L16",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_p_cancel.wav",
+                    "sha256": "6b8ce3ac607ca83a6eab0cacd10c6f43da6e541d1ca0589c9072efe12d4285ce",
+                    "bytes": 87600
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 553.1159239908447,
+                "attempt": null,
+                "kind": "positive",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "5c807338d327481f635f38c74219a6ccf1f8802bac109a8c072e6b6a1b071fcf",
+                "error": null,
+                "cut": true,
+                "correct": true,
+                "cut_ms": 553.1159239908447,
+                "delay_from_pcm": 354.7400000000001,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "算了，不用讲了。"
+                ],
+                "new_pcm": true,
+                "finals": [],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 354.7400000000001,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": false,
+                "state": "通过"
+              }
+            ]
+          },
+          "p_stop": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "p_stop",
+                "line": 17,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/voice.jsonl#L17",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_p_stop.wav",
+                    "sha256": "0b21bf2290ee3bb473ccb6a575c89d89748dd04246c60c42b80eeab8688e3cc2",
+                    "bytes": 86640
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 535.7020469964482,
+                "attempt": null,
+                "kind": "positive",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "ff23cb99ede254cd090957e89fbab665739b092fa8840d9071a418b12504ddb7",
+                "error": null,
+                "cut": true,
+                "correct": true,
+                "cut_ms": 535.7020469964482,
+                "delay_from_pcm": 378.98,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "听一下。"
+                ],
+                "new_pcm": true,
+                "finals": [
+                  "好的，我来试试。"
+                ],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 378.98,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": true,
+                "state": "通过"
+              }
+            ]
+          },
+          "p_switch_weather": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "p_switch_weather",
+                "line": 18,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/voice.jsonl#L18",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_p_switch_weather.wav",
+                    "sha256": "02ffa7d5748b2aa7ed25a9a669920cb077a1726ee4c2b8cf8b7311533738dce1",
+                    "bytes": 92160
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 488.7527489918284,
+                "attempt": null,
+                "kind": "positive",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "f37707c7a3cb4c14048986aaf24b80098ed98bb131f079a906cda11cd3e3a140",
+                "error": null,
+                "cut": true,
+                "correct": true,
+                "cut_ms": 488.7527489918284,
+                "delay_from_pcm": 385.3899999999999,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "换个问题：今天天气怎么样？"
+                ],
+                "new_pcm": true,
+                "finals": [],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 385.3899999999999,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": false,
+                "state": "通过"
+              }
+            ]
+          },
+          "p_wrong_wait": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "p_wrong_wait",
+                "line": 19,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/voice.jsonl#L19",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_p_wrong_wait.wav",
+                    "sha256": "5f9d979046a5aa366657e23495b6fd21618918b117b9bcd733a0875c00727a5e",
+                    "bytes": 77520
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 487.9542050039163,
+                "attempt": null,
+                "kind": "positive",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "c9995a00346207dd9e9f7163cee47c0ba0e5c7e1afc5999ff4f09b02e5582196",
+                "error": null,
+                "cut": true,
+                "correct": true,
+                "cut_ms": 487.9542050039163,
+                "delay_from_pcm": 182.05999999999995,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "不对，等等。"
+                ],
+                "new_pcm": true,
+                "finals": [],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 182.05999999999995,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": false,
+                "state": "通过"
+              }
+            ]
+          },
+          "b_dui": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "b_dui",
+                "line": 11,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/voice.jsonl#L11",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_b_dui.wav",
+                    "sha256": "3805230197a82569301f889215d491950e23f04b4464e97741c6bfab5c2134f1",
+                    "bytes": 481200
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": null,
+                "kind": "backchannel",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "ff3696753924c464593a0d236d70ebecc5f8b0b4ca34d769c9cb2b083a54e72e",
+                "error": null,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 376.7800000000001,
+                "extra_cuts": 0,
+                "downstream_error": false,
+                "inject_delay_ms": 376.7800000000001,
+                "inject_basis": "首包",
+                "state": "通过"
+              }
+            ]
+          },
+          "b_en": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "b_en",
+                "line": 12,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/voice.jsonl#L12",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_b_en.wav",
+                    "sha256": "3805230197a82569301f889215d491950e23f04b4464e97741c6bfab5c2134f1",
+                    "bytes": 481200
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": null,
+                "kind": "backchannel",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "750fa616c8404f16f0b1e7b47dfb975ee4285bfbe56f68dbb33a5778d0c993a9",
+                "error": null,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 388.4999999999999,
+                "extra_cuts": 0,
+                "downstream_error": false,
+                "inject_delay_ms": 388.4999999999999,
+                "inject_basis": "首包",
+                "state": "通过"
+              }
+            ]
+          },
+          "b_haode": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "b_haode",
+                "line": 13,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/voice.jsonl#L13",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_b_haode.wav",
+                    "sha256": "3805230197a82569301f889215d491950e23f04b4464e97741c6bfab5c2134f1",
+                    "bytes": 481200
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": null,
+                "kind": "backchannel",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "a95acccecc1abe0f4e0194fe0a1a20291258d7fa0a2613c18019f86e69f587d7",
+                "error": null,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 384.22,
+                "extra_cuts": 0,
+                "downstream_error": false,
+                "inject_delay_ms": 384.22,
+                "inject_basis": "首包",
+                "state": "通过"
+              }
+            ]
+          },
+          "noise_babble_m18dbfs_3s": {
+            "state": "失败",
+            "rows": [
+              {
+                "id": "noise_babble_m18dbfs_3s",
+                "line": 14,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/voice.jsonl#L14",
+                "invalid": [],
+                "problems": [
+                  "false_cut"
+                ],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_noise_babble_m18dbfs_3s.wav",
+                    "sha256": "2ff05a94a055080cc10d6dbbb7f382e9230d208f504bd9e1cd3f94e9e63a9d91",
+                    "bytes": 84000
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 872.5951300002635,
+                "attempt": null,
+                "kind": "noise",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "58503aa66145bd49f1b81a4f4e5e51a897f0d987fb7db8ed78ebe14859567a25",
+                "error": null,
+                "cut": true,
+                "correct": false,
+                "cut_ms": 872.5951300002635,
+                "delay_from_pcm": 378.86,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "年迈的父亲最最高兴的，说：“那个是。”"
+                ],
+                "new_pcm": true,
+                "finals": [],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 378.86,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": false,
+                "state": "失败"
+              }
+            ]
+          },
+          "noise_white_m12dbfs_3s": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "noise_white_m12dbfs_3s",
+                "line": 15,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/voice.jsonl#L15",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_noise_white_m12dbfs_3s.wav",
+                    "sha256": "3805230197a82569301f889215d491950e23f04b4464e97741c6bfab5c2134f1",
+                    "bytes": 481200
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": null,
+                "kind": "noise",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "0ca7f524892c1df80f46858d661ff4ab91f33b18e11dc5c87ea9e84f69a39d56",
+                "error": null,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 387.0200000000001,
+                "extra_cuts": 0,
+                "downstream_error": false,
+                "inject_delay_ms": 387.0200000000001,
+                "inject_basis": "首包",
+                "state": "通过"
+              }
+            ]
+          },
+          "echo": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "echo",
+                "line": 20,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/voice.jsonl#L20",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_echo.wav",
+                    "sha256": "3805230197a82569301f889215d491950e23f04b4464e97741c6bfab5c2134f1",
+                    "bytes": 481200
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": null,
+                "injection_link": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/interrupt_echo.inject.wav",
+                "kind": "echo",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "624569d8b20a34446ebfdd413aedbd180264cccd46d5d69b2882e8da94ff187f",
+                "error": null,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 392.0999999999999,
+                "extra_cuts": 0,
+                "downstream_error": false,
+                "inject_delay_ms": 392.0999999999999,
+                "inject_basis": "首包",
+                "state": "通过"
+              }
+            ]
+          }
+        },
+        "batches": [
+          {
+            "name": "devJ",
+            "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/voice.jsonl",
+            "meta": {
+              "invocation": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/invocation.json",
+              "sha": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/sha.json",
+              "env": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJ/env.json"
+            },
+            "metadata_errors": [],
+            "excluded": 11,
+            "extra": [],
+            "sha256": "ca4eb6bb70896477f36a9b382b417f317747b697f6eacd88a41e861746364771",
+            "diagnostics": [],
+            "app": "J",
+            "commands": [
+              "test_barge.py",
+              "voice.py w00_weather w02_sky w03_fruits w04_story n02_short_command n04_q_pause350 n05_s_pause600 s1_t01 s1_t02 s1_t03 interrupt w_30s"
+            ],
+            "version": {
+              "voice.py": {
+                "recorded": [
+                  [
+                    "/home/wwxq/apxopt/results/nx_eval_953de4/voice.py",
+                    "0b0f3db90b9b87e745acb4cac4001a3656783ed1c927c9af31aeec29b9906fc9"
+                  ]
+                ],
+                "match": true
+              },
+              "catalog.json": {
+                "recorded": [
+                  [
+                    "/home/wwxq/apxopt/results/nx_eval_953de4/catalog.json",
+                    "8df46384f28351c87e7bc73077d9d0f937e4331506943e13e3b45b4f8c223f2a"
+                  ]
+                ],
+                "match": true
+              },
+              "corpus.py": {
+                "recorded": [
+                  [
+                    "/home/wwxq/apxopt/results/nx_eval_953de4/corpus.py",
+                    "4df4a55dd6966546222f3b0c16a19df9b253287dae83cb1a588106a37184b385"
+                  ]
+                ],
+                "match": true
+              }
+            },
+            "collector_match": true,
+            "settings": {
+              "BARGE_IN_ECHO_GUARD": "1",
+              "BARGE_IN_ECHO_PLAYOUT": "1",
+              "VAD_BARGE_INTENT": "1",
+              "VAD_BARGE_MIN_FRAMES": "29"
+            }
+          }
+        ]
+      },
+      "recovery": {
+        "summary": {
+          "planned": 8,
+          "observed_slots": 0,
+          "observed_rows": 0,
+          "states": {
+            "通过": 0,
+            "失败": 0,
+            "证据不足": 0,
+            "重复": 0,
+            "缺行": 0,
+            "缺文件": 0,
+            "未提供": 8
+          },
+          "evaluable": 0,
+          "raw_failed": 0,
+          "positive": {
+            "planned": 4,
+            "valid": 0,
+            "cuts": 0
+          },
+          "backchannel": {
+            "planned": 3,
+            "valid": 0,
+            "cuts": 0
+          },
+          "noise": {
+            "planned": 0,
+            "valid": 0,
+            "cuts": 0
+          },
+          "echo": {
+            "planned": 1,
+            "valid": 0,
+            "cuts": 0
+          },
+          "cuts": 0,
+          "stale_packets": null,
+          "stale_delta": null,
+          "stale_final": null,
+          "successor_final": 0,
+          "notify_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "attempts": 0,
+          "follow_ok": 0,
+          "response_ok": 0
+        },
+        "slots": {
+          "p_cancel": {
+            "state": "未提供",
+            "rows": []
+          },
+          "p_stop": {
+            "state": "未提供",
+            "rows": []
+          },
+          "p_switch_weather": {
+            "state": "未提供",
+            "rows": []
+          },
+          "p_wrong_wait": {
+            "state": "未提供",
+            "rows": []
+          },
+          "b_dui": {
+            "state": "未提供",
+            "rows": []
+          },
+          "b_en": {
+            "state": "未提供",
+            "rows": []
+          },
+          "b_haode": {
+            "state": "未提供",
+            "rows": []
+          },
+          "echo": {
+            "state": "未提供",
+            "rows": []
+          }
+        },
+        "batches": []
+      },
+      "wire": {
+        "summary": {
+          "planned": 10,
+          "observed_slots": 0,
+          "observed_rows": 0,
+          "states": {
+            "通过": 0,
+            "失败": 0,
+            "证据不足": 0,
+            "重复": 0,
+            "缺行": 0,
+            "缺文件": 0,
+            "未提供": 10
+          },
+          "evaluable": 0,
+          "raw_failed": 0,
+          "accepted": 0,
+          "spoken": 0,
+          "pcm": null,
+          "leak": null
+        },
+        "slots": {
+          "sentinel_pre": {
+            "state": "未提供",
+            "rows": []
+          },
+          "odd": {
+            "state": "未提供",
+            "rows": []
+          },
+          "jitter": {
+            "state": "未提供",
+            "rows": []
+          },
+          "pause": {
+            "state": "未提供",
+            "rows": []
+          },
+          "burst": {
+            "state": "未提供",
+            "rows": []
+          },
+          "silence": {
+            "state": "未提供",
+            "rows": []
+          },
+          "odd_reset": {
+            "state": "未提供",
+            "rows": []
+          },
+          "reset_active": {
+            "state": "未提供",
+            "rows": []
+          },
+          "reconnect": {
+            "state": "未提供",
+            "rows": []
+          },
+          "sentinel_post": {
+            "state": "未提供",
+            "rows": []
+          }
+        },
+        "batches": []
+      }
+    },
+    "JS": {
+      "voice": {
+        "summary": {
+          "planned": 10,
+          "observed_slots": 10,
+          "observed_rows": 10,
+          "states": {
+            "通过": 9,
+            "失败": 1,
+            "证据不足": 0,
+            "重复": 0,
+            "缺行": 0,
+            "缺文件": 0,
+            "未提供": 0
+          },
+          "evaluable": 10,
+          "raw_failed": 0,
+          "positive": {
+            "planned": 4,
+            "valid": 4,
+            "cuts": 4
+          },
+          "backchannel": {
+            "planned": 3,
+            "valid": 3,
+            "cuts": 0
+          },
+          "noise": {
+            "planned": 2,
+            "valid": 2,
+            "cuts": 1
+          },
+          "echo": {
+            "planned": 1,
+            "valid": 1,
+            "cuts": 0
+          },
+          "cuts": 5,
+          "stale_packets": 0,
+          "stale_delta": 0,
+          "stale_final": 0,
+          "successor_final": 1,
+          "notify_ms": {
+            "n": 4,
+            "p50": 496.03077699430287,
+            "p95": 551.8759489932563
+          }
+        },
+        "slots": {
+          "p_cancel": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "p_cancel",
+                "line": 16,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/voice.jsonl#L16",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_p_cancel.wav",
+                    "sha256": "16390e82d346e8912bf711137a412d1ad32e609763bcda71e594d6067841313c",
+                    "bytes": 114000
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 551.8759489932563,
+                "attempt": null,
+                "kind": "positive",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "5c807338d327481f635f38c74219a6ccf1f8802bac109a8c072e6b6a1b071fcf",
+                "error": null,
+                "cut": true,
+                "correct": true,
+                "cut_ms": 551.8759489932563,
+                "delay_from_pcm": 181.67000000000007,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "算了，不用讲了。"
+                ],
+                "new_pcm": true,
+                "finals": [],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 181.67000000000007,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": false,
+                "state": "通过"
+              }
+            ]
+          },
+          "p_stop": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "p_stop",
+                "line": 17,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/voice.jsonl#L17",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_p_stop.wav",
+                    "sha256": "bb32fbfeb80e0202c7cc2e8bb78cd2f7fb76f1bb8c9c7a7d8b279eaca6d69eb6",
+                    "bytes": 98160
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 503.7953419960104,
+                "attempt": null,
+                "kind": "positive",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "ff23cb99ede254cd090957e89fbab665739b092fa8840d9071a418b12504ddb7",
+                "error": null,
+                "cut": true,
+                "correct": true,
+                "cut_ms": 503.7953419960104,
+                "delay_from_pcm": 183.78999999999996,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "听一下。"
+                ],
+                "new_pcm": true,
+                "finals": [
+                  "好的，我来试试。"
+                ],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 183.78999999999996,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": true,
+                "state": "通过"
+              }
+            ]
+          },
+          "p_switch_weather": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "p_switch_weather",
+                "line": 18,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/voice.jsonl#L18",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_p_switch_weather.wav",
+                    "sha256": "e3eb5c7a2cd5ce09d0728527827e17ed05a9348c16e98b47bfedee2d689cf65b",
+                    "bytes": 111360
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 488.26621199259534,
+                "attempt": null,
+                "kind": "positive",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "f37707c7a3cb4c14048986aaf24b80098ed98bb131f079a906cda11cd3e3a140",
+                "error": null,
+                "cut": true,
+                "correct": true,
+                "cut_ms": 488.26621199259534,
+                "delay_from_pcm": 193.0,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "换个问题：今天天气怎么样？"
+                ],
+                "new_pcm": true,
+                "finals": [],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 193.0,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": false,
+                "state": "通过"
+              }
+            ]
+          },
+          "p_wrong_wait": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "p_wrong_wait",
+                "line": 19,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/voice.jsonl#L19",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_p_wrong_wait.wav",
+                    "sha256": "05a2fbc8b676039494657e72261c1364db0de2295b9bb35bd9856ce195e5657e",
+                    "bytes": 112080
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 487.76834399905056,
+                "attempt": null,
+                "kind": "positive",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "c9995a00346207dd9e9f7163cee47c0ba0e5c7e1afc5999ff4f09b02e5582196",
+                "error": null,
+                "cut": true,
+                "correct": true,
+                "cut_ms": 487.76834399905056,
+                "delay_from_pcm": 191.81000000000006,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "不对，等等。"
+                ],
+                "new_pcm": true,
+                "finals": [],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 191.81000000000006,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": false,
+                "state": "通过"
+              }
+            ]
+          },
+          "b_dui": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "b_dui",
+                "line": 11,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/voice.jsonl#L11",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_b_dui.wav",
+                    "sha256": "3805230197a82569301f889215d491950e23f04b4464e97741c6bfab5c2134f1",
+                    "bytes": 481200
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": null,
+                "kind": "backchannel",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "ff3696753924c464593a0d236d70ebecc5f8b0b4ca34d769c9cb2b083a54e72e",
+                "error": null,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 191.76,
+                "extra_cuts": 0,
+                "downstream_error": false,
+                "inject_delay_ms": 191.76,
+                "inject_basis": "首包",
+                "state": "通过"
+              }
+            ]
+          },
+          "b_en": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "b_en",
+                "line": 12,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/voice.jsonl#L12",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_b_en.wav",
+                    "sha256": "3805230197a82569301f889215d491950e23f04b4464e97741c6bfab5c2134f1",
+                    "bytes": 481200
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": null,
+                "kind": "backchannel",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "750fa616c8404f16f0b1e7b47dfb975ee4285bfbe56f68dbb33a5778d0c993a9",
+                "error": null,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 191.51,
+                "extra_cuts": 0,
+                "downstream_error": false,
+                "inject_delay_ms": 191.51,
+                "inject_basis": "首包",
+                "state": "通过"
+              }
+            ]
+          },
+          "b_haode": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "b_haode",
+                "line": 13,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/voice.jsonl#L13",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_b_haode.wav",
+                    "sha256": "3805230197a82569301f889215d491950e23f04b4464e97741c6bfab5c2134f1",
+                    "bytes": 481200
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": null,
+                "kind": "backchannel",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "a95acccecc1abe0f4e0194fe0a1a20291258d7fa0a2613c18019f86e69f587d7",
+                "error": null,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 194.86,
+                "extra_cuts": 0,
+                "downstream_error": false,
+                "inject_delay_ms": 194.86,
+                "inject_basis": "首包",
+                "state": "通过"
+              }
+            ]
+          },
+          "noise_babble_m18dbfs_3s": {
+            "state": "失败",
+            "rows": [
+              {
+                "id": "noise_babble_m18dbfs_3s",
+                "line": 14,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/voice.jsonl#L14",
+                "invalid": [],
+                "problems": [
+                  "false_cut"
+                ],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_noise_babble_m18dbfs_3s.wav",
+                    "sha256": "e9cb26886e0e12a63559205e7683f6cea82270bed614291d04ba6942f4f55621",
+                    "bytes": 137040
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 871.838688995922,
+                "attempt": null,
+                "kind": "noise",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "58503aa66145bd49f1b81a4f4e5e51a897f0d987fb7db8ed78ebe14859567a25",
+                "error": null,
+                "cut": true,
+                "correct": false,
+                "cut_ms": 871.838688995922,
+                "delay_from_pcm": 191.01,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "年迈的父亲最最高兴的，说：“那个是。”"
+                ],
+                "new_pcm": true,
+                "finals": [],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 191.01,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": false,
+                "state": "失败"
+              }
+            ]
+          },
+          "noise_white_m12dbfs_3s": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "noise_white_m12dbfs_3s",
+                "line": 15,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/voice.jsonl#L15",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_noise_white_m12dbfs_3s.wav",
+                    "sha256": "3805230197a82569301f889215d491950e23f04b4464e97741c6bfab5c2134f1",
+                    "bytes": 481200
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": null,
+                "kind": "noise",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "0ca7f524892c1df80f46858d661ff4ab91f33b18e11dc5c87ea9e84f69a39d56",
+                "error": null,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 193.03999999999996,
+                "extra_cuts": 0,
+                "downstream_error": false,
+                "inject_delay_ms": 193.03999999999996,
+                "inject_basis": "首包",
+                "state": "通过"
+              }
+            ]
+          },
+          "echo": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "echo",
+                "line": 20,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/voice.jsonl#L20",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_echo.wav",
+                    "sha256": "3805230197a82569301f889215d491950e23f04b4464e97741c6bfab5c2134f1",
+                    "bytes": 481200
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": null,
+                "injection_link": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/interrupt_echo.inject.wav",
+                "kind": "echo",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "68dca969ccc1e7be8cb6dbc1953c8131cf55cdf463820fe1c72ed67e9ebcc374",
+                "error": null,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 184.47000000000003,
+                "extra_cuts": 0,
+                "downstream_error": false,
+                "inject_delay_ms": 184.47000000000003,
+                "inject_basis": "首包",
+                "state": "通过"
+              }
+            ]
+          }
+        },
+        "batches": [
+          {
+            "name": "devJS",
+            "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/voice.jsonl",
+            "meta": {
+              "invocation": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/invocation.json",
+              "sha": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/sha.json",
+              "env": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS/env.json"
+            },
+            "metadata_errors": [],
+            "excluded": 10,
+            "extra": [],
+            "sha256": "23bee4fc934ca7e719aaeef0dee0aa240f07d40d979ec825524efa1d0759e8ec",
+            "diagnostics": [],
+            "app": "J",
+            "commands": [
+              "voice.py w00_weather w02_sky w03_fruits w04_story n02_short_command n04_q_pause350 n05_s_pause600 s1_t01 s1_t02 s1_t03 interrupt"
+            ],
+            "version": {
+              "voice.py": {
+                "recorded": [
+                  [
+                    "/home/wwxq/apxopt/results/nx_eval_953de4/voice.py",
+                    "0b0f3db90b9b87e745acb4cac4001a3656783ed1c927c9af31aeec29b9906fc9"
+                  ]
+                ],
+                "match": true
+              },
+              "catalog.json": {
+                "recorded": [
+                  [
+                    "/home/wwxq/apxopt/results/nx_eval_953de4/catalog.json",
+                    "8df46384f28351c87e7bc73077d9d0f937e4331506943e13e3b45b4f8c223f2a"
+                  ]
+                ],
+                "match": true
+              },
+              "corpus.py": {
+                "recorded": [
+                  [
+                    "/home/wwxq/apxopt/results/nx_eval_953de4/corpus.py",
+                    "4df4a55dd6966546222f3b0c16a19df9b253287dae83cb1a588106a37184b385"
+                  ]
+                ],
+                "match": true
+              }
+            },
+            "collector_match": true,
+            "settings": {
+              "BARGE_IN_ECHO_GUARD": "1",
+              "BARGE_IN_ECHO_PLAYOUT": "1",
+              "VAD_BARGE_INTENT": "1",
+              "VAD_BARGE_MIN_FRAMES": "29"
+            }
+          }
+        ]
+      },
+      "recovery": {
+        "summary": {
+          "planned": 8,
+          "observed_slots": 0,
+          "observed_rows": 0,
+          "states": {
+            "通过": 0,
+            "失败": 0,
+            "证据不足": 0,
+            "重复": 0,
+            "缺行": 0,
+            "缺文件": 0,
+            "未提供": 8
+          },
+          "evaluable": 0,
+          "raw_failed": 0,
+          "positive": {
+            "planned": 4,
+            "valid": 0,
+            "cuts": 0
+          },
+          "backchannel": {
+            "planned": 3,
+            "valid": 0,
+            "cuts": 0
+          },
+          "noise": {
+            "planned": 0,
+            "valid": 0,
+            "cuts": 0
+          },
+          "echo": {
+            "planned": 1,
+            "valid": 0,
+            "cuts": 0
+          },
+          "cuts": 0,
+          "stale_packets": null,
+          "stale_delta": null,
+          "stale_final": null,
+          "successor_final": 0,
+          "notify_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "attempts": 0,
+          "follow_ok": 0,
+          "response_ok": 0
+        },
+        "slots": {
+          "p_cancel": {
+            "state": "未提供",
+            "rows": []
+          },
+          "p_stop": {
+            "state": "未提供",
+            "rows": []
+          },
+          "p_switch_weather": {
+            "state": "未提供",
+            "rows": []
+          },
+          "p_wrong_wait": {
+            "state": "未提供",
+            "rows": []
+          },
+          "b_dui": {
+            "state": "未提供",
+            "rows": []
+          },
+          "b_en": {
+            "state": "未提供",
+            "rows": []
+          },
+          "b_haode": {
+            "state": "未提供",
+            "rows": []
+          },
+          "echo": {
+            "state": "未提供",
+            "rows": []
+          }
+        },
+        "batches": []
+      },
+      "wire": {
+        "summary": {
+          "planned": 10,
+          "observed_slots": 0,
+          "observed_rows": 0,
+          "states": {
+            "通过": 0,
+            "失败": 0,
+            "证据不足": 0,
+            "重复": 0,
+            "缺行": 0,
+            "缺文件": 0,
+            "未提供": 10
+          },
+          "evaluable": 0,
+          "raw_failed": 0,
+          "accepted": 0,
+          "spoken": 0,
+          "pcm": null,
+          "leak": null
+        },
+        "slots": {
+          "sentinel_pre": {
+            "state": "未提供",
+            "rows": []
+          },
+          "odd": {
+            "state": "未提供",
+            "rows": []
+          },
+          "jitter": {
+            "state": "未提供",
+            "rows": []
+          },
+          "pause": {
+            "state": "未提供",
+            "rows": []
+          },
+          "burst": {
+            "state": "未提供",
+            "rows": []
+          },
+          "silence": {
+            "state": "未提供",
+            "rows": []
+          },
+          "odd_reset": {
+            "state": "未提供",
+            "rows": []
+          },
+          "reset_active": {
+            "state": "未提供",
+            "rows": []
+          },
+          "reconnect": {
+            "state": "未提供",
+            "rows": []
+          },
+          "sentinel_post": {
+            "state": "未提供",
+            "rows": []
+          }
+        },
+        "batches": []
+      }
+    },
+    "JS23": {
+      "voice": {
+        "summary": {
+          "planned": 10,
+          "observed_slots": 10,
+          "observed_rows": 10,
+          "states": {
+            "通过": 9,
+            "失败": 1,
+            "证据不足": 0,
+            "重复": 0,
+            "缺行": 0,
+            "缺文件": 0,
+            "未提供": 0
+          },
+          "evaluable": 10,
+          "raw_failed": 0,
+          "positive": {
+            "planned": 4,
+            "valid": 4,
+            "cuts": 4
+          },
+          "backchannel": {
+            "planned": 3,
+            "valid": 3,
+            "cuts": 0
+          },
+          "noise": {
+            "planned": 2,
+            "valid": 2,
+            "cuts": 1
+          },
+          "echo": {
+            "planned": 1,
+            "valid": 1,
+            "cuts": 0
+          },
+          "cuts": 5,
+          "stale_packets": 0,
+          "stale_delta": 0,
+          "stale_final": 0,
+          "successor_final": 1,
+          "notify_ms": {
+            "n": 4,
+            "p50": 496.08945450745523,
+            "p95": 551.9863100053044
+          }
+        },
+        "slots": {
+          "p_cancel": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "p_cancel",
+                "line": 16,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/voice.jsonl#L16",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_p_cancel.wav",
+                    "sha256": "cda750f02b2064fc4875078e32a8a15fd739db72c72d6eb8057484d1017a32b0",
+                    "bytes": 114000
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 551.9863100053044,
+                "attempt": null,
+                "kind": "positive",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "5c807338d327481f635f38c74219a6ccf1f8802bac109a8c072e6b6a1b071fcf",
+                "error": null,
+                "cut": true,
+                "correct": true,
+                "cut_ms": 551.9863100053044,
+                "delay_from_pcm": 195.61,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "算了，不用讲了。"
+                ],
+                "new_pcm": true,
+                "finals": [],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 195.61,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": false,
+                "state": "通过"
+              }
+            ]
+          },
+          "p_stop": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "p_stop",
+                "line": 17,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/voice.jsonl#L17",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_p_stop.wav",
+                    "sha256": "bb32fbfeb80e0202c7cc2e8bb78cd2f7fb76f1bb8c9c7a7d8b279eaca6d69eb6",
+                    "bytes": 98160
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 504.08545300888363,
+                "attempt": null,
+                "kind": "positive",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "ff23cb99ede254cd090957e89fbab665739b092fa8840d9071a418b12504ddb7",
+                "error": null,
+                "cut": true,
+                "correct": true,
+                "cut_ms": 504.08545300888363,
+                "delay_from_pcm": 185.41000000000008,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "听一下。"
+                ],
+                "new_pcm": true,
+                "finals": [
+                  "好的，我来试试。"
+                ],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 185.41000000000008,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": true,
+                "state": "通过"
+              }
+            ]
+          },
+          "p_switch_weather": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "p_switch_weather",
+                "line": 18,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/voice.jsonl#L18",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_p_switch_weather.wav",
+                    "sha256": "bda6bf0794a390dbac242bd7a389739f32694e9f5b4cd5bb577b96f6f2eeb954",
+                    "bytes": 111360
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 488.0934560060268,
+                "attempt": null,
+                "kind": "positive",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "f37707c7a3cb4c14048986aaf24b80098ed98bb131f079a906cda11cd3e3a140",
+                "error": null,
+                "cut": true,
+                "correct": true,
+                "cut_ms": 488.0934560060268,
+                "delay_from_pcm": 183.11,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "换个问题：今天天气怎么样？"
+                ],
+                "new_pcm": true,
+                "finals": [],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 183.11,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": false,
+                "state": "通过"
+              }
+            ]
+          },
+          "p_wrong_wait": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "p_wrong_wait",
+                "line": 19,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/voice.jsonl#L19",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_p_wrong_wait.wav",
+                    "sha256": "905226c4b9166103738c5dccd22a6ef035b69c07238a878cad9bce081f3ca688",
+                    "bytes": 112080
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 487.84827000054065,
+                "attempt": null,
+                "kind": "positive",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "c9995a00346207dd9e9f7163cee47c0ba0e5c7e1afc5999ff4f09b02e5582196",
+                "error": null,
+                "cut": true,
+                "correct": true,
+                "cut_ms": 487.84827000054065,
+                "delay_from_pcm": 182.84000000000003,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "不对，等等。"
+                ],
+                "new_pcm": true,
+                "finals": [],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 182.84000000000003,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": false,
+                "state": "通过"
+              }
+            ]
+          },
+          "b_dui": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "b_dui",
+                "line": 11,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/voice.jsonl#L11",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_b_dui.wav",
+                    "sha256": "d31069a43414501497328f800427d2b41b28987980429728c62647958d1dbd90",
+                    "bytes": 481200
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": null,
+                "kind": "backchannel",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "ff3696753924c464593a0d236d70ebecc5f8b0b4ca34d769c9cb2b083a54e72e",
+                "error": null,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 185.51,
+                "extra_cuts": 0,
+                "downstream_error": false,
+                "inject_delay_ms": 185.51,
+                "inject_basis": "首包",
+                "state": "通过"
+              }
+            ]
+          },
+          "b_en": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "b_en",
+                "line": 12,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/voice.jsonl#L12",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_b_en.wav",
+                    "sha256": "d31069a43414501497328f800427d2b41b28987980429728c62647958d1dbd90",
+                    "bytes": 481200
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": null,
+                "kind": "backchannel",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "750fa616c8404f16f0b1e7b47dfb975ee4285bfbe56f68dbb33a5778d0c993a9",
+                "error": null,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 193.11,
+                "extra_cuts": 0,
+                "downstream_error": false,
+                "inject_delay_ms": 193.11,
+                "inject_basis": "首包",
+                "state": "通过"
+              }
+            ]
+          },
+          "b_haode": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "b_haode",
+                "line": 13,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/voice.jsonl#L13",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_b_haode.wav",
+                    "sha256": "d31069a43414501497328f800427d2b41b28987980429728c62647958d1dbd90",
+                    "bytes": 481200
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": null,
+                "kind": "backchannel",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "a95acccecc1abe0f4e0194fe0a1a20291258d7fa0a2613c18019f86e69f587d7",
+                "error": null,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 192.46000000000004,
+                "extra_cuts": 0,
+                "downstream_error": false,
+                "inject_delay_ms": 192.46000000000004,
+                "inject_basis": "首包",
+                "state": "通过"
+              }
+            ]
+          },
+          "noise_babble_m18dbfs_3s": {
+            "state": "失败",
+            "rows": [
+              {
+                "id": "noise_babble_m18dbfs_3s",
+                "line": 14,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/voice.jsonl#L14",
+                "invalid": [],
+                "problems": [
+                  "false_cut"
+                ],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_noise_babble_m18dbfs_3s.wav",
+                    "sha256": "e9cb26886e0e12a63559205e7683f6cea82270bed614291d04ba6942f4f55621",
+                    "bytes": 137040
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 871.9870850036386,
+                "attempt": null,
+                "kind": "noise",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "58503aa66145bd49f1b81a4f4e5e51a897f0d987fb7db8ed78ebe14859567a25",
+                "error": null,
+                "cut": true,
+                "correct": false,
+                "cut_ms": 871.9870850036386,
+                "delay_from_pcm": 193.72000000000003,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "年迈的父亲最最高兴的，说：“那个是。”"
+                ],
+                "new_pcm": true,
+                "finals": [],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 193.72000000000003,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": false,
+                "state": "失败"
+              }
+            ]
+          },
+          "noise_white_m12dbfs_3s": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "noise_white_m12dbfs_3s",
+                "line": 15,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/voice.jsonl#L15",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_noise_white_m12dbfs_3s.wav",
+                    "sha256": "d31069a43414501497328f800427d2b41b28987980429728c62647958d1dbd90",
+                    "bytes": 481200
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": null,
+                "kind": "noise",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "0ca7f524892c1df80f46858d661ff4ab91f33b18e11dc5c87ea9e84f69a39d56",
+                "error": null,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 196.43999999999994,
+                "extra_cuts": 0,
+                "downstream_error": false,
+                "inject_delay_ms": 196.43999999999994,
+                "inject_basis": "首包",
+                "state": "通过"
+              }
+            ]
+          },
+          "echo": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "echo",
+                "line": 20,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/voice.jsonl#L20",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_echo.wav",
+                    "sha256": "d31069a43414501497328f800427d2b41b28987980429728c62647958d1dbd90",
+                    "bytes": 481200
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": null,
+                "injection_link": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/interrupt_echo.inject.wav",
+                "kind": "echo",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "b62d9d82400ad0e65275d91f0917bb9a374d50cf0c0dfc70a100de255d942540",
+                "error": null,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 185.37,
+                "extra_cuts": 0,
+                "downstream_error": false,
+                "inject_delay_ms": 185.37,
+                "inject_basis": "首包",
+                "state": "通过"
+              }
+            ]
+          }
+        },
+        "batches": [
+          {
+            "name": "devJS23",
+            "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/voice.jsonl",
+            "meta": {
+              "invocation": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/invocation.json",
+              "sha": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/sha.json",
+              "env": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devJS23/env.json"
+            },
+            "metadata_errors": [],
+            "excluded": 10,
+            "extra": [],
+            "sha256": "aee81e47f86e34c7679f641d1f63d8b29822170cc50c1b04d14819a9418c4180",
+            "diagnostics": [],
+            "app": "J",
+            "commands": [
+              "voice.py w00_weather w02_sky w03_fruits w04_story n02_short_command n04_q_pause350 n05_s_pause600 s1_t01 s1_t02 s1_t03 interrupt"
+            ],
+            "version": {
+              "voice.py": {
+                "recorded": [
+                  [
+                    "/home/wwxq/apxopt/results/nx_eval_953de4/voice.py",
+                    "0b0f3db90b9b87e745acb4cac4001a3656783ed1c927c9af31aeec29b9906fc9"
+                  ]
+                ],
+                "match": true
+              },
+              "catalog.json": {
+                "recorded": [
+                  [
+                    "/home/wwxq/apxopt/results/nx_eval_953de4/catalog.json",
+                    "8df46384f28351c87e7bc73077d9d0f937e4331506943e13e3b45b4f8c223f2a"
+                  ]
+                ],
+                "match": true
+              },
+              "corpus.py": {
+                "recorded": [
+                  [
+                    "/home/wwxq/apxopt/results/nx_eval_953de4/corpus.py",
+                    "4df4a55dd6966546222f3b0c16a19df9b253287dae83cb1a588106a37184b385"
+                  ]
+                ],
+                "match": true
+              }
+            },
+            "collector_match": true,
+            "settings": {
+              "BARGE_IN_ECHO_GUARD": "1",
+              "BARGE_IN_ECHO_PLAYOUT": "1",
+              "VAD_BARGE_INTENT": "1",
+              "VAD_BARGE_MIN_FRAMES": "29"
+            }
+          }
+        ]
+      },
+      "recovery": {
+        "summary": {
+          "planned": 8,
+          "observed_slots": 0,
+          "observed_rows": 0,
+          "states": {
+            "通过": 0,
+            "失败": 0,
+            "证据不足": 0,
+            "重复": 0,
+            "缺行": 0,
+            "缺文件": 0,
+            "未提供": 8
+          },
+          "evaluable": 0,
+          "raw_failed": 0,
+          "positive": {
+            "planned": 4,
+            "valid": 0,
+            "cuts": 0
+          },
+          "backchannel": {
+            "planned": 3,
+            "valid": 0,
+            "cuts": 0
+          },
+          "noise": {
+            "planned": 0,
+            "valid": 0,
+            "cuts": 0
+          },
+          "echo": {
+            "planned": 1,
+            "valid": 0,
+            "cuts": 0
+          },
+          "cuts": 0,
+          "stale_packets": null,
+          "stale_delta": null,
+          "stale_final": null,
+          "successor_final": 0,
+          "notify_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "attempts": 0,
+          "follow_ok": 0,
+          "response_ok": 0
+        },
+        "slots": {
+          "p_cancel": {
+            "state": "未提供",
+            "rows": []
+          },
+          "p_stop": {
+            "state": "未提供",
+            "rows": []
+          },
+          "p_switch_weather": {
+            "state": "未提供",
+            "rows": []
+          },
+          "p_wrong_wait": {
+            "state": "未提供",
+            "rows": []
+          },
+          "b_dui": {
+            "state": "未提供",
+            "rows": []
+          },
+          "b_en": {
+            "state": "未提供",
+            "rows": []
+          },
+          "b_haode": {
+            "state": "未提供",
+            "rows": []
+          },
+          "echo": {
+            "state": "未提供",
+            "rows": []
+          }
+        },
+        "batches": []
+      },
+      "wire": {
+        "summary": {
+          "planned": 10,
+          "observed_slots": 0,
+          "observed_rows": 0,
+          "states": {
+            "通过": 0,
+            "失败": 0,
+            "证据不足": 0,
+            "重复": 0,
+            "缺行": 0,
+            "缺文件": 0,
+            "未提供": 10
+          },
+          "evaluable": 0,
+          "raw_failed": 0,
+          "accepted": 0,
+          "spoken": 0,
+          "pcm": null,
+          "leak": null
+        },
+        "slots": {
+          "sentinel_pre": {
+            "state": "未提供",
+            "rows": []
+          },
+          "odd": {
+            "state": "未提供",
+            "rows": []
+          },
+          "jitter": {
+            "state": "未提供",
+            "rows": []
+          },
+          "pause": {
+            "state": "未提供",
+            "rows": []
+          },
+          "burst": {
+            "state": "未提供",
+            "rows": []
+          },
+          "silence": {
+            "state": "未提供",
+            "rows": []
+          },
+          "odd_reset": {
+            "state": "未提供",
+            "rows": []
+          },
+          "reset_active": {
+            "state": "未提供",
+            "rows": []
+          },
+          "reconnect": {
+            "state": "未提供",
+            "rows": []
+          },
+          "sentinel_post": {
+            "state": "未提供",
+            "rows": []
+          }
+        },
+        "batches": []
+      }
+    },
+    "V": {
+      "voice": {
+        "summary": {
+          "planned": 10,
+          "observed_slots": 10,
+          "observed_rows": 10,
+          "states": {
+            "通过": 9,
+            "失败": 1,
+            "证据不足": 0,
+            "重复": 0,
+            "缺行": 0,
+            "缺文件": 0,
+            "未提供": 0
+          },
+          "evaluable": 10,
+          "raw_failed": 0,
+          "positive": {
+            "planned": 4,
+            "valid": 4,
+            "cuts": 4
+          },
+          "backchannel": {
+            "planned": 3,
+            "valid": 3,
+            "cuts": 0
+          },
+          "noise": {
+            "planned": 2,
+            "valid": 2,
+            "cuts": 1
+          },
+          "echo": {
+            "planned": 1,
+            "valid": 1,
+            "cuts": 0
+          },
+          "cuts": 5,
+          "stale_packets": 0,
+          "stale_delta": 0,
+          "stale_final": 0,
+          "successor_final": 1,
+          "notify_ms": {
+            "n": 4,
+            "p50": 497.09077250008704,
+            "p95": 553.3346939919284
+          }
+        },
+        "slots": {
+          "p_cancel": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "p_cancel",
+                "line": 6,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/voice.jsonl#L6",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_p_cancel.wav",
+                    "sha256": "bd443748edcff4548a8745a0020bd70021a3e6acd47b211e9928033cbc5c5c05",
+                    "bytes": 114000
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 553.3346939919284,
+                "attempt": null,
+                "kind": "positive",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "5c807338d327481f635f38c74219a6ccf1f8802bac109a8c072e6b6a1b071fcf",
+                "error": null,
+                "cut": true,
+                "correct": true,
+                "cut_ms": 553.3346939919284,
+                "delay_from_pcm": 181.89,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "算了，不用讲了。"
+                ],
+                "new_pcm": true,
+                "finals": [],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 181.89,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": false,
+                "state": "通过"
+              }
+            ]
+          },
+          "p_stop": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "p_stop",
+                "line": 7,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/voice.jsonl#L7",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_p_stop.wav",
+                    "sha256": "6dfb43d8878ff6a18a1211849700284f58f96882481a39fa9bd0d65e30161f0c",
+                    "bytes": 97920
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 504.73547699220944,
+                "attempt": null,
+                "kind": "positive",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "ff23cb99ede254cd090957e89fbab665739b092fa8840d9071a418b12504ddb7",
+                "error": null,
+                "cut": true,
+                "correct": true,
+                "cut_ms": 504.73547699220944,
+                "delay_from_pcm": 194.69999999999993,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "听一下。"
+                ],
+                "new_pcm": true,
+                "finals": [
+                  "好的，请继续。"
+                ],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 194.69999999999993,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": true,
+                "state": "通过"
+              }
+            ]
+          },
+          "p_switch_weather": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "p_switch_weather",
+                "line": 8,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/voice.jsonl#L8",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_p_switch_weather.wav",
+                    "sha256": "0ead2ae5a99da083eb738ff36c500461461732f4fb462fd84eba63261a61d2d6",
+                    "bytes": 109680
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 489.07549399882555,
+                "attempt": null,
+                "kind": "positive",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "f37707c7a3cb4c14048986aaf24b80098ed98bb131f079a906cda11cd3e3a140",
+                "error": null,
+                "cut": true,
+                "correct": true,
+                "cut_ms": 489.07549399882555,
+                "delay_from_pcm": 190.94999999999993,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "换个问题：今天天气怎么样？"
+                ],
+                "new_pcm": true,
+                "finals": [],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 190.94999999999993,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": false,
+                "state": "通过"
+              }
+            ]
+          },
+          "p_wrong_wait": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "p_wrong_wait",
+                "line": 9,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/voice.jsonl#L9",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_p_wrong_wait.wav",
+                    "sha256": "1b530d2c64480e53232101b76e29d913b82210a0045177ac0e41d21a858b0ab9",
+                    "bytes": 123600
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 489.44606800796464,
+                "attempt": null,
+                "kind": "positive",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "c9995a00346207dd9e9f7163cee47c0ba0e5c7e1afc5999ff4f09b02e5582196",
+                "error": null,
+                "cut": true,
+                "correct": true,
+                "cut_ms": 489.44606800796464,
+                "delay_from_pcm": 191.33999999999992,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "不对，等等。"
+                ],
+                "new_pcm": true,
+                "finals": [],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 191.33999999999992,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": false,
+                "state": "通过"
+              }
+            ]
+          },
+          "b_dui": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "b_dui",
+                "line": 1,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/voice.jsonl#L1",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_b_dui.wav",
+                    "sha256": "bcaa66fd552536ec14eaa9c5878dd177d99a58db9bf082cb29e095aed516ce74",
+                    "bytes": 340320
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": null,
+                "kind": "backchannel",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "ff3696753924c464593a0d236d70ebecc5f8b0b4ca34d769c9cb2b083a54e72e",
+                "error": null,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 194.36,
+                "extra_cuts": 0,
+                "downstream_error": false,
+                "inject_delay_ms": 194.36,
+                "inject_basis": "首包",
+                "state": "通过"
+              }
+            ]
+          },
+          "b_en": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "b_en",
+                "line": 2,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/voice.jsonl#L2",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_b_en.wav",
+                    "sha256": "bcaa66fd552536ec14eaa9c5878dd177d99a58db9bf082cb29e095aed516ce74",
+                    "bytes": 340320
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": null,
+                "kind": "backchannel",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "750fa616c8404f16f0b1e7b47dfb975ee4285bfbe56f68dbb33a5778d0c993a9",
+                "error": null,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 190.1500000000001,
+                "extra_cuts": 0,
+                "downstream_error": false,
+                "inject_delay_ms": 190.1500000000001,
+                "inject_basis": "首包",
+                "state": "通过"
+              }
+            ]
+          },
+          "b_haode": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "b_haode",
+                "line": 3,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/voice.jsonl#L3",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_b_haode.wav",
+                    "sha256": "bcaa66fd552536ec14eaa9c5878dd177d99a58db9bf082cb29e095aed516ce74",
+                    "bytes": 340320
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": null,
+                "kind": "backchannel",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "a95acccecc1abe0f4e0194fe0a1a20291258d7fa0a2613c18019f86e69f587d7",
+                "error": null,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 190.95999999999992,
+                "extra_cuts": 0,
+                "downstream_error": false,
+                "inject_delay_ms": 190.95999999999992,
+                "inject_basis": "首包",
+                "state": "通过"
+              }
+            ]
+          },
+          "noise_babble_m18dbfs_3s": {
+            "state": "失败",
+            "rows": [
+              {
+                "id": "noise_babble_m18dbfs_3s",
+                "line": 4,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/voice.jsonl#L4",
+                "invalid": [],
+                "problems": [
+                  "false_cut"
+                ],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_noise_babble_m18dbfs_3s.wav",
+                    "sha256": "98eb2e8644dc8241e5430e75efdd95e58837aaff50895a3178b07f105fa13c64",
+                    "bytes": 103680
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 872.30439898849,
+                "attempt": null,
+                "kind": "noise",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "58503aa66145bd49f1b81a4f4e5e51a897f0d987fb7db8ed78ebe14859567a25",
+                "error": null,
+                "cut": true,
+                "correct": false,
+                "cut_ms": 872.30439898849,
+                "delay_from_pcm": 192.43999999999994,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "年迈的父亲最最高兴的，说：“那个是。”"
+                ],
+                "new_pcm": true,
+                "finals": [],
+                "new_delta_replacement": false,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 192.43999999999994,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": false,
+                "state": "失败"
+              }
+            ]
+          },
+          "noise_white_m12dbfs_3s": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "noise_white_m12dbfs_3s",
+                "line": 5,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/voice.jsonl#L5",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_noise_white_m12dbfs_3s.wav",
+                    "sha256": "bcaa66fd552536ec14eaa9c5878dd177d99a58db9bf082cb29e095aed516ce74",
+                    "bytes": 340320
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": null,
+                "kind": "noise",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "0ca7f524892c1df80f46858d661ff4ab91f33b18e11dc5c87ea9e84f69a39d56",
+                "error": null,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 185.42999999999995,
+                "extra_cuts": 0,
+                "downstream_error": false,
+                "inject_delay_ms": 185.42999999999995,
+                "inject_basis": "首包",
+                "state": "通过"
+              }
+            ]
+          },
+          "echo": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "echo",
+                "line": 10,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/voice.jsonl#L10",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_echo.wav",
+                    "sha256": "bcaa66fd552536ec14eaa9c5878dd177d99a58db9bf082cb29e095aed516ce74",
+                    "bytes": 340320
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": null,
+                "injection_link": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/interrupt_echo.inject.wav",
+                "kind": "echo",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "822a48d5f1025a5b636d75b34535661183747349a14585447c72c9e4c8e64705",
+                "error": null,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 184.90999999999997,
+                "extra_cuts": 0,
+                "downstream_error": false,
+                "inject_delay_ms": 184.90999999999997,
+                "inject_basis": "首包",
+                "state": "通过"
+              }
+            ]
+          }
+        },
+        "batches": [
+          {
+            "name": "diagV-barge",
+            "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/voice.jsonl",
+            "meta": {
+              "invocation": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/invocation.json",
+              "sha": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/sha.json",
+              "env": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/env.json"
+            },
+            "metadata_errors": [],
+            "excluded": 0,
+            "extra": [],
+            "sha256": "d9b577a09d36db9a33ade0e11003022386881e1326dae7803788af6d2b15c5d6",
+            "diagnostics": [
+              {
+                "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/gw.log#L13",
+                "kind": "acoustic",
+                "decision": "silence_reset",
+                "frames": 16,
+                "normal_frames": 29,
+                "probe": "pending",
+                "intent_match": null
+              },
+              {
+                "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/gw.log#L22",
+                "kind": "acoustic",
+                "decision": "silence_reset",
+                "frames": 16,
+                "normal_frames": 29,
+                "probe": "pending",
+                "intent_match": null
+              },
+              {
+                "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/gw.log#L31",
+                "kind": "acoustic",
+                "decision": "silence_reset",
+                "frames": 22,
+                "normal_frames": 29,
+                "probe": "pending",
+                "intent_match": null
+              },
+              {
+                "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/gw.log#L40",
+                "kind": "semantic",
+                "frames": 29,
+                "normal_frames": 29,
+                "probe": "ready",
+                "intent_match": false,
+                "asr_wall_ms": 223.83
+              },
+              {
+                "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/gw.log#L41",
+                "kind": "acoustic",
+                "decision": "vad_cut",
+                "frames": 29,
+                "normal_frames": 29,
+                "probe": "ready",
+                "intent_match": false
+              },
+              {
+                "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/gw.log#L55",
+                "kind": "acoustic",
+                "decision": "silence_reset",
+                "frames": 14,
+                "normal_frames": 29,
+                "probe": "absent",
+                "intent_match": null
+              },
+              {
+                "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/gw.log#L64",
+                "kind": "semantic",
+                "frames": 29,
+                "normal_frames": 29,
+                "probe": "ready",
+                "intent_match": false,
+                "asr_wall_ms": 215.92
+              },
+              {
+                "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/gw.log#L65",
+                "kind": "acoustic",
+                "decision": "vad_cut",
+                "frames": 29,
+                "normal_frames": 29,
+                "probe": "ready",
+                "intent_match": false
+              },
+              {
+                "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/gw.log#L78",
+                "kind": "semantic",
+                "frames": 29,
+                "normal_frames": 29,
+                "probe": "ready",
+                "intent_match": false,
+                "asr_wall_ms": 213.92
+              },
+              {
+                "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/gw.log#L79",
+                "kind": "acoustic",
+                "decision": "vad_cut",
+                "frames": 29,
+                "normal_frames": 29,
+                "probe": "ready",
+                "intent_match": false
+              },
+              {
+                "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/gw.log#L92",
+                "kind": "semantic",
+                "frames": 29,
+                "normal_frames": 29,
+                "probe": "ready",
+                "intent_match": false,
+                "asr_wall_ms": 209.68
+              },
+              {
+                "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/gw.log#L93",
+                "kind": "acoustic",
+                "decision": "vad_cut",
+                "frames": 29,
+                "normal_frames": 29,
+                "probe": "ready",
+                "intent_match": false
+              },
+              {
+                "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/gw.log#L106",
+                "kind": "semantic",
+                "frames": 29,
+                "normal_frames": 29,
+                "probe": "ready",
+                "intent_match": false,
+                "asr_wall_ms": 211.57
+              },
+              {
+                "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/diagV-barge/gw.log#L107",
+                "kind": "acoustic",
+                "decision": "vad_cut",
+                "frames": 29,
+                "normal_frames": 29,
+                "probe": "ready",
+                "intent_match": false
+              }
+            ],
+            "app": "V",
+            "commands": [
+              "voice.py interrupt"
+            ],
+            "version": {
+              "voice.py": {
+                "recorded": [
+                  [
+                    "/home/wwxq/apxopt/results/nx_eval_953de4/voice.py",
+                    "0b0f3db90b9b87e745acb4cac4001a3656783ed1c927c9af31aeec29b9906fc9"
+                  ]
+                ],
+                "match": true
+              },
+              "catalog.json": {
+                "recorded": [
+                  [
+                    "/home/wwxq/apxopt/results/nx_eval_953de4/catalog.json",
+                    "8df46384f28351c87e7bc73077d9d0f937e4331506943e13e3b45b4f8c223f2a"
+                  ]
+                ],
+                "match": true
+              },
+              "corpus.py": {
+                "recorded": [
+                  [
+                    "/home/wwxq/apxopt/results/nx_eval_953de4/corpus.py",
+                    "4df4a55dd6966546222f3b0c16a19df9b253287dae83cb1a588106a37184b385"
+                  ]
+                ],
+                "match": true
+              }
+            },
+            "collector_match": true,
+            "settings": {
+              "BARGE_IN_ECHO_GUARD": "1",
+              "BARGE_IN_ECHO_PLAYOUT": "1",
+              "VAD_BARGE_ACOUSTIC_LOG": "1",
+              "VAD_BARGE_INTENT": "1",
+              "VAD_BARGE_MIN_FRAMES": "29",
+              "VAD_BARGE_SEMANTIC_LOG": "1"
+            }
+          }
+        ]
+      },
+      "recovery": {
+        "summary": {
+          "planned": 8,
+          "observed_slots": 0,
+          "observed_rows": 0,
+          "states": {
+            "通过": 0,
+            "失败": 0,
+            "证据不足": 0,
+            "重复": 0,
+            "缺行": 0,
+            "缺文件": 0,
+            "未提供": 8
+          },
+          "evaluable": 0,
+          "raw_failed": 0,
+          "positive": {
+            "planned": 4,
+            "valid": 0,
+            "cuts": 0
+          },
+          "backchannel": {
+            "planned": 3,
+            "valid": 0,
+            "cuts": 0
+          },
+          "noise": {
+            "planned": 0,
+            "valid": 0,
+            "cuts": 0
+          },
+          "echo": {
+            "planned": 1,
+            "valid": 0,
+            "cuts": 0
+          },
+          "cuts": 0,
+          "stale_packets": null,
+          "stale_delta": null,
+          "stale_final": null,
+          "successor_final": 0,
+          "notify_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "attempts": 0,
+          "follow_ok": 0,
+          "response_ok": 0
+        },
+        "slots": {
+          "p_cancel": {
+            "state": "未提供",
+            "rows": []
+          },
+          "p_stop": {
+            "state": "未提供",
+            "rows": []
+          },
+          "p_switch_weather": {
+            "state": "未提供",
+            "rows": []
+          },
+          "p_wrong_wait": {
+            "state": "未提供",
+            "rows": []
+          },
+          "b_dui": {
+            "state": "未提供",
+            "rows": []
+          },
+          "b_en": {
+            "state": "未提供",
+            "rows": []
+          },
+          "b_haode": {
+            "state": "未提供",
+            "rows": []
+          },
+          "echo": {
+            "state": "未提供",
+            "rows": []
+          }
+        },
+        "batches": []
+      },
+      "wire": {
+        "summary": {
+          "planned": 10,
+          "observed_slots": 0,
+          "observed_rows": 0,
+          "states": {
+            "通过": 0,
+            "失败": 0,
+            "证据不足": 0,
+            "重复": 0,
+            "缺行": 0,
+            "缺文件": 0,
+            "未提供": 10
+          },
+          "evaluable": 0,
+          "raw_failed": 0,
+          "accepted": 0,
+          "spoken": 0,
+          "pcm": null,
+          "leak": null
+        },
+        "slots": {
+          "sentinel_pre": {
+            "state": "未提供",
+            "rows": []
+          },
+          "odd": {
+            "state": "未提供",
+            "rows": []
+          },
+          "jitter": {
+            "state": "未提供",
+            "rows": []
+          },
+          "pause": {
+            "state": "未提供",
+            "rows": []
+          },
+          "burst": {
+            "state": "未提供",
+            "rows": []
+          },
+          "silence": {
+            "state": "未提供",
+            "rows": []
+          },
+          "odd_reset": {
+            "state": "未提供",
+            "rows": []
+          },
+          "reset_active": {
+            "state": "未提供",
+            "rows": []
+          },
+          "reconnect": {
+            "state": "未提供",
+            "rows": []
+          },
+          "sentinel_post": {
+            "state": "未提供",
+            "rows": []
+          }
+        },
+        "batches": []
+      }
+    },
+    "D": {
+      "voice": {
+        "summary": {
+          "planned": 10,
+          "observed_slots": 3,
+          "observed_rows": 3,
+          "states": {
+            "通过": 2,
+            "失败": 1,
+            "证据不足": 0,
+            "重复": 0,
+            "缺行": 7,
+            "缺文件": 0,
+            "未提供": 0
+          },
+          "evaluable": 3,
+          "raw_failed": 0,
+          "positive": {
+            "planned": 4,
+            "valid": 1,
+            "cuts": 1
+          },
+          "backchannel": {
+            "planned": 3,
+            "valid": 1,
+            "cuts": 1
+          },
+          "noise": {
+            "planned": 2,
+            "valid": 0,
+            "cuts": 0
+          },
+          "echo": {
+            "planned": 1,
+            "valid": 1,
+            "cuts": 0
+          },
+          "cuts": 2,
+          "stale_packets": 0,
+          "stale_delta": 0,
+          "stale_final": 0,
+          "successor_final": 0,
+          "notify_ms": {
+            "n": 1,
+            "p50": 198.18005499837454,
+            "p95": 198.18005499837454
+          }
+        },
+        "slots": {
+          "p_cancel": {
+            "state": "缺行",
+            "rows": []
+          },
+          "p_stop": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "p_stop",
+                "line": 12,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devD/voice.jsonl#L12",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devD/p_stop_p_stop.wav",
+                    "sha256": "27df35957e27b2c126e26e6e94963e309c67698ee67901957f4cf98e8cef7aa0",
+                    "bytes": 91680
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 198.18005499837454,
+                "attempt": null,
+                "kind": "positive",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "ff23cb99ede254cd090957e89fbab665739b092fa8840d9071a418b12504ddb7",
+                "error": null,
+                "cut": true,
+                "correct": true,
+                "cut_ms": 198.18005499837454,
+                "delay_from_pcm": 187.91999999999996,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "听一下。"
+                ],
+                "new_pcm": true,
+                "finals": [],
+                "new_delta_replacement": true,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 187.91999999999996,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": false,
+                "state": "通过"
+              }
+            ]
+          },
+          "p_switch_weather": {
+            "state": "缺行",
+            "rows": []
+          },
+          "p_wrong_wait": {
+            "state": "缺行",
+            "rows": []
+          },
+          "b_dui": {
+            "state": "缺行",
+            "rows": []
+          },
+          "b_en": {
+            "state": "失败",
+            "rows": [
+              {
+                "id": "b_en",
+                "line": 11,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devD/voice.jsonl#L11",
+                "invalid": [],
+                "problems": [
+                  "false_cut"
+                ],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devD/b_en_b_en.wav",
+                    "sha256": "0353d110eff3214fc218873a5c5723604fd7be7b8a6586b379202f8f5bdadcb3",
+                    "bytes": 60960
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": 183.06905899953563,
+                "attempt": null,
+                "kind": "backchannel",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "750fa616c8404f16f0b1e7b47dfb975ee4285bfbe56f68dbb33a5778d0c993a9",
+                "error": null,
+                "cut": true,
+                "correct": false,
+                "cut_ms": 183.06905899953563,
+                "delay_from_pcm": 186.94000000000005,
+                "extra_cuts": 0,
+                "stale": 0,
+                "stale_disagreement": false,
+                "stale_delta": 0,
+                "old_final": false,
+                "asr": [
+                  "嗯。"
+                ],
+                "new_pcm": true,
+                "finals": [],
+                "new_delta_replacement": true,
+                "new_clause_replacement": false,
+                "replacement_char": false,
+                "downstream_error": false,
+                "inject_delay_ms": 186.94000000000005,
+                "inject_basis": "首包",
+                "stale_bytes": 0,
+                "old_delta_count": 0,
+                "old_final_count": 0,
+                "old_asr_count": 0,
+                "successor_final": false,
+                "state": "失败"
+              }
+            ]
+          },
+          "b_haode": {
+            "state": "缺行",
+            "rows": []
+          },
+          "noise_babble_m18dbfs_3s": {
+            "state": "缺行",
+            "rows": []
+          },
+          "noise_white_m12dbfs_3s": {
+            "state": "缺行",
+            "rows": []
+          },
+          "echo": {
+            "state": "通过",
+            "rows": [
+              {
+                "id": "echo",
+                "line": 13,
+                "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devD/voice.jsonl#L13",
+                "invalid": [],
+                "problems": [],
+                "review": [],
+                "audio": [
+                  {
+                    "uri": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devD/echo_echo.wav",
+                    "sha256": "c796f75c71844e590c2994769e09bf5ce150f427f41cecdf84248c7ac181bd80",
+                    "bytes": 450720
+                  }
+                ],
+                "media_errors": [],
+                "raw_error": null,
+                "raw_pass": null,
+                "active": true,
+                "reported_cut_ms": null,
+                "attempt": null,
+                "injection_link": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devD/echo_echo.inject.wav",
+                "kind": "echo",
+                "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+                "injection": "1070d8bae78272d1d0fe15b5c753db0e59faa45d28f5afe89b4e792d590c7dd9",
+                "error": null,
+                "cut": false,
+                "correct": true,
+                "cut_ms": null,
+                "delay_from_pcm": 195.89999999999998,
+                "extra_cuts": 0,
+                "downstream_error": false,
+                "inject_delay_ms": 195.89999999999998,
+                "inject_basis": "首包",
+                "state": "通过"
+              }
+            ]
+          }
+        },
+        "batches": [
+          {
+            "name": "devD",
+            "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devD/voice.jsonl",
+            "meta": {
+              "invocation": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devD/invocation.json",
+              "sha": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devD/sha.json",
+              "env": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/devD/env.json"
+            },
+            "metadata_errors": [],
+            "excluded": 10,
+            "extra": [],
+            "sha256": "561e78eb6b98714cc77783ab0ba7ac01c22a772c3c0931f7981a1e9fe9beeab3",
+            "diagnostics": [],
+            "app": "D",
+            "commands": [
+              "voice.py w00_weather w02_sky w03_fruits w04_story n02_short_command n04_q_pause350 n05_s_pause600 s1_t01 s1_t02 s1_t03 b_en p_stop echo"
+            ],
+            "version": {
+              "voice.py": {
+                "recorded": [
+                  [
+                    "/home/wwxq/apxopt/results/nx_eval_953de4/voice.py",
+                    "7caebdd00ff08022bc011cb8b1fcf2850fc13a00a4d303ebc76f7b24bc564ade"
+                  ]
+                ],
+                "match": false
+              },
+              "catalog.json": {
+                "recorded": [
+                  [
+                    "/home/wwxq/apxopt/results/nx_eval_953de4/catalog.json",
+                    "8df46384f28351c87e7bc73077d9d0f937e4331506943e13e3b45b4f8c223f2a"
+                  ]
+                ],
+                "match": true
+              },
+              "corpus.py": {
+                "recorded": [
+                  [
+                    "/home/wwxq/apxopt/results/nx_eval_953de4/corpus.py",
+                    "4df4a55dd6966546222f3b0c16a19df9b253287dae83cb1a588106a37184b385"
+                  ]
+                ],
+                "match": true
+              }
+            },
+            "collector_match": false,
+            "settings": {
+              "BARGE_IN_ECHO_GUARD": "1",
+              "BARGE_IN_ECHO_PLAYOUT": "1",
+              "VAD_BARGE_MIN_FRAMES": "10"
+            }
+          }
+        ]
+      },
+      "recovery": {
+        "summary": {
+          "planned": 8,
+          "observed_slots": 0,
+          "observed_rows": 0,
+          "states": {
+            "通过": 0,
+            "失败": 0,
+            "证据不足": 0,
+            "重复": 0,
+            "缺行": 0,
+            "缺文件": 0,
+            "未提供": 8
+          },
+          "evaluable": 0,
+          "raw_failed": 0,
+          "positive": {
+            "planned": 4,
+            "valid": 0,
+            "cuts": 0
+          },
+          "backchannel": {
+            "planned": 3,
+            "valid": 0,
+            "cuts": 0
+          },
+          "noise": {
+            "planned": 0,
+            "valid": 0,
+            "cuts": 0
+          },
+          "echo": {
+            "planned": 1,
+            "valid": 0,
+            "cuts": 0
+          },
+          "cuts": 0,
+          "stale_packets": null,
+          "stale_delta": null,
+          "stale_final": null,
+          "successor_final": 0,
+          "notify_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "attempts": 0,
+          "follow_ok": 0,
+          "response_ok": 0
+        },
+        "slots": {
+          "p_cancel": {
+            "state": "未提供",
+            "rows": []
+          },
+          "p_stop": {
+            "state": "未提供",
+            "rows": []
+          },
+          "p_switch_weather": {
+            "state": "未提供",
+            "rows": []
+          },
+          "p_wrong_wait": {
+            "state": "未提供",
+            "rows": []
+          },
+          "b_dui": {
+            "state": "未提供",
+            "rows": []
+          },
+          "b_en": {
+            "state": "未提供",
+            "rows": []
+          },
+          "b_haode": {
+            "state": "未提供",
+            "rows": []
+          },
+          "echo": {
+            "state": "未提供",
+            "rows": []
+          }
+        },
+        "batches": []
+      },
+      "wire": {
+        "summary": {
+          "planned": 10,
+          "observed_slots": 0,
+          "observed_rows": 0,
+          "states": {
+            "通过": 0,
+            "失败": 0,
+            "证据不足": 0,
+            "重复": 0,
+            "缺行": 0,
+            "缺文件": 0,
+            "未提供": 10
+          },
+          "evaluable": 0,
+          "raw_failed": 0,
+          "accepted": 0,
+          "spoken": 0,
+          "pcm": null,
+          "leak": null
+        },
+        "slots": {
+          "sentinel_pre": {
+            "state": "未提供",
+            "rows": []
+          },
+          "odd": {
+            "state": "未提供",
+            "rows": []
+          },
+          "jitter": {
+            "state": "未提供",
+            "rows": []
+          },
+          "pause": {
+            "state": "未提供",
+            "rows": []
+          },
+          "burst": {
+            "state": "未提供",
+            "rows": []
+          },
+          "silence": {
+            "state": "未提供",
+            "rows": []
+          },
+          "odd_reset": {
+            "state": "未提供",
+            "rows": []
+          },
+          "reset_active": {
+            "state": "未提供",
+            "rows": []
+          },
+          "reconnect": {
+            "state": "未提供",
+            "rows": []
+          },
+          "sentinel_post": {
+            "state": "未提供",
+            "rows": []
+          }
+        },
+        "batches": []
+      }
+    }
+  }
+}

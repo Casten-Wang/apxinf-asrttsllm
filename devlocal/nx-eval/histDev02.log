@@ -1,0 +1,27 @@
+===== [START] 2026-12-18T12:36:36Z (epoch 1797597396) =====
+  uptime:  20:36:36 up 1 day,  9:42,  0 users,  load average: 1.04, 0.66, 0.72
+  loadavg: 1.04 0.66 0.72 1/418 206569
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2772        7201          43        5669       12450
+    交换：       7821         355        7466
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=72250 tj_temp_mC=73812 cpu_temp_mC=74031
+  tegrastats: 12-18-2026 20:36:37 RAM 2888/15644MB (lfb 136x4MB) SWAP 356/7822MB (cached 1MB) CPU [0%@729,0%@729,1%@729,0%@729,0%@729,1%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@69.218C cpu@73.281C soc2@67.25C soc0@69.937C cv1@69.875C gpu@71.562C tj@73.281C soc1@69C cv2@65.562C VDD_IN 5858mW/6088mW VDD_CPU_GPU_CV 925mW/1002mW VDD_SOC 1695mW/1772mW
+llm before MiB 12439
+llm ready 11.04 MiB 10827
+RUN llm/history_probe.py --run
+history plan 1fe84e40afce203e5703e88671e16fa670542108a78846e5682ad4b3e1dc9cf4
+{'W': {'n': 15, 'same': 6, 'recall': 1, 'controls': 3, 'median_chars': 45, 'ttft_ms': 60.77205599285662}, 'S': {'n': 15, 'same': 0, 'recall': 1, 'controls': 2, 'median_chars': 45, 'ttft_ms': 45.833046999177895}, 'C': {'n': 15, 'same': 1, 'recall': 1, 'controls': 2, 'median_chars': 42, 'ttft_ms': 45.35182300605811}, 'R': {'n': 15, 'same': 2, 'recall': 2, 'controls': 4, 'median_chars': 41, 'ttft_ms': 45.39275298884604}}
+min MiB 8656 reaped ['llm', 'probe']
+===== [END] 2026-12-18T12:37:31Z (epoch 1797597451) =====
+  uptime:  20:37:31 up 1 day,  9:43,  0 users,  load average: 0.48, 0.57, 0.69
+  loadavg: 0.48 0.57 0.69 2/421 206739
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2751        7459          43        5433       12570
+    交换：       7821         355        7466
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=76406 tj_temp_mC=78125 cpu_temp_mC=78125
+  tegrastats: 12-18-2026 20:37:32 RAM 2864/15644MB (lfb 141x4MB) SWAP 356/7822MB (cached 1MB) CPU [3%@729,3%@729,3%@729,1%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@72.218C cpu@76.125C soc2@70.218C soc0@72.718C cv1@72.656C gpu@74.375C tj@76.125C soc1@71.875C cv2@68.281C VDD_IN 8003mW/9224mW VDD_CPU_GPU_CV 1539mW/2229mW VDD_SOC 2924mW/3152mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T121521Z_203090.log 2026-12-18T12:37:32Z =====

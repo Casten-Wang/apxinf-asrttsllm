@@ -1,0 +1,121 @@
+===== [START] 2026-12-18T20:37:20Z (epoch 1797626240) =====
+  uptime:  04:37:20 up 1 day, 17:43,  0 users,  load average: 0.42, 0.43, 0.41
+  loadavg: 0.42 0.43 0.41 3/405 271845
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2751       10382          64        2510       12536
+    交换：       7821         362        7459
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=306000000 gpu_temp_mC=70718 tj_temp_mC=72562 cpu_temp_mC=72625
+  tegrastats: 12-19-2026 04:37:21 RAM 2859/15644MB (lfb 249x4MB) SWAP 363/7822MB (cached 1MB) CPU [6%@1344,2%@1344,7%@1344,4%@1344,5%@729,5%@729,4%@729,0%@729] GR3D_FREQ 0% cv0@67.531C cpu@71.843C soc2@65.781C soc0@68.718C cv1@68.343C gpu@69.937C tj@71.843C soc1@67.531C cv2@64.218C VDD_IN 6164mW/6394mW VDD_CPU_GPU_CV 1079mW/1310mW VDD_SOC 1695mW/1695mW
+asr before MiB 12528
+asr ready 6.14 MiB 11733
+RUN readback/readback.py --tts runs/hold43D --tts runs/clause43D
+tts:runs/hold43D h_daily01_0 ok 0.0
+tts:runs/hold43D h_short01_0 ok 0.0
+tts:runs/hold43D h_story01_0 ok 1.0
+tts:runs/hold43D h_pause01_0 ok 0.0625
+tts:runs/hold43D h_neg01_0 ok 0.0
+tts:runs/hold43D h_num01_0 ok 0.4117647058823529
+tts:runs/hold43D h_entity01_0 ok 1.0
+tts:runs/hold43D h_mix01_0 ok 0.0
+tts:runs/hold43D h_daily02_0 ok 1.0
+tts:runs/hold43D h_short02_0 ok 0.0
+tts:runs/hold43D h_story02_0 ok 1.0
+tts:runs/hold43D h_pause02_0 ok 1.0
+tts:runs/hold43D h_neg02_0 ok 0.0
+tts:runs/hold43D h_num02_0 ok 0.25
+tts:runs/hold43D h_entity02_0 ok 0.0
+tts:runs/hold43D h_mix02_0 ok 0.0
+tts:runs/hold43D h_daily03_0 ok 0.0
+tts:runs/hold43D h_short03_0 ok 0.0
+tts:runs/hold43D h_story03_0 ok 1.0
+tts:runs/hold43D h_pause03_0 ok 0.55
+tts:runs/hold43D h_neg03_0 ok 0.0
+tts:runs/hold43D h_num03_0 ok 0.46153846153846156
+tts:runs/hold43D h_entity03_0 ok 0.0
+tts:runs/hold43D h_mix03_0 ok 0.05263157894736842
+tts:runs/hold43D h_daily04_0 ok 0.0
+tts:runs/hold43D h_short04_0 ok 0.0
+tts:runs/hold43D h_story04_0 ok 0.0
+tts:runs/hold43D h_pause04_0 ok 1.0
+tts:runs/hold43D h_neg04_0 ok 1.0
+tts:runs/hold43D h_num04_0 ok 0.5
+tts:runs/hold43D h_entity04_0 ok 0.07142857142857142
+tts:runs/hold43D h_mix04_0 ok 0.0
+tts:runs/hold43D h_daily05_0 ok 0.0
+tts:runs/hold43D h_short05_0 ok 0.0
+tts:runs/hold43D h_story05_0 ok 0.0
+tts:runs/hold43D h_pause05_0 ok 0.0
+tts:runs/hold43D h_neg05_0 ok 0.0
+tts:runs/hold43D h_num05_0 ok 0.5
+tts:runs/hold43D h_entity05_0 ok 0.07142857142857142
+tts:runs/hold43D h_mix05_0 ok 0.14285714285714285
+tts:runs/hold43D h_daily06_0 ok 0.3333333333333333
+tts:runs/hold43D h_short06_0 ok 0.0
+tts:runs/hold43D h_story06_0 ok 0.07692307692307693
+tts:runs/hold43D h_pause06_0 ok 0.0
+tts:runs/hold43D h_neg06_0 ok 0.0
+tts:runs/hold43D h_num06_0 ok 0.4666666666666667
+tts:runs/hold43D h_entity06_0 ok 0.15384615384615385
+tts:runs/hold43D h_mix06_0 ok 0.0
+tts:runs/clause43D h_daily01_0 ok 0.0
+tts:runs/clause43D h_short01_0 ok 0.0
+tts:runs/clause43D h_story01_0 ok 0.02702702702702703
+tts:runs/clause43D h_pause01_0 ok 0.0625
+tts:runs/clause43D h_neg01_0 ok 0.0
+tts:runs/clause43D h_num01_0 ok 0.4117647058823529
+tts:runs/clause43D h_entity01_0 ok 0.0
+tts:runs/clause43D h_mix01_0 ok 0.0
+tts:runs/clause43D h_daily02_0 ok 0.0
+tts:runs/clause43D h_short02_0 ok 0.0
+tts:runs/clause43D h_story02_0 ok 0.0
+tts:runs/clause43D h_pause02_0 ok 0.0
+tts:runs/clause43D h_neg02_0 ok 0.0
+tts:runs/clause43D h_num02_0 ok 0.5833333333333334
+tts:runs/clause43D h_entity02_0 ok 0.0
+tts:runs/clause43D h_mix02_0 ok 0.0
+tts:runs/clause43D h_daily03_0 ok 0.0
+tts:runs/clause43D h_short03_0 ok 0.0
+tts:runs/clause43D h_story03_0 ok 0.0
+tts:runs/clause43D h_pause03_0 ok 0.0
+tts:runs/clause43D h_neg03_0 ok 0.0
+tts:runs/clause43D h_num03_0 ok 0.46153846153846156
+tts:runs/clause43D h_entity03_0 ok 0.0
+tts:runs/clause43D h_mix03_0 ok 0.05263157894736842
+tts:runs/clause43D h_daily04_0 ok 0.0
+tts:runs/clause43D h_short04_0 ok 0.0
+tts:runs/clause43D h_story04_0 ok 0.0
+tts:runs/clause43D h_pause04_0 ok 0.0
+tts:runs/clause43D h_neg04_0 ok 0.11764705882352941
+tts:runs/clause43D h_num04_0 ok 0.5
+tts:runs/clause43D h_entity04_0 ok 0.07142857142857142
+tts:runs/clause43D h_mix04_0 ok 0.0
+tts:runs/clause43D h_daily05_0 ok 0.0
+tts:runs/clause43D h_short05_0 ok 0.0
+tts:runs/clause43D h_story05_0 ok 0.0
+tts:runs/clause43D h_pause05_0 ok 0.0
+tts:runs/clause43D h_neg05_0 ok 0.0
+tts:runs/clause43D h_num05_0 ok 0.5
+tts:runs/clause43D h_entity05_0 ok 0.2857142857142857
+tts:runs/clause43D h_mix05_0 ok 0.14285714285714285
+tts:runs/clause43D h_daily06_0 ok 0.3333333333333333
+tts:runs/clause43D h_short06_0 ok 0.0
+tts:runs/clause43D h_story06_0 ok 0.07692307692307693
+tts:runs/clause43D h_pause06_0 ok 0.0
+tts:runs/clause43D h_neg06_0 ok 0.0
+tts:runs/clause43D h_num06_0 ok 0.4666666666666667
+tts:runs/clause43D h_entity06_0 ok 0.15384615384615385
+tts:runs/clause43D h_mix06_0 ok 0.09090909090909091
+min MiB 10245 reaped ['asr', 'probe']
+===== [END] 2026-12-18T20:37:58Z (epoch 1797626278) =====
+  uptime:  04:37:58 up 1 day, 17:43,  0 users,  load average: 0.58, 0.48, 0.43
+  loadavg: 0.58 0.48 0.43 2/405 271993
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2763        9813          64        3067       12524
+    交换：       7821         362        7459
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=71031 tj_temp_mC=73531 cpu_temp_mC=73781
+  tegrastats: 12-19-2026 04:37:59 RAM 2867/15644MB (lfb 255x4MB) SWAP 363/7822MB (cached 1MB) CPU [0%@729,0%@729,9%@729,1%@729,0%@729,0%@729,0%@729,1%@729] GR3D_FREQ 0% cv0@67.593C cpu@71.812C soc2@66C soc0@68.562C cv1@68.375C gpu@70.125C tj@71.812C soc1@67.406C cv2@64.125C VDD_IN 6932mW/7849mW VDD_CPU_GPU_CV 1232mW/1616mW VDD_SOC 2309mW/2616mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T195653Z_267552.log 2026-12-18T20:37:59Z =====

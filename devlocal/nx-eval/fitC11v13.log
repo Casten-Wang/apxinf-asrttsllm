@@ -1,0 +1,35 @@
+===== [START] 2026-12-18T14:13:11Z (epoch 1797603191) =====
+  uptime:  22:13:11 up 1 day, 11:19,  0 users,  load average: 0.31, 0.34, 0.49
+  loadavg: 0.31 0.34 0.49 7/396 224864
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2748        7475          42        5419       12571
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=72625 tj_temp_mC=74531 cpu_temp_mC=74531
+  tegrastats: 12-18-2026 22:13:12 RAM 2859/15644MB (lfb 239x4MB) SWAP 361/7822MB (cached 1MB) CPU [1%@729,1%@729,0%@729,1%@729,1%@729,1%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@69.843C cpu@74C soc2@68.093C soc0@70.781C cv1@70.625C gpu@72.218C tj@74C soc1@69.968C cv2@66.375C VDD_IN 5858mW/6013mW VDD_CPU_GPU_CV 925mW/1002mW VDD_SOC 1695mW/1695mW
+llm before MiB 12568
+llm ready 12.88 MiB 10857
+tts before MiB 10857
+tts ready 19.6 MiB 6047
+asr before MiB 6047
+asr ready 7.47 MiB 3499
+gw before MiB 3499
+gw ready 1.13 MiB 3440
+RUN voice.py w00_weather w03_fruits n02_short_command w_30s
+w00_weather_w00_weather 874.48 301.29999999999995 37 None None
+w03_fruits_w03_fruits 694.61 2.8799999999999955 36 None None
+n02_short_command_n02_short_command 891.21 0 13 None None
+w_30s_w_30s 1580.64 11.339999999999918 1 None None
+min MiB 2676 reaped ['llm', 'tts', 'asr', 'gw', 'probe']
+===== [END] 2026-12-18T14:14:47Z (epoch 1797603287) =====
+  uptime:  22:14:47 up 1 day, 11:20,  0 users,  load average: 0.44, 0.41, 0.51
+  loadavg: 0.44 0.41 0.51 2/397 225079
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2740       10158          42        2743       12482
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=71593 tj_temp_mC=73843 cpu_temp_mC=73843
+  tegrastats: 12-18-2026 22:14:48 RAM 2853/15644MB (lfb 315x4MB) SWAP 361/7822MB (cached 1MB) CPU [0%@729,1%@729,0%@729,1%@729,0%@729,0%@729,1%@729,0%@729] GR3D_FREQ 0% cv0@67.781C cpu@72.031C soc2@66.25C soc0@68.781C cv1@68.562C gpu@70.218C tj@72.031C soc1@67.562C cv2@64.343C VDD_IN 7086mW/7851mW VDD_CPU_GPU_CV 1232mW/1616mW VDD_SOC 2464mW/2693mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T134945Z_221919.log 2026-12-18T14:14:48Z =====

@@ -1,0 +1,276 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -27,6 +27,38 @@
+     "不要使用 Markdown 标记、项目符号或过长段落，适合直接朗读。"
+ )
+ 
++
++
++# Opt-in for deployments without external action tools. Match a single complete
++# command, never the normalized ASR hash (which also discards question marks).
++_REQUEST = r"(?:请你?|麻烦你?)?(?:帮我|给我|替我|为我)?(?:现在|马上|立刻)?"
++_LAMP = (r"(?:(?:客厅|卧室|主卧|次卧|房间|厨房|书房|餐厅|浴室|卫生间|走廊|阳台|门口|玄关)的?)?"
++         r"(?:灯|电灯|台灯|吊灯|吸顶灯|床头灯|顶灯|灯光)")
++_SWITCH = r"(?:打开|关闭|关掉|开一下|关一下|开|关)"
++_HOUR = r"(?:[01]?[0-9]|2[0-3]|[零〇一二两三四五六七八九]|十[一二三四五六七八九]?|二十[一二三]?)"
++_MIN = r"(?:[0-5]?[0-9]|[零〇]?[一二三四五六七八九]|[二三四五]?十[一二三四五六七八九]?)"
++_CLOCK = (r"(?:(?:今天|明天|后天|每天)?(?:凌晨|早上|早晨|上午|中午|下午|晚上)?|明早|明晚|今晚)"
++          rf"(?:{_HOUR}点(?:整|半|一刻|三刻|{_MIN}分)?|(?:[01]?[0-9]|2[0-3])[:：][0-5][0-9])")
++_SET = r"(?:设|设置|定|设定)(?:一个|个)?"
++# Deliberately omit free-form recipients, quoted content, dictation and drafts.
++_TO = (r"给(?:爸爸|妈妈|爸|妈|父亲|母亲|爷爷|奶奶|哥哥|姐姐|弟弟|妹妹|老婆|老公|"
++       r"[小老阿][一-龥]|[一-龥]?(?:老师|经理|先生|女士)|1[3-9][0-9]{9})")
++_SMS = r"(?:发|发送)(?:一条|条)?短信"
++_NO_TOOL_RULES = (
++    ("light", rf"(?:{_SWITCH}{_LAMP}|把{_LAMP}{_SWITCH})", "我无法控制灯，请手动开关。"),
++    ("alarm", rf"(?:{_SET}(?:{_CLOCK}的?)?闹钟|{_CLOCK}{_SET}闹钟|把闹钟设(?:置)?(?:到|为){_CLOCK})",
++     "我无法设置闹钟，请在手机上设置。"),
++    ("sms", rf"(?:{_TO}{_SMS}|{_SMS}(?:{_TO})?)", "我无法发送短信，请在手机上发送。"),
++)
++
++
++def _no_tool_reply(text: str) -> Optional[Tuple[str, str]]:
++    text = text.strip()
++    if 2 <= len(text) <= 48:
++        for action, pattern, reply in _NO_TOOL_RULES:
++            if re.fullmatch(rf"{_REQUEST}{pattern}(?:吧)?[。！!.]?", text):
++                return action, reply
++    return None
+ 
+ 
+ # --- Qwen3-TTS streaming socket client -------------------------------------
+@@ -164,6 +196,10 @@
+         self._kv_id = uuid.uuid4().hex
+         self._kv_turn = 0
+         self._resume_audio_ms = max(0, int(os.environ.get("LLM_RESUME_AUDIO_MS", "0")))
++        # Decide once, before applying this deployment's environment prompt.
++        # A caller-provided custom system prompt always opts out.
++        self._no_tool = (_no_tool_reply if system_prompt == DEFAULT_SYSTEM_PROMPT
++                         and os.environ.get("GW_NO_TOOL_REPLY") == "1" else None)
+         if os.environ.get("GW_VOICE_BRIEF") == "1" and system_prompt == DEFAULT_SYSTEM_PROMPT:
+             system_prompt += (
+                 "日常问题用一到两句直接回答，用户要求详细说明或指定句数时按要求回答。"
+@@ -901,10 +937,10 @@
+             try:
+                 await self.ws.send_text(json.dumps(payload, ensure_ascii=False))
+             except Exception:
+-                # Only the optional audio-notice transaction depends on this
+-                # final write. Keep best-effort delivery for other events.
++                # Local and audio-notice history are committed after this write.
+                 if (payload.get("type") == "llm_final" and
+-                        (payload.get("metrics") or {}).get("history_status") == "user_with_audio_notice"):
++                        (payload.get("reply_source") == "local_no_tool" or
++                         (payload.get("metrics") or {}).get("history_status") == "user_with_audio_notice")):
+                     raise
+ 
+     def _send_json_bg(self, payload: Dict[str, Any]) -> None:
+@@ -913,7 +949,7 @@
+         self._bg_tasks.add(task)
+         task.add_done_callback(self._bg_tasks.discard)
+ 
+-    async def send_audio(self, pcm_bytes: bytes, sample_rate: int, epoch: int, clause_idx: int) -> None:
++    async def send_audio(self, pcm_bytes: bytes, sample_rate: int, epoch: int, clause_idx: int) -> bool:
+         if self._echo_guard:
+             self._echo_append_audio(pcm_bytes, sample_rate)
+         async with self._ws_lock:
+@@ -921,8 +957,9 @@
+                 # 8-byte header: [epoch: u32][sample_rate: u32] + s16le PCM
+                 header = struct.pack("<II", int(epoch), int(sample_rate))
+                 await self.ws.send_bytes(header + pcm_bytes)
++                return True
+             except Exception:
+-                pass
++                return False
+ 
+     def _set_state_nowait(self, new_state: str, **extra: Any) -> None:
+         """Flip local state and queue the WS notification off the hot path."""
+@@ -1656,6 +1693,10 @@
+         if not isinstance(asr_data, dict):
+             return
+         provisional_text = (asr_data.get("text") or "").strip()
++        # A provisional match has NO effects. Re-evaluate the final ASR below.
++        route = getattr(self, "_no_tool", None)
++        if route and route(provisional_text):
++            return
+         norm = _norm_text(provisional_text)
+         if not provisional_text or not norm or len(norm) < 2:
+             return
+@@ -1984,6 +2025,11 @@
+         """Adopt precondition: object identity + valid turn + norm-hash match."""
+         if self._spec_turn is not spec:
+             return False, "not_current"
++        # Never adopt a model stream for a local command, even if punctuation
++        # is the only difference and both normalized hashes are identical.
++        route = getattr(self, "_no_tool", None)
++        if route and route(user_text):
++            return False, "local_no_tool"
+         if spec.state not in (SPEC_S1_RUNNING, SPEC_S2_READY):
+             return False, f"state_{spec.state}"
+         if spec.llm_error_pre is not None or spec.tts_error_pre is not None:
+@@ -2805,9 +2851,11 @@
+                     spec_wall_ms=asr_data.get("spec_asr_wall_ms"),
+                     chars=len(user_text),
+                 )
++            route = getattr(self, "_no_tool", None)
++            stage = "local_reply" if route and route(user_text) else "llm_start"
+             print(
+-                "[gw] llm_start at=%.1fms"
+-                % ((time.perf_counter() - t_turn_end) * 1000.0,),
++                "[gw] %s at=%.1fms"
++                % (stage, (time.perf_counter() - t_turn_end) * 1000.0),
+                 flush=True,
+             )
+             await self.send_json(
+@@ -3694,6 +3742,16 @@
+         if spec_fields:
+             metrics.update(spec_fields)
+ 
++        route = getattr(self, "_no_tool", None)
++        local = route(user_text) if route else None
++        source = {}
++        if local:
++            # llm_delta / llm_final are the existing UI text envelopes. Do not
++            # synthesize model SSE, usage, TTFT, or successful tool execution.
++            source = dict(reply_source="local_no_tool", unavailable_action=local[0],
++                          llm_generated=False, tool_executed=False)
++            metrics.update(source)
++
+         stop_consumer = False
+ 
+         async def tts_consumer() -> None:
+@@ -3727,7 +3785,7 @@
+                     break
+                 t_tts0 = time.perf_counter()
+                 held = False
+-                if not self._llm_stop_only_first or clause_idx == 0:
++                if not local and (not self._llm_stop_only_first or clause_idx == 0):
+                     held = self._pause_llm() or self._llm_paused
+                 elif self._llm_paused:
+                     self._resume_llm()
+@@ -3793,7 +3851,9 @@
+                                 # Audio first, metrics/log second: the client
+                                 # gets the first PCM without waiting for a JSON
+                                 # serialization/WS frame ahead of it.
+-                                await self.send_audio(pcm, sr, epoch, clause_idx)
++                                sent = await self.send_audio(pcm, sr, epoch, clause_idx)
++                                if local and sent is False:
++                                    raise ConnectionError("local audio write failed")
+                                 if first_pcm and awaiting_audio:
+                                     await self.send_json({"type": "metrics", **metrics})
+                                     spec_log = ""
+@@ -3808,13 +3868,13 @@
+                                         )
+                                     print(
+                                         "[gw] ttfa=%.1f | asr_wait=%.1f asr_ms=%.1f "
+-                                        "llm_ttft=%.1f first_clause_ready=%.1f "
++                                        "llm_ttft=%s first_clause_ready=%.1f "
+                                         "tts_first=%.1f | clause=%r"
+                                         % (
+                                             metrics["ttfa_ms"],
+                                             metrics.get("asr_wait_ms") or 0.0,
+                                             asr_ms,
+-                                            metrics["llm_ttft_ms"] or 0.0,
++                                            "local" if local else "%.1f" % (metrics["llm_ttft_ms"] or 0.0),
+                                             metrics["first_clause_ready_ms"],
+                                             first_ms,
+                                             clause[:16],
+@@ -3864,7 +3924,11 @@
+                                 metrics["ttfa_ms"] = round((time.perf_counter() - t_turn_end) * 1000.0, 2)
+                                 await self.send_json({"type": "metrics", **metrics})
+                             audio_bytes = tts_resp.content
+-                            await self.send_audio(audio_bytes, sr, epoch, clause_idx)
++                            if local and not audio_bytes:
++                                raise RuntimeError("local reply TTS produced no audio")
++                            sent = await self.send_audio(audio_bytes, sr, epoch, clause_idx)
++                            if local and sent is False:
++                                raise ConnectionError("local audio write failed")
+                         finally:
+                             self._tts_dec()
+                 finally:
+@@ -3920,10 +3984,8 @@
+                 clause_idx += 1
+                 metrics["clauses"] = clause_idx
+ 
+-        committed = False
+-        kv_request = self._kv_request()
+-        tts_task = asyncio.create_task(tts_consumer())
+-        try:
++        async def generate_model_reply() -> None:
++            nonlocal llm_done
+             payload = {
+                 "messages": pending_history,
+                 **kv_request,
+@@ -4001,6 +4063,24 @@
+                     # the incomplete answer as a committed conversation turn.
+                     raise RuntimeError("LLM stream ended before [DONE]")
+ 
++        committed = False
++        # Reserve the same transaction key even for a local reply. The server
++        # cannot have its tokens, so invalidate that key on every local exit.
++        kv_request = self._kv_request()
++        tts_task = asyncio.create_task(tts_consumer())
++        try:
++            if local:
++                if not self._audio_history_current(epoch, kv_request):
++                    return
++                reply = local[1]
++                assistant_chunks.append(reply)
++                # One complete short sentence, sent through the usual TTS worker.
++                await clause_q.put(reply)
++                await self.send_json({"type": "llm_delta", "epoch": epoch,
++                                      "delta": reply, **source})
++            else:
++                await generate_model_reply()
++
+             rem = splitter.flush()
+             if rem and epoch == self.epoch:
+                 await clause_q.put(rem)
+@@ -4009,13 +4089,14 @@
+ 
+             full_reply = "".join(assistant_chunks).strip()
+             if full_reply and epoch == self.epoch:
+-                # Only a completed LLM turn may retain a user with an audio notice.
++                if local and not self._audio_history_current(epoch, kv_request):
++                    return
+                 retain_user = False
+-                if os.environ.get("TTS_COMPLETION_V1") == "1" and (
++                if (local or os.environ.get("TTS_COMPLETION_V1") == "1") and (
+                     metrics.get("tts_failed_clauses") or metrics.get("tts_tail_cuts_clauses")
+                 ):
+                     if os.environ.get("TTS_HISTORY_AUDIO_NOTICE") == "1":
+-                        if (not llm_done or not user_text.strip() or not pending_history
++                        if (not (local or llm_done) or not user_text.strip() or not pending_history
+                                 or pending_history[-1] != {"role": "user", "content": user_text}
+                                 or not self._audio_history_current(epoch, kv_request)):
+                             return
+@@ -4023,13 +4104,13 @@
+                         metrics["history_status"] = "user_with_audio_notice"
+                     else:
+                         metrics["history_uncommitted"] = True
+-                else:
++                elif not local:
+                     self.history = self._trim_history_copy(
+                         [*pending_history, {"role": "assistant", "content": full_reply}]
+                     )
+                     committed = True
+                 await self.send_json(
+-                    {"type": "llm_final", "epoch": epoch, "text": full_reply, "metrics": metrics}
++                    {"type": "llm_final", "epoch": epoch, "text": full_reply, "metrics": metrics, **source}
+                 )
+                 if retain_user:
+                     # Cancellation, reset, a new turn or a failed send must not
+@@ -4037,6 +4118,14 @@
+                     if not self._audio_history_current(epoch, kv_request):
+                         return
+                     self._record_audio_notice(pending_history, kv_request)
++                elif local and not metrics.get("history_uncommitted"):
++                    if not self._audio_history_current(epoch, kv_request):
++                        return
++                    self.history = self._trim_history_copy(
++                        [*pending_history, {"role": "assistant", "content": full_reply}]
++                    )
++                    self._abort_kv_request(kv_request)
++                    committed = True
+             if epoch == self.epoch:
+                 await self._set_state("idle")
+             self._emit_metrics_jsonl(metrics)

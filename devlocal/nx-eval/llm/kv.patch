@@ -1,0 +1,495 @@
+diff -ruN base/apxinf-unified/crates/apxinf-cuda-new/src/kv_cache.rs patched/apxinf-unified/crates/apxinf-cuda-new/src/kv_cache.rs
+--- base/apxinf-unified/crates/apxinf-cuda-new/src/kv_cache.rs	2026-12-18 18:04:42
++++ patched/apxinf-unified/crates/apxinf-cuda-new/src/kv_cache.rs	2026-12-18 18:07:41
+@@ -92,6 +92,16 @@
+         )
+     }
+ 
++    /// Retain an exact prefix. Old tail rows stay allocated for graph replay,
++    /// but tail attention can only see them after each layer rewrites them.
++    pub fn retain_prefix(&mut self, len: usize) -> Result<()> {
++        if len > self.seq_len {
++            return Err(Error::Contract("cannot extend KV by truncation"));
++        }
++        self.seq_len = len;
++        Ok(())
++    }
++
+     pub fn k_buffer(&self, layer_idx: usize) -> &CudaBuffer {
+         &self.k_buffers[layer_idx]
+     }
+diff -ruN base/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/model.rs patched/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/model.rs
+--- base/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/model.rs	2026-12-15 15:32:35
++++ patched/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/model.rs	2026-12-18 18:07:41
+@@ -269,6 +269,33 @@
+         }
+     }
+ 
++    fn resume_text(&mut self, live: usize, keep: usize, tail: &[u32]) -> Result<Option<Tensor>> {
++        // Fixed-capacity BF16 uses kv_offset=0 even at nonzero start_pos.
++        if !super::prefill::prefill_live_buckets()
++            || live != self.kv.seq_len()
++            || keep == 0 || keep > live || keep > u32::MAX as usize
++            || tail.is_empty() || keep.saturating_add(tail.len()) > self.kv_capacity
++            || tail.iter().any(|&id| id as usize >= self.config.vocab_size)
++        {
++            return Ok(None);
++        }
++        let cb = cuda_backend(&*self.backend)
++            .ok_or_else(|| Error::Contract("MiniCPM5 CUDA requires the cuda-new backend"))?;
++        let cache = self.kv.as_any_mut().downcast_mut::<apxinf_cuda_new::CudaKvCache>()
++            .ok_or(Error::Contract("expected CudaKvCache"))?;
++        cache.retain_prefix(keep)?;
++        let weights = Self::graph_weights(&self.weights, self.int8.as_ref());
++        let logits = self.prefill.last_logits(cb, &weights, cache, tail, keep as u32)?;
++        if cache.seq_len() != keep + tail.len() {
++            return Err(Error::Contract("MiniCPM5 suffix KV length mismatch"));
++        }
++        Ok(Some(logits))
++    }
++
++    fn reset_checked(&mut self) -> Result<()> {
++        self.kv.clear()
++    }
++
+     fn reset(&mut self) {
+         let _ = self.kv.clear();
+     }
+diff -ruN base/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/prefill.rs patched/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/prefill.rs
+--- base/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/prefill.rs	2026-12-14 12:00:00
++++ patched/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/prefill.rs	2026-12-18 18:07:41
+@@ -43,7 +43,7 @@
+ /// fixed-capacity row count (useful for same-binary A/B).
+ const PREFILL_BUCKET_MIN: usize = 64;
+ 
+-fn prefill_live_buckets() -> bool {
++pub(super) fn prefill_live_buckets() -> bool {
+     use std::sync::OnceLock;
+     static ENABLED: OnceLock<bool> = OnceLock::new();
+     *ENABLED.get_or_init(|| match std::env::var("APXINF_MINICPM5_PREFILL_LIVE_BUCKETS") {
+diff -ruN base/apxinf-unified/crates/apxinf-model/src/llm_trait.rs patched/apxinf-unified/crates/apxinf-model/src/llm_trait.rs
+--- base/apxinf-unified/crates/apxinf-model/src/llm_trait.rs	2026-12-15 15:32:35
++++ patched/apxinf-unified/crates/apxinf-model/src/llm_trait.rs	2026-12-18 18:07:41
+@@ -209,6 +209,18 @@
+         TextPreparationStatus::default()
+     }
+ 
++    /// Advance a checked live prefix, or decline without changing any KV.
++    /// The caller has verified equality of all retained token IDs.
++    fn resume_text(&mut self, _live: usize, _keep: usize, _tail: &[u32]) -> Result<Option<Tensor>> {
++        Ok(None)
++    }
++
++    /// Request boundary that propagates backend failures when supported.
++    fn reset_checked(&mut self) -> Result<()> {
++        self.reset();
++        Ok(())
++    }
++
+     /// Process a complete prompt and return its logits.
+     /// A generation-oriented implementation may return only the final row
+     /// `[1, vocab_size]`, after consuming every prompt position into its state.
+diff -ruN base/llm-server/src/kv_reuse.rs patched/llm-server/src/kv_reuse.rs
+--- /dev/null
++++ patched/llm-server/src/kv_reuse.rs	2026-12-18 18:06:33
+@@ -0,0 +1,173 @@
++//! The serial server consumes the single entry before any model mutation.
++//! Early returns and disconnected streams never publish partial rows.
++pub struct Entry<M> {
++    pub session: String,
++    pub turn: u64,
++    pub messages: Vec<M>,
++    pub thinking: bool,
++    pub tokens: Vec<u32>,
++    pub prompt_len: usize,
++}
++
++pub struct Plan {
++    pub cached: usize,
++    pub live: usize,
++    pub reason: &'static str,
++    pub save: bool,
++}
++
++impl Plan {
++    pub fn miss(reason: &'static str, save: bool) -> Self {
++        Self {
++            cached: 0,
++            live: 0,
++            reason,
++            save,
++        }
++    }
++}
++
++pub struct Request<'a, M> {
++    pub session: Option<&'a str>,
++    pub turn: Option<u64>,
++    pub reset: bool,
++    pub messages: &'a [M],
++    pub thinking: bool,
++    pub prompt: &'a [u32],
++}
++
++impl<M: PartialEq> Request<'_, M> {
++    pub fn plan(self, old: Option<Entry<M>>, enabled: bool, prompt_only: bool) -> Plan {
++        if !enabled {
++            return Plan::miss("disabled", false);
++        }
++        let (Some(session), Some(turn)) = (self.session, self.turn) else {
++            return Plan::miss("unkeyed", false);
++        };
++        if turn == 0 || session.trim().is_empty() || session.len() > 128 {
++            return Plan::miss("invalid_key", false);
++        }
++        if self.reset {
++            return Plan::miss("reset", true);
++        }
++        let Some(old) = old else {
++            return Plan::miss("cold", true);
++        };
++        if old.session != session {
++            return Plan::miss("session", true);
++        }
++        if old.turn.checked_add(1) != Some(turn) {
++            return Plan::miss("sequence", false);
++        }
++        // Avoid reusing just a common system prompt after window trimming.
++        if self.thinking != old.thinking
++            || self.messages.len() != old.messages.len() + 2
++            || !self.messages.starts_with(&old.messages)
++        {
++            return Plan::miss("history", true);
++        }
++        // Template rendering may change assistant delimiters or BPE boundaries.
++        // Recompute at least the last token to obtain logits.
++        let limit = if prompt_only {
++            old.prompt_len
++        } else {
++            old.tokens.len()
++        };
++        let cached = old
++            .tokens
++            .iter()
++            .zip(self.prompt)
++            .take(limit)
++            .take_while(|(a, b)| a == b)
++            .count()
++            .min(self.prompt.len().saturating_sub(1));
++        if cached == 0 {
++            return Plan::miss("prefix", true);
++        }
++        Plan {
++            cached,
++            live: old.tokens.len(),
++            reason: "hit",
++            save: true,
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    fn old() -> Entry<u32> {
++        Entry {
++            session: "abc".into(),
++            turn: 1,
++            messages: vec![10, 20],
++            thinking: false,
++            tokens: vec![1, 2, 3, 4, 5],
++            prompt_len: 3,
++        }
++    }
++    fn req<'a>() -> Request<'a, u32> {
++        Request {
++            session: Some("abc"),
++            turn: Some(2),
++            reset: false,
++            messages: &[10, 20, 30, 40],
++            thinking: false,
++            prompt: &[1, 2, 3, 4, 5, 6],
++        }
++    }
++    #[test]
++    fn exact_only() {
++        let hit = req().plan(Some(old()), true, false);
++        assert_eq!((hit.cached, hit.live), (5, 5));
++        assert_eq!(req().plan(Some(old()), true, true).cached, 3);
++        for (prompt, n) in [
++            (&[1, 2, 3, 4, 8, 6][..], 4),
++            (&[1, 2, 3], 2),
++            (&[9, 2, 3], 0),
++            (&[1], 0),
++        ] {
++            let mut r = req();
++            r.prompt = prompt;
++            assert_eq!(r.plan(Some(old()), true, false).cached, n);
++        }
++    }
++    #[test]
++    fn isolation_and_ordering() {
++        for key in [None, Some(""), Some("xyz")] {
++            let mut r = req();
++            r.session = key;
++            assert_eq!(r.plan(Some(old()), true, false).cached, 0);
++        }
++        for turn in [None, Some(0), Some(1), Some(3)] {
++            let mut r = req();
++            r.turn = turn;
++            let p = r.plan(Some(old()), true, false);
++            assert_eq!((p.cached, p.save), (0, false));
++        }
++        let mut entry = old();
++        entry.turn = u64::MAX;
++        assert_eq!(req().plan(Some(entry), true, false).cached, 0);
++    }
++    #[test]
++    fn edited_or_trimmed_history_and_reset() {
++        for messages in [&[10, 30][..], &[10, 21, 30, 40]] {
++            let mut r = req();
++            r.messages = messages;
++            assert_eq!(r.plan(Some(old()), true, false).reason, "history");
++        }
++        let mut r = req();
++        r.thinking = true;
++        assert_eq!(r.plan(Some(old()), true, false).reason, "history");
++        let mut r = req();
++        r.reset = true;
++        assert_eq!(r.plan(Some(old()), true, false).reason, "reset");
++        assert_eq!(req().plan(Some(old()), false, false).reason, "disabled");
++    }
++    #[test]
++    fn aborted_transaction_has_no_entry() {
++        let mut slot = Some(old());
++        assert_eq!(req().plan(slot.take(), true, false).cached, 5);
++        assert_eq!(req().plan(slot.take(), true, false).reason, "cold");
++    }
++}
+diff -ruN base/llm-server/src/main.rs patched/llm-server/src/main.rs
+--- base/llm-server/src/main.rs	2026-12-16 12:46:20
++++ patched/llm-server/src/main.rs	2026-12-18 18:07:41
+@@ -1,4 +1,5 @@
+-use std::cell::RefCell;
++mod kv_reuse;
++use std::cell::{Cell, RefCell};
+ use std::io::{BufRead, BufReader, Read, Write};
+ use std::net::{TcpListener, TcpStream};
+ use std::path::PathBuf;
+@@ -17,7 +18,7 @@
+ use serde::{Deserialize, Serialize};
+ use serde_json::json;
+ 
+-#[derive(Deserialize)]
++#[derive(Deserialize, PartialEq)]
+ struct MsgInput {
+     role: String,
+     content: String,
+@@ -25,6 +26,10 @@
+ 
+ #[derive(Deserialize)]
+ struct ChatRequest {
++    kv_session_id: Option<String>,
++    kv_turn: Option<u64>,
++    #[serde(default)]
++    kv_reset: bool,
+     messages: Vec<MsgInput>,
+     #[serde(default = "default_max_tokens")]
+     max_tokens: usize,
+@@ -65,6 +70,11 @@
+ }
+ 
+ struct ServerState {
++    kv_reuse: bool,
++    kv_prompt_only: bool,
++    kv_debug: bool,
++    kv_entry: RefCell<Option<kv_reuse::Entry<MsgInput>>>,
++    kv_hits: Cell<u64>,
+     model: Mutex<LoadedModel>,
+     /// Reused across requests: a fresh sampler cudaMallocs ~5 MiB of vocab
+     /// scratch on every request, which churned the allocator for no benefit.
+@@ -237,6 +247,8 @@
+         return;
+     }
+ 
++    // Only a successfully flushed response can publish the next entry.
++    let old = state.kv_entry.take();
+     let req: ChatRequest = match serde_json::from_slice(&body) {
+         Ok(r) => r,
+         Err(e) => {
+@@ -405,14 +417,43 @@
+         return;
+     }
+ 
+-    llm.reset();
++    let valid_turn = req.messages.last().is_some_and(|m| m.role == "user");
++    let mut plan = kv_reuse::Request {
++        session: req.kv_session_id.as_deref(),
++        turn: req.kv_turn,
++        reset: req.kv_reset,
++        messages: &req.messages,
++        thinking: enable_thinking,
++        prompt: &prompt_tokens,
++    }.plan(old, state.kv_reuse && valid_turn, state.kv_prompt_only);
++    if plan.cached > 0 && req.messages[req.messages.len() - 2].role != "assistant" {
++        plan = kv_reuse::Plan::miss("history", true);
++    }
++    let mut forwarded = 0usize;
+ 
+     let mut generated_ids: Vec<u32> = Vec::with_capacity(max_new);
+     let mut prev_text = String::new();
+     let mut aborted = false;
+ 
+     let t_prof_prefill = if profile { Some(Instant::now()) } else { None };
+-    let prefill_result = llm.prefill(LlmInput::text(&prompt_tokens));
++    let prefill_result = (|| {
++        if plan.cached > 0 {
++            match llm.resume_text(plan.live, plan.cached, &prompt_tokens[plan.cached..]) {
++                Ok(Some(logits)) => {
++                    state.kv_hits.set(state.kv_hits.get().saturating_add(1));
++                    return Ok(logits);
++                }
++                Ok(None) => plan = kv_reuse::Plan::miss("unsupported_or_length", false),
++                Err(e) => {
++                    eprintln!("[kv] suffix failed, retrying cold: {e}");
++                    llm.backend().synchronize()?;
++                    plan = kv_reuse::Plan::miss("suffix_error", false);
++                }
++            }
++        }
++        llm.reset_checked()?;
++        llm.prefill(LlmInput::text(&prompt_tokens))
++    })();
+     if let Some(t) = t_prof_prefill {
+         prof_prefill_ms = t.elapsed().as_secs_f64() * 1000.0;
+     }
+@@ -525,17 +566,26 @@
+                     break;
+                 }
+             };
++            // Count only consumed, successful forwards, never the newly sampled
++            // token. At max_tokens the final sampled ID has no KV row.
++            forwarded += 1;
+             let t_prof_sample = if profile { Some(Instant::now()) } else { None };
+             let sample_result = sampler.sample(match NextTokenLogits::last(&logits, state.vocab_size) {
+                 Ok(v) => v,
+-                Err(_) => break,
++                Err(_) => {
++                    aborted = true;
++                    break;
++                }
+             });
+             if let Some(t) = t_prof_sample {
+                 prof_sample_ms += t.elapsed().as_secs_f64() * 1000.0;
+             }
+             let sample = match sample_result {
+                 Ok(s) => s,
+-                Err(_) => break,
++                Err(_) => {
++                    aborted = true;
++                    break;
++                }
+             };
+             current_id = sample.token_id;
+             if is_control(current_id) {
+@@ -593,6 +643,16 @@
+         }
+     }
+ 
++    if aborted {
++        // A speculative decode may still be reading host-mapped input.
++        if let Err(e) = llm.backend().synchronize() {
++            eprintln!("[kv] synchronize after abort failed: {e}");
++        }
++        if !req.stream {
++            let _ = write_json(&mut stream, "500 Internal Server Error", r#"{"error":"decode failed"}"#);
++        }
++        return;
++    }
+     let total_ms = t_start.elapsed().as_secs_f64() * 1000.0;
+     let decode_ms = t_decode_start.elapsed().as_secs_f64() * 1000.0;
+     let decode_tokens = generated_ids.len().saturating_sub(1);
+@@ -602,11 +662,17 @@
+         0.0
+     };
+ 
+-    if req.stream && !aborted {
++    if req.stream {
+         let done_ev = json!({
+             "choices": [{"delta": {}, "finish_reason": "stop", "index": 0}],
+             "usage": {
+                 "prompt_tokens": prompt_tokens.len(),
++                "kv_cached_tokens": plan.cached,
++                "kv_hit": plan.cached > 0,
++                "kv_hits": state.kv_hits.get(),
++                "kv_reason": plan.reason,
++                "kv_token_ids": state.kv_debug.then_some(&generated_ids),
++                "kv_last_sample": state.kv_debug.then_some(current_id),
+                 "completion_tokens": generated_ids.len(),
+                 "ttft_ms": (ttft_ms * 100.0).round() / 100.0,
+                 "tpot_ms": (tpot_ms * 100.0).round() / 100.0,
+@@ -615,9 +681,11 @@
+             }
+         })
+         .to_string();
+-        let _ = write_sse_event(&mut stream, &done_ev);
+-        let _ = write_sse_event(&mut stream, "[DONE]");
+-    } else if !req.stream {
++        if write_sse_event(&mut stream, &done_ev).is_err()
++            || write_sse_event(&mut stream, "[DONE]").is_err() {
++            return;
++        }
++    } else {
+         let text = state
+             .tokenizer
+             .decode_with_options(&generated_ids, true)
+@@ -626,6 +694,12 @@
+             "choices": [{"message": {"role": "assistant", "content": text}, "index": 0}],
+             "usage": {
+                 "prompt_tokens": prompt_tokens.len(),
++                "kv_cached_tokens": plan.cached,
++                "kv_hit": plan.cached > 0,
++                "kv_hits": state.kv_hits.get(),
++                "kv_reason": plan.reason,
++                "kv_token_ids": state.kv_debug.then_some(&generated_ids),
++                "kv_last_sample": state.kv_debug.then_some(current_id),
+                 "completion_tokens": generated_ids.len(),
+                 "ttft_ms": (ttft_ms * 100.0).round() / 100.0,
+                 "tpot_ms": (tpot_ms * 100.0).round() / 100.0,
+@@ -634,8 +708,23 @@
+             }
+         })
+         .to_string();
+-        let _ = write_json(&mut stream, "200 OK", &resp);
++        if write_json(&mut stream, "200 OK", &resp).is_err() {
++            return;
++        }
+     }
++    if plan.save {
++        let prompt_len = prompt_tokens.len();
++        let mut tokens = prompt_tokens;
++        tokens.extend_from_slice(&generated_ids[..forwarded]);
++        state.kv_entry.replace(Some(kv_reuse::Entry {
++            session: req.kv_session_id.unwrap(),
++            turn: req.kv_turn.unwrap(),
++            messages: req.messages,
++            thinking: enable_thinking,
++            tokens,
++            prompt_len,
++        }));
++    }
+     if profile {
+         let n = decode_tokens.max(1) as f64;
+         eprintln!(
+@@ -879,6 +968,11 @@
+     );
+ 
+     let state = ServerState {
++        kv_reuse: std::env::var("APXINF_LLM_KV_REUSE").as_deref() == Ok("1"),
++        kv_prompt_only: std::env::var("APXINF_LLM_KV_PROMPT_ONLY").as_deref() == Ok("1"),
++        kv_debug: std::env::var("APXINF_LLM_KV_DEBUG").as_deref() == Ok("1"),
++        kv_entry: RefCell::new(None),
++        kv_hits: Cell::new(0),
+         model: Mutex::new(model),
+         sampler: RefCell::new(None),
+         tokenizer,

@@ -1,0 +1,144 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -58,6 +58,20 @@
+         for action, pattern, reply in _NO_TOOL_RULES:
+             if re.fullmatch(rf"{_REQUEST}{pattern}(?:吧)?[。！!.]?", text):
+                 return action, reply
++    return None
++
++
++def _barge_reply(text: str) -> Optional[Tuple[str, str]]:
++    # Only consulted for the voice capture that actually cancelled speech.
++    # Keep questions, explanations, negations and mixed requests on the model.
++    text = text.strip()
++    if not (1 <= len(text) <= 20):
++        return None
++    if re.fullmatch(r"(?:请|麻烦你)?(?:先)?(?:停|停止|停一下|暂停|别说了|别讲了|(?:算了[，, ]?)?不用(?:说|讲)了|算了|取消)(?:吧)?[。！!.]?", text):
++        return "stop", "好的。"
++    # In an interruption, acknowledge the homophone without rewriting ASR.
++    if re.fullmatch(r"(?:(?:不对[，, ]?)?(?:先)?(?:等等|等一下|稍等|稍等一下)|听一下)[。！!.]?", text):
++        return "wait", "好的。"
+     return None
+ 
+ 
+@@ -198,6 +212,9 @@
+         self._resume_audio_ms = max(0, int(os.environ.get("LLM_RESUME_AUDIO_MS", "0")))
+         # Decide once, before applying this deployment's environment prompt.
+         # A caller-provided custom system prompt always opts out.
++        self._barge_route = (_barge_reply if system_prompt == DEFAULT_SYSTEM_PROMPT
++                             and os.environ.get("GW_BARGE_REPLY") == "1" else None)
++        self._cut_epoch = None
+         self._no_tool = (_no_tool_reply if system_prompt == DEFAULT_SYSTEM_PROMPT
+                          and os.environ.get("GW_NO_TOOL_REPLY") == "1" else None)
+         if os.environ.get("GW_VOICE_BRIEF") == "1" and system_prompt == DEFAULT_SYSTEM_PROMPT:
+@@ -1697,6 +1714,9 @@
+         provisional_text = (asr_data.get("text") or "").strip()
+         # A provisional match has NO effects. Re-evaluate the final ASR below.
+         route = getattr(self, "_no_tool", None)
++        barge = getattr(self, "_barge_route", None)
++        if barge and self._cut_epoch == self.epoch and barge(provisional_text):
++            return
+         if route and route(provisional_text):
+             return
+         norm = _norm_text(provisional_text)
+@@ -2487,6 +2507,7 @@
+         asyncio.get_running_loop().call_soon(emit)
+ 
+     def _reset_vad_buffers(self) -> None:
++        self._cut_epoch = None
+         self._clear_barge_probe()
+         self._discard_prefix()
+         self._speech_buf.clear()
+@@ -2581,6 +2602,7 @@
+                     # Barge-in if assistant is currently thinking or speaking
+                     if barge_active:
+                         self.epoch += 1
++                        self._cut_epoch = self.epoch
+                         await self._cancel_active("speech_barge_in")
+                     await self._set_state("listening", vad_prob=round(prob, 3))
+             if (self._prefix_enabled and self._in_speech
+@@ -2706,6 +2728,7 @@
+             self._reset_vad_buffers()
+             return
+         audio_s16 = np.concatenate(self._speech_buf)
++        interrupted = getattr(self, "_cut_epoch", None) == self.epoch
+         silence_at_finalize = self._silence_frames
+         # Transfer only a completed prefix to a final request. Pending work is
+         # cancelled at reset unless a provisional request already owns it.
+@@ -2806,7 +2829,8 @@
+             )
+         self._active_task = asyncio.create_task(
+             self._run_full_turn(
+-                audio_s16, my_epoch, t_turn_end, trigger, spec_task, spec_turn
++                audio_s16, my_epoch, t_turn_end, trigger, spec_task, spec_turn,
++                **({"interrupted": True} if interrupted else {}),
+             )
+         )
+ 
+@@ -2818,6 +2842,7 @@
+         trigger: str,
+         spec_task: Optional["asyncio.Task[Optional[Dict[str, Any]]]"] = None,
+         spec_turn: Optional[SpecTurn] = None,
++        *, interrupted: bool = False,
+     ) -> None:
+         adopted = False
+         try:
+@@ -2859,7 +2884,9 @@
+                     chars=len(user_text),
+                 )
+             route = getattr(self, "_no_tool", None)
+-            stage = "local_reply" if route and route(user_text) else "llm_start"
++            barge = getattr(self, "_barge_route", None) if interrupted else None
++            ack = barge(user_text) if barge else None
++            stage = "local_reply" if ack or (route and route(user_text)) else "llm_start"
+             print(
+                 "[gw] %s at=%.1fms"
+                 % (stage, (time.perf_counter() - t_turn_end) * 1000.0),
+@@ -2882,7 +2909,10 @@
+             adopt = False
+             reason = "no_spec"
+             if spec_turn is not None:
+-                adopt, reason = self._spec_adopt_ok(spec_turn, user_text, epoch)
++                if ack:
++                    adopt, reason = False, "local_barge"
++                else:
++                    adopt, reason = self._spec_adopt_ok(spec_turn, user_text, epoch)
+             if adopt and spec_turn is not None:
+                 adopted = True
+                 if self._trace:
+@@ -2918,6 +2948,7 @@
+                 asr_ms,
+                 asr_wait_ms,
+                 spec_fields=spec_fields,
++                **({"barge_ack": ack} if ack else {}),
+             )
+         except asyncio.CancelledError:
+             raise
+@@ -3722,6 +3753,7 @@
+         asr_ms: float,
+         asr_wait_ms: float = 0.0,
+         spec_fields: Optional[Dict[str, Any]] = None,
++        *, barge_ack: Optional[Tuple[str, str]] = None,
+     ) -> None:
+         # A failed turn must not trim or append to the committed conversation.
+         pending_history = self._trim_history_copy(
+@@ -3754,13 +3786,16 @@
+             metrics.update(spec_fields)
+ 
+         route = getattr(self, "_no_tool", None)
+-        local = route(user_text) if route else None
++        local = barge_ack or (route(user_text) if route else None)
+         source = {}
+         if local:
+             # llm_delta / llm_final are the existing UI text envelopes. Do not
+             # synthesize model SSE, usage, TTFT, or successful tool execution.
+-            source = dict(reply_source="local_no_tool", unavailable_action=local[0],
+-                          llm_generated=False, tool_executed=False)
++            source = dict(llm_generated=False, tool_executed=False)
++            if barge_ack:
++                source.update(reply_source="local_barge", barge_action=local[0])
++            else:
++                source.update(reply_source="local_no_tool", unavailable_action=local[0])
+             metrics.update(source)
+ 
+         stop_consumer = False

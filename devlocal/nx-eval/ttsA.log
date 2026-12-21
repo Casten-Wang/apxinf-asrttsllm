@@ -1,0 +1,36 @@
+===== [START] 2026-12-18T10:08:58Z (epoch 1797588538) =====
+  uptime:  18:08:58 up 1 day,  7:14,  0 users,  load average: 0.47, 0.46, 0.26
+  loadavg: 0.47 0.46 0.26 3/385 169621
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2809        8996          48        3837       12409
+    交换：       7821         242        7579
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=70937 tj_temp_mC=72750 cpu_temp_mC=72718
+  tegrastats: 12-18-2026 18:08:59 RAM 2921/15644MB (lfb 402x4MB) SWAP 242/7822MB (cached 1MB) CPU [4%@1984,7%@1984,0%@1984,0%@1984,0%@729,3%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@67.562C cpu@71.812C soc2@65.906C soc0@68.687C cv1@68.5C gpu@70.25C tj@71.812C soc1@67.406C cv2@64.187C VDD_IN 6161mW/6622mW VDD_CPU_GPU_CV 1078mW/1463mW VDD_SOC 1694mW/1771mW
+tts before MiB 12404
+tts ready 16.18 MiB 8952
+RUN tts/tts_probe.py --out runs/ttsA/results.json --rounds 2 --pcm-dir runs/ttsA/pcm
+short 0 {'first_ms': 213.0521, 'active_packet_ms': 213.0521, 'lead_ms': 0.0, 'total_ms': 1843.9387, 'rtf': 1.0021, 'max_gap_ms': 737.5724, 'stall_ms': 510.0693, 'trim_stall_ms': 510.0693}
+med 0 {'first_ms': 211.2035, 'active_packet_ms': 514.7064, 'lead_ms': 460.0, 'total_ms': 4290.7755, 'rtf': 0.9578, 'max_gap_ms': 1191.1819, 'stall_ms': 962.8055, 'trim_stall_ms': 1089.3026}
+long 0 {'first_ms': 219.3195, 'active_packet_ms': 219.3195, 'lead_ms': 110.0, 'total_ms': 7050.2472, 'rtf': 0.9476, 'max_gap_ms': 1196.1567, 'stall_ms': 962.2364, 'trim_stall_ms': 1042.2364}
+xlong 0 {'first_ms': 214.3138, 'active_packet_ms': 214.3138, 'lead_ms': 110.0, 'total_ms': 12811.7686, 'rtf': 0.942, 'max_gap_ms': 1202.4102, 'stall_ms': 969.0647, 'trim_stall_ms': 1049.0647}
+command 0 {'first_ms': 217.0409, 'active_packet_ms': 217.0409, 'lead_ms': 30.0, 'total_ms': 1990.3675, 'rtf': 0.9952, 'max_gap_ms': 876.5794, 'stall_ms': 652.2999, 'trim_stall_ms': 652.2999}
+short 1 {'first_ms': 209.9834, 'active_packet_ms': 209.9834, 'lead_ms': 0.0, 'total_ms': 1835.8051, 'rtf': 0.9977, 'max_gap_ms': 732.4248, 'stall_ms': 504.9004, 'trim_stall_ms': 504.9004}
+med 1 {'first_ms': 218.3327, 'active_packet_ms': 522.3575, 'lead_ms': 460.0, 'total_ms': 4303.1625, 'rtf': 0.9605, 'max_gap_ms': 1193.9668, 'stall_ms': 966.8284, 'trim_stall_ms': 1092.8035}
+long 1 {'first_ms': 211.347, 'active_packet_ms': 211.347, 'lead_ms': 110.0, 'total_ms': 7042.4094, 'rtf': 0.9466, 'max_gap_ms': 1199.3915, 'stall_ms': 963.6548, 'trim_stall_ms': 1043.6548}
+xlong 1 {'first_ms': 220.4693, 'active_packet_ms': 220.4693, 'lead_ms': 110.0, 'total_ms': 12800.5259, 'rtf': 0.9412, 'max_gap_ms': 1194.5949, 'stall_ms': 964.604, 'trim_stall_ms': 1044.604}
+command 1 {'first_ms': 211.2173, 'active_packet_ms': 211.2173, 'lead_ms': 30.0, 'total_ms': 1977.9745, 'rtf': 0.989, 'max_gap_ms': 875.1311, 'stall_ms': 645.8279, 'trim_stall_ms': 645.8279}
+{"delta_vs_ref": null, "issues": []}
+min MiB 7634 reaped ['tts', 'probe']
+===== [END] 2026-12-18T10:10:12Z (epoch 1797588612) =====
+  uptime:  18:10:12 up 1 day,  7:16,  0 users,  load average: 0.44, 0.47, 0.28
+  loadavg: 0.44 0.47 0.28 2/380 170995
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2820        8595          48        4228       12398
+    交换：       7821         242        7579
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=73125 tj_temp_mC=75187 cpu_temp_mC=75250
+  tegrastats: 12-18-2026 18:10:14 RAM 2929/15644MB (lfb 388x4MB) SWAP 242/7822MB (cached 1MB) CPU [1%@729,0%@729,2%@729,5%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@69.343C cpu@73.406C soc2@67.531C soc0@70.187C cv1@69.937C gpu@72.031C tj@73.406C soc1@68.968C cv2@65.625C VDD_IN 6772mW/7842mW VDD_CPU_GPU_CV 1231mW/1768mW VDD_SOC 2154mW/2537mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T100752Z_169015.log 2026-12-18T10:10:14Z =====

@@ -1,0 +1,50 @@
+===== [START] 2026-12-18T21:02:19Z (epoch 1797627739) =====
+  uptime:  05:02:19 up 1 day, 18:08,  0 users,  load average: 0.49, 0.40, 0.43
+  loadavg: 0.49 0.40 0.43 1/401 274810
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2758        9660          64        3224       12447
+    交换：       7821         362        7459
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=70843 tj_temp_mC=73031 cpu_temp_mC=73031
+  tegrastats: 12-19-2026 05:02:20 RAM 2866/15644MB (lfb 213x4MB) SWAP 362/7822MB (cached 1MB) CPU [4%@1113,60%@1113,0%@1113,2%@1113,0%@729,0%@729,2%@729,0%@729] GR3D_FREQ 0% cv0@68.125C cpu@72.25C soc2@66.312C soc0@68.843C cv1@68.812C gpu@70.375C tj@72.25C soc1@67.718C cv2@64.437C VDD_IN 6624mW/6777mW VDD_CPU_GPU_CV 1694mW/1771mW VDD_SOC 1694mW/1694mW
+asr before MiB 12436
+asr ready 6.24 MiB 11599
+RUN readback/readback.py --voice runs/late47-common
+voice:runs/late47-common w00_weather_w00_weather ok 0.0
+voice:runs/late47-common w01_greet_w01_greet ok 0.0
+voice:runs/late47-common w02_sky_w02_sky ok 0.0
+voice:runs/late47-common w03_fruits_w03_fruits ok 0.0
+voice:runs/late47-common w04_story_w04_story ok 0.0
+voice:runs/late47-common w05_cpu_gpu_w05_cpu_gpu ok 0.004878048780487805
+voice:runs/late47-common w06_long_input_w06_long_input ok 0.058823529411764705
+voice:runs/late47-common q_e08_q_e08 ok 0.0
+voice:runs/late47-common q_f02_q_f02 ok 0.044444444444444446
+voice:runs/late47-common q_f09_q_f09 ok 0.010101010101010102
+voice:runs/late47-common q_y03_q_y03 ok 0.0
+voice:runs/late47-common w_10s_w_10s ok 0.0
+voice:runs/late47-common w_1s_w_1s ok 0.0
+voice:runs/late47-common w_1s_boundary_w_1s_boundary ok 0.0
+voice:runs/late47-common w_2s_w_2s ok 0.0
+voice:runs/late47-common w_30s_w_30s ok 0.0
+voice:runs/late47-common n01_short_statement_n01_short_statement ok 0.0
+voice:runs/late47-common n02_short_command_n02_short_command ok 0.0
+voice:runs/late47-common n03_math_question_n03_math_question ok 0.0
+voice:runs/late47-common n04_q_pause350_n04_q_pause350 ok 0.0759493670886076
+voice:runs/late47-common n05_s_pause600_n05_s_pause600 ok 0.0
+voice:runs/late47-common n06_open_pause1000_n06_open_pause1000 ok 0.0
+voice:runs/late47-common n07_open_trailing_n07_open_trailing ok 0.0
+voice:runs/late47-common p01_qf09_pause660_p01_qf09_pause660 ok 0.010101010101010102
+voice:runs/late47-common p04_long_pause600_p04_long_pause600 ok 0.058823529411764705
+min MiB 10174 reaped ['asr', 'probe']
+===== [END] 2026-12-18T21:02:48Z (epoch 1797627768) =====
+  uptime:  05:02:48 up 1 day, 18:08,  0 users,  load average: 0.47, 0.41, 0.43
+  loadavg: 0.47 0.41 0.43 2/403 274944
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2765        9319          64        3558       12439
+    交换：       7821         362        7459
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=72093 tj_temp_mC=74031 cpu_temp_mC=74031
+  tegrastats: 12-19-2026 05:02:49 RAM 2869/15644MB (lfb 217x4MB) SWAP 362/7822MB (cached 1MB) CPU [0%@729,0%@729,0%@729,0%@729,0%@729,0%@729,1%@729,0%@729] GR3D_FREQ 0% cv0@68.218C cpu@72.5C soc2@66.593C soc0@69.156C cv1@68.937C gpu@70.781C tj@72.5C soc1@67.937C cv2@64.718C VDD_IN 7391mW/8155mW VDD_CPU_GPU_CV 1231mW/1692mW VDD_SOC 2771mW/2923mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T203225Z_271344.log 2026-12-18T21:02:50Z =====

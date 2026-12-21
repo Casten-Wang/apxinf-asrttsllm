@@ -1,0 +1,80 @@
+--- a/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_tts/frontend.rs
++++ b/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_tts/frontend.rs
+@@ -146,6 +146,8 @@
+ pub struct Frontend {
+     tokenizer: Tokenizer,
+     voice: VoicePack,
++    // Immutable prefix, EOS, codec BOS and reference rows with no text in between.
++    fixed_rows: Option<Vec<bf16>>,
+ }
+ 
+ impl Frontend {
+@@ -155,7 +157,13 @@
+             .map(PathBuf::from)
+             .unwrap_or_else(|| checkpoint.join("voicepack").join("fixed_zh"));
+         let voice = VoicePack::load(&voice_path)?;
+-        Ok(Self { tokenizer, voice })
++        let fixed_rows = (std::env::var("APXINF_TTS_PACK_FIXED_ROWS").as_deref() == Ok("1"))
++            .then(|| voice.assemble(&[], 0).into_iter().map(bf16::from_f32).collect());
++        Ok(Self {
++            tokenizer,
++            voice,
++            fixed_rows,
++        })
+     }
+ 
+     pub fn voice_pack(&self) -> &Path {
+@@ -191,6 +199,27 @@
+         &self.voice.tts_pad
+     }
+ 
++    /// Keep the joint reference/body projection and its original FP32 pad add.
++    /// Only the voice-pack rows are constant across requests.
++    pub fn packed_prompt(&self, projected: &[f32], text_len: usize) -> Option<Vec<bf16>> {
++        let fixed = self.fixed_rows.as_ref()?;
++        if text_len.checked_mul(TXT_HIDDEN)? != projected.len() {
++            return None;
++        }
++        let (prefix, tail) = fixed.split_at(self.voice.prefix_rows * TXT_HIDDEN);
++        let mut out = Vec::with_capacity(fixed.len() + projected.len());
++        out.extend_from_slice(prefix);
++        for row in projected.chunks_exact(TXT_HIDDEN) {
++            out.extend(
++                row.iter()
++                    .zip(&self.voice.codec_pad)
++                    .map(|(&value, &pad)| bf16::from_f32(value + pad)),
++            );
++        }
++        out.extend_from_slice(tail);
++        Some(out)
++    }
++
+     /// `[rows, TXT_HIDDEN]` host `f32` prompt matrix for `body`.
+     pub fn prefill_matrix(
+         &self,
+--- a/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_tts/model_runner/mod.rs
++++ b/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_tts/model_runner/mod.rs
+@@ -216,15 +216,19 @@
+         };
+         let ids = self.frontend.prompt_ids(&body);
+         let (text_len, projected) = self.model.project_text_tokens(&ids)?;
+-        let (prompt_rows, matrix) = self.frontend.prefill_matrix(&projected, text_len);
+-        let bits = to_bf16(&matrix);
++        let values = if let Some(values) = self.frontend.packed_prompt(&projected, text_len) {
++            values
++        } else {
++            let (_, matrix) = self.frontend.prefill_matrix(&projected, text_len);
++            to_bf16(&matrix).into_iter().map(bf16::from_bits).collect()
++        };
++        let prompt_rows = values.len() / crate::qwen3_tts::config::TXT_HIDDEN;
+         if let Ok(path) = std::env::var("APXINF_QWEN3TTS_DUMP_PREFILL") {
+-            let raw: Vec<u8> = bits.iter().flat_map(|b| b.to_le_bytes()).collect();
++            let raw: Vec<u8> = values.iter().flat_map(|v| v.to_bits().to_le_bytes()).collect();
+             std::fs::write(&path, &raw)
+                 .map_err(|e| Error::Other(format!("dump prefill {path}: {e}")))?;
+             eprintln!("[qwen3-tts] dumped prefill {prompt_rows}x2048 -> {path}");
+         }
+-        let values: Vec<bf16> = bits.iter().map(|bits| bf16::from_bits(*bits)).collect();
+         let t_prompt = t_start.elapsed().as_secs_f64() * 1e3;
+ 
+         let t_prefill = Instant::now();

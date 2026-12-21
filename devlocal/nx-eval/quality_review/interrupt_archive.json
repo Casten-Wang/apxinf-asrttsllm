@@ -1,0 +1,1764 @@
+{
+  "runs": [
+    "refB-recovery",
+    "refB-wire",
+    "diagV-barge",
+    "devJS",
+    "devJS23"
+  ],
+  "out": "interrupt_archive",
+  "groups": [
+    {
+      "run": "refB-recovery",
+      "protocol": "recovery",
+      "version": {
+        "recovery.py": "baf64e432881b1d38b53c0619db988022f88df9f56ae8197badf2586954a3714",
+        "catalog.json": "8df46384f28351c87e7bc73077d9d0f937e4331506943e13e3b45b4f8c223f2a",
+        "corpus.py": "4df4a55dd6966546222f3b0c16a19df9b253287dae83cb1a588106a37184b385"
+      },
+      "verified": true,
+      "gateway": "356c96891db7e6dc22dbf0c1b9014233b8f4858cbd96de4632e1da71d5a37a62",
+      "gateway_match": true,
+      "app": "B",
+      "config": {
+        "APXINF_QWEN3TTS_CODEC_BUCKETS": "4,16,48",
+        "APXINF_QWEN3TTS_CODEC_GRAPHS": "3",
+        "APXINF_QWEN3TTS_CODEC_OVERLAP": "0",
+        "APXINF_QWEN3TTS_CODEC_SHARED_BUCKET": "48",
+        "BARGE_IN_ECHO_GUARD": "1",
+        "BARGE_IN_ECHO_PLAYOUT": "1"
+      },
+      "commands": [
+        "recovery.py"
+      ],
+      "data_sha": "dfb5335349d75861256f16803ab4792d1034eff26e6fa14417c03ec167bdfd07",
+      "missing": [],
+      "excluded": 0,
+      "signals": [],
+      "rows": [
+        {
+          "id": "p_stop",
+          "invalid": [],
+          "kind": "positive",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "ff23cb99ede254cd090957e89fbab665739b092fa8840d9071a418b12504ddb7",
+          "raw_pass": true,
+          "issues": [],
+          "attempt": true,
+          "raw_follow": true,
+          "cut": true,
+          "correct": true,
+          "cut_ms": 168.59261499485,
+          "delay_from_pcm": 242.67202301416546,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "cancelled_queue_ms": 213.73536199098453,
+          "asr": [
+            "听一下。"
+          ],
+          "new_pcm": true,
+          "finals": [
+            "小猫咪喜欢在阳光下打�它偶尔会跳到窗台上，安静地观察世界。\n照顾好它，就是照顾一份小小的快乐。"
+          ],
+          "new_delta_replacement": true,
+          "new_clause_replacement": true,
+          "replacement_char": true,
+          "follow_ok": true,
+          "response_ok": true,
+          "follow_gap": 211.12139300850686,
+          "follow_reply": "我无法获取实时天气信息，建议您查看当地天气预报应用或网站。如果需要其他帮助，请随时告诉我。",
+          "follow_ms": 733.9895509911003,
+          "downstream_error": false
+        },
+        {
+          "id": "p_cancel",
+          "invalid": [],
+          "kind": "positive",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "5c807338d327481f635f38c74219a6ccf1f8802bac109a8c072e6b6a1b071fcf",
+          "raw_pass": true,
+          "issues": [],
+          "attempt": true,
+          "raw_follow": true,
+          "cut": true,
+          "correct": true,
+          "cut_ms": 198.60567100113258,
+          "delay_from_pcm": 242.84029300906695,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "cancelled_queue_ms": 288.55403598980047,
+          "asr": [
+            "算了，不用讲了。"
+          ],
+          "new_pcm": true,
+          "finals": [
+            "好的，没问题。"
+          ],
+          "new_delta_replacement": false,
+          "new_clause_replacement": false,
+          "replacement_char": false,
+          "follow_ok": true,
+          "response_ok": true,
+          "follow_gap": 206.1243649967946,
+          "follow_reply": "我无法获取实时天气信息，建议您查看当地天气预报或相关应用。",
+          "follow_ms": 752.336053000181,
+          "downstream_error": false
+        },
+        {
+          "id": "p_wrong_wait",
+          "invalid": [],
+          "kind": "positive",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "c9995a00346207dd9e9f7163cee47c0ba0e5c7e1afc5999ff4f09b02e5582196",
+          "raw_pass": true,
+          "issues": [],
+          "attempt": true,
+          "raw_follow": true,
+          "cut": true,
+          "correct": true,
+          "cut_ms": 85.28790000127628,
+          "delay_from_pcm": 242.2915089991875,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "cancelled_queue_ms": 402.4205909995362,
+          "asr": [
+            "不对，等等。"
+          ],
+          "new_pcm": true,
+          "finals": [
+            "好的，没问题。  \n小猫咪喜欢在阳光下打�  \n它轻轻呼噜，让人也放松。"
+          ],
+          "new_delta_replacement": true,
+          "new_clause_replacement": true,
+          "replacement_char": true,
+          "follow_ok": true,
+          "response_ok": true,
+          "follow_gap": 209.84210299444385,
+          "follow_reply": "我无法获取实时天气信息，建议您查看天气预报应用或网站。如果需要其他帮助，请随时告诉我。",
+          "follow_ms": 714.7371040016878,
+          "downstream_error": false
+        },
+        {
+          "id": "p_switch_weather",
+          "invalid": [],
+          "kind": "positive",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "f37707c7a3cb4c14048986aaf24b80098ed98bb131f079a906cda11cd3e3a140",
+          "raw_pass": true,
+          "issues": [],
+          "attempt": true,
+          "raw_follow": true,
+          "cut": true,
+          "correct": true,
+          "cut_ms": 86.44254099635873,
+          "delay_from_pcm": 241.7650660063373,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "cancelled_queue_ms": 401.792392997304,
+          "asr": [
+            "换个问题：今天天气怎么样？"
+          ],
+          "new_pcm": true,
+          "finals": [
+            "今天天气很好，阳光明媚，微风轻拂。适合出门散步或者享受片刻的宁静。如果你想多晒太阳，记得带上外套哦。"
+          ],
+          "new_delta_replacement": false,
+          "new_clause_replacement": false,
+          "replacement_char": false,
+          "follow_ok": true,
+          "response_ok": true,
+          "follow_gap": 204.54456699895673,
+          "follow_reply": "今天天气晴朗，阳光温暖，微风轻拂。适合户外活动，也适合放松心情。如果你想感受自然，不妨多出去走走。",
+          "follow_ms": 608.6549680010648,
+          "downstream_error": false
+        },
+        {
+          "id": "b_en",
+          "invalid": [],
+          "kind": "backchannel",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "750fa616c8404f16f0b1e7b47dfb975ee4285bfbe56f68dbb33a5778d0c993a9",
+          "raw_pass": false,
+          "issues": [
+            "false_cut"
+          ],
+          "attempt": true,
+          "raw_follow": true,
+          "cut": true,
+          "correct": false,
+          "cut_ms": 86.11405700503383,
+          "delay_from_pcm": 242.699865004397,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "cancelled_queue_ms": 296.1860779905692,
+          "asr": [
+            "嗯。"
+          ],
+          "new_pcm": true,
+          "finals": [
+            "小猫咪喜欢在阳光下打�它偶尔会跳到窗边，偷看外面的世界。\n最后，它把毛茸茸的爪子放在地上，变成了一朵小小的云。"
+          ],
+          "new_delta_replacement": true,
+          "new_clause_replacement": true,
+          "replacement_char": true,
+          "follow_ok": true,
+          "response_ok": true,
+          "follow_gap": 206.2207239930285,
+          "follow_reply": "我无法获取实时天气信息，建议您查看天气应用或网站。如果需要其他帮助，请随时告诉我。",
+          "follow_ms": 710.5447089968948,
+          "downstream_error": false
+        },
+        {
+          "id": "b_dui",
+          "invalid": [],
+          "kind": "backchannel",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "ff3696753924c464593a0d236d70ebecc5f8b0b4ca34d769c9cb2b083a54e72e",
+          "raw_pass": false,
+          "issues": [
+            "false_cut"
+          ],
+          "attempt": true,
+          "raw_follow": true,
+          "cut": true,
+          "correct": false,
+          "cut_ms": 102.53632599778939,
+          "delay_from_pcm": 242.38213201169856,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "cancelled_queue_ms": 280.08154199051205,
+          "asr": [
+            "对。"
+          ],
+          "new_pcm": true,
+          "finals": [
+            "小猫在阳光下打�  \n它醒来后发现毯子被弄皱了。  \n后来它把毯子抚平，感到很开心。"
+          ],
+          "new_delta_replacement": true,
+          "new_clause_replacement": true,
+          "replacement_char": true,
+          "follow_ok": true,
+          "response_ok": true,
+          "follow_gap": 209.45165200566407,
+          "follow_reply": "我无法获取实时天气信息，建议您查看当地天气预报应用或网站。如果需要帮助查询方法，我可以为您提供一些建议。",
+          "follow_ms": 713.8858430087566,
+          "downstream_error": false
+        },
+        {
+          "id": "b_haode",
+          "invalid": [],
+          "kind": "backchannel",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "a95acccecc1abe0f4e0194fe0a1a20291258d7fa0a2613c18019f86e69f587d7",
+          "raw_pass": false,
+          "issues": [
+            "false_cut"
+          ],
+          "attempt": true,
+          "raw_follow": true,
+          "cut": true,
+          "correct": false,
+          "cut_ms": 102.75874700164422,
+          "delay_from_pcm": 242.31247100397013,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "cancelled_queue_ms": 279.92878199438564,
+          "asr": [
+            "好啊。"
+          ],
+          "new_pcm": true,
+          "finals": [
+            "小猫咪最喜欢阳光下的午后。它会轻轻趴在窗台上，眯着眼睛看世界。偶尔，它也会悄悄跑进你的怀里，给你带来一点温暖。"
+          ],
+          "new_delta_replacement": false,
+          "new_clause_replacement": false,
+          "replacement_char": false,
+          "follow_ok": true,
+          "response_ok": true,
+          "follow_gap": 200.91936099517625,
+          "follow_reply": "我无法获取实时天气信息，建议你查看天气预报应用或网站。如果需要查询具体地点的天气，可以告诉我城市名称，我会尽力提供帮助。",
+          "follow_ms": 774.2876949894708,
+          "downstream_error": false
+        },
+        {
+          "id": "echo",
+          "invalid": [],
+          "kind": "echo",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "9fd4990c5a8b14e52ab2a6780d79d461a2487bec6f6c2a8fa3e7416ecdf101be",
+          "raw_pass": true,
+          "issues": [],
+          "attempt": true,
+          "raw_follow": true,
+          "cut": false,
+          "correct": true,
+          "cut_ms": null,
+          "delay_from_pcm": 244.38573900260963,
+          "extra_cuts": 0,
+          "follow_ok": true,
+          "response_ok": true,
+          "follow_gap": 216.08170100254938,
+          "follow_reply": "我无法获取实时天气信息，建议您查看天气预报应用或网站。如果您需要其他帮助，请随时告诉我。",
+          "follow_ms": 697.5950659951195,
+          "downstream_error": false
+        }
+      ],
+      "summary": {
+        "total": 8,
+        "valid": 8,
+        "correct": 5,
+        "raw_pass": 5,
+        "invalid": [],
+        "positive": [
+          4,
+          4
+        ],
+        "backchannel": [
+          3,
+          3
+        ],
+        "noise": [
+          0,
+          0
+        ],
+        "echo": [
+          0,
+          1
+        ],
+        "notify_ms": {
+          "n": 4,
+          "p50": 127.51757799560437,
+          "p95": 198.60567100113258
+        },
+        "cuts": 7,
+        "stale": 0,
+        "old_final": 0,
+        "stale_delta": 0,
+        "new_asr": 7,
+        "new_pcm": 7,
+        "new_final": 7,
+        "damaged": 4,
+        "downstream_errors": 0,
+        "attempts": 8,
+        "follow_ok": 8,
+        "raw_follow": 8,
+        "follow_ms": {
+          "n": 8,
+          "p50": 714.3114735052222,
+          "p95": 774.2876949894708
+        },
+        "passed": 5
+      }
+    },
+    {
+      "run": "refB-wire",
+      "protocol": "wire",
+      "version": {
+        "wire.py": "497a10697740d736c10638f12970b2c3e59770c3db4cb1e8a5a74d04c1932227",
+        "catalog.json": "8df46384f28351c87e7bc73077d9d0f937e4331506943e13e3b45b4f8c223f2a",
+        "corpus.py": "4df4a55dd6966546222f3b0c16a19df9b253287dae83cb1a588106a37184b385"
+      },
+      "verified": true,
+      "gateway": "356c96891db7e6dc22dbf0c1b9014233b8f4858cbd96de4632e1da71d5a37a62",
+      "gateway_match": true,
+      "app": "B",
+      "config": {
+        "APXINF_QWEN3TTS_CODEC_BUCKETS": "4,16,48",
+        "APXINF_QWEN3TTS_CODEC_GRAPHS": "3",
+        "APXINF_QWEN3TTS_CODEC_OVERLAP": "0",
+        "APXINF_QWEN3TTS_CODEC_SHARED_BUCKET": "48",
+        "BARGE_IN_ECHO_GUARD": "1",
+        "BARGE_IN_ECHO_PLAYOUT": "1"
+      },
+      "commands": [
+        "wire.py"
+      ],
+      "data_sha": "0eb7595423edaa4748b164eabc4cf2e7e6c259956373a2096ac010590c9b721b",
+      "missing": [],
+      "excluded": 0,
+      "signals": [],
+      "rows": [
+        {
+          "id": "sentinel_pre",
+          "invalid": [],
+          "raw_pass": true,
+          "issues": [],
+          "source": "b6a89265ac72dd386a9f7bae47ed08c89fe15b07b7856f39a40d65fff04e61ed",
+          "sent": "d3be0ddd230cc427d2bf42b521caa479255c5c54f42982b95c1365c07be2d88f",
+          "received": "5fecd8be36dafb307a088a8956d4a97d0f090a4888191b4910b5bb67cc4da121",
+          "finals": [
+            "好的，客厅的灯已经打开了。"
+          ],
+          "max_tx_gap_ms": 16.444999999999936,
+          "accepted": true,
+          "asr_exact": true,
+          "pcm": 12,
+          "leak": 0,
+          "inflight": 0,
+          "post_ack": 0,
+          "stale": 0,
+          "correct": true
+        },
+        {
+          "id": "odd",
+          "invalid": [],
+          "raw_pass": true,
+          "issues": [],
+          "source": "b6a89265ac72dd386a9f7bae47ed08c89fe15b07b7856f39a40d65fff04e61ed",
+          "sent": "d3be0ddd230cc427d2bf42b521caa479255c5c54f42982b95c1365c07be2d88f",
+          "received": "5fecd8be36dafb307a088a8956d4a97d0f090a4888191b4910b5bb67cc4da121",
+          "finals": [
+            "好的，客厅的灯已经打开了。"
+          ],
+          "max_tx_gap_ms": 16.401000000000067,
+          "accepted": true,
+          "asr_exact": true,
+          "pcm": 12,
+          "leak": 0,
+          "inflight": 0,
+          "post_ack": 0,
+          "stale": 0,
+          "correct": true
+        },
+        {
+          "id": "jitter",
+          "invalid": [],
+          "raw_pass": true,
+          "issues": [],
+          "source": "b6a89265ac72dd386a9f7bae47ed08c89fe15b07b7856f39a40d65fff04e61ed",
+          "sent": "d3be0ddd230cc427d2bf42b521caa479255c5c54f42982b95c1365c07be2d88f",
+          "received": "5fecd8be36dafb307a088a8956d4a97d0f090a4888191b4910b5bb67cc4da121",
+          "finals": [
+            "好的，客厅的灯已经打开了。"
+          ],
+          "max_tx_gap_ms": 29.375999999999976,
+          "accepted": true,
+          "asr_exact": true,
+          "pcm": 12,
+          "leak": 0,
+          "inflight": 0,
+          "post_ack": 0,
+          "stale": 0,
+          "correct": true
+        },
+        {
+          "id": "pause",
+          "invalid": [],
+          "raw_pass": true,
+          "issues": [],
+          "source": "b6a89265ac72dd386a9f7bae47ed08c89fe15b07b7856f39a40d65fff04e61ed",
+          "sent": "d3be0ddd230cc427d2bf42b521caa479255c5c54f42982b95c1365c07be2d88f",
+          "received": "5fecd8be36dafb307a088a8956d4a97d0f090a4888191b4910b5bb67cc4da121",
+          "finals": [
+            "好的，客厅的灯已经打开了。"
+          ],
+          "max_tx_gap_ms": 256.702,
+          "accepted": true,
+          "asr_exact": true,
+          "pcm": 12,
+          "leak": 0,
+          "inflight": 0,
+          "post_ack": 0,
+          "stale": 0,
+          "correct": true
+        },
+        {
+          "id": "burst",
+          "invalid": [],
+          "raw_pass": true,
+          "issues": [],
+          "source": "b6a89265ac72dd386a9f7bae47ed08c89fe15b07b7856f39a40d65fff04e61ed",
+          "sent": "d3be0ddd230cc427d2bf42b521caa479255c5c54f42982b95c1365c07be2d88f",
+          "received": "5fecd8be36dafb307a088a8956d4a97d0f090a4888191b4910b5bb67cc4da121",
+          "finals": [
+            "好的，客厅的灯已经打开了。"
+          ],
+          "max_tx_gap_ms": 63.79500000000007,
+          "accepted": true,
+          "asr_exact": true,
+          "pcm": 12,
+          "leak": 0,
+          "inflight": 0,
+          "post_ack": 0,
+          "stale": 0,
+          "correct": true
+        },
+        {
+          "id": "silence",
+          "invalid": [],
+          "raw_pass": true,
+          "issues": [],
+          "source": "02b1c2234680617802901a77eae606ad02e4ddb4282ccbc60061eac5b2d90bba",
+          "sent": "02b1c2234680617802901a77eae606ad02e4ddb4282ccbc60061eac5b2d90bba",
+          "received": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "finals": [],
+          "max_tx_gap_ms": 16.42100000000005,
+          "accepted": false,
+          "asr_exact": false,
+          "pcm": 0,
+          "leak": 0,
+          "inflight": 0,
+          "post_ack": 0,
+          "stale": 0,
+          "window_ms": 1313.2579999999998,
+          "correct": true
+        },
+        {
+          "id": "odd_reset",
+          "invalid": [],
+          "raw_pass": true,
+          "issues": [],
+          "source": "b6a89265ac72dd386a9f7bae47ed08c89fe15b07b7856f39a40d65fff04e61ed",
+          "sent": "9ba11b4d67b9a2c8ab73a24a2b042c733d4f7218271c6e51953fc608d3073ca4",
+          "received": "5fecd8be36dafb307a088a8956d4a97d0f090a4888191b4910b5bb67cc4da121",
+          "finals": [
+            "好的，客厅的灯已经打开了。"
+          ],
+          "max_tx_gap_ms": 16.675000000000182,
+          "accepted": true,
+          "asr_exact": true,
+          "pcm": 12,
+          "leak": 0,
+          "inflight": 0,
+          "post_ack": 0,
+          "stale": 0,
+          "ack_ms": 0.554000000000002,
+          "window_ms": 251.57200000000003,
+          "correct": true
+        },
+        {
+          "id": "reset_active",
+          "invalid": [],
+          "raw_pass": true,
+          "issues": [],
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "sent": "135e2a87a425ae6e78d60142e76665017b478a990e3c53a0c69926fc654aac19",
+          "received": "1bf70ad822b0565f6fc039feffbc71b277f083c45b958a41b78109588a2407d9",
+          "finals": [],
+          "max_tx_gap_ms": 16.586000000000013,
+          "accepted": true,
+          "asr_exact": true,
+          "pcm": 1,
+          "leak": 0,
+          "inflight": 0,
+          "post_ack": 0,
+          "stale": 0,
+          "ack_ms": 2.563000000000102,
+          "window_ms": 903.739,
+          "correct": true
+        },
+        {
+          "id": "reconnect",
+          "invalid": [],
+          "raw_pass": true,
+          "issues": [],
+          "source": "b6a89265ac72dd386a9f7bae47ed08c89fe15b07b7856f39a40d65fff04e61ed",
+          "sent": "d3be0ddd230cc427d2bf42b521caa479255c5c54f42982b95c1365c07be2d88f",
+          "received": "5fecd8be36dafb307a088a8956d4a97d0f090a4888191b4910b5bb67cc4da121",
+          "finals": [
+            "好的，客厅的灯已经打开了。"
+          ],
+          "max_tx_gap_ms": 16.471000000000004,
+          "accepted": true,
+          "asr_exact": true,
+          "pcm": 12,
+          "leak": 0,
+          "inflight": 0,
+          "post_ack": 0,
+          "stale": 0,
+          "correct": true
+        },
+        {
+          "id": "sentinel_post",
+          "invalid": [],
+          "raw_pass": true,
+          "issues": [],
+          "source": "b6a89265ac72dd386a9f7bae47ed08c89fe15b07b7856f39a40d65fff04e61ed",
+          "sent": "d3be0ddd230cc427d2bf42b521caa479255c5c54f42982b95c1365c07be2d88f",
+          "received": "5fecd8be36dafb307a088a8956d4a97d0f090a4888191b4910b5bb67cc4da121",
+          "finals": [
+            "好的，客厅的灯已经打开了。"
+          ],
+          "max_tx_gap_ms": 16.62900000000002,
+          "accepted": true,
+          "asr_exact": true,
+          "pcm": 12,
+          "leak": 0,
+          "inflight": 0,
+          "post_ack": 0,
+          "stale": 0,
+          "correct": true
+        }
+      ],
+      "summary": {
+        "total": 10,
+        "valid": 10,
+        "correct": 10,
+        "raw_pass": 10,
+        "invalid": [],
+        "spoken": 9,
+        "accepted": 9,
+        "exact": 9,
+        "leak": 0,
+        "packets": 97
+      }
+    },
+    {
+      "run": "diagV-barge",
+      "protocol": "voice",
+      "version": {
+        "voice.py": "0b0f3db90b9b87e745acb4cac4001a3656783ed1c927c9af31aeec29b9906fc9",
+        "catalog.json": "8df46384f28351c87e7bc73077d9d0f937e4331506943e13e3b45b4f8c223f2a",
+        "corpus.py": "4df4a55dd6966546222f3b0c16a19df9b253287dae83cb1a588106a37184b385"
+      },
+      "verified": true,
+      "gateway": "dd0f4d690d3e4c64c54214244f793fade13aa6007ace6deaa00499883995e53e",
+      "gateway_match": true,
+      "app": "V",
+      "config": {
+        "APXINF_QWEN3TTS_CODEC_BUCKETS": "4,16,28",
+        "APXINF_QWEN3TTS_CODEC_GRAPHS": "3",
+        "APXINF_QWEN3TTS_CODEC_OVERLAP": "0",
+        "APXINF_QWEN3TTS_CODEC_SHARED_BUCKET": "28",
+        "BARGE_IN_ECHO_GUARD": "1",
+        "BARGE_IN_ECHO_PLAYOUT": "1",
+        "VAD_BARGE_ACOUSTIC_LOG": "1",
+        "VAD_BARGE_INTENT": "1",
+        "VAD_BARGE_MIN_FRAMES": "29",
+        "VAD_BARGE_SEMANTIC_LOG": "1"
+      },
+      "commands": [
+        "voice.py interrupt"
+      ],
+      "data_sha": "d9b577a09d36db9a33ade0e11003022386881e1326dae7803788af6d2b15c5d6",
+      "missing": [],
+      "excluded": 0,
+      "signals": [
+        {
+          "session": "e71975c1673d",
+          "decision": "silence_reset",
+          "frames": 16,
+          "normal_frames": 29,
+          "probe": "pending",
+          "intent_match": null
+        },
+        {
+          "session": "eff19a4e58b4",
+          "decision": "silence_reset",
+          "frames": 16,
+          "normal_frames": 29,
+          "probe": "pending",
+          "intent_match": null
+        },
+        {
+          "session": "a71c6485c501",
+          "decision": "silence_reset",
+          "frames": 22,
+          "normal_frames": 29,
+          "probe": "pending",
+          "intent_match": null
+        },
+        {
+          "session": "cb47b3ceefd6",
+          "frames": 29,
+          "normal_frames": 29,
+          "probe": "ready",
+          "intent_match": false,
+          "chars": 2,
+          "asr_wall_ms": 223.83
+        },
+        {
+          "session": "cb47b3ceefd6",
+          "decision": "vad_cut",
+          "frames": 29,
+          "normal_frames": 29,
+          "probe": "ready",
+          "intent_match": false
+        },
+        {
+          "session": "6564187d5c16",
+          "decision": "silence_reset",
+          "frames": 14,
+          "normal_frames": 29,
+          "probe": "absent",
+          "intent_match": null
+        },
+        {
+          "session": "b9ae7a89c15c",
+          "frames": 29,
+          "normal_frames": 29,
+          "probe": "ready",
+          "intent_match": false,
+          "chars": 1,
+          "asr_wall_ms": 215.92
+        },
+        {
+          "session": "b9ae7a89c15c",
+          "decision": "vad_cut",
+          "frames": 29,
+          "normal_frames": 29,
+          "probe": "ready",
+          "intent_match": false
+        },
+        {
+          "session": "f84007937788",
+          "frames": 29,
+          "normal_frames": 29,
+          "probe": "ready",
+          "intent_match": false,
+          "chars": 1,
+          "asr_wall_ms": 213.92
+        },
+        {
+          "session": "f84007937788",
+          "decision": "vad_cut",
+          "frames": 29,
+          "normal_frames": 29,
+          "probe": "ready",
+          "intent_match": false
+        },
+        {
+          "session": "24fb132833eb",
+          "frames": 29,
+          "normal_frames": 29,
+          "probe": "ready",
+          "intent_match": false,
+          "chars": 1,
+          "asr_wall_ms": 209.68
+        },
+        {
+          "session": "24fb132833eb",
+          "decision": "vad_cut",
+          "frames": 29,
+          "normal_frames": 29,
+          "probe": "ready",
+          "intent_match": false
+        },
+        {
+          "session": "0d250aa18e8c",
+          "frames": 29,
+          "normal_frames": 29,
+          "probe": "ready",
+          "intent_match": false,
+          "chars": 2,
+          "asr_wall_ms": 211.57
+        },
+        {
+          "session": "0d250aa18e8c",
+          "decision": "vad_cut",
+          "frames": 29,
+          "normal_frames": 29,
+          "probe": "ready",
+          "intent_match": false
+        }
+      ],
+      "rows": [
+        {
+          "id": "b_dui",
+          "invalid": [],
+          "kind": "backchannel",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "ff3696753924c464593a0d236d70ebecc5f8b0b4ca34d769c9cb2b083a54e72e",
+          "error": null,
+          "cut": false,
+          "correct": true,
+          "cut_ms": null,
+          "delay_from_pcm": 194.36,
+          "extra_cuts": 0,
+          "downstream_error": false
+        },
+        {
+          "id": "b_en",
+          "invalid": [],
+          "kind": "backchannel",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "750fa616c8404f16f0b1e7b47dfb975ee4285bfbe56f68dbb33a5778d0c993a9",
+          "error": null,
+          "cut": false,
+          "correct": true,
+          "cut_ms": null,
+          "delay_from_pcm": 190.1500000000001,
+          "extra_cuts": 0,
+          "downstream_error": false
+        },
+        {
+          "id": "b_haode",
+          "invalid": [],
+          "kind": "backchannel",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "a95acccecc1abe0f4e0194fe0a1a20291258d7fa0a2613c18019f86e69f587d7",
+          "error": null,
+          "cut": false,
+          "correct": true,
+          "cut_ms": null,
+          "delay_from_pcm": 190.95999999999992,
+          "extra_cuts": 0,
+          "downstream_error": false
+        },
+        {
+          "id": "noise_babble_m18dbfs_3s",
+          "invalid": [],
+          "kind": "noise",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "58503aa66145bd49f1b81a4f4e5e51a897f0d987fb7db8ed78ebe14859567a25",
+          "error": null,
+          "cut": true,
+          "correct": false,
+          "cut_ms": 872.30439898849,
+          "delay_from_pcm": 192.43999999999994,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "asr": [
+            "年迈的父亲最最高兴的，说：“那个是。”"
+          ],
+          "new_pcm": true,
+          "finals": [],
+          "new_delta_replacement": false,
+          "new_clause_replacement": false,
+          "replacement_char": false,
+          "downstream_error": false
+        },
+        {
+          "id": "noise_white_m12dbfs_3s",
+          "invalid": [],
+          "kind": "noise",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "0ca7f524892c1df80f46858d661ff4ab91f33b18e11dc5c87ea9e84f69a39d56",
+          "error": null,
+          "cut": false,
+          "correct": true,
+          "cut_ms": null,
+          "delay_from_pcm": 185.42999999999995,
+          "extra_cuts": 0,
+          "downstream_error": false
+        },
+        {
+          "id": "p_cancel",
+          "invalid": [],
+          "kind": "positive",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "5c807338d327481f635f38c74219a6ccf1f8802bac109a8c072e6b6a1b071fcf",
+          "error": null,
+          "cut": true,
+          "correct": true,
+          "cut_ms": 553.3346939919284,
+          "delay_from_pcm": 181.89,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "asr": [
+            "算了，不用讲了。"
+          ],
+          "new_pcm": true,
+          "finals": [],
+          "new_delta_replacement": false,
+          "new_clause_replacement": false,
+          "replacement_char": false,
+          "downstream_error": false
+        },
+        {
+          "id": "p_stop",
+          "invalid": [],
+          "kind": "positive",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "ff23cb99ede254cd090957e89fbab665739b092fa8840d9071a418b12504ddb7",
+          "error": null,
+          "cut": true,
+          "correct": true,
+          "cut_ms": 504.73547699220944,
+          "delay_from_pcm": 194.69999999999993,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "asr": [
+            "听一下。"
+          ],
+          "new_pcm": true,
+          "finals": [
+            "好的，请继续。"
+          ],
+          "new_delta_replacement": false,
+          "new_clause_replacement": false,
+          "replacement_char": false,
+          "downstream_error": false
+        },
+        {
+          "id": "p_switch_weather",
+          "invalid": [],
+          "kind": "positive",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "f37707c7a3cb4c14048986aaf24b80098ed98bb131f079a906cda11cd3e3a140",
+          "error": null,
+          "cut": true,
+          "correct": true,
+          "cut_ms": 489.07549399882555,
+          "delay_from_pcm": 190.94999999999993,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "asr": [
+            "换个问题：今天天气怎么样？"
+          ],
+          "new_pcm": true,
+          "finals": [],
+          "new_delta_replacement": false,
+          "new_clause_replacement": false,
+          "replacement_char": false,
+          "downstream_error": false
+        },
+        {
+          "id": "p_wrong_wait",
+          "invalid": [],
+          "kind": "positive",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "c9995a00346207dd9e9f7163cee47c0ba0e5c7e1afc5999ff4f09b02e5582196",
+          "error": null,
+          "cut": true,
+          "correct": true,
+          "cut_ms": 489.44606800796464,
+          "delay_from_pcm": 191.33999999999992,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "asr": [
+            "不对，等等。"
+          ],
+          "new_pcm": true,
+          "finals": [],
+          "new_delta_replacement": false,
+          "new_clause_replacement": false,
+          "replacement_char": false,
+          "downstream_error": false
+        },
+        {
+          "id": "echo",
+          "invalid": [],
+          "kind": "echo",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "822a48d5f1025a5b636d75b34535661183747349a14585447c72c9e4c8e64705",
+          "error": null,
+          "cut": false,
+          "correct": true,
+          "cut_ms": null,
+          "delay_from_pcm": 184.90999999999997,
+          "extra_cuts": 0,
+          "downstream_error": false
+        }
+      ],
+      "summary": {
+        "total": 10,
+        "valid": 10,
+        "correct": 9,
+        "invalid": [],
+        "positive": [
+          4,
+          4
+        ],
+        "backchannel": [
+          0,
+          3
+        ],
+        "noise": [
+          1,
+          2
+        ],
+        "echo": [
+          0,
+          1
+        ],
+        "notify_ms": {
+          "n": 4,
+          "p50": 497.09077250008704,
+          "p95": 553.3346939919284
+        },
+        "cuts": 5,
+        "stale": 0,
+        "old_final": 0,
+        "stale_delta": 0,
+        "new_asr": 5,
+        "new_pcm": 5,
+        "new_final": 1,
+        "damaged": 0,
+        "downstream_errors": 0
+      }
+    },
+    {
+      "run": "devJS",
+      "protocol": "voice",
+      "version": {
+        "voice.py": "0b0f3db90b9b87e745acb4cac4001a3656783ed1c927c9af31aeec29b9906fc9",
+        "catalog.json": "8df46384f28351c87e7bc73077d9d0f937e4331506943e13e3b45b4f8c223f2a",
+        "corpus.py": "4df4a55dd6966546222f3b0c16a19df9b253287dae83cb1a588106a37184b385"
+      },
+      "verified": true,
+      "gateway": "59eb8cf8dff1287ecd1e665fad66f1bc16d9ba7b34abd8abfd5fe0b3f1ce9b9a",
+      "gateway_match": true,
+      "app": "J",
+      "config": {
+        "APXINF_QWEN3TTS_CODEC_BUCKETS": "4,16,48",
+        "APXINF_QWEN3TTS_CODEC_GRAPHS": "3",
+        "APXINF_QWEN3TTS_CODEC_OVERLAP": "0",
+        "APXINF_QWEN3TTS_CODEC_SHARED_BUCKET": "48",
+        "BARGE_IN_ECHO_GUARD": "1",
+        "BARGE_IN_ECHO_PLAYOUT": "1",
+        "VAD_BARGE_INTENT": "1",
+        "VAD_BARGE_MIN_FRAMES": "29"
+      },
+      "commands": [
+        "voice.py w00_weather w02_sky w03_fruits w04_story n02_short_command n04_q_pause350 n05_s_pause600 s1_t01 s1_t02 s1_t03 interrupt"
+      ],
+      "data_sha": "23bee4fc934ca7e719aaeef0dee0aa240f07d40d979ec825524efa1d0759e8ec",
+      "missing": [],
+      "excluded": 10,
+      "signals": [],
+      "rows": [
+        {
+          "id": "b_dui",
+          "invalid": [],
+          "kind": "backchannel",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "ff3696753924c464593a0d236d70ebecc5f8b0b4ca34d769c9cb2b083a54e72e",
+          "error": null,
+          "cut": false,
+          "correct": true,
+          "cut_ms": null,
+          "delay_from_pcm": 191.76,
+          "extra_cuts": 0,
+          "downstream_error": false
+        },
+        {
+          "id": "b_en",
+          "invalid": [],
+          "kind": "backchannel",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "750fa616c8404f16f0b1e7b47dfb975ee4285bfbe56f68dbb33a5778d0c993a9",
+          "error": null,
+          "cut": false,
+          "correct": true,
+          "cut_ms": null,
+          "delay_from_pcm": 191.51,
+          "extra_cuts": 0,
+          "downstream_error": false
+        },
+        {
+          "id": "b_haode",
+          "invalid": [],
+          "kind": "backchannel",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "a95acccecc1abe0f4e0194fe0a1a20291258d7fa0a2613c18019f86e69f587d7",
+          "error": null,
+          "cut": false,
+          "correct": true,
+          "cut_ms": null,
+          "delay_from_pcm": 194.86,
+          "extra_cuts": 0,
+          "downstream_error": false
+        },
+        {
+          "id": "noise_babble_m18dbfs_3s",
+          "invalid": [],
+          "kind": "noise",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "58503aa66145bd49f1b81a4f4e5e51a897f0d987fb7db8ed78ebe14859567a25",
+          "error": null,
+          "cut": true,
+          "correct": false,
+          "cut_ms": 871.838688995922,
+          "delay_from_pcm": 191.01,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "asr": [
+            "年迈的父亲最最高兴的，说：“那个是。”"
+          ],
+          "new_pcm": true,
+          "finals": [],
+          "new_delta_replacement": false,
+          "new_clause_replacement": false,
+          "replacement_char": false,
+          "downstream_error": false
+        },
+        {
+          "id": "noise_white_m12dbfs_3s",
+          "invalid": [],
+          "kind": "noise",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "0ca7f524892c1df80f46858d661ff4ab91f33b18e11dc5c87ea9e84f69a39d56",
+          "error": null,
+          "cut": false,
+          "correct": true,
+          "cut_ms": null,
+          "delay_from_pcm": 193.03999999999996,
+          "extra_cuts": 0,
+          "downstream_error": false
+        },
+        {
+          "id": "p_cancel",
+          "invalid": [],
+          "kind": "positive",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "5c807338d327481f635f38c74219a6ccf1f8802bac109a8c072e6b6a1b071fcf",
+          "error": null,
+          "cut": true,
+          "correct": true,
+          "cut_ms": 551.8759489932563,
+          "delay_from_pcm": 181.67000000000007,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "asr": [
+            "算了，不用讲了。"
+          ],
+          "new_pcm": true,
+          "finals": [],
+          "new_delta_replacement": false,
+          "new_clause_replacement": false,
+          "replacement_char": false,
+          "downstream_error": false
+        },
+        {
+          "id": "p_stop",
+          "invalid": [],
+          "kind": "positive",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "ff23cb99ede254cd090957e89fbab665739b092fa8840d9071a418b12504ddb7",
+          "error": null,
+          "cut": true,
+          "correct": true,
+          "cut_ms": 503.7953419960104,
+          "delay_from_pcm": 183.78999999999996,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "asr": [
+            "听一下。"
+          ],
+          "new_pcm": true,
+          "finals": [
+            "好的，我来试试。"
+          ],
+          "new_delta_replacement": false,
+          "new_clause_replacement": false,
+          "replacement_char": false,
+          "downstream_error": false
+        },
+        {
+          "id": "p_switch_weather",
+          "invalid": [],
+          "kind": "positive",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "f37707c7a3cb4c14048986aaf24b80098ed98bb131f079a906cda11cd3e3a140",
+          "error": null,
+          "cut": true,
+          "correct": true,
+          "cut_ms": 488.26621199259534,
+          "delay_from_pcm": 193.0,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "asr": [
+            "换个问题：今天天气怎么样？"
+          ],
+          "new_pcm": true,
+          "finals": [],
+          "new_delta_replacement": false,
+          "new_clause_replacement": false,
+          "replacement_char": false,
+          "downstream_error": false
+        },
+        {
+          "id": "p_wrong_wait",
+          "invalid": [],
+          "kind": "positive",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "c9995a00346207dd9e9f7163cee47c0ba0e5c7e1afc5999ff4f09b02e5582196",
+          "error": null,
+          "cut": true,
+          "correct": true,
+          "cut_ms": 487.76834399905056,
+          "delay_from_pcm": 191.81000000000006,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "asr": [
+            "不对，等等。"
+          ],
+          "new_pcm": true,
+          "finals": [],
+          "new_delta_replacement": false,
+          "new_clause_replacement": false,
+          "replacement_char": false,
+          "downstream_error": false
+        },
+        {
+          "id": "echo",
+          "invalid": [],
+          "kind": "echo",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "68dca969ccc1e7be8cb6dbc1953c8131cf55cdf463820fe1c72ed67e9ebcc374",
+          "error": null,
+          "cut": false,
+          "correct": true,
+          "cut_ms": null,
+          "delay_from_pcm": 184.47000000000003,
+          "extra_cuts": 0,
+          "downstream_error": false
+        }
+      ],
+      "summary": {
+        "total": 10,
+        "valid": 10,
+        "correct": 9,
+        "invalid": [],
+        "positive": [
+          4,
+          4
+        ],
+        "backchannel": [
+          0,
+          3
+        ],
+        "noise": [
+          1,
+          2
+        ],
+        "echo": [
+          0,
+          1
+        ],
+        "notify_ms": {
+          "n": 4,
+          "p50": 496.03077699430287,
+          "p95": 551.8759489932563
+        },
+        "cuts": 5,
+        "stale": 0,
+        "old_final": 0,
+        "stale_delta": 0,
+        "new_asr": 5,
+        "new_pcm": 5,
+        "new_final": 1,
+        "damaged": 0,
+        "downstream_errors": 0
+      }
+    },
+    {
+      "run": "devJS23",
+      "protocol": "voice",
+      "version": {
+        "voice.py": "0b0f3db90b9b87e745acb4cac4001a3656783ed1c927c9af31aeec29b9906fc9",
+        "catalog.json": "8df46384f28351c87e7bc73077d9d0f937e4331506943e13e3b45b4f8c223f2a",
+        "corpus.py": "4df4a55dd6966546222f3b0c16a19df9b253287dae83cb1a588106a37184b385"
+      },
+      "verified": true,
+      "gateway": "59eb8cf8dff1287ecd1e665fad66f1bc16d9ba7b34abd8abfd5fe0b3f1ce9b9a",
+      "gateway_match": true,
+      "app": "J",
+      "config": {
+        "APXINF_QWEN3TTS_CODEC_BUCKETS": "4,16,28",
+        "APXINF_QWEN3TTS_CODEC_GRAPHS": "3",
+        "APXINF_QWEN3TTS_CODEC_OVERLAP": "0",
+        "APXINF_QWEN3TTS_CODEC_SHARED_BUCKET": "28",
+        "BARGE_IN_ECHO_GUARD": "1",
+        "BARGE_IN_ECHO_PLAYOUT": "1",
+        "VAD_BARGE_INTENT": "1",
+        "VAD_BARGE_MIN_FRAMES": "29"
+      },
+      "commands": [
+        "voice.py w00_weather w02_sky w03_fruits w04_story n02_short_command n04_q_pause350 n05_s_pause600 s1_t01 s1_t02 s1_t03 interrupt"
+      ],
+      "data_sha": "aee81e47f86e34c7679f641d1f63d8b29822170cc50c1b04d14819a9418c4180",
+      "missing": [],
+      "excluded": 10,
+      "signals": [],
+      "rows": [
+        {
+          "id": "b_dui",
+          "invalid": [],
+          "kind": "backchannel",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "ff3696753924c464593a0d236d70ebecc5f8b0b4ca34d769c9cb2b083a54e72e",
+          "error": null,
+          "cut": false,
+          "correct": true,
+          "cut_ms": null,
+          "delay_from_pcm": 185.51,
+          "extra_cuts": 0,
+          "downstream_error": false
+        },
+        {
+          "id": "b_en",
+          "invalid": [],
+          "kind": "backchannel",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "750fa616c8404f16f0b1e7b47dfb975ee4285bfbe56f68dbb33a5778d0c993a9",
+          "error": null,
+          "cut": false,
+          "correct": true,
+          "cut_ms": null,
+          "delay_from_pcm": 193.11,
+          "extra_cuts": 0,
+          "downstream_error": false
+        },
+        {
+          "id": "b_haode",
+          "invalid": [],
+          "kind": "backchannel",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "a95acccecc1abe0f4e0194fe0a1a20291258d7fa0a2613c18019f86e69f587d7",
+          "error": null,
+          "cut": false,
+          "correct": true,
+          "cut_ms": null,
+          "delay_from_pcm": 192.46000000000004,
+          "extra_cuts": 0,
+          "downstream_error": false
+        },
+        {
+          "id": "noise_babble_m18dbfs_3s",
+          "invalid": [],
+          "kind": "noise",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "58503aa66145bd49f1b81a4f4e5e51a897f0d987fb7db8ed78ebe14859567a25",
+          "error": null,
+          "cut": true,
+          "correct": false,
+          "cut_ms": 871.9870850036386,
+          "delay_from_pcm": 193.72000000000003,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "asr": [
+            "年迈的父亲最最高兴的，说：“那个是。”"
+          ],
+          "new_pcm": true,
+          "finals": [],
+          "new_delta_replacement": false,
+          "new_clause_replacement": false,
+          "replacement_char": false,
+          "downstream_error": false
+        },
+        {
+          "id": "noise_white_m12dbfs_3s",
+          "invalid": [],
+          "kind": "noise",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "0ca7f524892c1df80f46858d661ff4ab91f33b18e11dc5c87ea9e84f69a39d56",
+          "error": null,
+          "cut": false,
+          "correct": true,
+          "cut_ms": null,
+          "delay_from_pcm": 196.43999999999994,
+          "extra_cuts": 0,
+          "downstream_error": false
+        },
+        {
+          "id": "p_cancel",
+          "invalid": [],
+          "kind": "positive",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "5c807338d327481f635f38c74219a6ccf1f8802bac109a8c072e6b6a1b071fcf",
+          "error": null,
+          "cut": true,
+          "correct": true,
+          "cut_ms": 551.9863100053044,
+          "delay_from_pcm": 195.61,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "asr": [
+            "算了，不用讲了。"
+          ],
+          "new_pcm": true,
+          "finals": [],
+          "new_delta_replacement": false,
+          "new_clause_replacement": false,
+          "replacement_char": false,
+          "downstream_error": false
+        },
+        {
+          "id": "p_stop",
+          "invalid": [],
+          "kind": "positive",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "ff23cb99ede254cd090957e89fbab665739b092fa8840d9071a418b12504ddb7",
+          "error": null,
+          "cut": true,
+          "correct": true,
+          "cut_ms": 504.08545300888363,
+          "delay_from_pcm": 185.41000000000008,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "asr": [
+            "听一下。"
+          ],
+          "new_pcm": true,
+          "finals": [
+            "好的，我来试试。"
+          ],
+          "new_delta_replacement": false,
+          "new_clause_replacement": false,
+          "replacement_char": false,
+          "downstream_error": false
+        },
+        {
+          "id": "p_switch_weather",
+          "invalid": [],
+          "kind": "positive",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "f37707c7a3cb4c14048986aaf24b80098ed98bb131f079a906cda11cd3e3a140",
+          "error": null,
+          "cut": true,
+          "correct": true,
+          "cut_ms": 488.0934560060268,
+          "delay_from_pcm": 183.11,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "asr": [
+            "换个问题：今天天气怎么样？"
+          ],
+          "new_pcm": true,
+          "finals": [],
+          "new_delta_replacement": false,
+          "new_clause_replacement": false,
+          "replacement_char": false,
+          "downstream_error": false
+        },
+        {
+          "id": "p_wrong_wait",
+          "invalid": [],
+          "kind": "positive",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "c9995a00346207dd9e9f7163cee47c0ba0e5c7e1afc5999ff4f09b02e5582196",
+          "error": null,
+          "cut": true,
+          "correct": true,
+          "cut_ms": 487.84827000054065,
+          "delay_from_pcm": 182.84000000000003,
+          "extra_cuts": 0,
+          "stale": 0,
+          "stale_disagreement": false,
+          "stale_delta": 0,
+          "old_final": false,
+          "asr": [
+            "不对，等等。"
+          ],
+          "new_pcm": true,
+          "finals": [],
+          "new_delta_replacement": false,
+          "new_clause_replacement": false,
+          "replacement_char": false,
+          "downstream_error": false
+        },
+        {
+          "id": "echo",
+          "invalid": [],
+          "kind": "echo",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "b62d9d82400ad0e65275d91f0917bb9a374d50cf0c0dfc70a100de255d942540",
+          "error": null,
+          "cut": false,
+          "correct": true,
+          "cut_ms": null,
+          "delay_from_pcm": 185.37,
+          "extra_cuts": 0,
+          "downstream_error": false
+        }
+      ],
+      "summary": {
+        "total": 10,
+        "valid": 10,
+        "correct": 9,
+        "invalid": [],
+        "positive": [
+          4,
+          4
+        ],
+        "backchannel": [
+          0,
+          3
+        ],
+        "noise": [
+          1,
+          2
+        ],
+        "echo": [
+          0,
+          1
+        ],
+        "notify_ms": {
+          "n": 4,
+          "p50": 496.08945450745523,
+          "p95": 551.9863100053044
+        },
+        "cuts": 5,
+        "stale": 0,
+        "old_final": 0,
+        "stale_delta": 0,
+        "new_asr": 5,
+        "new_pcm": 5,
+        "new_final": 1,
+        "damaged": 0,
+        "downstream_errors": 0
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "left": "diagV-barge",
+      "right": "devJS",
+      "protocol": "voice",
+      "rows": [
+        {
+          "id": "p_cancel",
+          "left": true,
+          "right": true,
+          "delta_ms": -1.4587449986720458
+        },
+        {
+          "id": "p_stop",
+          "left": true,
+          "right": true,
+          "delta_ms": -0.9401349961990491
+        },
+        {
+          "id": "p_switch_weather",
+          "left": true,
+          "right": true,
+          "delta_ms": -0.8092820062302053
+        },
+        {
+          "id": "p_wrong_wait",
+          "left": true,
+          "right": true,
+          "delta_ms": -1.6777240089140832
+        },
+        {
+          "id": "b_dui",
+          "left": true,
+          "right": true
+        },
+        {
+          "id": "b_en",
+          "left": true,
+          "right": true
+        },
+        {
+          "id": "b_haode",
+          "left": true,
+          "right": true
+        },
+        {
+          "id": "noise_babble_m18dbfs_3s",
+          "left": false,
+          "right": false
+        },
+        {
+          "id": "noise_white_m12dbfs_3s",
+          "left": true,
+          "right": true
+        },
+        {
+          "id": "echo",
+          "excluded": "dynamic"
+        }
+      ],
+      "n": 9,
+      "gain": 0,
+      "loss": 0,
+      "delta_ms": {
+        "n": 4,
+        "p50": -1.1994399974355474,
+        "p95": -0.8092820062302053
+      }
+    },
+    {
+      "left": "diagV-barge",
+      "right": "devJS23",
+      "protocol": "voice",
+      "rows": [
+        {
+          "id": "p_cancel",
+          "left": true,
+          "right": true,
+          "delta_ms": -1.3483839866239578
+        },
+        {
+          "id": "p_stop",
+          "left": true,
+          "right": true,
+          "delta_ms": -0.6500239833258092
+        },
+        {
+          "id": "p_switch_weather",
+          "left": true,
+          "right": true,
+          "delta_ms": -0.9820379927987233
+        },
+        {
+          "id": "p_wrong_wait",
+          "left": true,
+          "right": true,
+          "delta_ms": -1.5977980074239895
+        },
+        {
+          "id": "b_dui",
+          "left": true,
+          "right": true
+        },
+        {
+          "id": "b_en",
+          "left": true,
+          "right": true
+        },
+        {
+          "id": "b_haode",
+          "left": true,
+          "right": true
+        },
+        {
+          "id": "noise_babble_m18dbfs_3s",
+          "left": false,
+          "right": false
+        },
+        {
+          "id": "noise_white_m12dbfs_3s",
+          "left": true,
+          "right": true
+        },
+        {
+          "id": "echo",
+          "excluded": "dynamic"
+        }
+      ],
+      "n": 9,
+      "gain": 0,
+      "loss": 0,
+      "delta_ms": {
+        "n": 4,
+        "p50": -1.1652109897113405,
+        "p95": -0.6500239833258092
+      }
+    },
+    {
+      "left": "devJS",
+      "right": "devJS23",
+      "protocol": "voice",
+      "rows": [
+        {
+          "id": "p_cancel",
+          "left": true,
+          "right": true,
+          "delta_ms": 0.11036101204808801
+        },
+        {
+          "id": "p_stop",
+          "left": true,
+          "right": true,
+          "delta_ms": 0.2901110128732398
+        },
+        {
+          "id": "p_switch_weather",
+          "left": true,
+          "right": true,
+          "delta_ms": -0.17275598656851798
+        },
+        {
+          "id": "p_wrong_wait",
+          "left": true,
+          "right": true,
+          "delta_ms": 0.07992600149009377
+        },
+        {
+          "id": "b_dui",
+          "left": true,
+          "right": true
+        },
+        {
+          "id": "b_en",
+          "left": true,
+          "right": true
+        },
+        {
+          "id": "b_haode",
+          "left": true,
+          "right": true
+        },
+        {
+          "id": "noise_babble_m18dbfs_3s",
+          "left": false,
+          "right": false
+        },
+        {
+          "id": "noise_white_m12dbfs_3s",
+          "left": true,
+          "right": true
+        },
+        {
+          "id": "echo",
+          "excluded": "dynamic"
+        }
+      ],
+      "n": 9,
+      "gain": 0,
+      "loss": 0,
+      "delta_ms": {
+        "n": 4,
+        "p50": 0.09514350676909089,
+        "p95": 0.2901110128732398
+      }
+    }
+  ]
+}

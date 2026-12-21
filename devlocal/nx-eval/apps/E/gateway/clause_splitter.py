@@ -1,0 +1,156 @@
+from __future__ import annotations
+
+import os
+import re
+from typing import List
+
+
+class Clause(str):
+    """Clause text carrying TTS metadata (still a plain JSON-safe str)."""
+
+    def __new__(cls, value: str, needs_continuation: bool = False) -> "Clause":
+        obj = str.__new__(cls, value)
+        obj.needs_continuation = bool(needs_continuation)
+        return obj
+
+
+class AdaptiveClauseSplitter:
+    """Split streaming LLM tokens into speakable TTS clauses.
+
+    - First clause flushes aggressively once >= first_min_chars and a punctuation
+      boundary appears (or hard cap >= first_max_chars) to minimize TTFA.
+    - Subsequent clauses wait for stronger sentence boundaries (>= next_min_chars)
+      for smoother prosody and fewer TTS calls.
+    """
+
+    STRONG_PUNCT = set("。！？!?\n")
+    SOFT_PUNCT = set("，,；;：:、")
+
+    def __init__(
+        self,
+        first_min_chars: int = 2,
+        first_max_chars: int = 6,
+        next_min_chars: int = 18,
+        next_max_chars: int = 48,
+        punct_only: bool = False,
+        hard_extra: int = 8,
+        avoid_dangling: bool = True,
+    ) -> None:
+        self.first_min_chars = first_min_chars
+        self.first_max_chars = first_max_chars
+        self.next_min_chars = next_min_chars
+        self.next_max_chars = next_max_chars
+        # punct_only: past `max_chars`, keep looking for punctuation for up to
+        # `hard_extra` more chars instead of cutting inside a word. Costs latency
+        # (the clause grows) but never splits a word like "天气" -> "天|气".
+        self.punct_only = punct_only
+        self.hard_extra = hard_extra
+        # Function words that read badly at the end of a spoken clause
+        # ("...我需要" / "这个问题我"). When snapping a hard cut, prefer a token
+        # boundary whose preceding char is NOT one of these.
+        self.avoid_dangling = avoid_dangling
+        self.DANGLING = set(
+            "的了地得是我你他她它吗呢吧啊和与在就把被让给对从向以于之而且或但并还也都很更最"
+        )
+        # Character offsets of every LLM delta received so far, relative to the
+        # start of the current buffer. A delta boundary is a token boundary, so
+        # snapping a hard cut back to one of these avoids splitting a word
+        # (e.g. cutting "实时天气" into "实时天|气") without running a tokenizer.
+        self.boundaries: List[int] = []
+        self._abs = 0
+        self.buf = ""
+        self.first_emitted = False
+        # Optional: allow subsequent clauses to split at SOFT_PUNCT once the
+        # clause reaches this many chars (0 = disabled, legacy behavior).
+        try:
+            self.next_soft_min_chars = int(
+                os.environ.get("CLAUSE_NEXT_SOFT_MIN_CHARS", "0") or "0"
+            )
+        except ValueError:
+            self.next_soft_min_chars = 0
+
+    def feed(self, delta: str) -> List[str]:
+        if not delta:
+            return []
+        self.buf += delta
+        self._abs += len(delta)
+        self.boundaries.append(self._abs)
+        out: List[str] = []
+
+        while True:
+            min_c = self.next_min_chars if self.first_emitted else self.first_min_chars
+            max_c = self.next_max_chars if self.first_emitted else self.first_max_chars
+            soft_min = self.next_soft_min_chars if self.first_emitted else 0
+            eff_min = min(min_c, soft_min) if soft_min > 0 else min_c
+            if len(self.buf) < eff_min:
+                break
+
+            split_idx = -1
+            for idx, ch in enumerate(self.buf):
+                pos = idx + 1
+                if ch in self.STRONG_PUNCT and pos >= min_c:
+                    split_idx = pos
+                    break
+                if ch in self.SOFT_PUNCT:
+                    if not self.first_emitted and pos >= min_c:
+                        split_idx = pos
+                        break
+                    if self.first_emitted and soft_min > 0 and pos >= soft_min:
+                        split_idx = pos
+                        break
+                    if pos >= max_c:
+                        split_idx = pos
+                        break
+
+            hard_c = max_c
+            if split_idx == -1 and self.punct_only and len(self.buf) >= max_c:
+                hard_c = max_c + self.hard_extra
+                for idx in range(max_c, min(len(self.buf), hard_c)):
+                    if self.buf[idx] in self.STRONG_PUNCT or self.buf[idx] in self.SOFT_PUNCT:
+                        split_idx = idx + 1
+                        break
+
+            if split_idx == -1 and len(self.buf) >= hard_c:
+                ws = -1
+                for sep in (" ", "，", "。", "、", ",", "."):
+                    ws = max(ws, self.buf.rfind(sep, min_c, hard_c))
+                if ws != -1:
+                    split_idx = ws + 1
+                else:
+                    # No punctuation: cut at the latest token boundary that still
+                    # makes a clause of at least `min_c` chars, so we never slice
+                    # through a word.
+                    cands = [b for b in self.boundaries if min_c <= b <= hard_c]
+                    if cands and self.avoid_dangling:
+                        good = [b for b in cands
+                                if self.buf[b - 1] not in self.DANGLING]
+                        if good:
+                            cands = good
+                    split_idx = max(cands) if cands else hard_c
+
+            if split_idx == -1:
+                break
+
+            raw_chunk = self.buf[:split_idx]
+            chunk = self._clean(raw_chunk)
+            self.buf = self.buf[split_idx:]
+            self.boundaries = [b - split_idx for b in self.boundaries if b > split_idx]
+            if chunk:
+                tail = raw_chunk.rstrip()
+                while tail and tail[-1] in "\u201d\u2019\u300d\u300f\uff09)\u3011]\u300b":
+                    tail = tail[:-1]
+                ends_punct = tail[-1:] in (self.STRONG_PUNCT | self.SOFT_PUNCT | {".", "\u2026"})
+                out.append(Clause(chunk, needs_continuation=not ends_punct))
+                self.first_emitted = True
+
+        return out
+
+    def flush(self) -> str:
+        chunk = self._clean(self.buf)
+        self.buf = ""
+        return Clause(chunk, needs_continuation=False)
+
+    @staticmethod
+    def _clean(text: str) -> str:
+        text = re.sub(r"[*_`#>]+", "", text)
+        return text.strip()

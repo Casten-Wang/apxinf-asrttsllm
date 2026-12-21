@@ -1,0 +1,143 @@
+{
+  "node": "v22.11.0",
+  "sha256": {
+    "base": "ca28c645aacb24e934434fa150d1a32e015ff94ded9c3c9666993375661395f1",
+    "patch": "1b6a02ce698a67b84122c01cd6498430e8b2b174ec8a39708d1f626868980030",
+    "patched": "57792705f0a7e664d57b4f7ae0ee2c61300cfc3b4d106acd6768b4e266e0c66e"
+  },
+  "rates": {
+    "44100": {
+      "duration_s": 20.48,
+      "expected_samples": 327680,
+      "old": {
+        "callback": 2048,
+        "frames": 441,
+        "bytes_per_packet": [
+          1486
+        ],
+        "samples": 327663,
+        "lost": 17
+      },
+      "fixed": {
+        "callback": 512,
+        "frames": 1280,
+        "bytes_per_packet": [
+          512
+        ],
+        "samples": 327680,
+        "lost": 0
+      },
+      "phase_rms_error": 0.000011459660003977972,
+      "gain_db": {
+        "1000": {
+          "old": 0,
+          "fixed": 0
+        },
+        "6000": {
+          "old": 0,
+          "fixed": 0
+        },
+        "8200": {
+          "old": 0,
+          "fixed": -77.82
+        },
+        "9000": {
+          "old": -0.01,
+          "fixed": -120
+        },
+        "12000": {
+          "old": 0,
+          "fixed": -120
+        }
+      }
+    },
+    "48000": {
+      "duration_s": 20.48,
+      "expected_samples": 327680,
+      "old": {
+        "callback": 2048,
+        "frames": 480,
+        "bytes_per_packet": [
+          1364
+        ],
+        "samples": 327360,
+        "lost": 320
+      },
+      "fixed": {
+        "callback": 512,
+        "frames": 1280,
+        "bytes_per_packet": [
+          512
+        ],
+        "samples": 327680,
+        "lost": 0
+      },
+      "phase_rms_error": 0.000010734581972385736,
+      "gain_db": {
+        "1000": {
+          "old": 0,
+          "fixed": 0
+        },
+        "6000": {
+          "old": -0.01,
+          "fixed": 0
+        },
+        "8200": {
+          "old": 0,
+          "fixed": -77.85
+        },
+        "9000": {
+          "old": -0.01,
+          "fixed": -85.54
+        },
+        "12000": {
+          "old": 0,
+          "fixed": -120
+        }
+      }
+    }
+  },
+  "tests": [
+    "W protocol and unchanged markup",
+    "44100 Hz, 20.48 s whole blocks, zero cumulative sample loss",
+    "44100 Hz, identical bytes across arbitrary partitions and continuous phase",
+    "44100 Hz, passband and alias rejection",
+    "48000 Hz, 20.48 s whole blocks, zero cumulative sample loss",
+    "48000 Hz, identical bytes across arbitrary partitions and continuous phase",
+    "48000 Hz, passband and alias rejection",
+    "s16le saturation, tail retained across callbacks, discarded only on hangup",
+    "20 ms first and post-gap delay, contiguous and exactly-on-time packets",
+    "old epoch cannot affect text, state, metrics, errors or queued PCM",
+    "local barge blocks queued messages, even unseen voice turn, until manual listening",
+    "barge/reset without active task, successive controls and a text-only turn",
+    "same epoch after new_text_turn/new_turn cancellation remains valid",
+    "stale close, error, message, track, audio callbacks and old playhead isolated",
+    "late getUserMedia resolution and rejection cannot capture or stop the new call",
+    "cancel while connecting, failed permission and socket error release resources",
+    "reset discards pre-reset audio tail while manual barge retains capture",
+    "legacy leak reproduction versus corrected client",
+    "malformed or unversioned input ignored"
+  ],
+  "limits": [
+    "Offline mocked Web Audio, DOM and WebSocket. No browser, sound device, network, speech accuracy or runtime latency measurements.",
+    "16 ms describes the packet payload. ScriptProcessor runs on the main thread in 512-sample callbacks, subject to scheduling jitter. No transport backpressure policy.",
+    "The causal FIR adds about 1.5 ms of group delay. An unfinished frame (0–255 samples) and filter tail are intentionally discarded on hangup or reset. Manual barge preserves capture.",
+    "Values at -120 dB are the display floor for quantized PCM silence, not a measured analog noise floor. Tones have peak amplitude 0.5, first 128 output samples excluded.",
+    "W has no per-request IDs. Reset relies on state:idle and text_turn has no mandatory dedicated acknowledgement. An unseen simultaneous server turn cannot always be distinguished. Missing control acknowledgements require reconnect."
+  ],
+  "lifecycle": {
+    "old": {
+      "textLeak": true,
+      "pcmLeak": true,
+      "suppressedNewCall": true,
+      "staleCloseKilledNewCall": true
+    },
+    "fixed": {
+      "textLeak": false,
+      "pcmLeak": false,
+      "suppressedNewCall": false,
+      "staleCloseKilledNewCall": false
+    }
+  },
+  "passed": 19
+}

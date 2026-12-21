@@ -1,0 +1,1747 @@
+{
+  "snapshots": {
+    "safe32/proof": 105,
+    "safe32/sha256": 108,
+    "turn41/proof": 118,
+    "turn41/sha256": 121,
+    "hard36/proof": 55,
+    "hard36/sha256": 58
+  },
+  "groups": {
+    "safe32/common/B": {
+      "count": {
+        "timing_verified_including_setup": 25,
+        "n": 25,
+        "strict": 24,
+        "valid_pass": 24,
+        "keywords": 0,
+        "reported_reads": 24,
+        "play": 15,
+        "joint_1s": 10,
+        "available_reads": 24,
+        "available_chars": 1714,
+        "available_edits": 35,
+        "available_exact": 16,
+        "play_and_exact": 13
+      },
+      "thermal": {
+        "peak_C": 82.625,
+        "median_start_C": 75.406,
+        "cooling_s": 21.129,
+        "max_sample_interval_s": 0.108
+      },
+      "latency": {
+        "file": {
+          "n": 25,
+          "p50": 878.58,
+          "p95": 2086.65,
+          "gt350": 25
+        },
+        "full_bins": {
+          "n": 25,
+          "p50": 907.36,
+          "p95": 2136.65,
+          "gt350": 25
+        },
+        "segmented": {
+          "n": 25,
+          "p50": 907.36,
+          "p95": 2136.65,
+          "gt350": 25
+        },
+        "0.005": {
+          "n": 25,
+          "p50": 899.275,
+          "p95": 2126.65,
+          "gt350": 25
+        },
+        "0.01": {
+          "n": 25,
+          "p50": 907.36,
+          "p95": 2136.65,
+          "gt350": 25
+        },
+        "0.015": {
+          "n": 25,
+          "p50": 909.275,
+          "p95": 2136.65,
+          "gt350": 25
+        },
+        "clean_for_noise0": {
+          "n": 25,
+          "p50": 907.36,
+          "p95": 2136.65,
+          "gt350": 25
+        }
+      },
+      "play_le1s": {
+        "full_bins": 10,
+        "segmented": 10,
+        "0.005": 10,
+        "0.01": 10,
+        "0.015": 10,
+        "clean_for_noise0": 10
+      }
+    },
+    "safe32/common/Ah": {
+      "count": {
+        "timing_verified_including_setup": 14,
+        "n": 25,
+        "strict": 14,
+        "valid_pass": 14,
+        "keywords": 0,
+        "reported_reads": 0,
+        "play": 0,
+        "joint_1s": 0
+      },
+      "thermal": {
+        "peak_C": 79.687,
+        "median_start_C": 74.75,
+        "cooling_s": 4.529,
+        "max_sample_interval_s": 0.109
+      },
+      "latency": {
+        "file": {
+          "n": 14,
+          "p50": 1047.395,
+          "p95": 2421.12,
+          "gt350": 14
+        },
+        "full_bins": {
+          "n": 14,
+          "p50": 1107.395,
+          "p95": 2448.87,
+          "gt350": 14
+        },
+        "segmented": {
+          "n": 14,
+          "p50": 1107.395,
+          "p95": 2448.87,
+          "gt350": 14
+        },
+        "0.005": {
+          "n": 14,
+          "p50": 1107.395,
+          "p95": 2448.87,
+          "gt350": 14
+        },
+        "0.01": {
+          "n": 14,
+          "p50": 1107.395,
+          "p95": 2448.87,
+          "gt350": 14
+        },
+        "0.015": {
+          "n": 14,
+          "p50": 1149.043,
+          "p95": 2448.87,
+          "gt350": 14
+        },
+        "clean_for_noise0": {
+          "n": 14,
+          "p50": 1107.395,
+          "p95": 2448.87,
+          "gt350": 14
+        }
+      },
+      "play_le1s": {
+        "full_bins": 0,
+        "segmented": 0,
+        "0.005": 0,
+        "0.01": 0,
+        "0.015": 0,
+        "clean_for_noise0": 0
+      }
+    },
+    "safe32/common/C11": {
+      "count": {
+        "timing_verified_including_setup": 25,
+        "n": 25,
+        "strict": 24,
+        "valid_pass": 24,
+        "keywords": 0,
+        "reported_reads": 0,
+        "play": 18,
+        "joint_1s": 10,
+        "available_reads": 25,
+        "available_chars": 1542,
+        "available_edits": 34,
+        "available_exact": 18,
+        "play_and_exact": 13
+      },
+      "thermal": {
+        "peak_C": 81.687,
+        "median_start_C": 74.718,
+        "cooling_s": 5.544,
+        "max_sample_interval_s": 0.106
+      },
+      "latency": {
+        "file": {
+          "n": 25,
+          "p50": 930.21,
+          "p95": 1860.66,
+          "gt350": 25
+        },
+        "full_bins": {
+          "n": 25,
+          "p50": 967.21,
+          "p95": 1860.66,
+          "gt350": 25
+        },
+        "segmented": {
+          "n": 25,
+          "p50": 967.21,
+          "p95": 1860.66,
+          "gt350": 25
+        },
+        "0.005": {
+          "n": 25,
+          "p50": 967.21,
+          "p95": 1860.66,
+          "gt350": 25
+        },
+        "0.01": {
+          "n": 25,
+          "p50": 967.21,
+          "p95": 1860.66,
+          "gt350": 25
+        },
+        "0.015": {
+          "n": 25,
+          "p50": 967.21,
+          "p95": 1870.66,
+          "gt350": 25
+        },
+        "clean_for_noise0": {
+          "n": 25,
+          "p50": 967.21,
+          "p95": 1860.66,
+          "gt350": 25
+        }
+      },
+      "play_le1s": {
+        "full_bins": 10,
+        "segmented": 10,
+        "0.005": 11,
+        "0.01": 10,
+        "0.015": 10,
+        "clean_for_noise0": 10
+      }
+    },
+    "safe32/turns/B": {
+      "count": {
+        "timing_verified_including_setup": 28,
+        "n": 24,
+        "strict": 13,
+        "valid_pass": 12,
+        "keywords": 22,
+        "reported_reads": 0,
+        "play": 8,
+        "joint_1s": 7
+      },
+      "thermal": {
+        "peak_C": 76.843,
+        "median_start_C": 71.437,
+        "cooling_s": 0.013,
+        "max_sample_interval_s": 0.11
+      },
+      "latency": {
+        "file": {
+          "n": 24,
+          "p50": 856.0,
+          "p95": 2327.02,
+          "gt350": 24
+        },
+        "full_bins": {
+          "n": 24,
+          "p50": 891.753,
+          "p95": 2357.02,
+          "gt350": 24
+        },
+        "segmented": {
+          "n": 24,
+          "p50": 891.753,
+          "p95": 2362.02,
+          "gt350": 24
+        },
+        "0.005": {
+          "n": 24,
+          "p50": 884.289,
+          "p95": 2357.02,
+          "gt350": 24
+        },
+        "0.01": {
+          "n": 24,
+          "p50": 889.513,
+          "p95": 2357.02,
+          "gt350": 24
+        },
+        "0.015": {
+          "n": 24,
+          "p50": 891.753,
+          "p95": 2357.02,
+          "gt350": 24
+        },
+        "clean_for_noise0": {
+          "n": 24,
+          "p50": 889.513,
+          "p95": 2357.02,
+          "gt350": 24
+        }
+      },
+      "play_le1s": {
+        "full_bins": 7,
+        "segmented": 7,
+        "0.005": 7,
+        "0.01": 7,
+        "0.015": 7,
+        "clean_for_noise0": 7
+      }
+    },
+    "safe32/turns/Ah": {
+      "count": {
+        "timing_verified_including_setup": 14,
+        "n": 24,
+        "strict": 0,
+        "valid_pass": 0,
+        "keywords": 4,
+        "reported_reads": 0,
+        "play": 0,
+        "joint_1s": 0
+      },
+      "thermal": {
+        "peak_C": 76.937,
+        "median_start_C": 70.9995,
+        "cooling_s": 0.012,
+        "max_sample_interval_s": 0.109
+      },
+      "latency": {
+        "file": {
+          "n": 14,
+          "p50": 1042.23,
+          "p95": 3129.34,
+          "gt350": 14
+        },
+        "full_bins": {
+          "n": 14,
+          "p50": 1077.895,
+          "p95": 3159.34,
+          "gt350": 14
+        },
+        "segmented": {
+          "n": 14,
+          "p50": 1077.895,
+          "p95": 3159.34,
+          "gt350": 14
+        },
+        "0.005": {
+          "n": 14,
+          "p50": 1067.895,
+          "p95": 3159.34,
+          "gt350": 14
+        },
+        "0.01": {
+          "n": 14,
+          "p50": 1077.895,
+          "p95": 3159.34,
+          "gt350": 14
+        },
+        "0.015": {
+          "n": 14,
+          "p50": 1077.895,
+          "p95": 3169.34,
+          "gt350": 14
+        },
+        "clean_for_noise0": {
+          "n": 14,
+          "p50": 1077.895,
+          "p95": 3159.34,
+          "gt350": 14
+        }
+      },
+      "play_le1s": {
+        "full_bins": 0,
+        "segmented": 0,
+        "0.005": 0,
+        "0.01": 0,
+        "0.015": 0,
+        "clean_for_noise0": 0
+      }
+    },
+    "safe32/turns/C11": {
+      "count": {
+        "timing_verified_including_setup": 28,
+        "n": 24,
+        "strict": 24,
+        "valid_pass": 18,
+        "keywords": 18,
+        "reported_reads": 0,
+        "play": 21,
+        "joint_1s": 10,
+        "available_reads": 24,
+        "available_chars": 302,
+        "available_edits": 7,
+        "available_exact": 20,
+        "play_and_exact": 19,
+        "after_notice": 8
+      },
+      "thermal": {
+        "peak_C": 74.343,
+        "median_start_C": 69.781,
+        "cooling_s": 0.013,
+        "max_sample_interval_s": 0.106
+      },
+      "latency": {
+        "file": {
+          "n": 24,
+          "p50": 976.14,
+          "p95": 1682.24,
+          "gt350": 24
+        },
+        "full_bins": {
+          "n": 24,
+          "p50": 1004.195,
+          "p95": 1714.547,
+          "gt350": 24
+        },
+        "segmented": {
+          "n": 24,
+          "p50": 1004.195,
+          "p95": 1714.547,
+          "gt350": 24
+        },
+        "0.005": {
+          "n": 24,
+          "p50": 999.195,
+          "p95": 1712.24,
+          "gt350": 24
+        },
+        "0.01": {
+          "n": 24,
+          "p50": 1004.195,
+          "p95": 1714.547,
+          "gt350": 24
+        },
+        "0.015": {
+          "n": 24,
+          "p50": 1014.195,
+          "p95": 1722.24,
+          "gt350": 24
+        },
+        "clean_for_noise0": {
+          "n": 24,
+          "p50": 1004.195,
+          "p95": 1714.547,
+          "gt350": 24
+        }
+      },
+      "play_le1s": {
+        "full_bins": 10,
+        "segmented": 10,
+        "0.005": 10,
+        "0.01": 10,
+        "0.015": 10,
+        "clean_for_noise0": 10
+      }
+    },
+    "safe32/meeting/B": {
+      "count": {
+        "timing_verified_including_setup": 9,
+        "n": 9,
+        "strict": 9,
+        "valid_pass": 9,
+        "keywords": 0,
+        "reported_reads": 0,
+        "play": 4,
+        "joint_1s": 0
+      },
+      "thermal": {
+        "peak_C": 77.187,
+        "median_start_C": 72.25,
+        "cooling_s": 0.003,
+        "max_sample_interval_s": 0.114
+      },
+      "latency": {
+        "file": {
+          "n": 9,
+          "p50": 741.62,
+          "p95": 993.93,
+          "gt350": 9
+        },
+        "full_bins": {
+          "n": 9,
+          "p50": 1278.93,
+          "p95": 1619.09,
+          "gt350": 9
+        },
+        "segmented": {
+          "n": 9,
+          "p50": 1278.93,
+          "p95": 1619.09,
+          "gt350": 9
+        },
+        "0.005": {
+          "n": 9,
+          "p50": 964.08,
+          "p95": 1139.09,
+          "gt350": 9
+        },
+        "0.01": {
+          "n": 9,
+          "p50": 1278.93,
+          "p95": 1619.09,
+          "gt350": 9
+        },
+        "0.015": {
+          "n": 9,
+          "p50": 1321.62,
+          "p95": 5789.09,
+          "gt350": 9
+        },
+        "clean_for_noise0": {
+          "n": 9,
+          "p50": 1278.93,
+          "p95": 1619.09,
+          "gt350": 9
+        }
+      },
+      "play_le1s": {
+        "full_bins": 0,
+        "segmented": 0,
+        "0.005": 3,
+        "0.01": 0,
+        "0.015": 0,
+        "clean_for_noise0": 0
+      }
+    },
+    "safe32/meeting/C11": {
+      "count": {
+        "timing_verified_including_setup": 9,
+        "n": 9,
+        "strict": 9,
+        "valid_pass": 9,
+        "keywords": 0,
+        "reported_reads": 0,
+        "play": 8,
+        "joint_1s": 1
+      },
+      "thermal": {
+        "peak_C": 75.562,
+        "median_start_C": 71.875,
+        "cooling_s": 0.003,
+        "max_sample_interval_s": 0.108
+      },
+      "latency": {
+        "file": {
+          "n": 9,
+          "p50": 711.68,
+          "p95": 1119.93,
+          "gt350": 9
+        },
+        "full_bins": {
+          "n": 9,
+          "p50": 1251.28,
+          "p95": 1766.17,
+          "gt350": 9
+        },
+        "segmented": {
+          "n": 9,
+          "p50": 1251.28,
+          "p95": 1766.17,
+          "gt350": 9
+        },
+        "0.005": {
+          "n": 9,
+          "p50": 1096.78,
+          "p95": 1454.93,
+          "gt350": 9
+        },
+        "0.01": {
+          "n": 9,
+          "p50": 1251.28,
+          "p95": 1766.17,
+          "gt350": 9
+        },
+        "0.015": {
+          "n": 9,
+          "p50": 1291.28,
+          "p95": 5936.17,
+          "gt350": 9
+        },
+        "clean_for_noise0": {
+          "n": 9,
+          "p50": 1251.28,
+          "p95": 1766.17,
+          "gt350": 9
+        }
+      },
+      "play_le1s": {
+        "full_bins": 1,
+        "segmented": 1,
+        "0.005": 3,
+        "0.01": 1,
+        "0.015": 0,
+        "clean_for_noise0": 1
+      }
+    },
+    "turn41/turns/B": {
+      "count": {
+        "timing_verified_including_setup": 28,
+        "n": 24,
+        "strict": 13,
+        "valid_pass": 12,
+        "keywords": 22,
+        "reported_reads": 0,
+        "play": 8,
+        "joint_1s": 7
+      },
+      "thermal": {
+        "peak_C": 76.843,
+        "median_start_C": 71.437,
+        "cooling_s": 0.013,
+        "max_sample_interval_s": 0.11
+      },
+      "latency": {
+        "file": {
+          "n": 24,
+          "p50": 856.0,
+          "p95": 2327.02,
+          "gt350": 24
+        },
+        "full_bins": {
+          "n": 24,
+          "p50": 891.753,
+          "p95": 2357.02,
+          "gt350": 24
+        },
+        "segmented": {
+          "n": 24,
+          "p50": 891.753,
+          "p95": 2362.02,
+          "gt350": 24
+        },
+        "0.005": {
+          "n": 24,
+          "p50": 884.289,
+          "p95": 2357.02,
+          "gt350": 24
+        },
+        "0.01": {
+          "n": 24,
+          "p50": 889.513,
+          "p95": 2357.02,
+          "gt350": 24
+        },
+        "0.015": {
+          "n": 24,
+          "p50": 891.753,
+          "p95": 2357.02,
+          "gt350": 24
+        },
+        "clean_for_noise0": {
+          "n": 24,
+          "p50": 889.513,
+          "p95": 2357.02,
+          "gt350": 24
+        }
+      },
+      "play_le1s": {
+        "full_bins": 7,
+        "segmented": 7,
+        "0.005": 7,
+        "0.01": 7,
+        "0.015": 7,
+        "clean_for_noise0": 7
+      }
+    },
+    "turn41/turns/C11": {
+      "count": {
+        "timing_verified_including_setup": 28,
+        "n": 24,
+        "strict": 24,
+        "valid_pass": 18,
+        "keywords": 18,
+        "reported_reads": 0,
+        "play": 21,
+        "joint_1s": 10,
+        "available_reads": 24,
+        "available_chars": 302,
+        "available_edits": 7,
+        "available_exact": 20,
+        "play_and_exact": 19,
+        "after_notice": 8
+      },
+      "thermal": {
+        "peak_C": 74.343,
+        "median_start_C": 69.781,
+        "cooling_s": 0.013,
+        "max_sample_interval_s": 0.106
+      },
+      "latency": {
+        "file": {
+          "n": 24,
+          "p50": 976.14,
+          "p95": 1682.24,
+          "gt350": 24
+        },
+        "full_bins": {
+          "n": 24,
+          "p50": 1004.195,
+          "p95": 1714.547,
+          "gt350": 24
+        },
+        "segmented": {
+          "n": 24,
+          "p50": 1004.195,
+          "p95": 1714.547,
+          "gt350": 24
+        },
+        "0.005": {
+          "n": 24,
+          "p50": 999.195,
+          "p95": 1712.24,
+          "gt350": 24
+        },
+        "0.01": {
+          "n": 24,
+          "p50": 1004.195,
+          "p95": 1714.547,
+          "gt350": 24
+        },
+        "0.015": {
+          "n": 24,
+          "p50": 1014.195,
+          "p95": 1722.24,
+          "gt350": 24
+        },
+        "clean_for_noise0": {
+          "n": 24,
+          "p50": 1004.195,
+          "p95": 1714.547,
+          "gt350": 24
+        }
+      },
+      "play_le1s": {
+        "full_bins": 10,
+        "segmented": 10,
+        "0.005": 10,
+        "0.01": 10,
+        "0.015": 10,
+        "clean_for_noise0": 10
+      }
+    },
+    "turn41/turns/F32": {
+      "count": {
+        "timing_verified_including_setup": 28,
+        "n": 24,
+        "strict": 24,
+        "valid_pass": 20,
+        "keywords": 20,
+        "reported_reads": 0,
+        "play": 19,
+        "joint_1s": 10,
+        "after_notice": 8
+      },
+      "thermal": {
+        "peak_C": 73.531,
+        "median_start_C": 69.281,
+        "cooling_s": 0.013,
+        "max_sample_interval_s": 0.117
+      },
+      "latency": {
+        "file": {
+          "n": 24,
+          "p50": 911.49,
+          "p95": 1681.88,
+          "gt350": 24
+        },
+        "full_bins": {
+          "n": 24,
+          "p50": 938.565,
+          "p95": 1711.818,
+          "gt350": 24
+        },
+        "segmented": {
+          "n": 24,
+          "p50": 938.565,
+          "p95": 1711.818,
+          "gt350": 24
+        },
+        "0.005": {
+          "n": 24,
+          "p50": 938.565,
+          "p95": 1711.818,
+          "gt350": 24
+        },
+        "0.01": {
+          "n": 24,
+          "p50": 938.565,
+          "p95": 1711.818,
+          "gt350": 24
+        },
+        "0.015": {
+          "n": 24,
+          "p50": 943.565,
+          "p95": 1721.818,
+          "gt350": 24
+        },
+        "clean_for_noise0": {
+          "n": 24,
+          "p50": 938.565,
+          "p95": 1711.818,
+          "gt350": 24
+        }
+      },
+      "play_le1s": {
+        "full_bins": 10,
+        "segmented": 10,
+        "0.005": 11,
+        "0.01": 10,
+        "0.015": 10,
+        "clean_for_noise0": 10
+      }
+    },
+    "hard36/hard/B": {
+      "count": {
+        "timing_verified_including_setup": 31,
+        "n": 44,
+        "strict": 30,
+        "valid_pass": 30,
+        "keywords": 0,
+        "reported_reads": 0,
+        "play": 14,
+        "joint_1s": 7,
+        "available_reads": 31,
+        "available_chars": 1830,
+        "available_edits": 60,
+        "available_exact": 21,
+        "play_and_exact": 14
+      },
+      "thermal": {
+        "peak_C": 82.343,
+        "median_start_C": 74.812,
+        "cooling_s": 14.607,
+        "max_sample_interval_s": 0.109
+      },
+      "latency": {
+        "file": {
+          "n": 31,
+          "p50": 713.47,
+          "p95": 2090.92,
+          "gt350": 31
+        },
+        "full_bins": {
+          "n": 30,
+          "p50": 1036.646,
+          "p95": 2146.47,
+          "gt350": 30
+        },
+        "segmented": {
+          "n": 30,
+          "p50": 1036.646,
+          "p95": 2146.47,
+          "gt350": 30
+        },
+        "0.005": {
+          "n": 31,
+          "p50": 980.817,
+          "p95": 2146.47,
+          "gt350": 31
+        },
+        "0.01": {
+          "n": 30,
+          "p50": 1036.646,
+          "p95": 2146.47,
+          "gt350": 30
+        },
+        "0.015": {
+          "n": 30,
+          "p50": 1139.484,
+          "p95": 2156.47,
+          "gt350": 30
+        },
+        "clean_for_noise0": {
+          "n": 30,
+          "p50": 1036.646,
+          "p95": 2146.47,
+          "gt350": 30
+        }
+      },
+      "play_le1s": {
+        "full_bins": 7,
+        "segmented": 7,
+        "0.005": 10,
+        "0.01": 7,
+        "0.015": 7,
+        "clean_for_noise0": 7
+      }
+    },
+    "hard36/hard/C11": {
+      "count": {
+        "timing_verified_including_setup": 31,
+        "n": 44,
+        "strict": 30,
+        "valid_pass": 30,
+        "keywords": 0,
+        "reported_reads": 0,
+        "play": 22,
+        "joint_1s": 9,
+        "available_reads": 31,
+        "available_chars": 1392,
+        "available_edits": 27,
+        "available_exact": 27,
+        "play_and_exact": 20
+      },
+      "thermal": {
+        "peak_C": 77.687,
+        "median_start_C": 72.3905,
+        "cooling_s": 0.014,
+        "max_sample_interval_s": 0.108
+      },
+      "latency": {
+        "file": {
+          "n": 31,
+          "p50": 752.1,
+          "p95": 1554.14,
+          "gt350": 31
+        },
+        "full_bins": {
+          "n": 30,
+          "p50": 1075.724,
+          "p95": 1733.013,
+          "gt350": 30
+        },
+        "segmented": {
+          "n": 30,
+          "p50": 1075.724,
+          "p95": 1733.013,
+          "gt350": 30
+        },
+        "0.005": {
+          "n": 31,
+          "p50": 1005.98,
+          "p95": 1716.37,
+          "gt350": 31
+        },
+        "0.01": {
+          "n": 30,
+          "p50": 1075.724,
+          "p95": 1733.013,
+          "gt350": 30
+        },
+        "0.015": {
+          "n": 30,
+          "p50": 1160.724,
+          "p95": 2361.092,
+          "gt350": 30
+        },
+        "clean_for_noise0": {
+          "n": 30,
+          "p50": 1075.724,
+          "p95": 1733.013,
+          "gt350": 30
+        }
+      },
+      "play_le1s": {
+        "full_bins": 9,
+        "segmented": 9,
+        "0.005": 11,
+        "0.01": 9,
+        "0.015": 9,
+        "clean_for_noise0": 9
+      }
+    },
+    "hard36/hard/N26v": {
+      "count": {
+        "timing_verified_including_setup": 40,
+        "n": 44,
+        "strict": 39,
+        "valid_pass": 39,
+        "keywords": 0,
+        "reported_reads": 0,
+        "play": 29,
+        "joint_1s": 15
+      },
+      "thermal": {
+        "peak_C": 79.75,
+        "median_start_C": 74.2965,
+        "cooling_s": 2.53,
+        "max_sample_interval_s": 0.106
+      },
+      "latency": {
+        "file": {
+          "n": 40,
+          "p50": 721.9,
+          "p95": 1477.04,
+          "gt350": 38
+        },
+        "full_bins": {
+          "n": 39,
+          "p50": 918.013,
+          "p95": 1769.312,
+          "gt350": 38
+        },
+        "segmented": {
+          "n": 39,
+          "p50": 918.013,
+          "p95": 1769.312,
+          "gt350": 38
+        },
+        "0.005": {
+          "n": 40,
+          "p50": 871.264,
+          "p95": 1645.56,
+          "gt350": 39
+        },
+        "0.01": {
+          "n": 39,
+          "p50": 918.013,
+          "p95": 1769.312,
+          "gt350": 38
+        },
+        "0.015": {
+          "n": 39,
+          "p50": 941.11,
+          "p95": 2379.993,
+          "gt350": 39
+        },
+        "clean_for_noise0": {
+          "n": 39,
+          "p50": 1028.707,
+          "p95": 1770.18,
+          "gt350": 39
+        }
+      },
+      "play_le1s": {
+        "full_bins": 15,
+        "segmented": 15,
+        "0.005": 18,
+        "0.01": 15,
+        "0.015": 15,
+        "clean_for_noise0": 14
+      }
+    },
+    "hard36/controls/B": {
+      "count": {
+        "timing_verified_including_setup": 8,
+        "n": 8,
+        "strict": 8,
+        "valid_pass": 8,
+        "keywords": 0,
+        "reported_reads": 0,
+        "play": 5,
+        "joint_1s": 5
+      },
+      "thermal": {
+        "peak_C": 77.593,
+        "median_start_C": 71.9215,
+        "cooling_s": 0.003,
+        "max_sample_interval_s": 0.116
+      },
+      "latency": {
+        "file": {
+          "n": 8,
+          "p50": 701.2,
+          "p95": 2006.31,
+          "gt350": 8
+        },
+        "full_bins": {
+          "n": 8,
+          "p50": 729.856,
+          "p95": 2056.31,
+          "gt350": 8
+        },
+        "segmented": {
+          "n": 8,
+          "p50": 729.856,
+          "p95": 2056.31,
+          "gt350": 8
+        },
+        "0.005": {
+          "n": 8,
+          "p50": 724.856,
+          "p95": 2046.31,
+          "gt350": 8
+        },
+        "0.01": {
+          "n": 8,
+          "p50": 729.856,
+          "p95": 2056.31,
+          "gt350": 8
+        },
+        "0.015": {
+          "n": 8,
+          "p50": 729.856,
+          "p95": 2056.31,
+          "gt350": 8
+        },
+        "clean_for_noise0": {
+          "n": 8,
+          "p50": 729.856,
+          "p95": 2056.31,
+          "gt350": 8
+        }
+      },
+      "play_le1s": {
+        "full_bins": 5,
+        "segmented": 5,
+        "0.005": 5,
+        "0.01": 5,
+        "0.015": 5,
+        "clean_for_noise0": 5
+      }
+    },
+    "hard36/controls/C11": {
+      "count": {
+        "timing_verified_including_setup": 8,
+        "n": 8,
+        "strict": 8,
+        "valid_pass": 8,
+        "keywords": 0,
+        "reported_reads": 0,
+        "play": 5,
+        "joint_1s": 4
+      },
+      "thermal": {
+        "peak_C": 75.437,
+        "median_start_C": 71.8745,
+        "cooling_s": 0.002,
+        "max_sample_interval_s": 0.109
+      },
+      "latency": {
+        "file": {
+          "n": 8,
+          "p50": 752.765,
+          "p95": 1468.35,
+          "gt350": 8
+        },
+        "full_bins": {
+          "n": 8,
+          "p50": 786.484,
+          "p95": 1518.35,
+          "gt350": 8
+        },
+        "segmented": {
+          "n": 8,
+          "p50": 786.484,
+          "p95": 1518.35,
+          "gt350": 8
+        },
+        "0.005": {
+          "n": 8,
+          "p50": 781.484,
+          "p95": 1508.35,
+          "gt350": 8
+        },
+        "0.01": {
+          "n": 8,
+          "p50": 786.484,
+          "p95": 1518.35,
+          "gt350": 8
+        },
+        "0.015": {
+          "n": 8,
+          "p50": 786.484,
+          "p95": 1518.35,
+          "gt350": 8
+        },
+        "clean_for_noise0": {
+          "n": 8,
+          "p50": 786.484,
+          "p95": 1518.35,
+          "gt350": 8
+        }
+      },
+      "play_le1s": {
+        "full_bins": 4,
+        "segmented": 4,
+        "0.005": 4,
+        "0.01": 4,
+        "0.015": 4,
+        "clean_for_noise0": 4
+      }
+    }
+  },
+  "noise0": [
+    {
+      "group": "hard36/hard/N26v",
+      "id": "SSB07490091_noise0",
+      "file_ms": 1477.04,
+      "noisy_tail": 0.0625,
+      "clean_tail": 450.0625,
+      "play": true,
+      "measured_ms": 1477.1025,
+      "aligned_ms": 1927.1025
+    },
+    {
+      "group": "hard36/hard/N26v",
+      "id": "SSB04070406_noise0",
+      "file_ms": 518.01,
+      "noisy_tail": 7.6875,
+      "clean_tail": 297.6875,
+      "play": true,
+      "measured_ms": 525.6975,
+      "aligned_ms": 815.6975
+    },
+    {
+      "group": "hard36/hard/N26v",
+      "id": "SSB01390365_noise0",
+      "file_ms": 752.02,
+      "noisy_tail": 6.6875,
+      "clean_tail": 276.6875,
+      "play": false,
+      "measured_ms": 758.7075,
+      "aligned_ms": 1028.7075
+    },
+    {
+      "group": "hard36/hard/N26v",
+      "id": "SSB05390268_noise0",
+      "file_ms": 614.92,
+      "noisy_tail": 9.9375,
+      "clean_tail": 419.9375,
+      "play": true,
+      "measured_ms": 624.8575,
+      "aligned_ms": 1034.8575
+    },
+    {
+      "group": "hard36/hard/N26v",
+      "id": "SSB01970030_noise0",
+      "file_ms": 559.76,
+      "noisy_tail": 1.0,
+      "clean_tail": 571.0,
+      "play": false,
+      "measured_ms": 560.76,
+      "aligned_ms": 1130.76
+    },
+    {
+      "group": "hard36/hard/N26v",
+      "id": "SSB04340422_noise0",
+      "file_ms": 296.2,
+      "noisy_tail": 9.0,
+      "clean_tail": 519.0,
+      "play": false,
+      "measured_ms": 305.2,
+      "aligned_ms": 815.2
+    },
+    {
+      "group": "hard36/hard/N26v",
+      "id": "SSB03750348_noise0",
+      "file_ms": 501.52,
+      "noisy_tail": 9.0625,
+      "clean_tail": 439.0625,
+      "play": true,
+      "measured_ms": 510.5825,
+      "aligned_ms": 940.5825
+    }
+  ],
+  "history": {
+    "safe32/turns/B": [
+      [
+        "s1_t04",
+        [
+          "failed_clause"
+        ]
+      ],
+      [
+        "s1_t05",
+        [
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t06",
+        [
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t07",
+        [
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t08",
+        [
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t09",
+        [
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t10",
+        [
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t11",
+        [
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t12",
+        [
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t13",
+        [
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t14",
+        [
+          "unverified_history"
+        ]
+      ]
+    ],
+    "safe32/turns/Ah": [
+      [
+        "s1_t03",
+        [
+          "compromised",
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t04",
+        [
+          "compromised",
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t05",
+        [
+          "compromised",
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t06",
+        [
+          "compromised",
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t07",
+        [
+          "compromised",
+          "missing_or_multiple_asr",
+          "early_endpoint",
+          "unexpected_barge",
+          "unverified_history",
+          "thinking_before_last_active_input",
+          "thinking_before_last_active_input"
+        ]
+      ],
+      [
+        "s1_t08",
+        [
+          "compromised",
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t09",
+        [
+          "compromised",
+          "missing_or_multiple_asr",
+          "early_endpoint",
+          "unexpected_barge",
+          "unverified_history",
+          "thinking_before_last_active_input",
+          "thinking_before_last_active_input"
+        ]
+      ],
+      [
+        "s1_t10",
+        [
+          "compromised",
+          "missing_or_multiple_asr",
+          "early_endpoint",
+          "unexpected_barge",
+          "unverified_history",
+          "thinking_before_last_active_input"
+        ]
+      ],
+      [
+        "s1_t11",
+        [
+          "compromised",
+          "missing_or_multiple_asr",
+          "early_endpoint",
+          "unexpected_barge",
+          "unverified_history",
+          "thinking_before_last_active_input"
+        ]
+      ],
+      [
+        "s1_t12",
+        [
+          "compromised",
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t13",
+        [
+          "compromised",
+          "missing_or_multiple_asr",
+          "early_endpoint",
+          "unexpected_barge",
+          "unverified_history",
+          "thinking_before_last_active_input",
+          "thinking_before_last_active_input"
+        ]
+      ],
+      [
+        "s1_t14",
+        [
+          "compromised",
+          "missing_or_multiple_asr",
+          "early_endpoint",
+          "unexpected_barge",
+          "unverified_history",
+          "thinking_before_last_active_input",
+          "thinking_before_last_active_input",
+          "thinking_before_last_active_input"
+        ]
+      ],
+      [
+        "s2_t03",
+        [
+          "compromised",
+          "unverified_history"
+        ]
+      ],
+      [
+        "s2_t04",
+        [
+          "compromised",
+          "unverified_history"
+        ]
+      ],
+      [
+        "s2_t05",
+        [
+          "compromised",
+          "missing_or_multiple_asr",
+          "early_endpoint",
+          "unexpected_barge",
+          "unverified_history",
+          "thinking_before_last_active_input"
+        ]
+      ],
+      [
+        "s2_t06",
+        [
+          "compromised",
+          "unverified_history"
+        ]
+      ],
+      [
+        "s2_t07",
+        [
+          "compromised",
+          "unverified_history"
+        ]
+      ],
+      [
+        "s2_t08",
+        [
+          "compromised",
+          "unverified_history"
+        ]
+      ],
+      [
+        "s2_t09",
+        [
+          "compromised",
+          "missing_or_multiple_asr",
+          "early_endpoint",
+          "unexpected_barge",
+          "unverified_history",
+          "thinking_before_last_active_input"
+        ]
+      ],
+      [
+        "s2_t10",
+        [
+          "compromised",
+          "unverified_history"
+        ]
+      ],
+      [
+        "s2_t11",
+        [
+          "compromised",
+          "missing_or_multiple_asr",
+          "early_endpoint",
+          "unexpected_barge",
+          "unverified_history",
+          "thinking_before_last_active_input"
+        ]
+      ],
+      [
+        "s2_t12",
+        [
+          "compromised",
+          "unexpected_barge",
+          "unverified_history",
+          "thinking_before_last_active_input"
+        ]
+      ],
+      [
+        "s2_t13",
+        [
+          "compromised",
+          "unverified_history"
+        ]
+      ],
+      [
+        "s2_t14",
+        [
+          "compromised",
+          "missing_or_multiple_asr",
+          "early_endpoint",
+          "unexpected_barge",
+          "unverified_history",
+          "thinking_before_last_active_input"
+        ]
+      ]
+    ],
+    "safe32/turns/C11": [
+      [
+        "s2_t06",
+        "user_with_audio_notice"
+      ]
+    ],
+    "turn41/turns/B": [
+      [
+        "s1_t04",
+        [
+          "failed_clause"
+        ]
+      ],
+      [
+        "s1_t05",
+        [
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t06",
+        [
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t07",
+        [
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t08",
+        [
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t09",
+        [
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t10",
+        [
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t11",
+        [
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t12",
+        [
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t13",
+        [
+          "unverified_history"
+        ]
+      ],
+      [
+        "s1_t14",
+        [
+          "unverified_history"
+        ]
+      ]
+    ],
+    "turn41/turns/C11": [
+      [
+        "s2_t06",
+        "user_with_audio_notice"
+      ]
+    ],
+    "turn41/turns/F32": [
+      [
+        "s2_t06",
+        "user_with_audio_notice"
+      ]
+    ]
+  },
+  "threshold_350_crossings": [
+    [
+      "hard36/hard/N26v",
+      "SSB04340422_mixed",
+      282.11,
+      781.11
+    ]
+  ],
+  "onset_recheck": [
+    {
+      "group": "safe32/common/B",
+      "id": "n03_math_question",
+      "original": 1218.04,
+      "full_bins": 1218.04,
+      "segmented": 1223.04,
+      "tail": 27.75,
+      "max_gap": 288.43,
+      "play": true
+    },
+    {
+      "group": "safe32/turns/B",
+      "id": "s1_t05",
+      "original": 2327.02,
+      "full_bins": 2327.02,
+      "segmented": 2332.02,
+      "tail": 30.0,
+      "max_gap": 287.92,
+      "play": false
+    },
+    {
+      "group": "safe32/turns/B",
+      "id": "s1_t06",
+      "original": 821.82,
+      "full_bins": 959.35,
+      "segmented": 954.35,
+      "tail": 40.0,
+      "max_gap": 107.53,
+      "play": false
+    },
+    {
+      "group": "safe32/turns/B",
+      "id": "s1_t09",
+      "original": 3668.37,
+      "full_bins": 3668.37,
+      "segmented": 3673.37,
+      "tail": 40.0,
+      "max_gap": 289.23,
+      "play": false
+    },
+    {
+      "group": "safe32/turns/B",
+      "id": "s2_t07",
+      "original": 1305.43,
+      "full_bins": 1305.43,
+      "segmented": 1310.43,
+      "tail": 30.0,
+      "max_gap": 220.4,
+      "play": true
+    },
+    {
+      "group": "turn41/turns/B",
+      "id": "s1_t05",
+      "original": 2327.02,
+      "full_bins": 2327.02,
+      "segmented": 2332.02,
+      "tail": 30.0,
+      "max_gap": 287.92,
+      "play": false
+    },
+    {
+      "group": "turn41/turns/B",
+      "id": "s1_t06",
+      "original": 821.82,
+      "full_bins": 959.35,
+      "segmented": 954.35,
+      "tail": 40.0,
+      "max_gap": 107.53,
+      "play": false
+    },
+    {
+      "group": "turn41/turns/B",
+      "id": "s1_t09",
+      "original": 3668.37,
+      "full_bins": 3668.37,
+      "segmented": 3673.37,
+      "tail": 40.0,
+      "max_gap": 289.23,
+      "play": false
+    },
+    {
+      "group": "turn41/turns/B",
+      "id": "s2_t07",
+      "original": 1305.43,
+      "full_bins": 1305.43,
+      "segmented": 1310.43,
+      "tail": 30.0,
+      "max_gap": 220.4,
+      "play": true
+    },
+    {
+      "group": "hard36/hard/B",
+      "id": "SSB07460029_clean",
+      "original": 821.34,
+      "full_bins": 821.34,
+      "segmented": 816.34,
+      "tail": 867.6875,
+      "max_gap": 1470.41,
+      "play": false
+    },
+    {
+      "group": "hard36/hard/B",
+      "id": "SSB07460029_lp800",
+      "original": 796.38,
+      "full_bins": 796.38,
+      "segmented": 791.38,
+      "tail": 867.6875,
+      "max_gap": 1445.28,
+      "play": false
+    }
+  ],
+  "definitions": {
+    "units": "时延毫秒，温度摄氏度。相同源批次在多个快照中重复出现，勿合并计数。",
+    "n": "剔除建历史轮后的全部计划输入，计时分位数只取可测轮，联合达标数按全部计划轮解释。",
+    "file": "原报告按输入发送结束至模拟网页持续首响计时。",
+    "0.01": "原首响加回输入末个完整 10 ms RMS 超过满幅 1% 的窗之后的时长。0.005 和 0.015 只调整输入阈值。无法证明真实人声终点。",
+    "clean_for_noise0": "仅对 noise0 使用同文本、同长度的干净原音尾静音。其余保持原值，仅作敏感性分析。",
+    "full_bins": "保留原始 PCM 网格，要求第三个活动窗结束前无断流。汇总计时含原 1% 尾音修正。",
+    "segmented": "每次断流后重新分窗，要求连续排播段中存在符合规则的三个活动窗。汇总计时含原 1% 尾音修正。",
+    "onset_recheck": "明细中三个首响值均从文件结束算，尾音修正值另列。",
+    "valid_pass": "计分轮中原有效且通过数，不包含建历史轮。strict 不含断流和尾裁限制。",
+    "reported_reads": "原快照选用的回读条数。available 系列仅复核本地 rb17C、rb27B 可观测输出，按原音摘要与回复对齐，不证明语义或发音正确。",
+    "thermal": "按 memory.tsv 全阶段最大值和 starts.jsonl 全部起始样点复核，仅 thermal_zone8。"
+  },
+  "readback_hashes": {
+    "rb17C": "567fd04da910e5f708a13c09751bf75807dd1d4a70e819198fe52a7ef1a0a554",
+    "rb27B": "0a0be88671f22fdc197d1031ed45f2bac9ad7b930f58595d67e8c6fb020fcfa0"
+  }
+}

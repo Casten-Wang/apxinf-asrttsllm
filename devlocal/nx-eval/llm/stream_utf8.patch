@@ -1,0 +1,221 @@
+diff -ruN before/llm-server/src/main.rs after/llm-server/src/main.rs
+--- before/llm-server/src/main.rs	2026-12-18 18:18:29
++++ after/llm-server/src/main.rs	2026-12-18 18:19:16
+@@ -1,4 +1,5 @@
+ mod kv_reuse;
++mod stream_text;
+ use std::cell::{Cell, RefCell};
+ use std::io::{BufRead, BufReader, Read, Write};
+ use std::net::{TcpListener, TcpStream};
+@@ -432,7 +433,7 @@
+     let mut forwarded = 0usize;
+ 
+     let mut generated_ids: Vec<u32> = Vec::with_capacity(max_new);
+-    let mut prev_text = String::new();
++    let mut text = stream_text::StreamText::default();
+     let mut aborted = false;
+ 
+     let t_prof_prefill = if profile { Some(Instant::now()) } else { None };
+@@ -516,31 +517,52 @@
+         next_fwd = Some(llm.forward(&[current_id], prompt_tokens.len() as u32));
+     }
+ 
+-    if req.stream {
+-        let full = state
+-            .tokenizer
+-            .decode_with_options(&generated_ids, true)
+-            .unwrap_or_default();
+-        let delta = full.strip_prefix(&prev_text).unwrap_or(&full).to_string();
+-        prev_text = full;
+-        if !delta.is_empty() {
+-            let ev = json!({
+-                "choices": [{"delta": {"content": delta}, "index": 0}],
+-                "ttft_ms": ttft_ms,
+-                "token_index": 0,
+-            })
+-            .to_string();
+-            if write_sse_event(&mut stream, &ev).is_err() {
+-                aborted = true;
++    let mut prof_tok_ms = 0.0f64;
++    let mut prof_sse_ms = 0.0f64;
++    let mut emit = |stream: &mut TcpStream, ids: &[u32], finish: bool| -> bool {
++        let (first, delta) = if finish {
++            text.finish()
++        } else {
++            let t = profile.then(Instant::now);
++            let decoded = state.tokenizer.decode_with_options(ids, true)
++                .map_err(|_| "tokenizer decode failed")
++                .and_then(|full| text.push(full));
++            if let Some(t) = t {
++                prof_tok_ms += t.elapsed().as_secs_f64() * 1000.0;
+             }
++            match decoded {
++                Ok(chunk) => chunk,
++                Err(err) => {
++                    let _ = write_sse_event(stream, &json!({"error": err}).to_string());
++                    return false;
++                }
++            }
++        };
++        if delta.is_empty() {
++            return true;
+         }
++        let mut ev = json!({
++            "choices": [{"delta": {"content": delta}, "index": 0}],
++            "token_index": ids.len().saturating_sub(1),
++        });
++        if first {
++            ev["ttft_ms"] = json!(ttft_ms);
++        }
++        let ev = ev.to_string();
++        let t = profile.then(Instant::now);
++        let ok = write_sse_event(stream, &ev).is_ok();
++        if let Some(t) = t {
++            prof_sse_ms += t.elapsed().as_secs_f64() * 1000.0;
++        }
++        ok
++    };
++    if req.stream {
++        aborted = !emit(&mut stream, &generated_ids, false);
+     }
+ 
+     let t_decode_start = Instant::now();
+     let mut prof_fwd_ms = 0.0f64;
+     let mut prof_sample_ms = 0.0f64;
+-    let mut prof_tok_ms = 0.0f64;
+-    let mut prof_sse_ms = 0.0f64;
+     if !aborted {
+         for index in 1..max_new {
+             if is_control(current_id) {
+@@ -606,41 +628,14 @@
+                 }
+             }
+ 
+-            if req.stream {
+-                let t_prof_tok = if profile { Some(Instant::now()) } else { None };
+-                let full = state
+-                    .tokenizer
+-                    .decode_with_options(&generated_ids, true)
+-                    .unwrap_or_default();
+-                if let Some(t) = t_prof_tok {
+-                    prof_tok_ms += t.elapsed().as_secs_f64() * 1000.0;
+-                }
+-                let delta = if let Some(d) = full.strip_prefix(&prev_text) {
+-                    d.to_string()
+-                } else {
+-                    String::new()
+-                };
+-                if !delta.is_empty() || full.len() > prev_text.len() {
+-                    prev_text = full;
+-                }
+-                if !delta.is_empty() {
+-                    let ev = json!({
+-                        "choices": [{"delta": {"content": delta}, "index": 0}],
+-                        "token_index": index,
+-                    })
+-                    .to_string();
+-                    let t_prof_sse = if profile { Some(Instant::now()) } else { None };
+-                    let sse_failed = write_sse_event(&mut stream, &ev).is_err();
+-                    if let Some(t) = t_prof_sse {
+-                        prof_sse_ms += t.elapsed().as_secs_f64() * 1000.0;
+-                    }
+-                    if sse_failed {
+-                        aborted = true;
+-                        break;
+-                    }
+-                }
++            if req.stream && !emit(&mut stream, &generated_ids, false) {
++                aborted = true;
++                break;
+             }
+         }
++    }
++    if req.stream && !aborted {
++        aborted = !emit(&mut stream, &generated_ids, true);
+     }
+ 
+     if aborted {
+diff -ruN before/llm-server/src/stream_text.rs after/llm-server/src/stream_text.rs
+--- /dev/null
++++ after/llm-server/src/stream_text.rs	2026-12-18 18:19:16
+@@ -0,0 +1,80 @@
++//! A ByteLevel token can end inside a UTF-8 code point. The decoder represents
++//! this unfinished suffix with U+FFFD until the next token(s) arrive.
++#[derive(Default)]
++pub struct StreamText {
++    decoded: String,
++    sent: usize,
++}
++
++impl StreamText {
++    /// Returns (first visible delta, text). The caller aborts on send failure.
++    pub fn push(&mut self, full: String) -> Result<(bool, &str), &'static str> {
++        let stable = full.trim_end_matches(char::REPLACEMENT_CHARACTER);
++        if !stable.starts_with(&self.decoded[..self.sent]) {
++            return Err("tokenizer revised streamed text");
++        }
++        let start = self.sent;
++        self.sent = stable.len();
++        self.decoded = full;
++        Ok((start == 0, &self.decoded[start..self.sent]))
++    }
++
++    /// Preserve literal replacement characters or a truly truncated final
++    /// code point exactly as non-streaming decode would. Never flush on abort.
++    pub fn finish(&mut self) -> (bool, &str) {
++        let start = self.sent;
++        self.sent = self.decoded.len();
++        (start == 0, &self.decoded[start..])
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn split_hanzi_and_next_character() {
++        let mut s = StreamText::default();
++        for (full, want) in [
++            ("；", (true, "；")),
++            ("；�", (false, "")),
++            ("；猕", (false, "猕")),
++            ("；猕猴", (false, "猴")),
++            ("；猕猴桃", (false, "桃")),
++        ] {
++            assert_eq!(s.push(full.into()).unwrap(), want);
++        }
++        assert_eq!(s.finish(), (false, ""));
++    }
++
++    #[test]
++    fn first_visible_delta_can_arrive_late() {
++        let mut s = StreamText::default();
++        for partial in ["", "�", "�", "��"] {
++            assert_eq!(s.push(partial.into()).unwrap().1, "");
++        }
++        assert_eq!(s.push("🍎�".into()).unwrap(), (true, "🍎"));
++        assert_eq!(s.push("🍎吃".into()).unwrap(), (false, "吃"));
++    }
++
++    #[test]
++    fn literal_or_truncated_end_matches_batch_decode() {
++        let mut s = StreamText::default();
++        assert_eq!(s.push("�".into()).unwrap().1, "");
++        assert_eq!(s.push("�字��".into()).unwrap(), (true, "�字"));
++        assert_eq!(s.finish(), (false, "��"));
++        assert_eq!(s.finish().1, "");
++        let mut s = StreamText::default();
++        assert_eq!(s.finish().1, "");
++        assert_eq!(s.push("�".into()).unwrap().1, "");
++        assert_eq!(s.finish(), (true, "�"));
++    }
++
++    #[test]
++    fn reject_non_prefix() {
++        let mut s = StreamText::default();
++        s.push("甲�".into()).unwrap();
++        assert!(s.push("乙".into()).is_err());
++        assert!(s.push(String::new()).is_err());
++    }
++}

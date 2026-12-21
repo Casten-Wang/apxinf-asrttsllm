@@ -1,0 +1,488 @@
+{
+  "common": {
+    "Ah": {
+      "active": 25,
+      "affected": {
+        "early_endpoint": 10,
+        "missing_or_multiple_asr": 10,
+        "missing_or_multiple_reply": 2,
+        "multi_epoch": 1,
+        "pre_end_output": 1,
+        "source_error": 2,
+        "thinking_before_last_active_input": 10,
+        "unexpected_barge": 10
+      },
+      "all_asr": {
+        "chars": 650,
+        "edits": 86,
+        "exact": 22,
+        "n": 25
+      },
+      "events": {
+        "early_endpoint": 10,
+        "missing_or_multiple_asr": 10,
+        "missing_or_multiple_reply": 2,
+        "multi_epoch": 1,
+        "pre_end_output": 1,
+        "source_error": 2,
+        "thinking_before_last_active_input": 16,
+        "unexpected_barge": 10
+      },
+      "excluded": [
+        "w06_long_input",
+        "q_e08",
+        "q_f09",
+        "w_10s",
+        "w_30s",
+        "n04_q_pause350",
+        "n05_s_pause600",
+        "n06_open_pause1000",
+        "n07_open_trailing",
+        "p01_qf09_pause660",
+        "p04_long_pause600"
+      ],
+      "no_turn": {},
+      "observed": {
+        "chars": 193,
+        "corrected": [
+          14,
+          1107.39,
+          2448.87
+        ],
+        "edits": 0,
+        "exact": 14,
+        "gap_ms": 57740.64,
+        "gaps300": 70,
+        "n": 14,
+        "pcm_ms": 218640.0,
+        "replacement": 1,
+        "retry_events": 0,
+        "retry_known": 0,
+        "retry_rows": 0,
+        "rows300": 14,
+        "sustained": [
+          14,
+          1047.39,
+          2421.12
+        ],
+        "tail_known": 0,
+        "tails": 0
+      },
+      "planned": 25,
+      "strict": {
+        "chars": 193,
+        "corrected": [
+          14,
+          1107.39,
+          2448.87
+        ],
+        "edits": 0,
+        "exact": 14,
+        "gap_ms": 57740.64,
+        "gaps300": 70,
+        "n": 14,
+        "pcm_ms": 218640.0,
+        "replacement": 1,
+        "retry_events": 0,
+        "retry_known": 0,
+        "retry_rows": 0,
+        "rows300": 14,
+        "sustained": [
+          14,
+          1047.39,
+          2421.12
+        ],
+        "tail_known": 0,
+        "tails": 0
+      }
+    },
+    "B": {
+      "active": 25,
+      "affected": {
+        "pre_end_buffer_limit": 1,
+        "unexpected_barge": 1
+      },
+      "all_asr": {
+        "chars": 650,
+        "edits": 153,
+        "exact": 23,
+        "n": 25
+      },
+      "events": {
+        "pre_end_buffer_limit": 1,
+        "unexpected_barge": 1
+      },
+      "excluded": [
+        "w_30s"
+      ],
+      "no_turn": {},
+      "observed": {
+        "chars": 650,
+        "corrected": [
+          25,
+          907.36,
+          2136.65
+        ],
+        "edits": 153,
+        "exact": 23,
+        "gap_ms": 15978.74,
+        "gaps300": 11,
+        "n": 25,
+        "pcm_ms": 308480.0,
+        "replacement": 1,
+        "retry_events": 14,
+        "retry_known": 25,
+        "retry_rows": 10,
+        "rows300": 8,
+        "sustained": [
+          25,
+          878.58,
+          2086.65
+        ],
+        "tail_known": 25,
+        "tails": 3
+      },
+      "planned": 25,
+      "strict": {
+        "chars": 487,
+        "corrected": [
+          24,
+          908.32,
+          2136.65
+        ],
+        "edits": 1,
+        "exact": 23,
+        "gap_ms": 15810.67,
+        "gaps300": 11,
+        "n": 24,
+        "pcm_ms": 303585.0,
+        "replacement": 1,
+        "retry_events": 14,
+        "retry_known": 24,
+        "retry_rows": 10,
+        "rows300": 8,
+        "sustained": [
+          24,
+          877.0,
+          2086.65
+        ],
+        "tail_known": 24,
+        "tails": 3
+      }
+    },
+    "paired": {
+      "any_local": 0,
+      "delta_end": [
+        14,
+        -6201.41,
+        -186.06
+      ],
+      "delta_underrun": [
+        14,
+        -2787.57,
+        -757.52
+      ],
+      "difference_of_medians": -200.91,
+      "faster": 13,
+      "model_same_clauses": 0,
+      "same_asr": 14,
+      "same_reply": 1,
+      "slower": 1,
+      "strict_model": 1,
+      "sustained_delta": [
+        14,
+        -259.61,
+        87.66
+      ],
+      "sustained_medians": [
+        1047.395,
+        846.48
+      ]
+    }
+  },
+  "common_B_C11": {
+    "B": {
+      "active": 25,
+      "affected": {
+        "pre_end_buffer_limit": 1,
+        "unexpected_barge": 1
+      },
+      "all_asr": {
+        "chars": 650,
+        "edits": 153,
+        "exact": 23,
+        "n": 25
+      },
+      "events": {
+        "pre_end_buffer_limit": 1,
+        "unexpected_barge": 1
+      },
+      "excluded": [
+        "w_30s"
+      ],
+      "no_turn": {},
+      "observed": {
+        "chars": 650,
+        "corrected": [
+          25,
+          907.36,
+          2136.65
+        ],
+        "edits": 153,
+        "exact": 23,
+        "gap_ms": 15978.74,
+        "gaps300": 11,
+        "n": 25,
+        "pcm_ms": 308480.0,
+        "replacement": 1,
+        "retry_events": 14,
+        "retry_known": 25,
+        "retry_rows": 10,
+        "rows300": 8,
+        "sustained": [
+          25,
+          878.58,
+          2086.65
+        ],
+        "tail_known": 25,
+        "tails": 3
+      },
+      "planned": 25,
+      "strict": {
+        "chars": 487,
+        "corrected": [
+          24,
+          908.32,
+          2136.65
+        ],
+        "edits": 1,
+        "exact": 23,
+        "gap_ms": 15810.67,
+        "gaps300": 11,
+        "n": 24,
+        "pcm_ms": 303585.0,
+        "replacement": 1,
+        "retry_events": 14,
+        "retry_known": 24,
+        "retry_rows": 10,
+        "rows300": 8,
+        "sustained": [
+          24,
+          877.0,
+          2086.65
+        ],
+        "tail_known": 24,
+        "tails": 3
+      }
+    },
+    "C11": {
+      "active": 25,
+      "affected": {
+        "failed_clause": 1
+      },
+      "all_asr": {
+        "chars": 650,
+        "edits": 4,
+        "exact": 23,
+        "n": 25
+      },
+      "events": {
+        "failed_clause": 1
+      },
+      "excluded": [
+        "w01_greet"
+      ],
+      "no_turn": {},
+      "observed": {
+        "chars": 650,
+        "corrected": [
+          25,
+          967.21,
+          1860.66
+        ],
+        "edits": 4,
+        "exact": 23,
+        "gap_ms": 9309.45,
+        "gaps300": 8,
+        "n": 25,
+        "pcm_ms": 282380.0,
+        "replacement": 0,
+        "retry_events": 30,
+        "retry_known": 25,
+        "retry_rows": 10,
+        "rows300": 7,
+        "sustained": [
+          25,
+          930.21,
+          1860.66
+        ],
+        "tail_known": 25,
+        "tails": 1
+      },
+      "planned": 25,
+      "strict": {
+        "chars": 645,
+        "corrected": [
+          24,
+          972.87,
+          1860.66
+        ],
+        "edits": 4,
+        "exact": 22,
+        "gap_ms": 8543.77,
+        "gaps300": 7,
+        "n": 24,
+        "pcm_ms": 272995.0,
+        "replacement": 0,
+        "retry_events": 25,
+        "retry_known": 24,
+        "retry_rows": 9,
+        "rows300": 6,
+        "sustained": [
+          24,
+          937.84,
+          1860.66
+        ],
+        "tail_known": 24,
+        "tails": 1
+      }
+    },
+    "paired": {
+      "any_local": 1,
+      "delta_end": [
+        23,
+        -339.52,
+        14886.11
+      ],
+      "delta_underrun": [
+        23,
+        -17.36,
+        858.81
+      ],
+      "difference_of_medians": 48.66,
+      "faster": 10,
+      "model_same_clauses": 1,
+      "same_asr": 23,
+      "same_reply": 4,
+      "slower": 13,
+      "strict_model": 4,
+      "sustained_delta": [
+        23,
+        5.76,
+        595.26
+      ],
+      "sustained_medians": [
+        881.55,
+        930.21
+      ]
+    }
+  },
+  "hard": {
+    "B": {
+      "active": 33,
+      "affected": {
+        "early_endpoint": 2,
+        "failed_clause": 1,
+        "missing_or_multiple_asr": 12,
+        "missing_or_multiple_reply": 11,
+        "multi_epoch": 1,
+        "no_audible_output": 11,
+        "pre_end_output": 2,
+        "source_error": 11,
+        "thinking_before_last_active_input": 1,
+        "unexpected_barge": 1
+      },
+      "all_asr": {
+        "chars": 547,
+        "edits": 147,
+        "exact": 21,
+        "n": 44
+      },
+      "events": {
+        "early_endpoint": 2,
+        "failed_clause": 1,
+        "missing_or_multiple_asr": 12,
+        "missing_or_multiple_reply": 11,
+        "multi_epoch": 1,
+        "no_audible_output": 11,
+        "pre_end_output": 2,
+        "source_error": 11,
+        "thinking_before_last_active_input": 1,
+        "unexpected_barge": 1
+      },
+      "excluded": [
+        "reverb_rt80_w00_weather",
+        "gap_900ms_at450ms_w00_weather",
+        "SSB07460029_noise0",
+        "SSB07490091_noise0",
+        "SSB04070406_lp800",
+        "SSB04070406_noise0",
+        "SSB04070406_mixed",
+        "SSB01390365_noise0",
+        "SSB05390268_noise0",
+        "SSB01970030_noise0",
+        "SSB04340422_noise0",
+        "SSB04340422_mixed",
+        "SSB03750348_noise0",
+        "SSB03750348_mixed"
+      ],
+      "no_turn": {
+        "mixed": 3,
+        "noise0": 8
+      },
+      "observed": {
+        "chars": 418,
+        "corrected": [
+          30,
+          1036.65,
+          2146.47
+        ],
+        "edits": 30,
+        "exact": 20,
+        "gap_ms": 35030.35,
+        "gaps300": 22,
+        "n": 31,
+        "pcm_ms": 316405.0,
+        "replacement": 3,
+        "retry_events": 30,
+        "retry_known": 31,
+        "retry_rows": 15,
+        "rows300": 17,
+        "sustained": [
+          31,
+          713.47,
+          2090.92
+        ],
+        "tail_known": 31,
+        "tails": 4
+      },
+      "planned": 44,
+      "strict": {
+        "chars": 412,
+        "corrected": [
+          29,
+          1035.59,
+          2090.92
+        ],
+        "edits": 25,
+        "exact": 20,
+        "gap_ms": 32537.85,
+        "gaps300": 20,
+        "n": 30,
+        "pcm_ms": 304795.0,
+        "replacement": 3,
+        "retry_events": 26,
+        "retry_known": 30,
+        "retry_rows": 14,
+        "rows300": 16,
+        "sustained": [
+          30,
+          683.66,
+          2076.47
+        ],
+        "tail_known": 30,
+        "tails": 3
+      }
+    }
+  }
+}

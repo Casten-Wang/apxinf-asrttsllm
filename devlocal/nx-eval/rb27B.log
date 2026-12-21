@@ -1,0 +1,94 @@
+===== [START] 2026-12-18T16:05:52Z (epoch 1797609952) =====
+  uptime:  00:05:52 up 1 day, 13:11,  0 users,  load average: 0.57, 0.50, 0.43
+  loadavg: 0.57 0.50 0.43 3/405 241396
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2757        9979          58        2906       12520
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=67875 tj_temp_mC=69812 cpu_temp_mC=70156
+  tegrastats: 12-19-2026 00:05:53 RAM 2883/15644MB (lfb 239x4MB) SWAP 361/7822MB (cached 1MB) CPU [4%@729,5%@729,3%@729,8%@729,5%@729,4%@729,1%@729,4%@729] GR3D_FREQ 0% cv0@64.906C cpu@69.343C soc2@63.375C soc0@66.093C cv1@65.937C gpu@67.531C tj@69.343C soc1@64.812C cv2@61.656C VDD_IN 5856mW/6010mW VDD_CPU_GPU_CV 1079mW/1156mW VDD_SOC 1541mW/1618mW
+asr before MiB 12518
+asr ready 5.93 MiB 11714
+RUN readback/readback.py --voice runs/warm14B-common --voice runs/warm14B-hard
+voice:runs/warm14B-common w00_weather_w00_weather ok 0.0
+voice:runs/warm14B-common w01_greet_w01_greet ok 0.0
+voice:runs/warm14B-common w02_sky_w02_sky ok 0.0
+voice:runs/warm14B-common w03_fruits_w03_fruits ok 0.016129032258064516
+voice:runs/warm14B-common w04_story_w04_story ok 0.0
+voice:runs/warm14B-common w05_cpu_gpu_w05_cpu_gpu ok 0.05853658536585366
+voice:runs/warm14B-common w06_long_input_w06_long_input ok 0.0106951871657754
+voice:runs/warm14B-common q_e08_q_e08 ok 0.0
+voice:runs/warm14B-common q_f02_q_f02 ok 0.044444444444444446
+voice:runs/warm14B-common q_f09_q_f09 ok 0.010101010101010102
+voice:runs/warm14B-common q_y03_q_y03 ok 0.0
+voice:runs/warm14B-common w_10s_w_10s ok 0.0
+voice:runs/warm14B-common w_1s_w_1s ok 0.0
+voice:runs/warm14B-common w_1s_boundary_w_1s_boundary ok 0.0
+voice:runs/warm14B-common w_2s_w_2s ok 0.0
+voice:runs/warm14B-common w_30s_w_30s ok ['interruption_or_mixed_epochs']
+voice:runs/warm14B-common n01_short_statement_n01_short_statement ok 0.0
+voice:runs/warm14B-common n02_short_command_n02_short_command ok 0.0
+voice:runs/warm14B-common n03_math_question_n03_math_question ok 1.2727272727272727
+voice:runs/warm14B-common n04_q_pause350_n04_q_pause350 ok 0.0
+voice:runs/warm14B-common n05_s_pause600_n05_s_pause600 ok 0.0
+voice:runs/warm14B-common n06_open_pause1000_n06_open_pause1000 ok 0.0
+voice:runs/warm14B-common n07_open_trailing_n07_open_trailing ok 0.0
+voice:runs/warm14B-common p01_qf09_pause660_p01_qf09_pause660 ok 0.010101010101010102
+voice:runs/warm14B-common p04_long_pause600_p04_long_pause600 ok 0.0106951871657754
+voice:runs/warm14B-hard noise_white_s10_w00_noise_white_s10_w00 ok 0.0
+voice:runs/warm14B-hard noise_babble_s00_w03_fruits_noise_babble_s00_w03_fruits ok 0.03896103896103896
+voice:runs/warm14B-hard noise_tv_s05_w00_noise_tv_s05_w00 ok 0.0
+voice:runs/warm14B-hard noise_music_s00_n01_short_statement_noise_music_s00_n01_short_statement ok 0.0
+voice:runs/warm14B-hard reverb_rt80_w00_weather_reverb_rt80_w00_weather ok 0.0
+voice:runs/warm14B-hard echo_delay80ms_09db_w03_fruits_echo_delay80ms_09db_w03_fruits ok 0.016129032258064516
+voice:runs/warm14B-hard gain_m30db_w03_fruits_gain_m30db_w03_fruits ok 0.016129032258064516
+voice:runs/warm14B-hard clip_hard20db_w00_weather_clip_hard20db_w00_weather ok 0.0
+voice:runs/warm14B-hard band_telephone_q_f09_band_telephone_q_f09 ok 0.010101010101010102
+voice:runs/warm14B-hard drop_w03_fruits_150ms_drop_w03_fruits_150ms ok 0.010638297872340425
+voice:runs/warm14B-hard gap_900ms_at450ms_w00_weather_gap_900ms_at450ms_w00_weather ok ['interruption_or_mixed_epochs']
+voice:runs/warm14B-hard hum_60hz_m18db_q_f09_hum_60hz_m18db_q_f09 ok 0.010101010101010102
+voice:runs/warm14B-hard SSB07460029_clean_SSB07460029_clean ok 0.23214285714285715
+voice:runs/warm14B-hard SSB07460029_lp800_SSB07460029_lp800 ok 0.36585365853658536
+voice:runs/warm14B-hard SSB07460029_noise0_SSB07460029_noise0 no_output ['source_error', 'ambiguous_or_missing_reply']
+voice:runs/warm14B-hard SSB07460029_mixed_SSB07460029_mixed ok 0.0
+voice:runs/warm14B-hard SSB07490091_clean_SSB07490091_clean ok 0.0
+voice:runs/warm14B-hard SSB07490091_lp800_SSB07490091_lp800 ok 0.0
+voice:runs/warm14B-hard SSB07490091_noise0_SSB07490091_noise0 no_output ['source_error', 'ambiguous_or_missing_reply']
+voice:runs/warm14B-hard SSB07490091_mixed_SSB07490091_mixed ok 0.0
+voice:runs/warm14B-hard SSB04070406_clean_SSB04070406_clean ok 0.0
+voice:runs/warm14B-hard SSB04070406_lp800_SSB04070406_lp800 ok 0.15384615384615385
+voice:runs/warm14B-hard SSB04070406_noise0_SSB04070406_noise0 no_output ['source_error', 'ambiguous_or_missing_reply']
+voice:runs/warm14B-hard SSB04070406_mixed_SSB04070406_mixed no_output ['source_error', 'ambiguous_or_missing_reply']
+voice:runs/warm14B-hard SSB01390365_clean_SSB01390365_clean ok 0.0
+voice:runs/warm14B-hard SSB01390365_lp800_SSB01390365_lp800 ok 0.0
+voice:runs/warm14B-hard SSB01390365_noise0_SSB01390365_noise0 no_output ['source_error', 'ambiguous_or_missing_reply']
+voice:runs/warm14B-hard SSB01390365_mixed_SSB01390365_mixed ok 0.0
+voice:runs/warm14B-hard SSB05390268_clean_SSB05390268_clean ok 0.0
+voice:runs/warm14B-hard SSB05390268_lp800_SSB05390268_lp800 ok 0.0
+voice:runs/warm14B-hard SSB05390268_noise0_SSB05390268_noise0 no_output ['source_error', 'ambiguous_or_missing_reply']
+voice:runs/warm14B-hard SSB05390268_mixed_SSB05390268_mixed ok 0.14814814814814814
+voice:runs/warm14B-hard SSB01970030_clean_SSB01970030_clean ok 0.0
+voice:runs/warm14B-hard SSB01970030_lp800_SSB01970030_lp800 ok 0.0
+voice:runs/warm14B-hard SSB01970030_noise0_SSB01970030_noise0 no_output ['source_error', 'ambiguous_or_missing_reply']
+voice:runs/warm14B-hard SSB01970030_mixed_SSB01970030_mixed ok 0.0
+voice:runs/warm14B-hard SSB04340422_clean_SSB04340422_clean ok 0.0
+voice:runs/warm14B-hard SSB04340422_lp800_SSB04340422_lp800 ok 0.0
+voice:runs/warm14B-hard SSB04340422_noise0_SSB04340422_noise0 no_output ['source_error', 'ambiguous_or_missing_reply']
+voice:runs/warm14B-hard SSB04340422_mixed_SSB04340422_mixed no_output ['source_error', 'ambiguous_or_missing_reply']
+voice:runs/warm14B-hard SSB03750348_clean_SSB03750348_clean ok 0.0
+voice:runs/warm14B-hard SSB03750348_lp800_SSB03750348_lp800 ok 0.0
+voice:runs/warm14B-hard SSB03750348_noise0_SSB03750348_noise0 no_output ['source_error', 'ambiguous_or_missing_reply']
+voice:runs/warm14B-hard SSB03750348_mixed_SSB03750348_mixed no_output ['source_error', 'ambiguous_or_missing_reply']
+min MiB 10226 reaped ['asr', 'probe']
+===== [END] 2026-12-18T16:06:44Z (epoch 1797610004) =====
+  uptime:  00:06:44 up 1 day, 13:12,  0 users,  load average: 0.50, 0.49, 0.43
+  loadavg: 0.50 0.49 0.43 2/406 241541
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2768        9617          58        3256       12509
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=71437 tj_temp_mC=73562 cpu_temp_mC=73562
+  tegrastats: 12-19-2026 00:06:45 RAM 2888/15644MB (lfb 243x4MB) SWAP 361/7822MB (cached 1MB) CPU [1%@729,0%@729,0%@729,0%@729,0%@729,0%@729,0%@729,2%@729] GR3D_FREQ 0% cv0@67.875C cpu@72.125C soc2@66.25C soc0@69.031C cv1@68.687C gpu@70.75C tj@72.125C soc1@67.656C cv2@64.531C VDD_IN 7391mW/8079mW VDD_CPU_GPU_CV 1231mW/1615mW VDD_SOC 2771mW/2923mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T153728Z_237826.log 2026-12-18T16:06:45Z =====

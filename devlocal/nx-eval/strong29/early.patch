@@ -1,0 +1,29 @@
+--- a/gateway/clause_splitter.py
++++ b/gateway/clause_splitter.py
+@@ -60,6 +60,7 @@
+         self.buf = ""
+         self.first_emitted = False
+         self._emitted_count = 0
++        self._second_sentence = os.getenv("CLAUSE_SECOND_SENTENCE") == "1"
+         try:
+             self._second_soft_min = int(os.getenv("CLAUSE_SECOND_SOFT_MIN_CHARS", "0"))
+         except ValueError:
+@@ -183,14 +184,16 @@
+             if self._emitted_count == 1 and self._second_soft_min > 0:
+                 soft_min = self._second_soft_min
+             eff_min = min(min_c, soft_min) if soft_min > 0 else min_c
++            early_sentence = self._emitted_count == 1 and self._second_sentence
++            if early_sentence:
++                eff_min = min(eff_min, 5)
+             if len(self.buf) < eff_min:
+                 break
+ 
+             split_idx = -1
+             for idx, ch in enumerate(self.buf):
+                 pos = idx + 1
+-                early_stop = (self._emitted_count == 1 and ch in "。！？!?" and pos >= 5
+-                              and os.getenv("CLAUSE_SECOND_SENTENCE") == "1"
++                early_stop = (early_sentence and ch in "。！？!?" and pos >= 5
+                               and sum("\u4e00" <= c <= "\u9fff" for c in self.buf[:idx]) >= 4)
+                 if early_stop or (ch in self.STRONG_PUNCT and pos >= min_c):
+                     split_idx = pos

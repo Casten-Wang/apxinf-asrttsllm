@@ -1,0 +1,8 @@
+fd38d68dcbd447a1559e313b5f6ae8b064a9e304ab92d9e083574f318336281f  workers/qwen3_tts_server.py
+9173441dd23f6304a1173b511851526e34db072ef94ec41079f4e70977fbbe71  apxinf-unified/crates/apxinf-model/src/qwen3_tts/model.rs
+9e8fd54194af95b6edd556acadf422cfa84825de7abbea8517daec69ab96f0ad  apxinf-unified/crates/apxinf-model/src/tts_trait.rs
+c63bfe6e15f138018b9d8f5039552ce32506ab5a3f9e3e43af1a0fcff50c506a  apxinf-unified/crates/apxinf-py/src/lib.rs
+ce5400f3e73cf09a981e6acc04066f51479560bcf2f4ad31b20da8412a5e0fea  apxinf-unified/crates/apxinf-model/src/cuda_qwen3_tts/model_runner/mod.rs
+c7175c6801429754fb3e586d1ccff7a2e9db8b669a2eeac216f0df674b6c3164  apxinf-unified/crates/apxinf-model/src/cuda_qwen3_tts/frontend.rs
+b771fb36e4a301665459cc0d37023bbecfc3cc3cda98227c2314dfc2cf370032  apxinf-unified/crates/apxinf-cuda-new/native/kernels/custom/gemv.cu
+779685393e4030de549e504f7fc5bc6853714619357cb986dd1cfa8257f2ca0c  apxinf-unified/crates/apxinf-model/src/qwen3_tts/code2wav.rs

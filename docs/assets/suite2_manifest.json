@@ -1,0 +1,235 @@
+{
+ "suite": "suite2-comprehensive",
+ "generated": "2026-12-17",
+ "n_wavs": 25,
+ "skipped": {
+  "w_5s_ref.wav": "md5 identical to q_f09.wav"
+ },
+ "entries": [
+  {
+   "name": "w00_weather.wav",
+   "source": "synthetic_ab6",
+   "category": "question_short",
+   "reference": "今天天气怎么样？",
+   "expected_endpoint_class": "question",
+   "max_vad_pause_ms": null,
+   "notes": ""
+  },
+  {
+   "name": "w01_greet.wav",
+   "source": "synthetic_ab6",
+   "category": "question_identity",
+   "reference": "你好，你是谁？",
+   "expected_endpoint_class": "question",
+   "max_vad_pause_ms": null,
+   "notes": ""
+  },
+  {
+   "name": "w02_sky.wav",
+   "source": "synthetic_ab6",
+   "category": "question_knowledge",
+   "reference": "为什么天空是蓝色的？",
+   "expected_endpoint_class": "question",
+   "max_vad_pause_ms": null,
+   "notes": ""
+  },
+  {
+   "name": "w03_fruits.wav",
+   "source": "synthetic_ab6",
+   "category": "request_list",
+   "reference": "请推荐三种适合冬天吃的水果。",
+   "expected_endpoint_class": "request",
+   "max_vad_pause_ms": null,
+   "notes": ""
+  },
+  {
+   "name": "w04_story.wav",
+   "source": "synthetic_ab6",
+   "category": "request_story",
+   "reference": "请用三句话讲一个关于小猫的故事。",
+   "expected_endpoint_class": "request",
+   "max_vad_pause_ms": null,
+   "notes": ""
+  },
+  {
+   "name": "w05_cpu_gpu.wav",
+   "source": "synthetic_ab6",
+   "category": "request_explain",
+   "reference": "请介绍一下CPU和GPU的区别。",
+   "expected_endpoint_class": "request",
+   "max_vad_pause_ms": null,
+   "notes": ""
+  },
+  {
+   "name": "w06_long_input.wav",
+   "source": "synthetic_ab6",
+   "category": "request_long",
+   "reference": "请帮我详细介绍一下如何在家制作简单又健康的早餐，包括需要的材料和步骤。",
+   "expected_endpoint_class": "request",
+   "max_vad_pause_ms": null,
+   "notes": ""
+  },
+  {
+   "name": "q_e08.wav",
+   "source": "leftover_nx_asr",
+   "category": "declarative_long",
+   "reference": "这些不是富人的邻居，平均每年的收入超过自己全部家当的百分之四十。换句话说，家庭加起来还不到两年半的收入。",
+   "expected_endpoint_class": "neutral",
+   "max_vad_pause_ms": null,
+   "notes": ""
+  },
+  {
+   "name": "q_f02.wav",
+   "source": "leftover_nx_asr",
+   "category": "declarative_long",
+   "reference": "其实不用那么复杂，我就用这个免费的剪辑软件，跟着视频教程学了两天，就能上手了。",
+   "expected_endpoint_class": "neutral",
+   "max_vad_pause_ms": null,
+   "notes": ""
+  },
+  {
+   "name": "q_f09.wav",
+   "source": "leftover_nx_asr",
+   "category": "declarative_pause368",
+   "reference": "这是电影最动人的一幕：年迈的父亲躺在病床上，儿子含泪递上一碗热粥。",
+   "expected_endpoint_class": "neutral",
+   "max_vad_pause_ms": 368,
+   "notes": "Natural 368ms VAD silence at 1.22s; baseline fixed hangover 192ms cuts mid-sentence."
+  },
+  {
+   "name": "q_y03.wav",
+   "source": "leftover_nx_asr",
+   "category": "declarative_casual",
+   "reference": "我知道人家也没做错什么，但是我就是很烦很烦，然后就完全没法专心看书了。",
+   "expected_endpoint_class": "neutral",
+   "max_vad_pause_ms": null,
+   "notes": ""
+  },
+  {
+   "name": "w_10s.wav",
+   "source": "leftover_nx_asr",
+   "category": "declarative_multi_pause",
+   "reference": "这个人年收入八万四千美元，两套房子摆在他面前：一套三十一万，一套二十万。换你选哪套？评论区打一个字：大或者小。",
+   "expected_endpoint_class": "neutral",
+   "max_vad_pause_ms": 288,
+   "notes": "VAD silence runs up to 288ms at 0.86s etc; baseline cuts mid-sentence."
+  },
+  {
+   "name": "w_1s.wav",
+   "source": "leftover_nx_asr",
+   "category": "question_boundary_1s",
+   "reference": "今天天气怎么样？",
+   "expected_endpoint_class": "question",
+   "max_vad_pause_ms": null,
+   "notes": ""
+  },
+  {
+   "name": "w_1s_boundary.wav",
+   "source": "leftover_nx_asr",
+   "category": "question_boundary_1p04s",
+   "reference": "今天天气怎么样？",
+   "expected_endpoint_class": "question",
+   "max_vad_pause_ms": null,
+   "notes": ""
+  },
+  {
+   "name": "w_2s.wav",
+   "source": "leftover_nx_asr",
+   "category": "question_repeat2",
+   "reference": "今天天气怎么样？今天天气怎么样？",
+   "expected_endpoint_class": "question",
+   "max_vad_pause_ms": 64,
+   "notes": ""
+  },
+  {
+   "name": "w_30s.wav",
+   "source": "leftover_nx_asr",
+   "category": "edge_30s_max_speech",
+   "reference": "这个人年收入八万四千美元，两套房子摆在他面前，一套三十一万，一套二十万。换你选了一套。评论区打一个字：大或者小。这些不是富人的邻居，平均每年的收入超过自己全部家当的百分之四十。换句话说，家里加起来还不到两年半的收入。我知道人家也没做错什么，但是我就是很烦很烦，然后就完全没法专心看书了。其实不用那么复杂，我就用这个免费的剪辑软件，跟着视频教程学了两天就能上手。",
+   "expected_endpoint_class": "neutral",
+   "max_vad_pause_ms": 288,
+   "notes": "30.0s continuous; VAD_MAX_SPEECH_SECONDS=28 forces max_speech_len boundary test (tail becomes next turn)."
+  },
+  {
+   "name": "n01_short_statement.wav",
+   "source": "synthetic_suite2",
+   "category": "declarative_short",
+   "reference": "北京是中国的首都。",
+   "expected_endpoint_class": "neutral",
+   "max_vad_pause_ms": null,
+   "notes": ""
+  },
+  {
+   "name": "n02_short_command.wav",
+   "source": "synthetic_suite2",
+   "category": "request_short_command",
+   "reference": "请把客厅的灯打开。",
+   "expected_endpoint_class": "request",
+   "max_vad_pause_ms": null,
+   "notes": ""
+  },
+  {
+   "name": "n03_math_question.wav",
+   "source": "synthetic_suite2",
+   "category": "question_math",
+   "reference": "请计算一百二十三加四百五十六等于多少？",
+   "expected_endpoint_class": "question",
+   "max_vad_pause_ms": null,
+   "notes": ""
+  },
+  {
+   "name": "n04_q_pause350.wav",
+   "source": "synthetic_suite2",
+   "category": "question_pause336",
+   "reference": "如果明天天气好的话，我们去公园散步，好不好？",
+   "expected_endpoint_class": "question/open_prefix",
+   "max_vad_pause_ms": 336,
+   "notes": "336ms VAD silence after fronted clause; prefix ASR expected to start with 如果 -> open; full sentence ends with ？."
+  },
+  {
+   "name": "n05_s_pause600.wav",
+   "source": "synthetic_suite2",
+   "category": "declarative_pause592",
+   "reference": "我今天早上去了趟超市，买了很多水果和蔬菜。",
+   "expected_endpoint_class": "neutral",
+   "max_vad_pause_ms": 592,
+   "notes": "592ms VAD silence inside declarative statement; neutral wait 768ms."
+  },
+  {
+   "name": "n06_open_pause1000.wav",
+   "source": "synthetic_suite2",
+   "category": "open_pause1104",
+   "reference": "因为明天可能会下雨，所以我们决定把野餐改到下周末。",
+   "expected_endpoint_class": "open",
+   "max_vad_pause_ms": 1104,
+   "notes": "1104ms VAD silence after fronted 因为-clause; prefix has no 所以 -> open 1280ms; full has 所以 -> closed/neutral."
+  },
+  {
+   "name": "n07_open_trailing.wav",
+   "source": "synthetic_suite2",
+   "category": "open_trailing_incomplete",
+   "reference": "我本来想今天去爬山，但是",
+   "expected_endpoint_class": "open",
+   "max_vad_pause_ms": 288,
+   "notes": "Ends with dangling 但是 (no question); open trailing wait; internal 288ms pause before 但是."
+  },
+  {
+   "name": "p01_qf09_pause660.wav",
+   "source": "derived_q_f09_plus300ms",
+   "category": "declarative_pause672",
+   "reference": "这是电影最动人的一幕：年迈的父亲躺在病床上，儿子含泪递上一碗热粥。",
+   "expected_endpoint_class": "neutral",
+   "max_vad_pause_ms": 672,
+   "notes": "q_f09 + 300ms zeros inserted at 1.40s inside natural pause; VAD pause 672ms."
+  },
+  {
+   "name": "p04_long_pause600.wav",
+   "source": "derived_w06_plus450ms",
+   "category": "request_pause624",
+   "reference": "请帮我详细介绍一下如何在家制作简单又健康的早餐，包括需要的材料和步骤。",
+   "expected_endpoint_class": "request",
+   "max_vad_pause_ms": 624,
+   "notes": "w06 + 450ms zeros inserted at 3.496s inside natural pause; VAD pause 624ms; prefix request."
+  }
+ ]
+}

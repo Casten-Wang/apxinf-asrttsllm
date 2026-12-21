@@ -1,0 +1,81 @@
+===== [START] 2026-12-18T10:58:40Z (epoch 1797591520) =====
+  uptime:  18:58:40 up 1 day,  8:04,  0 users,  load average: 0.43, 0.43, 0.67
+  loadavg: 0.43 0.43 0.67 3/423 182548
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2851        6917          48        5874       12460
+    交换：       7821         248        7573
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=74906 tj_temp_mC=76843 cpu_temp_mC=76843
+  tegrastats: 12-18-2026 18:58:41 RAM 2970/15644MB (lfb 86x4MB) SWAP 248/7822MB (cached 1MB) CPU [2%@729,7%@729,2%@729,4%@729,5%@729,2%@729,3%@729,2%@729] GR3D_FREQ 0% cv0@72.25C cpu@75.937C soc2@70.187C soc0@72.75C cv1@72.687C gpu@74.093C tj@75.937C soc1@72.125C cv2@68.343C VDD_IN 6167mW/6320mW VDD_CPU_GPU_CV 1079mW/1156mW VDD_SOC 1695mW/1772mW
+llm before MiB 12461
+llm ready 13.09 MiB 10747
+RUN llm/common.py
+outing 1 68.27 reset 苏州。
+outing 2 38.89 hit 具体时间需要确认，建议您查看通知或联系小林。
+outing 3 44.86 hit 第一站是拙政园。
+outing 4 42.75 hit 建议提前预订松鼠桂鱼餐厅。
+outing 5 43.4 hit 和您一起去的。
+outing 6 37.46 hit 现在是上午八点半。
+outing 7 42.98 hit 下午去平江路散步。
+outing 8 41.58 hit 雨天可以改去博物馆。
+outing 9 38.27 hit 你们周六出门。
+outing 10 43.84 hit 晚上六点坐车回来。
+outing 11 38.15 hit 松鼠桂鱼。
+outing 12 43.12 hit 上午九点在北站集合。
+birthday 1 39.3 reset 我无法获取你的个人信息或家庭记录。建议你直接与妈妈沟通确认
+birthday 2 36.42 hit 草莓口味。
+birthday 3 36.04 hit 花园路。
+birthday 4 36.49 hit 六人桌。
+birthday 5 42.18 hit 不能放花生。
+birthday 6 38.45 hit 芒果味。
+birthday 7 36.7 hit 小王。
+birthday 8 36.5 hit 算上妹妹一共两位。
+birthday 9 36.79 hit 要避开花生。
+birthday 10 41.04 hit 小王要去花园路，下午三点取蛋糕。
+birthday 11 37.23 hit 是周日。
+birthday 12 37.26 hit 最终口味是芒果味，用餐人数是七位。
+{"n": 24, "correct": 20, "accuracy": 0.8333333333333334, "ttft_ms": {"n": 24, "p50": 38.67179199733073, "p95": 44.8632500047097, "mean": 40.749594209046336}, "server_ttft_ms": {"n": 24, "p50": 36.385000000000005, "p95": 42.24, "mean": 37.70875}, "total_ms": {"n": 24, "p50": 178.5550259955926, "p95": 397.54094199452084, "mean": 215.06530991791806}, "decode_tok_s": {"n": 24, "p50": 29.125, "p95": 33.5, "mean": 28.692916666666665}, "chars_s": 42.42897194104736, "wall_tok_s": 29.448418881457528, "indexed_wall_tok_s_lower_bound": 29.448418881457528, "kv_hits": 22, "kv_reported": 24, "kv_cached_tokens": 4332}
+RUN llm/kv_diff.py --require-ids --out runs/llmKU/kv.json
+chat-0-1           reset          reused=0/43 TTFT=37.65/36.97 ms 
+chat-0-2           hit            reused=43/62 TTFT=37.58/38.65 ms 
+chat-0-3           hit            reused=74/92 TTFT=43.45/41.71 ms text,completion_tokens,kv_token_ids
+chat-0-4           hit            reused=95/119 TTFT=43.17/32.82 ms text,completion_tokens,kv_token_ids
+chat-1-1           reset          reused=0/99 TTFT=43.35/42.95 ms 
+chat-1-2           hit            reused=122/141 TTFT=59.57/33.10 ms text,kv_token_ids,kv_last_sample
+chat-1-3           hit            reused=141/183 TTFT=58.60/37.55 ms text,completion_tokens,kv_token_ids
+chat-1-4           hit            reused=188/211 TTFT=58.58/33.65 ms 
+chat-2-1           reset          reused=0/176 TTFT=58.75/58.51 ms 
+chat-2-2           hit            reused=199/218 TTFT=58.80/33.73 ms text,completion_tokens,kv_token_ids,kv_last_sample
+chat-2-3           hit            reused=218/258 TTFT=103.75/38.35 ms 
+chat-2-4           hit            reused=267/286 TTFT=103.22/33.88 ms 
+new                reset          reused=0/27 TTFT=37.00/37.20 ms 
+cross-session      session        reused=0/52 TTFT=37.35/37.17 ms 
+duplicate          sequence       reused=0/75 TTFT=42.93/42.93 ms 
+reseed             cold           reused=0/27 TTFT=36.98/36.98 ms 
+gap                sequence       reused=0/52 TTFT=37.03/37.33 ms 
+reseed-2           cold           reused=0/27 TTFT=36.98/37.00 ms 
+rewind             sequence       reused=0/52 TTFT=37.00/37.01 ms 
+reseed-3           cold           reused=0/27 TTFT=37.00/36.99 ms 
+edited             history        reused=0/54 TTFT=37.01/37.01 ms 
+trimmed            history        reused=0/27 TTFT=37.01/37.02 ms 
+explicit-reset     reset          reused=0/52 TTFT=37.00/37.03 ms 
+unkeyed            unkeyed        reused=0/75 TTFT=43.09/42.96 ms 
+after-cancel       cold           reused=0/42 TTFT=37.05/37.01 ms 
+{"hits": 9, "expected_hits": 9, "ids_checked": 25, "failures": [["chat-0-3", ["text", "completion_tokens", "kv_token_ids"]], ["chat-0-4", ["text", "completion_tokens", "kv_token_ids"]], ["chat-1-2", ["text", "kv_token_ids", "kv_last_sample"]], ["chat-1-3", ["text", "completion_tokens", "kv_token_ids"]], ["chat-2-2", ["text", "completion_tokens", "kv_token_ids", "kv_last_sample"]]], "a": {"server_ttft_ms_p50": 58.6, "stream_ttft_ms_p50": 61.616, "decode_tok_s_p50": 32.28, "wall_tok_s": 29.519}, "b": {"server_ttft_ms_p50": 33.88, "stream_ttft_ms_p50": 36.631, "decode_tok_s_p50": 33.36, "wall_tok_s": 32.745}}
+min MiB 8571 reaped ['llm', 'probe']
+Traceback (most recent call last):
+  File "/home/wwxq/apxopt/results/nx_eval_953de4/guard.py", line 83, in <module>
+    if p.returncode:raise RuntimeError(('probe',p.returncode))
+RuntimeError: ('probe', 1)
+===== [END] 2026-12-18T10:59:15Z (epoch 1797591555) =====
+  uptime:  18:59:15 up 1 day,  8:05,  0 users,  load average: 0.51, 0.46, 0.67
+  loadavg: 0.51 0.46 0.67 3/423 182668
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2834        6327          48        6480       12477
+    交换：       7821         248        7573
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=76406 tj_temp_mC=79031 cpu_temp_mC=79031
+  tegrastats: 12-18-2026 18:59:16 RAM 2953/15644MB (lfb 44x4MB) SWAP 248/7822MB (cached 1MB) CPU [0%@729,2%@729,0%@729,4%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@72.937C cpu@76.718C soc2@70.781C soc0@73.312C cv1@73.25C gpu@75.156C tj@76.718C soc1@72.531C cv2@68.812C VDD_IN 7849mW/8767mW VDD_CPU_GPU_CV 1385mW/1999mW VDD_SOC 2924mW/3075mW
+===== [EXIT] exit_code=1 log=/home/wwxq/apxopt/logs/nx_locked_20261218T104039Z_179880.log 2026-12-18T10:59:16Z =====

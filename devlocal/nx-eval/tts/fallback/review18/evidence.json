@@ -1,0 +1,6133 @@
+{
+  "inputs": {
+    "tts/transfer15/transfer.py": "50da6de04f8b44a12d3c1217016d73f059398491380cad4ed701fe29c3dea8a3",
+    "tts/transfer15/inputs.sha256": "04eadcdf473272ff5a1c26d41f1ece68fca1bf68491a423cba34503e4d7ffd3b",
+    "tts/fault17/audit_faults.py": "05cb598a387dc4c64a57cb13da3c1791163a4e4d3558d7281828e96618542652",
+    "tts/fault17/inputs.sha256": "ffd7cbab40292b5c6c498959b21defbb54710ccd43e43fc42467ff23c1e39516",
+    "tts/fallback/FB2Trial07/comparison.json": "6f24602e339ec9d4fe07be66ed57638a58e7b00ba1114854872ebacc43e0636d",
+    "runs/FB2Trial07Off/invocation.json": "c6ef87b6b28bec4d60844052293824c5418354ba9954ccadc4b87401cb059e00",
+    "runs/FB2Trial07Off/env.json": "39c2c6c278467d2e22d9732b5cac1bcb886a4eed7b98ae7fd08f09bc213fdbca",
+    "runs/FB2Trial07Off/sha.json": "a644c732bfb36c5ac544a8895af76b1813c73a0f5397c592ecb41fa71fb4cb91",
+    "runs/FB2Trial07Off/results.json": "c6c2d05806a8b11d4a42b4f4a28bc091dcaba5093413cc498243aaeb8db37e0d",
+    "runs/FB2Trial07Off/tts.log": "c4739bbacc0075c06a4c7f6a55f67282acad4f8f6a78aeac976ac0a9b8ccf260",
+    "runs/FB2Trial07Off/inputs.sha256": "31889662fb6f25ad19dab3f234e9ee80bec2976737ed6ac338ac0130948c2273",
+    "runs/FB2Trial07Off/patched.sha256": "4009f2860989f7741319aa307d33c86a2d4e4ae9f9ec2e29b1cb36d9add49171",
+    "runs/FB2Trial07Off/payload.sha256": "334189007a10f20922cf64049031e52367cfa7ebefd624fecaf9e995833147fe",
+    "runs/FB2Trial07On/invocation.json": "b5e47bd0071176ef4637f762fd79ac204c9cbda43cc39c95eff88781879ca019",
+    "runs/FB2Trial07On/env.json": "19e8c443ab43e300574520b07b45b0bd3c5e203dc90f1ce76c513e63884b71da",
+    "runs/FB2Trial07On/sha.json": "b7051e1114be19ee60833434947ae4be7b1be89c5e5c5d15c97755329d7fef3b",
+    "runs/FB2Trial07On/results.json": "3f3f7eb1f9542c1e605b5b8fe674f042d5e1c65fbfd4635ac10b89a2f173c290",
+    "runs/FB2Trial07On/tts.log": "2ebda1c168004ed1f37ace9786ccf42b8470fcbf7674d96f85c8da128e329459",
+    "runs/FB2Trial07On/inputs.sha256": "31889662fb6f25ad19dab3f234e9ee80bec2976737ed6ac338ac0130948c2273",
+    "runs/FB2Trial07On/patched.sha256": "4009f2860989f7741319aa307d33c86a2d4e4ae9f9ec2e29b1cb36d9add49171",
+    "runs/FB2Trial07On/payload.sha256": "334189007a10f20922cf64049031e52367cfa7ebefd624fecaf9e995833147fe"
+  },
+  "script": "fcf955f8e0a07e03633d8e6c696c9cd1c9dc9e7c154c21e21f770a1b55aaa6c2",
+  "rb": {
+    "state": "已回收",
+    "n": 48,
+    "invocation": {
+      "arm": "B",
+      "parts": "asr",
+      "commands": [
+        "readback/readback.py --tts runs/FB2Trial07Off --tts runs/FB2Trial07On"
+      ],
+      "app": "/home/wwxq/apxopt/results/nx_eval_953de4/apps/B",
+      "kernel": "5.15.185-tegra"
+    },
+    "health": {
+      "label": "rbFB07",
+      "exit_ok": true,
+      "safety_stop": false,
+      "ready": {
+        "asr": 6.14
+      },
+      "before_MiB": 12425.98046875,
+      "min_available_MiB": 10151.30078125,
+      "extra_swap_MiB": 0.0,
+      "peak_C": 72.343,
+      "phases": {
+        "start": {
+          "span_s": 0.0,
+          "min_available_MiB": 12425.98046875,
+          "peak_C": 70.812,
+          "power": null
+        },
+        "asr": {
+          "span_s": 6.1370000000000005,
+          "min_available_MiB": 10151.30078125,
+          "peak_C": 72.187,
+          "power": {
+            "seconds": 5.62,
+            "joules": 44.14913355,
+            "mean_W": 7.8557177135231315,
+            "peak_sample_W": 9.5311,
+            "samples": 12,
+            "gpu_MHz": {
+              "n": 12,
+              "min": 306.0,
+              "mean": 340.0,
+              "p50": 306.0,
+              "p90": 306.0,
+              "p95": 714.0,
+              "max": 714.0
+            }
+          }
+        },
+        "readback/readback.py": {
+          "span_s": 12.224,
+          "min_available_MiB": 11427.3984375,
+          "peak_C": 72.343,
+          "power": {
+            "seconds": 11.716000000000001,
+            "joules": 198.84246274999998,
+            "mean_W": 16.971872887504265,
+            "peak_sample_W": 19.369,
+            "samples": 24,
+            "gpu_MHz": {
+              "n": 24,
+              "min": 816.0,
+              "mean": 1124.125,
+              "p50": 1173.0,
+              "p90": 1173.0,
+              "p95": 1173.0,
+              "max": 1173.0
+            }
+          }
+        }
+      },
+      "sha256": {
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/memory.tsv": "2d4a613e4e087f1d7fda9f354b2d35fd74ffabd5303fd9bd5872dd2f787caeec",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/power.tsv": "4d4b27929b604b9aa0957b12180631e06be578fd3ae9756a0bd9c6e6fde00f23",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/invocation.json": "9aeaf21feda78462281bc7c8392a8a6930b64ea990427980fc9cda2fef32e256",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/sha.json": "49bd09d678a08a5ff9ffab0e59613b91164d5790a930af8860f1026fe9fbe066",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/env.json": "f923ab1fe13ae7a4d9097313e49d6a6f1e3e884da0466f85848fb47623fb4b6b",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/rbFB07.log": "e2398c573927ae5794bd7e00ee41f1bfb1a73aee0623a78688652c63ec80926a"
+      }
+    },
+    "sha256": "3b06f860f2522130c790149c3318d3df1b4bd20f68c35c25202595f8191eee27",
+    "model": "/home/wwxq/Projects/users/wangchaofan/models/Qwen3-ASR-0.6B-apxinf",
+    "lib": "a7260984359db047fd4e4c4e855cf5b7b0de308c3c6226c1e2f3bc52a2930bbf"
+  },
+  "build": {
+    "build": {
+      "source": "FB2Trial07",
+      "lib": "/home/wwxq/apxopt/results/nx_eval_953de4/builds/tts_fallback_v2/runs/FB2Trial07Build/lib/apxinf_py.so",
+      "sha256": "38de7b56c12251a4ae52760937d4a82b8bac5737b2b62dd43857f11edad2d725",
+      "payload": "334189007a10f20922cf64049031e52367cfa7ebefd624fecaf9e995833147fe"
+    },
+    "app": {
+      "gateway/session_orchestrator.py": "d31028e46f73fa46e2890015cd41e18e66e25f687c9706c83b535574ee92e184",
+      "workers/qwen3_tts_server.py": "d8e68058b2227956433081764cdfce432edfb209be47ae264f6b97759612695e"
+    },
+    "arms": [
+      "FB2Trial07Off",
+      "FB2Trial07On"
+    ],
+    "probe": "tts/fallback/FB2Trial07/payload1720385867249f88/probe.py",
+    "health": {
+      "label": "FB2Trial07Build",
+      "exit_ok": true,
+      "safety_stop": false,
+      "ready": {},
+      "before_MiB": 12537.3046875,
+      "min_available_MiB": 5254.14453125,
+      "extra_swap_MiB": 0.0,
+      "peak_C": 73.156,
+      "phases": {
+        "start": {
+          "span_s": 0.0,
+          "min_available_MiB": 12537.3046875,
+          "peak_C": 72.125,
+          "power": null
+        },
+        "tts/fallback/FB2Trial07/payload1720385867249f88/stage_pair.py": {
+          "span_s": 1413.4109999999998,
+          "min_available_MiB": 5254.14453125,
+          "peak_C": 73.156,
+          "power": {
+            "seconds": 1412.5969999999998,
+            "joules": 12211.541406700118,
+            "mean_W": 8.644745392139528,
+            "peak_sample_W": 10.2912,
+            "samples": 2774,
+            "gpu_MHz": {
+              "n": 2774,
+              "min": 306.0,
+              "mean": 306.0,
+              "p50": 306.0,
+              "p90": 306.0,
+              "p95": 306.0,
+              "max": 306.0
+            }
+          }
+        }
+      },
+      "sha256": {
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/FB2Trial07Build/memory.tsv": "1903ebafcc1708ab2a08c6b0c064b93d1142a2ff02a710efc682ef6595e73e03",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/FB2Trial07Build/power.tsv": "3ec4b8ff16d4ae1dac6aba2fea3a9c777b15219ff2da8fea826ffc4522574d4d",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/FB2Trial07Build/invocation.json": "f731461140ff46f33367e05baa3e3c0641c8447cfd4ee5c563a3492c8926d585",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/FB2Trial07Build/sha.json": "cf9bd0856890ff32c5d227b0dbc04b57390ad969b3520b4adca9b9b0468d0da1",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/FB2Trial07Build/env.json": "3c3251d31294d5c4992f5827c8badc17d6c5e44390f69db6e56ece45136193db",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/FB2Trial07Build.log": "c9d999cf506baa4160a93a260a4835c4d159d10b1d033cac03664a6f91f982eb"
+      }
+    }
+  },
+  "stats": {
+    "all": {
+      "n": 24,
+      "delta": {
+        "first_ms": {
+          "n": 24,
+          "p50": -1.7086805019062012,
+          "p95": 3.395253006601706,
+          "mean": 11.496860041612914
+        },
+        "raw_voice_ms": {
+          "n": 24,
+          "p50": -1.7086805019062012,
+          "p95": 3.395253006601706,
+          "mean": 8.163526708279582
+        },
+        "raw_sustained_ms": {
+          "n": 23,
+          "p50": -1.5732500032754615,
+          "p95": 145.70629800262395,
+          "mean": 12.813440870124158
+        },
+        "total_ms": {
+          "n": 24,
+          "p50": -7.354694505920634,
+          "p95": 279.82764499029145,
+          "mean": -16.344540168574895
+        },
+        "raw_underrun_ms": {
+          "n": 24,
+          "p50": -0.2998700036550872,
+          "p95": 9.013588010566309,
+          "mean": -3.3842348325318503
+        }
+      },
+      "Off": {
+        "timing": {
+          "first_ms": {
+            "n": 24,
+            "p50": 120.39227000059327,
+            "p95": 557.0578339975327,
+            "mean": 235.06437970778885
+          },
+          "raw_voice_ms": {
+            "n": 24,
+            "p50": 149.2709044989897,
+            "p95": 584.3777019920526,
+            "mean": 255.48104637445553
+          },
+          "raw_sustained_ms": {
+            "n": 24,
+            "p50": 313.2667214924004,
+            "p95": 875.7492439908674,
+            "mean": 382.27433729099477
+          },
+          "total_ms": {
+            "n": 24,
+            "p50": 1794.877420506964,
+            "p95": 4133.91215899901,
+            "mean": 1900.2300627083362
+          },
+          "raw_underrun_ms": {
+            "n": 24,
+            "p50": 0.4271190008148551,
+            "p95": 120.63049899064936,
+            "mean": 32.407190790884975
+          }
+        },
+        "strict": 24,
+        "tail": 0,
+        "failed": 0,
+        "zero": 0,
+        "ten": 0,
+        "short": 0,
+        "attempts": 28,
+        "cost": 0.0,
+        "rtf": 0.8294929338850504
+      },
+      "On": {
+        "timing": {
+          "first_ms": {
+            "n": 24,
+            "p50": 118.30577000364428,
+            "p95": 553.1517269992037,
+            "mean": 246.56123974940178
+          },
+          "raw_voice_ms": {
+            "n": 24,
+            "p50": 148.0900359977386,
+            "p95": 553.1517269992037,
+            "mean": 263.6445730827351
+          },
+          "raw_sustained_ms": {
+            "n": 23,
+            "p50": 308.4665429935558,
+            "p95": 870.5103050015168,
+            "mean": 373.6323474350375
+          },
+          "total_ms": {
+            "n": 24,
+            "p50": 1739.5581034943461,
+            "p95": 4105.997259990545,
+            "mean": 1883.8855225397613
+          },
+          "raw_underrun_ms": {
+            "n": 24,
+            "p50": 0.0,
+            "p95": 117.84843400586396,
+            "mean": 29.022955958353123
+          }
+        },
+        "strict": 23,
+        "tail": 1,
+        "failed": 0,
+        "zero": 0,
+        "ten": 1,
+        "short": 1,
+        "attempts": 28,
+        "cost": 0.030050398625169904,
+        "rtf": 0.8486767253112018
+      },
+      "quality": {
+        "keys": [
+          "ack",
+          "name",
+          "confirm",
+          "pause",
+          "joined",
+          "retry",
+          "retry_alt",
+          "story",
+          "fruit",
+          "correction",
+          "negative",
+          "date",
+          "currency",
+          "polyphone",
+          "list",
+          "numbers",
+          "digits",
+          "english",
+          "decimal",
+          "longform",
+          "rhetorical",
+          "quotation",
+          "repeat",
+          "end"
+        ],
+        "n": 24,
+        "Off": {
+          "chars": 291,
+          "edits": 11,
+          "cer": 0.037800687285223365
+        },
+        "On": {
+          "chars": 291,
+          "edits": 22,
+          "cer": 0.07560137457044673
+        }
+      }
+    },
+    "trigger": {
+      "n": 4,
+      "delta": {
+        "first_ms": {
+          "n": 4,
+          "p50": -3.243469000153709,
+          "p95": 315.70629800262395,
+          "mean": 75.80334474914707
+        },
+        "raw_voice_ms": {
+          "n": 4,
+          "p50": -18.24346900015371,
+          "p95": 345.70629800262395,
+          "mean": 55.80334474914707
+        },
+        "raw_sustained_ms": {
+          "n": 3,
+          "p50": 145.70629800262395,
+          "p95": 232.65541999891866,
+          "mean": 107.83137333404738
+        },
+        "total_ms": {
+          "n": 4,
+          "p50": 83.17173200339312,
+          "p95": 283.92933499708306,
+          "mean": -51.818423249642365
+        },
+        "raw_underrun_ms": {
+          "n": 4,
+          "p50": -51.10285649483558,
+          "p95": 153.3236369950464,
+          "mean": -17.635408248897875
+        }
+      },
+      "Off": {
+        "timing": {
+          "first_ms": {
+            "n": 4,
+            "p50": 555.7177679947927,
+            "p95": 557.8548850025982,
+            "mean": 555.7237582470407
+          },
+          "raw_voice_ms": {
+            "n": 4,
+            "p50": 570.7177679947927,
+            "p95": 637.8548850025982,
+            "mean": 583.2237582470407
+          },
+          "raw_sustained_ms": {
+            "n": 4,
+            "p50": 814.6769279934233,
+            "p95": 878.0193249986041,
+            "mean": 786.3070164970122
+          },
+          "total_ms": {
+            "n": 4,
+            "p50": 1701.1861534992931,
+            "p95": 2241.288152989,
+            "mean": 1755.9575149971351
+          },
+          "raw_underrun_ms": {
+            "n": 4,
+            "p50": 55.638473000144586,
+            "p95": 121.65955700096674,
+            "mean": 58.23412575031398
+          }
+        },
+        "strict": 4,
+        "tail": 0,
+        "failed": 0,
+        "zero": 0,
+        "ten": 0,
+        "short": 0,
+        "attempts": 8,
+        "cost": 0.0,
+        "rtf": 1.0077231076023732
+      },
+      "On": {
+        "timing": {
+          "first_ms": {
+            "n": 4,
+            "p50": 552.5003154980368,
+            "p95": 869.3109099986032,
+            "mean": 631.5271029961878
+          },
+          "raw_voice_ms": {
+            "n": 4,
+            "p50": 552.5003154980368,
+            "p95": 899.3109099986032,
+            "mean": 639.0271029961878
+          },
+          "raw_sustained_ms": {
+            "n": 3,
+            "p50": 870.5103050015168,
+            "p95": 899.3109099986032,
+            "mean": 864.3243139997745
+          },
+          "total_ms": {
+            "n": 4,
+            "p50": 1665.0380664941622,
+            "p95": 2127.803972005495,
+            "mean": 1704.1390917474928
+          },
+          "raw_underrun_ms": {
+            "n": 4,
+            "p50": 4.5067940052831545,
+            "p95": 153.3812819950981,
+            "mean": 40.598717501416104
+          }
+        },
+        "strict": 3,
+        "tail": 1,
+        "failed": 0,
+        "zero": 0,
+        "ten": 1,
+        "short": 1,
+        "attempts": 8,
+        "cost": 0.1993200362247002,
+        "rtf": 1.294692567329529
+      },
+      "quality": {
+        "keys": [
+          "retry",
+          "story",
+          "fruit",
+          "polyphone"
+        ],
+        "n": 4,
+        "Off": {
+          "chars": 37,
+          "edits": 0,
+          "cer": 0.0
+        },
+        "On": {
+          "chars": 37,
+          "edits": 11,
+          "cer": 0.2972972972972973
+        }
+      }
+    },
+    "untouched": {
+      "n": 20,
+      "delta": {
+        "first_ms": {
+          "n": 20,
+          "p50": -1.2456734984880313,
+          "p95": 2.4836049997247756,
+          "mean": -1.3644368998939171
+        },
+        "raw_voice_ms": {
+          "n": 20,
+          "p50": -1.2456734984880313,
+          "p95": 2.4836049997247756,
+          "mean": -1.3644368998939171
+        },
+        "raw_sustained_ms": {
+          "n": 20,
+          "p50": -1.6823300029500388,
+          "p95": 2.235333999269642,
+          "mean": -1.4392489994643256
+        },
+        "total_ms": {
+          "n": 20,
+          "p50": -7.354694505920634,
+          "p95": 0.020184990717098117,
+          "mean": -9.2497635523614
+        },
+        "raw_underrun_ms": {
+          "n": 20,
+          "p50": -0.2998700036550872,
+          "p95": 0.08638401050120592,
+          "mean": -0.5340001492586453
+        }
+      },
+      "Off": {
+        "timing": {
+          "first_ms": {
+            "n": 20,
+            "p50": 119.86436449660687,
+            "p95": 435.66544000350405,
+            "mean": 170.9325039999385
+          },
+          "raw_voice_ms": {
+            "n": 20,
+            "p50": 148.40600200230256,
+            "p95": 465.66544000350405,
+            "mean": 189.9325039999385
+          },
+          "raw_sustained_ms": {
+            "n": 20,
+            "p50": 282.55635099863866,
+            "p95": 579.8358719883254,
+            "mean": 301.4678014497913
+          },
+          "total_ms": {
+            "n": 20,
+            "p50": 1794.877420506964,
+            "p95": 4133.91215899901,
+            "mean": 1929.0845722505765
+          },
+          "raw_underrun_ms": {
+            "n": 20,
+            "p50": 0.4271190008148551,
+            "p95": 90.31788099615369,
+            "mean": 27.24180379899917
+          }
+        },
+        "strict": 20,
+        "tail": 0,
+        "failed": 0,
+        "zero": 0,
+        "ten": 0,
+        "short": 0,
+        "attempts": 20,
+        "cost": 0.0,
+        "rtf": 0.8036178180589779
+      },
+      "On": {
+        "timing": {
+          "first_ms": {
+            "n": 20,
+            "p50": 118.0900359977386,
+            "p95": 434.0375000028871,
+            "mean": 169.56806710004457
+          },
+          "raw_voice_ms": {
+            "n": 20,
+            "p50": 146.86548750003567,
+            "p95": 464.0375000028871,
+            "mean": 188.56806710004457
+          },
+          "raw_sustained_ms": {
+            "n": 20,
+            "p50": 282.21222600492183,
+            "p95": 577.2094499960076,
+            "mean": 300.02855245032697
+          },
+          "total_ms": {
+            "n": 20,
+            "p50": 1785.6643209961476,
+            "p95": 4105.997259990545,
+            "mean": 1919.834808698215
+          },
+          "raw_underrun_ms": {
+            "n": 20,
+            "p50": 0.0,
+            "p95": 89.73936799855437,
+            "mean": 26.707803649740526
+          }
+        },
+        "strict": 20,
+        "tail": 0,
+        "failed": 0,
+        "zero": 0,
+        "ten": 0,
+        "short": 0,
+        "attempts": 20,
+        "cost": 0.0,
+        "rtf": 0.7997645526757822
+      },
+      "quality": {
+        "keys": [
+          "ack",
+          "name",
+          "confirm",
+          "pause",
+          "joined",
+          "retry_alt",
+          "correction",
+          "negative",
+          "date",
+          "currency",
+          "list",
+          "numbers",
+          "digits",
+          "english",
+          "decimal",
+          "longform",
+          "rhetorical",
+          "quotation",
+          "repeat",
+          "end"
+        ],
+        "n": 20,
+        "Off": {
+          "chars": 254,
+          "edits": 11,
+          "cer": 0.04330708661417323
+        },
+        "On": {
+          "chars": 254,
+          "edits": 11,
+          "cer": 0.04330708661417323
+        }
+      }
+    },
+    "strict": {
+      "n": 23,
+      "delta": {
+        "first_ms": {
+          "n": 23,
+          "p50": -1.5732500032754615,
+          "p95": 3.395253006601706,
+          "mean": 12.108933565247318
+        },
+        "raw_voice_ms": {
+          "n": 23,
+          "p50": -1.5732500032754615,
+          "p95": 3.395253006601706,
+          "mean": 9.935020521769058
+        },
+        "raw_sustained_ms": {
+          "n": 23,
+          "p50": -1.5732500032754615,
+          "p95": 145.70629800262395,
+          "mean": 12.813440870124158
+        },
+        "total_ms": {
+          "n": 23,
+          "p50": -7.174694008426741,
+          "p95": 279.82764499029145,
+          "mean": 11.53380556333223
+        },
+        "raw_underrun_ms": {
+          "n": 23,
+          "p50": -0.24827100045513362,
+          "p95": 9.013588010566309,
+          "mean": 1.758170479139232
+        }
+      },
+      "Off": {
+        "timing": {
+          "first_ms": {
+            "n": 23,
+            "p50": 120.31569100508932,
+            "p95": 557.0578339975327,
+            "mean": 221.1811917823861
+          },
+          "raw_voice_ms": {
+            "n": 23,
+            "p50": 148.8334640028188,
+            "p95": 557.0578339975327,
+            "mean": 241.1811917823861
+          },
+          "raw_sustained_ms": {
+            "n": 23,
+            "p50": 310.6837279931642,
+            "p95": 753.6046119959792,
+            "mean": 360.8189065649134
+          },
+          "total_ms": {
+            "n": 23,
+            "p50": 1794.0160160069354,
+            "p95": 4133.91215899901,
+            "mean": 1895.1869022174556
+          },
+          "raw_underrun_ms": {
+            "n": 23,
+            "p50": 0.3514690068550408,
+            "p95": 111.21930100023746,
+            "mean": 28.52665312957707
+          }
+        },
+        "strict": 23,
+        "tail": 0,
+        "failed": 0,
+        "zero": 0,
+        "ten": 0,
+        "short": 0,
+        "attempts": 26,
+        "cost": 0.0,
+        "rtf": 0.8221293615805635
+      },
+      "On": {
+        "timing": {
+          "first_ms": {
+            "n": 23,
+            "p50": 118.2642810017569,
+            "p95": 553.1517269992037,
+            "mean": 233.2901253476334
+          },
+          "raw_voice_ms": {
+            "n": 23,
+            "p50": 147.92644699744415,
+            "p95": 553.1517269992037,
+            "mean": 251.11621230415514
+          },
+          "raw_sustained_ms": {
+            "n": 23,
+            "p50": 308.4665429935558,
+            "p95": 870.5103050015168,
+            "mean": 373.6323474350375
+          },
+          "total_ms": {
+            "n": 23,
+            "p50": 1783.9453420019709,
+            "p95": 4105.997259990545,
+            "mean": 1906.7207077807877
+          },
+          "raw_underrun_ms": {
+            "n": 23,
+            "p50": 0,
+            "p95": 117.84843400586396,
+            "mean": 30.2848236087163
+          }
+        },
+        "strict": 23,
+        "tail": 0,
+        "failed": 0,
+        "zero": 0,
+        "ten": 0,
+        "short": 0,
+        "attempts": 26,
+        "cost": 0.0,
+        "rtf": 0.8263534252677242
+      },
+      "quality": {
+        "keys": [
+          "ack",
+          "name",
+          "confirm",
+          "pause",
+          "joined",
+          "retry",
+          "retry_alt",
+          "story",
+          "fruit",
+          "correction",
+          "negative",
+          "date",
+          "currency",
+          "list",
+          "numbers",
+          "digits",
+          "english",
+          "decimal",
+          "longform",
+          "rhetorical",
+          "quotation",
+          "repeat",
+          "end"
+        ],
+        "n": 23,
+        "Off": {
+          "chars": 280,
+          "edits": 11,
+          "cer": 0.039285714285714285
+        },
+        "On": {
+          "chars": 280,
+          "edits": 11,
+          "cer": 0.039285714285714285
+        }
+      }
+    },
+    "trigger_strict": {
+      "n": 3,
+      "delta": {
+        "first_ms": {
+          "n": 3,
+          "p50": -3.906106998329051,
+          "p95": 315.70629800262395,
+          "mean": 101.93140333285555
+        },
+        "raw_voice_ms": {
+          "n": 3,
+          "p50": -3.906106998329051,
+          "p95": 345.70629800262395,
+          "mean": 85.26473666618888
+        },
+        "raw_sustained_ms": {
+          "n": 3,
+          "p50": 145.70629800262395,
+          "p95": 232.65541999891866,
+          "mean": 107.83137333404738
+        },
+        "total_ms": {
+          "n": 3,
+          "p50": 279.82764499029145,
+          "p95": 283.92933499708306,
+          "mean": 150.09093300128976
+        },
+        "raw_underrun_ms": {
+          "n": 3,
+          "p50": 9.013588010566309,
+          "p95": 153.3236369950464,
+          "mean": 17.03930800179175
+        }
+      },
+      "Off": {
+        "timing": {
+          "first_ms": {
+            "n": 3,
+            "p50": 557.0578339975327,
+            "p95": 557.8548850025982,
+            "mean": 556.17244366537
+          },
+          "raw_voice_ms": {
+            "n": 3,
+            "p50": 557.0578339975327,
+            "p95": 637.8548850025982,
+            "mean": 582.8391103320367
+          },
+          "raw_sustained_ms": {
+            "n": 3,
+            "p50": 753.6046119959792,
+            "p95": 878.0193249986041,
+            "mean": 756.4929406657271
+          },
+          "total_ms": {
+            "n": 3,
+            "p50": 1386.1495529999956,
+            "p95": 2241.288152989,
+            "mean": 1669.2024353299832
+          },
+          "raw_underrun_ms": {
+            "n": 3,
+            "p50": 0.05764500005170703,
+            "p95": 111.21930100023746,
+            "mean": 37.092315333429724
+          }
+        },
+        "strict": 3,
+        "tail": 0,
+        "failed": 0,
+        "zero": 0,
+        "ten": 0,
+        "short": 0,
+        "attempts": 6,
+        "cost": 0.0,
+        "rtf": 0.9995224163652595
+      },
+      "On": {
+        "timing": {
+          "first_ms": {
+            "n": 3,
+            "p50": 553.1517269992037,
+            "p95": 869.3109099986032,
+            "mean": 658.1038469982255
+          },
+          "raw_voice_ms": {
+            "n": 3,
+            "p50": 553.1517269992037,
+            "p95": 899.3109099986032,
+            "mean": 668.1038469982255
+          },
+          "raw_sustained_ms": {
+            "n": 3,
+            "p50": 870.5103050015168,
+            "p95": 899.3109099986032,
+            "mean": 864.3243139997745
+          },
+          "total_ms": {
+            "n": 3,
+            "p50": 1665.977197990287,
+            "p95": 2127.803972005495,
+            "mean": 1819.293368331273
+          },
+          "raw_underrun_ms": {
+            "n": 3,
+            "p50": 9.013588010566309,
+            "p95": 153.3812819950981,
+            "mean": 54.13162333522147
+          }
+        },
+        "strict": 3,
+        "tail": 0,
+        "failed": 0,
+        "zero": 0,
+        "ten": 0,
+        "short": 0,
+        "attempts": 6,
+        "cost": 0.0,
+        "rtf": 1.0786324318169602
+      },
+      "quality": {
+        "keys": [
+          "retry",
+          "story",
+          "fruit"
+        ],
+        "n": 3,
+        "Off": {
+          "chars": 26,
+          "edits": 0,
+          "cer": 0.0
+        },
+        "On": {
+          "chars": 26,
+          "edits": 0,
+          "cer": 0.0
+        }
+      }
+    }
+  },
+  "order": [
+    "Off",
+    "On"
+  ],
+  "comparison_match": true,
+  "health": {
+    "Off": {
+      "label": "FB2Trial07Off",
+      "exit_ok": true,
+      "safety_stop": false,
+      "ready": {
+        "tts": 18.18
+      },
+      "before_MiB": 12542.03125,
+      "min_available_MiB": 9337.6796875,
+      "extra_swap_MiB": 0.0,
+      "peak_C": 78.531,
+      "phases": {
+        "start": {
+          "span_s": 0.0,
+          "min_available_MiB": 12542.03125,
+          "peak_C": 70.718,
+          "power": null
+        },
+        "tts": {
+          "span_s": 18.179,
+          "min_available_MiB": 9337.6796875,
+          "peak_C": 73.062,
+          "power": {
+            "seconds": 17.355,
+            "joules": 168.33248800000004,
+            "mean_W": 9.699365485450882,
+            "peak_sample_W": 22.0678,
+            "samples": 35,
+            "gpu_MHz": {
+              "n": 35,
+              "min": 306.0,
+              "mean": 472.1142857142857,
+              "p50": 306.0,
+              "p90": 1173.0,
+              "p95": 1173.0,
+              "max": 1173.0
+            }
+          }
+        },
+        "tts/fallback/FB2Trial07/payload1720385867249f88/probe.py": {
+          "span_s": 46.616,
+          "min_available_MiB": 9661.8828125,
+          "peak_C": 78.531,
+          "power": {
+            "seconds": 46.309999999999995,
+            "joules": 1026.3054636999998,
+            "mean_W": 22.161638171021377,
+            "peak_sample_W": 22.667099999999998,
+            "samples": 92,
+            "gpu_MHz": {
+              "n": 92,
+              "min": 510.0,
+              "mean": 1165.2391304347825,
+              "p50": 1173.0,
+              "p90": 1173.0,
+              "p95": 1173.0,
+              "max": 1173.0
+            }
+          }
+        }
+      },
+      "sha256": {
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/FB2Trial07Off/memory.tsv": "3afe0c6bfd8310a2ce87e7fa2060bc69b20abb60f408a7127306764f6a2f7901",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/FB2Trial07Off/power.tsv": "6ed59f752c2f9cf11d0355845ef257bbe9f5cca2239397943d71750989c506d0",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/FB2Trial07Off/invocation.json": "c6ef87b6b28bec4d60844052293824c5418354ba9954ccadc4b87401cb059e00",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/FB2Trial07Off/sha.json": "a644c732bfb36c5ac544a8895af76b1813c73a0f5397c592ecb41fa71fb4cb91",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/FB2Trial07Off/env.json": "39c2c6c278467d2e22d9732b5cac1bcb886a4eed7b98ae7fd08f09bc213fdbca",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/FB2Trial07Off.log": "2206c4f7c54267dc498e22758bfe8ea20a5f3adf9956dc78bab915f4b506a75e"
+      }
+    },
+    "On": {
+      "label": "FB2Trial07On",
+      "exit_ok": true,
+      "safety_stop": false,
+      "ready": {
+        "tts": 17.25
+      },
+      "before_MiB": 12496.93359375,
+      "min_available_MiB": 8118.5,
+      "extra_swap_MiB": 0.0,
+      "peak_C": 76.031,
+      "phases": {
+        "start": {
+          "span_s": 0.0,
+          "min_available_MiB": 12496.93359375,
+          "peak_C": 67.843,
+          "power": null
+        },
+        "tts": {
+          "span_s": 17.252,
+          "min_available_MiB": 8118.5,
+          "peak_C": 71.156,
+          "power": {
+            "seconds": 16.329,
+            "joules": 157.2742552,
+            "mean_W": 9.631591352807888,
+            "peak_sample_W": 22.0586,
+            "samples": 33,
+            "gpu_MHz": {
+              "n": 33,
+              "min": 306.0,
+              "mean": 477.54545454545456,
+              "p50": 306.0,
+              "p90": 1173.0,
+              "p95": 1173.0,
+              "max": 1173.0
+            }
+          }
+        },
+        "tts/fallback/FB2Trial07/payload1720385867249f88/probe.py": {
+          "span_s": 46.316,
+          "min_available_MiB": 9661.06640625,
+          "peak_C": 76.031,
+          "power": {
+            "seconds": 45.80799999999999,
+            "joules": 1013.1597799499997,
+            "mean_W": 22.117529251440793,
+            "peak_sample_W": 22.8096,
+            "samples": 91,
+            "gpu_MHz": {
+              "n": 91,
+              "min": 612.0,
+              "mean": 1166.8351648351647,
+              "p50": 1173.0,
+              "p90": 1173.0,
+              "p95": 1173.0,
+              "max": 1173.0
+            }
+          }
+        }
+      },
+      "sha256": {
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/FB2Trial07On/memory.tsv": "86da1c721cb20a9ec2f470584ec18e53ab121ec226bb093a7520169501cd5cd9",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/FB2Trial07On/power.tsv": "eb2ba3f33380e7a2944e7f51c031445ada08f219b3fd7b9dc615215f30eeea54",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/FB2Trial07On/invocation.json": "b5e47bd0071176ef4637f762fd79ac204c9cbda43cc39c95eff88781879ca019",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/FB2Trial07On/sha.json": "b7051e1114be19ee60833434947ae4be7b1be89c5e5c5d15c97755329d7fef3b",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/FB2Trial07On/env.json": "19e8c443ab43e300574520b07b45b0bd3c5e203dc90f1ce76c513e63884b71da",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/FB2Trial07On.log": "f6260c6d1f39b7bf869bfd29a4f7e8f107dd3445f473ed2b3d41f588e8f2dd63"
+      }
+    }
+  },
+  "rows": {
+    "ack": {
+      "ack": false,
+      "strict_both": true,
+      "same": {
+        "pcm": true,
+        "packet": true,
+        "gateway": true,
+        "codes": true,
+        "frames": true,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 0,
+      "delta": {
+        "first_ms": 3.395253006601706,
+        "raw_voice_ms": 3.395253006601706,
+        "raw_sustained_ms": 3.578748001018539,
+        "total_ms": 3.299766991403885,
+        "raw_underrun_ms": 0.18349499441683292
+      },
+      "Off": {
+        "first_ms": 170.65007699420676,
+        "raw_voice_ms": 170.65007699420676,
+        "raw_sustained_ms": 330.7300309970742,
+        "total_ms": 508.87563900323585,
+        "raw_underrun_ms": 0.0799540028674528,
+        "text": "知道了。",
+        "tag": "ack_0",
+        "sha256": "463ceffa13acc9111119b80cfd9facc1e0c862cc7d13d6f3f6d56ec608fc1e8e",
+        "audio_ms": 640.0,
+        "active5_ms": 445,
+        "active10_ms": 450,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 325.65007699420676,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "知道了。",
+            "知道了！",
+            "知道了，。",
+            "知道了。，。"
+          ],
+          "tts_text": "知道了。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 22,
+            "complete": true,
+            "frame0": [
+              439,
+              1227,
+              1386,
+              829,
+              1913,
+              620,
+              1194,
+              444,
+              1557,
+              913,
+              1808,
+              1684,
+              1094,
+              1261,
+              170,
+              1006
+            ],
+            "frames": 8,
+            "terminal_line": 25,
+            "terminal": "ok",
+            "text24": "知道了。",
+            "chunks": 3,
+            "wall_ms": 502.6,
+            "candidate": "知道了。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 17279,
+        "confirm4_ms": 180,
+        "lead5_ms": 0,
+        "tail5_ms": 50,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#1",
+          "heard": "知道了。",
+          "ref_chars": 3,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      },
+      "On": {
+        "first_ms": 174.04533000080846,
+        "raw_voice_ms": 174.04533000080846,
+        "raw_sustained_ms": 334.30877899809275,
+        "total_ms": 512.1754059946397,
+        "raw_underrun_ms": 0.2634489972842857,
+        "text": "知道了。",
+        "tag": "ack_0",
+        "sha256": "463ceffa13acc9111119b80cfd9facc1e0c862cc7d13d6f3f6d56ec608fc1e8e",
+        "audio_ms": 640.0,
+        "active5_ms": 445,
+        "active10_ms": 450,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 329.04533000080846,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "知道了。",
+            "知道了！",
+            "知道了，。",
+            "知道了。，。"
+          ],
+          "tts_text": "知道了。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 22,
+            "complete": true,
+            "frame0": [
+              439,
+              1227,
+              1386,
+              829,
+              1913,
+              620,
+              1194,
+              444,
+              1557,
+              913,
+              1808,
+              1684,
+              1094,
+              1261,
+              170,
+              1006
+            ],
+            "frames": 8,
+            "terminal_line": 25,
+            "terminal": "ok",
+            "text24": "知道了。",
+            "chunks": 3,
+            "wall_ms": 505.9,
+            "candidate": "知道了。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 17279,
+        "confirm4_ms": 180,
+        "lead5_ms": 0,
+        "tail5_ms": 50,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#25",
+          "heard": "知道了。",
+          "ref_chars": 3,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      }
+    },
+    "name": {
+      "ack": false,
+      "strict_both": true,
+      "same": {
+        "pcm": true,
+        "packet": true,
+        "gateway": true,
+        "codes": true,
+        "frames": true,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 0,
+      "delta": {
+        "first_ms": -0.4981880047125742,
+        "raw_voice_ms": -0.4981880047125742,
+        "raw_sustained_ms": -1.791410002624616,
+        "total_ms": -4.4832280109403655,
+        "raw_underrun_ms": -2.5063439970836043
+      },
+      "Off": {
+        "first_ms": 118.42463500215672,
+        "raw_voice_ms": 148.42463500215672,
+        "raw_sustained_ms": 438.4502040047664,
+        "total_ms": 777.1941170067294,
+        "raw_underrun_ms": 90.31788099615369,
+        "text": "林晓雨。",
+        "tag": "name_0",
+        "sha256": "46684c0b108f74876f755ab6d6920a91678f0220822a924fe1f0a5e3efdafa07",
+        "audio_ms": 870.0,
+        "active5_ms": 545,
+        "active10_ms": 560,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 438.4502040047664,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "林晓雨。",
+            "林晓雨！",
+            "林晓雨，。",
+            "林晓雨。，。"
+          ],
+          "tts_text": "林晓雨。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3240,
+          3480,
+          2640,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 26,
+            "complete": true,
+            "frame0": [
+              439,
+              1429,
+              1991,
+              553,
+              1211,
+              1406,
+              1111,
+              1788,
+              1253,
+              681,
+              191,
+              307,
+              1187,
+              382,
+              1811,
+              717
+            ],
+            "frames": 14,
+            "terminal_line": 29,
+            "terminal": "ok",
+            "text24": "林晓雨。",
+            "chunks": 5,
+            "wall_ms": 775.3,
+            "candidate": "林晓雨。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 13439,
+        "confirm4_ms": 300,
+        "lead5_ms": 30,
+        "tail5_ms": 40,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#2",
+          "heard": "令小雨。",
+          "ref_chars": 3,
+          "edits": 2,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 2
+        }
+      },
+      "On": {
+        "first_ms": 117.92644699744415,
+        "raw_voice_ms": 147.92644699744415,
+        "raw_sustained_ms": 436.6587940021418,
+        "total_ms": 772.710888995789,
+        "raw_underrun_ms": 87.81153699907009,
+        "text": "林晓雨。",
+        "tag": "name_0",
+        "sha256": "46684c0b108f74876f755ab6d6920a91678f0220822a924fe1f0a5e3efdafa07",
+        "audio_ms": 870.0,
+        "active5_ms": 545,
+        "active10_ms": 560,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 436.6587940021418,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "林晓雨。",
+            "林晓雨！",
+            "林晓雨，。",
+            "林晓雨。，。"
+          ],
+          "tts_text": "林晓雨。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3240,
+          3480,
+          2640,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 26,
+            "complete": true,
+            "frame0": [
+              439,
+              1429,
+              1991,
+              553,
+              1211,
+              1406,
+              1111,
+              1788,
+              1253,
+              681,
+              191,
+              307,
+              1187,
+              382,
+              1811,
+              717
+            ],
+            "frames": 14,
+            "terminal_line": 29,
+            "terminal": "ok",
+            "text24": "林晓雨。",
+            "chunks": 5,
+            "wall_ms": 770.7,
+            "candidate": "林晓雨。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 13439,
+        "confirm4_ms": 300,
+        "lead5_ms": 30,
+        "tail5_ms": 40,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#26",
+          "heard": "令小雨。",
+          "ref_chars": 3,
+          "edits": 2,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 2
+        }
+      }
+    },
+    "confirm": {
+      "ack": false,
+      "strict_both": true,
+      "same": {
+        "pcm": true,
+        "packet": true,
+        "gateway": true,
+        "codes": true,
+        "frames": true,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 0,
+      "delta": {
+        "first_ms": -4.523556985077448,
+        "raw_voice_ms": -4.523556985077448,
+        "raw_sustained_ms": -4.523556985077448,
+        "total_ms": -12.774923990946263,
+        "raw_underrun_ms": 0
+      },
+      "Off": {
+        "first_ms": 280.6837279931642,
+        "raw_voice_ms": 310.6837279931642,
+        "raw_sustained_ms": 310.6837279931642,
+        "total_ms": 2305.6498799996916,
+        "raw_underrun_ms": 0,
+        "text": "我听清楚了，你说的是苏州，对吗？",
+        "tag": "confirm_0",
+        "sha256": "66d33790b74f0fb3e456d0128065a4864faa79a7cd1a2c857caedf462ef2a379",
+        "audio_ms": 2315.0,
+        "active5_ms": 1785,
+        "active10_ms": 1810,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 310.6837279931642,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "我听清楚了，你说的是苏州，对吗？",
+            "我听清楚了，你说的是苏州，对吗！",
+            "我听清楚了，你说的是苏州，对吗。",
+            "我听清楚了，你说的是苏州，对吗，。",
+            "我听清楚了，你说的是苏州，对吗。，。",
+            "我听清楚了你说的是苏州对吗。"
+          ],
+          "tts_text": "我听清楚了，你说的是苏州，对吗？"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          4920,
+          5760,
+          5760,
+          5400,
+          1920,
+          5760,
+          5760,
+          5760,
+          5760,
+          240,
+          2760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 468,
+            "line": 30,
+            "complete": true,
+            "frame0": [
+              468,
+              506,
+              682,
+              1196,
+              1016,
+              1506,
+              1636,
+              108,
+              249,
+              1360,
+              743,
+              1615,
+              914,
+              781,
+              812,
+              803
+            ],
+            "frames": 41,
+            "terminal_line": 33,
+            "terminal": "ok",
+            "text24": "我听清楚了，你说的是苏州，对吗？",
+            "chunks": 14,
+            "wall_ms": 2304.0,
+            "candidate": "我听清楚了，你说的是苏州，对吗？",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 16639,
+        "confirm4_ms": 50,
+        "lead5_ms": 30,
+        "tail5_ms": 60,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#3",
+          "heard": "我听清楚了，你说的是苏州，对吗？",
+          "ref_chars": 13,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      },
+      "On": {
+        "first_ms": 276.16017100808676,
+        "raw_voice_ms": 306.16017100808676,
+        "raw_sustained_ms": 306.16017100808676,
+        "total_ms": 2292.8749560087454,
+        "raw_underrun_ms": 0,
+        "text": "我听清楚了，你说的是苏州，对吗？",
+        "tag": "confirm_0",
+        "sha256": "66d33790b74f0fb3e456d0128065a4864faa79a7cd1a2c857caedf462ef2a379",
+        "audio_ms": 2315.0,
+        "active5_ms": 1785,
+        "active10_ms": 1810,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 306.16017100808676,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "我听清楚了，你说的是苏州，对吗？",
+            "我听清楚了，你说的是苏州，对吗！",
+            "我听清楚了，你说的是苏州，对吗。",
+            "我听清楚了，你说的是苏州，对吗，。",
+            "我听清楚了，你说的是苏州，对吗。，。",
+            "我听清楚了你说的是苏州对吗。"
+          ],
+          "tts_text": "我听清楚了，你说的是苏州，对吗？"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          4920,
+          5760,
+          5760,
+          5400,
+          1920,
+          5760,
+          5760,
+          5760,
+          5760,
+          240,
+          2760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 468,
+            "line": 30,
+            "complete": true,
+            "frame0": [
+              468,
+              506,
+              682,
+              1196,
+              1016,
+              1506,
+              1636,
+              108,
+              249,
+              1360,
+              743,
+              1615,
+              914,
+              781,
+              812,
+              803
+            ],
+            "frames": 41,
+            "terminal_line": 33,
+            "terminal": "ok",
+            "text24": "我听清楚了，你说的是苏州，对吗？",
+            "chunks": 14,
+            "wall_ms": 2290.8,
+            "candidate": "我听清楚了，你说的是苏州，对吗？",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 16639,
+        "confirm4_ms": 50,
+        "lead5_ms": 30,
+        "tail5_ms": 60,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#27",
+          "heard": "我听清楚了，你说的是苏州，对吗？",
+          "ref_chars": 13,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      }
+    },
+    "pause": {
+      "ack": false,
+      "strict_both": true,
+      "same": {
+        "pcm": true,
+        "packet": true,
+        "gateway": true,
+        "codes": true,
+        "frames": true,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 0,
+      "delta": {
+        "first_ms": -1.5732500032754615,
+        "raw_voice_ms": -1.5732500032754615,
+        "raw_sustained_ms": -1.5732500032754615,
+        "total_ms": -7.534695003414527,
+        "raw_underrun_ms": 0
+      },
+      "Off": {
+        "first_ms": 435.66544000350405,
+        "raw_voice_ms": 465.66544000350405,
+        "raw_sustained_ms": 465.66544000350405,
+        "total_ms": 1621.0767349984962,
+        "raw_underrun_ms": 0,
+        "text": "小明。记得你住在北京，",
+        "tag": "pause_0",
+        "sha256": "2ea93960f4fdf53ff8821e6c537a91341611e87559646a4a6c4ce815c9b9ad68",
+        "audio_ms": 1800.0,
+        "active5_ms": 1405,
+        "active10_ms": 1410,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 465.66544000350405,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "小明，记得你住在北京。",
+            "小明，记得你住在北京！",
+            "小明，记得你住在北京，。",
+            "小明，记得你住在北京。，。"
+          ],
+          "tts_text": "小明，记得你住在北京。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          5040,
+          5760,
+          4920,
+          4440,
+          5760,
+          5760,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 468,
+            "line": 34,
+            "complete": true,
+            "frame0": [
+              468,
+              506,
+              682,
+              1093,
+              689,
+              810,
+              725,
+              108,
+              1611,
+              455,
+              743,
+              1615,
+              1677,
+              781,
+              812,
+              803
+            ],
+            "frames": 29,
+            "terminal_line": 37,
+            "terminal": "ok",
+            "text24": "小明，记得你住在北京。",
+            "chunks": 10,
+            "wall_ms": 1619.4,
+            "candidate": "小明，记得你住在北京。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 14911,
+        "confirm4_ms": 50,
+        "lead5_ms": 30,
+        "tail5_ms": 95,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#4",
+          "heard": "小明，记得你住在北京。",
+          "ref_chars": 9,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      },
+      "On": {
+        "first_ms": 434.0921900002286,
+        "raw_voice_ms": 464.0921900002286,
+        "raw_sustained_ms": 464.0921900002286,
+        "total_ms": 1613.5420399950817,
+        "raw_underrun_ms": 0,
+        "text": "小明。记得你住在北京，",
+        "tag": "pause_0",
+        "sha256": "2ea93960f4fdf53ff8821e6c537a91341611e87559646a4a6c4ce815c9b9ad68",
+        "audio_ms": 1800.0,
+        "active5_ms": 1405,
+        "active10_ms": 1410,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 464.0921900002286,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "小明，记得你住在北京。",
+            "小明，记得你住在北京！",
+            "小明，记得你住在北京，。",
+            "小明，记得你住在北京。，。"
+          ],
+          "tts_text": "小明，记得你住在北京。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          5040,
+          5760,
+          4920,
+          4440,
+          5760,
+          5760,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 468,
+            "line": 34,
+            "complete": true,
+            "frame0": [
+              468,
+              506,
+              682,
+              1093,
+              689,
+              810,
+              725,
+              108,
+              1611,
+              455,
+              743,
+              1615,
+              1677,
+              781,
+              812,
+              803
+            ],
+            "frames": 29,
+            "terminal_line": 37,
+            "terminal": "ok",
+            "text24": "小明，记得你住在北京。",
+            "chunks": 10,
+            "wall_ms": 1611.6,
+            "candidate": "小明，记得你住在北京。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 14911,
+        "confirm4_ms": 50,
+        "lead5_ms": 30,
+        "tail5_ms": 95,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#28",
+          "heard": "小明，记得你住在北京。",
+          "ref_chars": 9,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      }
+    },
+    "joined": {
+      "ack": false,
+      "strict_both": true,
+      "same": {
+        "pcm": true,
+        "packet": true,
+        "gateway": true,
+        "codes": true,
+        "frames": true,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 0,
+      "delta": {
+        "first_ms": -2.0375830063130707,
+        "raw_voice_ms": -2.0375830063130707,
+        "raw_sustained_ms": -2.0375830063130707,
+        "total_ms": -7.151284997235052,
+        "raw_underrun_ms": 0
+      },
+      "Off": {
+        "first_ms": 436.07508300920017,
+        "raw_voice_ms": 466.07508300920017,
+        "raw_sustained_ms": 466.07508300920017,
+        "total_ms": 1621.3995220023207,
+        "raw_underrun_ms": 0,
+        "text": "小明，记得你住在北京。",
+        "tag": "joined_0",
+        "sha256": "2ea93960f4fdf53ff8821e6c537a91341611e87559646a4a6c4ce815c9b9ad68",
+        "audio_ms": 1800.0,
+        "active5_ms": 1405,
+        "active10_ms": 1410,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 466.07508300920017,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "小明，记得你住在北京。",
+            "小明，记得你住在北京！",
+            "小明，记得你住在北京，。",
+            "小明，记得你住在北京。，。",
+            "小明记得你住在北京。"
+          ],
+          "tts_text": "小明，记得你住在北京。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          5040,
+          5760,
+          4920,
+          4440,
+          5760,
+          5760,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 468,
+            "line": 38,
+            "complete": true,
+            "frame0": [
+              468,
+              506,
+              682,
+              1093,
+              689,
+              810,
+              725,
+              108,
+              1611,
+              455,
+              743,
+              1615,
+              1677,
+              781,
+              812,
+              803
+            ],
+            "frames": 29,
+            "terminal_line": 41,
+            "terminal": "ok",
+            "text24": "小明，记得你住在北京。",
+            "chunks": 10,
+            "wall_ms": 1619.5,
+            "candidate": "小明，记得你住在北京。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 14911,
+        "confirm4_ms": 50,
+        "lead5_ms": 30,
+        "tail5_ms": 95,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#5",
+          "heard": "小明，记得你住在北京。",
+          "ref_chars": 9,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      },
+      "On": {
+        "first_ms": 434.0375000028871,
+        "raw_voice_ms": 464.0375000028871,
+        "raw_sustained_ms": 464.0375000028871,
+        "total_ms": 1614.2482370050857,
+        "raw_underrun_ms": 0,
+        "text": "小明，记得你住在北京。",
+        "tag": "joined_0",
+        "sha256": "2ea93960f4fdf53ff8821e6c537a91341611e87559646a4a6c4ce815c9b9ad68",
+        "audio_ms": 1800.0,
+        "active5_ms": 1405,
+        "active10_ms": 1410,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 464.0375000028871,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "小明，记得你住在北京。",
+            "小明，记得你住在北京！",
+            "小明，记得你住在北京，。",
+            "小明，记得你住在北京。，。",
+            "小明记得你住在北京。"
+          ],
+          "tts_text": "小明，记得你住在北京。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          5040,
+          5760,
+          4920,
+          4440,
+          5760,
+          5760,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 468,
+            "line": 38,
+            "complete": true,
+            "frame0": [
+              468,
+              506,
+              682,
+              1093,
+              689,
+              810,
+              725,
+              108,
+              1611,
+              455,
+              743,
+              1615,
+              1677,
+              781,
+              812,
+              803
+            ],
+            "frames": 29,
+            "terminal_line": 41,
+            "terminal": "ok",
+            "text24": "小明，记得你住在北京。",
+            "chunks": 10,
+            "wall_ms": 1612.1,
+            "candidate": "小明，记得你住在北京。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 14911,
+        "confirm4_ms": 50,
+        "lead5_ms": 30,
+        "tail5_ms": 95,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#29",
+          "heard": "小明，记得你住在北京。",
+          "ref_chars": 9,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      }
+    },
+    "retry": {
+      "ack": true,
+      "strict_both": true,
+      "same": {
+        "pcm": false,
+        "packet": false,
+        "gateway": false,
+        "codes": true,
+        "frames": false,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 14,
+      "delta": {
+        "first_ms": 315.70629800262395,
+        "raw_voice_ms": 345.70629800262395,
+        "raw_sustained_ms": 145.70629800262395,
+        "total_ms": 283.92933499708306,
+        "raw_underrun_ms": 9.013588010566309
+      },
+      "Off": {
+        "first_ms": 553.6046119959792,
+        "raw_voice_ms": 553.6046119959792,
+        "raw_sustained_ms": 753.6046119959792,
+        "total_ms": 1380.1696000009542,
+        "raw_underrun_ms": 0,
+        "text": "苹果可以当零食。",
+        "tag": "retry_0",
+        "sha256": "c3695b3b17b30e402263befb4c74b21714b9e58b06ba9eee66e6ec006e9bb441",
+        "audio_ms": 1360.0,
+        "active5_ms": 1100,
+        "active10_ms": 1130,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 753.6046119959792,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 2,
+          "candidates": [
+            "苹果可以当零食。",
+            "苹果可以当零食！",
+            "苹果可以当零食，。",
+            "苹果可以当零食。，。"
+          ],
+          "tts_text": "苹果可以当零食！"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 468,
+            "line": 42,
+            "complete": null,
+            "frame0": [
+              468,
+              506,
+              682,
+              1209,
+              2024,
+              985,
+              1452,
+              1544,
+              993,
+              455,
+              743,
+              362,
+              1384,
+              781,
+              85,
+              803
+            ],
+            "terminal_line": 44,
+            "terminal": "no-onset",
+            "chunks": 3,
+            "wall_ms": 434.0,
+            "candidate": "苹果可以当零食。",
+            "mapping": "order"
+          },
+          {
+            "first": 439,
+            "line": 45,
+            "complete": true,
+            "frame0": [
+              439,
+              105,
+              1386,
+              1515,
+              1191,
+              104,
+              512,
+              1296,
+              1266,
+              26,
+              1093,
+              989,
+              472,
+              365,
+              24,
+              764
+            ],
+            "frames": 17,
+            "terminal_line": 48,
+            "terminal": "ok",
+            "text24": "苹果可以当零食！",
+            "chunks": 6,
+            "wall_ms": 943.0,
+            "candidate": "苹果可以当零食！",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 19071,
+        "confirm4_ms": 220,
+        "lead5_ms": 0,
+        "tail5_ms": 50,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#6",
+          "heard": "苹果可以当零食。",
+          "ref_chars": 7,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      },
+      "On": {
+        "first_ms": 869.3109099986032,
+        "raw_voice_ms": 899.3109099986032,
+        "raw_sustained_ms": 899.3109099986032,
+        "total_ms": 1664.0989349980373,
+        "raw_underrun_ms": 9.013588010566309,
+        "text": "苹果可以当零食。",
+        "tag": "retry_0",
+        "sha256": "83694de0f80ba15da77d61e273b2a5a2c9666b9a6fe4168069119acb61b64b92",
+        "audio_ms": 1270.0,
+        "active5_ms": 1210,
+        "active10_ms": 1220,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 899.3109099986032,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 2,
+          "candidates": [
+            "苹果可以当零食。",
+            "苹果可以当零食！",
+            "苹果可以当零食，。",
+            "苹果可以当零食。，。"
+          ],
+          "onset_retry_v1": true,
+          "tts_text": "苹果可以当零食。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3600,
+          5760,
+          5760,
+          5760,
+          5760,
+          3840
+        ],
+        "attempts": [
+          {
+            "first": 468,
+            "line": 42,
+            "complete": null,
+            "frame0": [
+              468,
+              506,
+              682,
+              1209,
+              2024,
+              985,
+              1452,
+              1544,
+              993,
+              455,
+              743,
+              362,
+              1384,
+              781,
+              85,
+              803
+            ],
+            "terminal_line": 44,
+            "terminal": "no-onset",
+            "chunks": 3,
+            "wall_ms": 432.3,
+            "candidate": "苹果可以当零食。",
+            "mapping": "order"
+          },
+          {
+            "first": 439,
+            "line": 47,
+            "complete": true,
+            "frame0": [
+              439,
+              105,
+              848,
+              2016,
+              1936,
+              66,
+              1085,
+              1552,
+              993,
+              86,
+              1581,
+              1382,
+              492,
+              377,
+              798,
+              178
+            ],
+            "frames": 22,
+            "terminal_line": 50,
+            "terminal": "ok",
+            "text24": "苹果可以当零食。",
+            "chunks": 8,
+            "wall_ms": 1229.2,
+            "candidate": "苹果可以当零食。",
+            "mapping": "order+prefix",
+            "margin": 0.25
+          }
+        ],
+        "peak": 21887,
+        "confirm4_ms": 50,
+        "lead5_ms": 30,
+        "tail5_ms": 20,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#30",
+          "heard": "苹果可以当零食。",
+          "ref_chars": 7,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      }
+    },
+    "retry_alt": {
+      "ack": false,
+      "strict_both": true,
+      "same": {
+        "pcm": true,
+        "packet": true,
+        "gateway": true,
+        "codes": true,
+        "frames": true,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 0,
+      "delta": {
+        "first_ms": -0.9180969937006012,
+        "raw_voice_ms": -0.9180969937006012,
+        "raw_sustained_ms": -0.9654389903880656,
+        "total_ms": -6.4397549867862836,
+        "raw_underrun_ms": -0.047341996687464416
+      },
+      "Off": {
+        "first_ms": 115.80237299494911,
+        "raw_voice_ms": 115.80237299494911,
+        "raw_sustained_ms": 315.8497149916366,
+        "total_ms": 944.785610990948,
+        "raw_underrun_ms": 0.047341996687464416,
+        "text": "苹果可以当零食！",
+        "tag": "retry_alt_0",
+        "sha256": "c3695b3b17b30e402263befb4c74b21714b9e58b06ba9eee66e6ec006e9bb441",
+        "audio_ms": 1360.0,
+        "active5_ms": 1100,
+        "active10_ms": 1130,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 315.8497149916366,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "苹果可以当零食！",
+            "苹果可以当零食。",
+            "苹果可以当零食，。",
+            "苹果可以当零食。，。"
+          ],
+          "tts_text": "苹果可以当零食！"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 49,
+            "complete": true,
+            "frame0": [
+              439,
+              105,
+              1386,
+              1515,
+              1191,
+              104,
+              512,
+              1296,
+              1266,
+              26,
+              1093,
+              989,
+              472,
+              365,
+              24,
+              764
+            ],
+            "frames": 17,
+            "terminal_line": 52,
+            "terminal": "ok",
+            "text24": "苹果可以当零食！",
+            "chunks": 6,
+            "wall_ms": 943.0,
+            "candidate": "苹果可以当零食！",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 19071,
+        "confirm4_ms": 220,
+        "lead5_ms": 0,
+        "tail5_ms": 50,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#7",
+          "heard": "苹果可以当零食。",
+          "ref_chars": 7,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      },
+      "On": {
+        "first_ms": 114.88427600124851,
+        "raw_voice_ms": 114.88427600124851,
+        "raw_sustained_ms": 314.8842760012485,
+        "total_ms": 938.3458560041618,
+        "raw_underrun_ms": 0,
+        "text": "苹果可以当零食！",
+        "tag": "retry_alt_0",
+        "sha256": "c3695b3b17b30e402263befb4c74b21714b9e58b06ba9eee66e6ec006e9bb441",
+        "audio_ms": 1360.0,
+        "active5_ms": 1100,
+        "active10_ms": 1130,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 314.8842760012485,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "苹果可以当零食！",
+            "苹果可以当零食。",
+            "苹果可以当零食，。",
+            "苹果可以当零食。，。"
+          ],
+          "tts_text": "苹果可以当零食！"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 51,
+            "complete": true,
+            "frame0": [
+              439,
+              105,
+              1386,
+              1515,
+              1191,
+              104,
+              512,
+              1296,
+              1266,
+              26,
+              1093,
+              989,
+              472,
+              365,
+              24,
+              764
+            ],
+            "frames": 17,
+            "terminal_line": 54,
+            "terminal": "ok",
+            "text24": "苹果可以当零食！",
+            "chunks": 6,
+            "wall_ms": 937.0,
+            "candidate": "苹果可以当零食！",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 19071,
+        "confirm4_ms": 220,
+        "lead5_ms": 0,
+        "tail5_ms": 50,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#31",
+          "heard": "苹果可以当零食。",
+          "ref_chars": 7,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      }
+    },
+    "story": {
+      "ack": true,
+      "strict_both": true,
+      "same": {
+        "pcm": false,
+        "packet": false,
+        "gateway": false,
+        "codes": true,
+        "frames": false,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 14,
+      "delta": {
+        "first_ms": -6.005981005728245,
+        "raw_voice_ms": -86.00598100572824,
+        "raw_sustained_ms": 232.65541999891866,
+        "total_ms": 279.82764499029145,
+        "raw_underrun_ms": 153.3236369950464
+      },
+      "Off": {
+        "first_ms": 557.8548850025982,
+        "raw_voice_ms": 637.8548850025982,
+        "raw_sustained_ms": 637.8548850025982,
+        "total_ms": 1386.1495529999956,
+        "raw_underrun_ms": 0.05764500005170703,
+        "text": "安静地享受时光。",
+        "tag": "story_0",
+        "sha256": "a3dbcb1bb4655d10519cf3923b7543306d7d27f6627041207a106002bfc8ce2f",
+        "audio_ms": 1360.0,
+        "active5_ms": 1210,
+        "active10_ms": 1230,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 637.8548850025982,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 2,
+          "candidates": [
+            "安静地享受时光。",
+            "安静地享受时光！",
+            "安静地享受时光，。",
+            "安静地享受时光。，。"
+          ],
+          "tts_text": "安静地享受时光！"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 468,
+            "line": 53,
+            "complete": null,
+            "frame0": [
+              468,
+              957,
+              1402,
+              241,
+              551,
+              474,
+              1636,
+              108,
+              1304,
+              38,
+              743,
+              362,
+              914,
+              1838,
+              82,
+              803
+            ],
+            "terminal_line": 55,
+            "terminal": "no-onset",
+            "chunks": 3,
+            "wall_ms": 438.1,
+            "candidate": "安静地享受时光。",
+            "mapping": "order"
+          },
+          {
+            "first": 439,
+            "line": 56,
+            "complete": true,
+            "frame0": [
+              439,
+              105,
+              1386,
+              1615,
+              1191,
+              244,
+              966,
+              1140,
+              291,
+              240,
+              144,
+              780,
+              835,
+              484,
+              1975,
+              103
+            ],
+            "frames": 17,
+            "terminal_line": 59,
+            "terminal": "ok",
+            "text24": "安静地享受时光！",
+            "chunks": 6,
+            "wall_ms": 945.2,
+            "candidate": "安静地享受时光！",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 13823,
+        "confirm4_ms": 105,
+        "lead5_ms": 0,
+        "tail5_ms": 20,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#8",
+          "heard": "安静地享受时光。",
+          "ref_chars": 7,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      },
+      "On": {
+        "first_ms": 551.8489039968699,
+        "raw_voice_ms": 551.8489039968699,
+        "raw_sustained_ms": 870.5103050015168,
+        "total_ms": 1665.977197990287,
+        "raw_underrun_ms": 153.3812819950981,
+        "text": "安静地享受时光。",
+        "tag": "story_0",
+        "sha256": "3ac78a832fa750dd3c286dcf9097b237da4a1e8ea539ee9059139a4f4125c03d",
+        "audio_ms": 1445.0,
+        "active5_ms": 1200,
+        "active10_ms": 1210,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 870.5103050015168,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 2,
+          "candidates": [
+            "安静地享受时光。",
+            "安静地享受时光！",
+            "安静地享受时光，。",
+            "安静地享受时光。，。"
+          ],
+          "onset_retry_v1": true,
+          "tts_text": "安静地享受时光。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          720,
+          3240,
+          5760,
+          5760,
+          5760,
+          5760,
+          3840
+        ],
+        "attempts": [
+          {
+            "first": 468,
+            "line": 55,
+            "complete": null,
+            "frame0": [
+              468,
+              957,
+              1402,
+              241,
+              551,
+              474,
+              1636,
+              108,
+              1304,
+              38,
+              743,
+              362,
+              914,
+              1838,
+              82,
+              803
+            ],
+            "terminal_line": 57,
+            "terminal": "no-onset",
+            "chunks": 3,
+            "wall_ms": 433.1,
+            "candidate": "安静地享受时光。",
+            "mapping": "order"
+          },
+          {
+            "first": 439,
+            "line": 60,
+            "complete": true,
+            "frame0": [
+              439,
+              1227,
+              1386,
+              900,
+              819,
+              164,
+              609,
+              575,
+              1557,
+              399,
+              1745,
+              444,
+              1360,
+              259,
+              359,
+              547
+            ],
+            "frames": 22,
+            "terminal_line": 63,
+            "terminal": "ok",
+            "text24": "安静地享受时光。",
+            "chunks": 8,
+            "wall_ms": 1230.4,
+            "candidate": "安静地享受时光。",
+            "mapping": "order+prefix",
+            "margin": 0.125
+          }
+        ],
+        "peak": 16255,
+        "confirm4_ms": 210,
+        "lead5_ms": 0,
+        "tail5_ms": 15,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#32",
+          "heard": "安静地享受时光。",
+          "ref_chars": 7,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      }
+    },
+    "fruit": {
+      "ack": true,
+      "strict_both": true,
+      "same": {
+        "pcm": false,
+        "packet": false,
+        "gateway": false,
+        "codes": true,
+        "frames": false,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 6,
+      "delta": {
+        "first_ms": -3.906106998329051,
+        "raw_voice_ms": -3.906106998329051,
+        "raw_sustained_ms": -54.86759799940046,
+        "total_ms": -113.48418098350521,
+        "raw_underrun_ms": -111.21930100023746
+      },
+      "Off": {
+        "first_ms": 557.0578339975327,
+        "raw_voice_ms": 557.0578339975327,
+        "raw_sustained_ms": 878.0193249986041,
+        "total_ms": 2241.288152989,
+        "raw_underrun_ms": 111.21930100023746,
+        "text": "猕猴桃和柚子都含有维生素。",
+        "tag": "fruit_0",
+        "sha256": "cd02e2f850defd4276737f3877d9ed4b4b6d917d71cbb0c7600d1d4770ecbc16",
+        "audio_ms": 2290.0,
+        "active5_ms": 1860,
+        "active10_ms": 1880,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 878.0193249986041,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 2,
+          "candidates": [
+            "猕猴桃和柚子都含有维生素。",
+            "猕猴桃和柚子都含有维生素！",
+            "猕猴桃和柚子都含有维生素，。",
+            "猕猴桃和柚子都含有维生素。，。"
+          ],
+          "tts_text": "猕猴桃和柚子都含有维生素！"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          3840,
+          1200,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 468,
+            "line": 60,
+            "complete": null,
+            "frame0": [
+              468,
+              506,
+              682,
+              279,
+              1531,
+              804,
+              1452,
+              108,
+              1440,
+              38,
+              743,
+              1382,
+              1160,
+              1484,
+              85,
+              803
+            ],
+            "terminal_line": 62,
+            "terminal": "no-onset",
+            "chunks": 3,
+            "wall_ms": 437.7,
+            "candidate": "猕猴桃和柚子都含有维生素。",
+            "mapping": "order"
+          },
+          {
+            "first": 439,
+            "line": 63,
+            "complete": true,
+            "frame0": [
+              439,
+              105,
+              1386,
+              1515,
+              1191,
+              104,
+              309,
+              898,
+              30,
+              240,
+              1269,
+              1978,
+              1700,
+              961,
+              339,
+              109
+            ],
+            "frames": 32,
+            "terminal_line": 66,
+            "terminal": "ok",
+            "text24": "猕猴桃和柚子都含有维生素！",
+            "chunks": 11,
+            "wall_ms": 1800.8,
+            "candidate": "猕猴桃和柚子都含有维生素！",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 26367,
+        "confirm4_ms": 340,
+        "lead5_ms": 0,
+        "tail5_ms": 95,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#9",
+          "heard": "猕猴桃和柚子都含有维生素。",
+          "ref_chars": 12,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      },
+      "On": {
+        "first_ms": 553.1517269992037,
+        "raw_voice_ms": 553.1517269992037,
+        "raw_sustained_ms": 823.1517269992037,
+        "total_ms": 2127.803972005495,
+        "raw_underrun_ms": 0,
+        "text": "猕猴桃和柚子都含有维生素。",
+        "tag": "fruit_0",
+        "sha256": "33876deb59fff42016cd1c42b1fc2e7ced836bbfbb6e70e8a499990430af04e1",
+        "audio_ms": 2345.0,
+        "active5_ms": 1795,
+        "active10_ms": 1810,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 1023.1517269992037,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 2,
+          "candidates": [
+            "猕猴桃和柚子都含有维生素。",
+            "猕猴桃和柚子都含有维生素！",
+            "猕猴桃和柚子都含有维生素，。",
+            "猕猴桃和柚子都含有维生素。，。"
+          ],
+          "onset_retry_v1": true,
+          "tts_text": "猕猴桃和柚子都含有维生素。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          4440,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          1920
+        ],
+        "attempts": [
+          {
+            "first": 468,
+            "line": 64,
+            "complete": null,
+            "frame0": [
+              468,
+              506,
+              682,
+              279,
+              1531,
+              804,
+              1452,
+              108,
+              1440,
+              38,
+              743,
+              1382,
+              1160,
+              1484,
+              85,
+              803
+            ],
+            "terminal_line": 66,
+            "terminal": "no-onset",
+            "chunks": 3,
+            "wall_ms": 434.6,
+            "candidate": "猕猴桃和柚子都含有维生素。",
+            "mapping": "order"
+          },
+          {
+            "first": 439,
+            "line": 69,
+            "complete": true,
+            "frame0": [
+              439,
+              105,
+              1386,
+              1515,
+              1191,
+              104,
+              309,
+              898,
+              30,
+              240,
+              1607,
+              870,
+              455,
+              438,
+              1431,
+              1629
+            ],
+            "frames": 30,
+            "terminal_line": 72,
+            "terminal": "ok",
+            "text24": "猕猴桃和柚子都含有维生素。",
+            "chunks": 11,
+            "wall_ms": 1690.7,
+            "candidate": "猕猴桃和柚子都含有维生素。",
+            "mapping": "order+prefix",
+            "margin": 0.125
+          }
+        ],
+        "peak": 24703,
+        "confirm4_ms": 260,
+        "lead5_ms": 0,
+        "tail5_ms": 90,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#33",
+          "heard": "猕猴桃和柚子都含有维生素。",
+          "ref_chars": 12,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      }
+    },
+    "correction": {
+      "ack": false,
+      "strict_both": true,
+      "same": {
+        "pcm": true,
+        "packet": true,
+        "gateway": true,
+        "codes": true,
+        "frames": true,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 0,
+      "delta": {
+        "first_ms": -1.844111000536941,
+        "raw_voice_ms": -1.844111000536941,
+        "raw_sustained_ms": -1.844111000536941,
+        "total_ms": -12.607904005562887,
+        "raw_underrun_ms": -0.8992699912050739
+      },
+      "Off": {
+        "first_ms": 117.94288700912148,
+        "raw_voice_ms": 117.94288700912148,
+        "raw_sustained_ms": 247.94288700912148,
+        "total_ms": 1796.5532460075337,
+        "raw_underrun_ms": 0.8992699912050739,
+        "text": "刚才说错了，集合地点改在北门。",
+        "tag": "correction_0",
+        "sha256": "188e774b0aaa8527e3d2ad48f1b207ebb9825af76a241dfef8634e54a7b11b3a",
+        "audio_ms": 2350.0,
+        "active5_ms": 1905,
+        "active10_ms": 1940,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 247.94288700912148,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "刚才说错了，集合地点改在北门。",
+            "刚才说错了，集合地点改在北门！",
+            "刚才说错了，集合地点改在北门，。",
+            "刚才说错了，集合地点改在北门。，。",
+            "刚才说错了集合地点改在北门。"
+          ],
+          "tts_text": "刚才说错了，集合地点改在北门。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          5760,
+          5760,
+          5760,
+          3840,
+          2640,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 67,
+            "complete": true,
+            "frame0": [
+              439,
+              105,
+              1386,
+              1515,
+              1191,
+              104,
+              512,
+              1638,
+              307,
+              162,
+              294,
+              756,
+              0,
+              147,
+              1437,
+              1779
+            ],
+            "frames": 32,
+            "terminal_line": 70,
+            "terminal": "ok",
+            "text24": "刚才说错了，集合地点改在北门。",
+            "chunks": 11,
+            "wall_ms": 1794.7,
+            "candidate": "刚才说错了，集合地点改在北门。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 15359,
+        "confirm4_ms": 150,
+        "lead5_ms": 0,
+        "tail5_ms": 55,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#10",
+          "heard": "刚才说错了，集合地点改在北门。",
+          "ref_chars": 13,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      },
+      "On": {
+        "first_ms": 116.09877600858454,
+        "raw_voice_ms": 116.09877600858454,
+        "raw_sustained_ms": 246.09877600858454,
+        "total_ms": 1783.9453420019709,
+        "raw_underrun_ms": 0,
+        "text": "刚才说错了，集合地点改在北门。",
+        "tag": "correction_0",
+        "sha256": "188e774b0aaa8527e3d2ad48f1b207ebb9825af76a241dfef8634e54a7b11b3a",
+        "audio_ms": 2350.0,
+        "active5_ms": 1905,
+        "active10_ms": 1940,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 246.09877600858454,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "刚才说错了，集合地点改在北门。",
+            "刚才说错了，集合地点改在北门！",
+            "刚才说错了，集合地点改在北门，。",
+            "刚才说错了，集合地点改在北门。，。",
+            "刚才说错了集合地点改在北门。"
+          ],
+          "tts_text": "刚才说错了，集合地点改在北门。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          5760,
+          5760,
+          5760,
+          3840,
+          2640,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 73,
+            "complete": true,
+            "frame0": [
+              439,
+              105,
+              1386,
+              1515,
+              1191,
+              104,
+              512,
+              1638,
+              307,
+              162,
+              294,
+              756,
+              0,
+              147,
+              1437,
+              1779
+            ],
+            "frames": 32,
+            "terminal_line": 76,
+            "terminal": "ok",
+            "text24": "刚才说错了，集合地点改在北门。",
+            "chunks": 11,
+            "wall_ms": 1781.9,
+            "candidate": "刚才说错了，集合地点改在北门。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 15359,
+        "confirm4_ms": 150,
+        "lead5_ms": 0,
+        "tail5_ms": 55,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#34",
+          "heard": "刚才说错了，集合地点改在北门。",
+          "ref_chars": 13,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      }
+    },
+    "negative": {
+      "ack": false,
+      "strict_both": true,
+      "same": {
+        "pcm": true,
+        "packet": true,
+        "gateway": true,
+        "codes": true,
+        "frames": true,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 0,
+      "delta": {
+        "first_ms": 0.21569800446741283,
+        "raw_voice_ms": 0.21569800446741283,
+        "raw_sustained_ms": 0.21569800446741283,
+        "total_ms": -8.355518992175348,
+        "raw_underrun_ms": -0.6628609990002587
+      },
+      "Off": {
+        "first_ms": 116.51973800326232,
+        "raw_voice_ms": 146.51973800326232,
+        "raw_sustained_ms": 146.51973800326232,
+        "total_ms": 1967.0523559907451,
+        "raw_underrun_ms": 9.927430999232456,
+        "text": "请不要关灯，也别调高空调温度。",
+        "tag": "negative_0",
+        "sha256": "a4e2e6f9ad8d98e215354970c8ef7ff5dfd189f55d4afadf1d4e3ca8c1f6188a",
+        "audio_ms": 2475.0,
+        "active5_ms": 2070,
+        "active10_ms": 2120,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 146.51973800326232,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "请不要关灯，也别调高空调温度。",
+            "请不要关灯，也别调高空调温度！",
+            "请不要关灯，也别调高空调温度，。",
+            "请不要关灯，也别调高空调温度。，。",
+            "请不要关灯也别调高空调温度。"
+          ],
+          "tts_text": "请不要关灯，也别调高空调温度。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3600,
+          5760,
+          5760,
+          5760,
+          5400,
+          4320,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 956,
+            "line": 71,
+            "complete": true,
+            "frame0": [
+              956,
+              2006,
+              1691,
+              291,
+              521,
+              783,
+              830,
+              654,
+              1574,
+              1316,
+              1169,
+              262,
+              517,
+              1491,
+              266,
+              1445
+            ],
+            "frames": 35,
+            "terminal_line": 74,
+            "terminal": "ok",
+            "text24": "请不要关灯，也别调高空调温度。",
+            "chunks": 12,
+            "wall_ms": 1965.2,
+            "candidate": "请不要关灯，也别调高空调温度。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 15423,
+        "confirm4_ms": 50,
+        "lead5_ms": 30,
+        "tail5_ms": 85,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#11",
+          "heard": "请不要关灯，也别调高空调温度。",
+          "ref_chars": 13,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      },
+      "On": {
+        "first_ms": 116.73543600772973,
+        "raw_voice_ms": 146.73543600772973,
+        "raw_sustained_ms": 146.73543600772973,
+        "total_ms": 1958.6968369985698,
+        "raw_underrun_ms": 9.264570000232197,
+        "text": "请不要关灯，也别调高空调温度。",
+        "tag": "negative_0",
+        "sha256": "a4e2e6f9ad8d98e215354970c8ef7ff5dfd189f55d4afadf1d4e3ca8c1f6188a",
+        "audio_ms": 2475.0,
+        "active5_ms": 2070,
+        "active10_ms": 2120,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 146.73543600772973,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "请不要关灯，也别调高空调温度。",
+            "请不要关灯，也别调高空调温度！",
+            "请不要关灯，也别调高空调温度，。",
+            "请不要关灯，也别调高空调温度。，。",
+            "请不要关灯也别调高空调温度。"
+          ],
+          "tts_text": "请不要关灯，也别调高空调温度。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3600,
+          5760,
+          5760,
+          5760,
+          5400,
+          4320,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 956,
+            "line": 77,
+            "complete": true,
+            "frame0": [
+              956,
+              2006,
+              1691,
+              291,
+              521,
+              783,
+              830,
+              654,
+              1574,
+              1316,
+              1169,
+              262,
+              517,
+              1491,
+              266,
+              1445
+            ],
+            "frames": 35,
+            "terminal_line": 80,
+            "terminal": "ok",
+            "text24": "请不要关灯，也别调高空调温度。",
+            "chunks": 12,
+            "wall_ms": 1956.6,
+            "candidate": "请不要关灯，也别调高空调温度。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 15423,
+        "confirm4_ms": 50,
+        "lead5_ms": 30,
+        "tail5_ms": 85,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#35",
+          "heard": "请不要关灯，也别调高空调温度。",
+          "ref_chars": 13,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      }
+    },
+    "date": {
+      "ack": false,
+      "strict_both": true,
+      "same": {
+        "pcm": true,
+        "packet": true,
+        "gateway": true,
+        "codes": true,
+        "frames": true,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 0,
+      "delta": {
+        "first_ms": -0.45539300481323153,
+        "raw_voice_ms": -0.45539300481323153,
+        "raw_sustained_ms": -0.45539300481323153,
+        "total_ms": -4.112925002118573,
+        "raw_underrun_ms": -0.8204960031434894
+      },
+      "Off": {
+        "first_ms": 116.6940139955841,
+        "raw_voice_ms": 146.6940139955841,
+        "raw_sustained_ms": 146.6940139955841,
+        "total_ms": 1868.28480999975,
+        "raw_underrun_ms": 85.14791700581554,
+        "text": "会议定在十二月二十三号下午两点半。",
+        "tag": "date_0",
+        "sha256": "d3533e45a946bd72ea50b41f3c174b9e600ace46dcbee223f3ad2d92609ad89b",
+        "audio_ms": 2555.0,
+        "active5_ms": 2440,
+        "active10_ms": 2470,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 146.6940139955841,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "会议定在十二月二十三号下午两点半。",
+            "会议定在十二月二十三号下午两点半！",
+            "会议定在十二月二十三号下午两点半，。",
+            "会议定在十二月二十三号下午两点半。，。"
+          ],
+          "tts_text": "会议定在十二月二十三号下午两点半。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          1800,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          1920
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 75,
+            "complete": true,
+            "frame0": [
+              439,
+              105,
+              141,
+              1557,
+              1047,
+              1953,
+              392,
+              1345,
+              1789,
+              26,
+              1702,
+              437,
+              914,
+              1484,
+              31,
+              640
+            ],
+            "frames": 33,
+            "terminal_line": 78,
+            "terminal": "ok",
+            "text24": "会议定在十二月二十三号下午两点半。",
+            "chunks": 12,
+            "wall_ms": 1866.4,
+            "candidate": "会议定在十二月二十三号下午两点半。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 18815,
+        "confirm4_ms": 50,
+        "lead5_ms": 30,
+        "tail5_ms": 10,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#12",
+          "heard": "会议定在十二月二十三号下午两点半。",
+          "ref_chars": 16,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      },
+      "On": {
+        "first_ms": 116.23862099077087,
+        "raw_voice_ms": 146.23862099077087,
+        "raw_sustained_ms": 146.23862099077087,
+        "total_ms": 1864.1718849976314,
+        "raw_underrun_ms": 84.32742100267205,
+        "text": "会议定在十二月二十三号下午两点半。",
+        "tag": "date_0",
+        "sha256": "d3533e45a946bd72ea50b41f3c174b9e600ace46dcbee223f3ad2d92609ad89b",
+        "audio_ms": 2555.0,
+        "active5_ms": 2440,
+        "active10_ms": 2470,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 146.23862099077087,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "会议定在十二月二十三号下午两点半。",
+            "会议定在十二月二十三号下午两点半！",
+            "会议定在十二月二十三号下午两点半，。",
+            "会议定在十二月二十三号下午两点半。，。"
+          ],
+          "tts_text": "会议定在十二月二十三号下午两点半。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          1800,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          1920
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 81,
+            "complete": true,
+            "frame0": [
+              439,
+              105,
+              141,
+              1557,
+              1047,
+              1953,
+              392,
+              1345,
+              1789,
+              26,
+              1702,
+              437,
+              914,
+              1484,
+              31,
+              640
+            ],
+            "frames": 33,
+            "terminal_line": 84,
+            "terminal": "ok",
+            "text24": "会议定在十二月二十三号下午两点半。",
+            "chunks": 12,
+            "wall_ms": 1862.1,
+            "candidate": "会议定在十二月二十三号下午两点半。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 18815,
+        "confirm4_ms": 50,
+        "lead5_ms": 30,
+        "tail5_ms": 10,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#36",
+          "heard": "会议定在十二月二十三号下午两点半。",
+          "ref_chars": 16,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      }
+    },
+    "currency": {
+      "ack": false,
+      "strict_both": true,
+      "same": {
+        "pcm": true,
+        "packet": true,
+        "gateway": true,
+        "codes": true,
+        "frames": true,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 0,
+      "delta": {
+        "first_ms": 2.4836049997247756,
+        "raw_voice_ms": 2.4836049997247756,
+        "raw_sustained_ms": 2.235333999269642,
+        "total_ms": 0.020184990717098117,
+        "raw_underrun_ms": -0.24827100045513362
+      },
+      "Off": {
+        "first_ms": 116.7842249997193,
+        "raw_voice_ms": 116.7842249997193,
+        "raw_sustained_ms": 667.0324960001744,
+        "total_ms": 1794.0160160069354,
+        "raw_underrun_ms": 0.24827100045513362,
+        "text": "这次一共花了一百零三元五角。",
+        "tag": "currency_0",
+        "sha256": "e8518e862a5cf963b68490c7751fe412345cf3295bf63b29309c891cef064ca6",
+        "audio_ms": 2515.0,
+        "active5_ms": 1905,
+        "active10_ms": 1930,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 667.0324960001744,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "这次一共花了一百零三元五角。",
+            "这次一共花了一百零三元五角！",
+            "这次一共花了一百零三元五角，。",
+            "这次一共花了一百零三元五角。，。"
+          ],
+          "tts_text": "这次一共花了一百零三元五角。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          5040,
+          5400,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 79,
+            "complete": true,
+            "frame0": [
+              439,
+              105,
+              1386,
+              1515,
+              1191,
+              104,
+              512,
+              1296,
+              1266,
+              26,
+              1093,
+              989,
+              158,
+              922,
+              904,
+              1933
+            ],
+            "frames": 32,
+            "terminal_line": 82,
+            "terminal": "ok",
+            "text24": "这次一共花了一百零三元五角。",
+            "chunks": 11,
+            "wall_ms": 1792.2,
+            "candidate": "这次一共花了一百零三元五角。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 18175,
+        "confirm4_ms": 570,
+        "lead5_ms": 0,
+        "tail5_ms": 65,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#13",
+          "heard": "這次一共花了一百零三元五角。",
+          "ref_chars": 13,
+          "edits": 1,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 1
+        }
+      },
+      "On": {
+        "first_ms": 119.26782999944407,
+        "raw_voice_ms": 119.26782999944407,
+        "raw_sustained_ms": 669.2678299994441,
+        "total_ms": 1794.0362009976525,
+        "raw_underrun_ms": 0,
+        "text": "这次一共花了一百零三元五角。",
+        "tag": "currency_0",
+        "sha256": "e8518e862a5cf963b68490c7751fe412345cf3295bf63b29309c891cef064ca6",
+        "audio_ms": 2515.0,
+        "active5_ms": 1905,
+        "active10_ms": 1930,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 669.2678299994441,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "这次一共花了一百零三元五角。",
+            "这次一共花了一百零三元五角！",
+            "这次一共花了一百零三元五角，。",
+            "这次一共花了一百零三元五角。，。"
+          ],
+          "tts_text": "这次一共花了一百零三元五角。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          5040,
+          5400,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 85,
+            "complete": true,
+            "frame0": [
+              439,
+              105,
+              1386,
+              1515,
+              1191,
+              104,
+              512,
+              1296,
+              1266,
+              26,
+              1093,
+              989,
+              158,
+              922,
+              904,
+              1933
+            ],
+            "frames": 32,
+            "terminal_line": 88,
+            "terminal": "ok",
+            "text24": "这次一共花了一百零三元五角。",
+            "chunks": 11,
+            "wall_ms": 1791.9,
+            "candidate": "这次一共花了一百零三元五角。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 18175,
+        "confirm4_ms": 570,
+        "lead5_ms": 0,
+        "tail5_ms": 65,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#37",
+          "heard": "這次一共花了一百零三元五角。",
+          "ref_chars": 13,
+          "edits": 1,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 1
+        }
+      }
+    },
+    "polyphone": {
+      "ack": true,
+      "strict_both": false,
+      "same": {
+        "pcm": false,
+        "packet": false,
+        "gateway": false,
+        "codes": true,
+        "frames": false,
+        "terminal": false
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 15,
+      "delta": {
+        "first_ms": -2.5808310019783676,
+        "raw_voice_ms": -32.58083100197837,
+        "raw_sustained_ms": null,
+        "total_ms": -657.5464920024388,
+        "raw_underrun_ms": -121.65955700096674
+      },
+      "Off": {
+        "first_ms": 554.3777019920526,
+        "raw_voice_ms": 584.3777019920526,
+        "raw_sustained_ms": 875.7492439908674,
+        "total_ms": 2016.2227539985906,
+        "raw_underrun_ms": 121.65955700096674,
+        "text": "银行门口停着一辆自行车。",
+        "tag": "polyphone_0",
+        "sha256": "11a127952465342b8b6fe54a723b329a4b5a72fcbf6e8a9e95cdb9ba17e6217f",
+        "audio_ms": 1960.0,
+        "active5_ms": 1590,
+        "active10_ms": 1590,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 875.7492439908674,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 2,
+          "candidates": [
+            "银行门口停着一辆自行车。",
+            "银行门口停着一辆自行车！",
+            "银行门口停着一辆自行车，。",
+            "银行门口停着一辆自行车。，。"
+          ],
+          "tts_text": "银行门口停着一辆自行车！"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3240,
+          3480,
+          1920,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          3840
+        ],
+        "attempts": [
+          {
+            "first": 468,
+            "line": 83,
+            "complete": null,
+            "frame0": [
+              468,
+              506,
+              928,
+              1336,
+              735,
+              1372,
+              944,
+              1034,
+              1440,
+              38,
+              743,
+              1047,
+              527,
+              1700,
+              812,
+              901
+            ],
+            "terminal_line": 85,
+            "terminal": "no-onset",
+            "chunks": 3,
+            "wall_ms": 434.6,
+            "candidate": "银行门口停着一辆自行车。",
+            "mapping": "order"
+          },
+          {
+            "first": 439,
+            "line": 86,
+            "complete": true,
+            "frame0": [
+              439,
+              1429,
+              1991,
+              553,
+              1211,
+              1406,
+              1111,
+              144,
+              347,
+              419,
+              191,
+              1126,
+              848,
+              851,
+              2046,
+              1176
+            ],
+            "frames": 28,
+            "terminal_line": 89,
+            "terminal": "ok",
+            "text24": "银行门口停着一辆自行车！",
+            "chunks": 10,
+            "wall_ms": 1578.4,
+            "candidate": "银行门口停着一辆自行车！",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 17151,
+        "confirm4_ms": 300,
+        "lead5_ms": 30,
+        "tail5_ms": 70,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#14",
+          "heard": "银行门口停着一辆自行车。",
+          "ref_chars": 11,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      },
+      "On": {
+        "first_ms": 551.7968709900742,
+        "raw_voice_ms": 551.7968709900742,
+        "raw_sustained_ms": null,
+        "total_ms": 1358.6762619961519,
+        "raw_underrun_ms": 0,
+        "text": "银行门口停着一辆自行车。",
+        "tag": "polyphone_0",
+        "sha256": "016ab27e63ce3b4179b1a657f1953dc8aefed27c0ae776f0321e009d2cd3e075",
+        "audio_ms": 205.0,
+        "active5_ms": 10,
+        "active10_ms": 10,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": null,
+        "gateway": {
+          "failed": false,
+          "tail_cut": true,
+          "attempts": 2,
+          "candidates": [
+            "银行门口停着一辆自行车。",
+            "银行门口停着一辆自行车！",
+            "银行门口停着一辆自行车，。",
+            "银行门口停着一辆自行车。，。"
+          ],
+          "onset_retry_v1": true,
+          "tts_text": "银行门口停着一辆自行车。",
+          "error": "silence_stall"
+        },
+        "strict": false,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          1080
+        ],
+        "attempts": [
+          {
+            "first": 468,
+            "line": 89,
+            "complete": null,
+            "frame0": [
+              468,
+              506,
+              928,
+              1336,
+              735,
+              1372,
+              944,
+              1034,
+              1440,
+              38,
+              743,
+              1047,
+              527,
+              1700,
+              812,
+              901
+            ],
+            "terminal_line": 91,
+            "terminal": "no-onset",
+            "chunks": 3,
+            "wall_ms": 432.7,
+            "candidate": "银行门口停着一辆自行车。",
+            "mapping": "order"
+          },
+          {
+            "first": 439,
+            "line": 94,
+            "complete": null,
+            "frame0": [
+              439,
+              137,
+              679,
+              1931,
+              452,
+              1203,
+              1363,
+              1561,
+              103,
+              751,
+              294,
+              213,
+              1096,
+              343,
+              9,
+              449
+            ],
+            "terminal_line": 96,
+            "terminal": "stall",
+            "chunks": 6,
+            "wall_ms": 923.2,
+            "candidate": "银行门口停着一辆自行车。",
+            "mapping": "order",
+            "margin": 0.375
+          }
+        ],
+        "peak": 2159,
+        "confirm4_ms": null,
+        "lead5_ms": 0,
+        "tail5_ms": 180,
+        "hits5_ms": [
+          0,
+          20
+        ],
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#38",
+          "heard": "嗯。",
+          "ref_chars": 11,
+          "edits": 11,
+          "deletions": 10,
+          "insertions": 0,
+          "substitutions": 1
+        }
+      }
+    },
+    "list": {
+      "ack": false,
+      "strict_both": true,
+      "same": {
+        "pcm": true,
+        "packet": true,
+        "gateway": true,
+        "codes": true,
+        "frames": true,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 0,
+      "delta": {
+        "first_ms": -3.875819005770609,
+        "raw_voice_ms": -3.875819005770609,
+        "raw_sustained_ms": -3.875819005770609,
+        "total_ms": -27.914899008465,
+        "raw_underrun_ms": -2.782064984785393
+      },
+      "Off": {
+        "first_ms": 120.48155500087887,
+        "raw_voice_ms": 120.48155500087887,
+        "raw_sustained_ms": 120.48155500087887,
+        "total_ms": 4133.91215899901,
+        "raw_underrun_ms": 120.63049899064936,
+        "text": "第一，洗净蔬菜，第二，切成小块，第三，放入锅中。",
+        "tag": "list_0",
+        "sha256": "16d6272e87ac7ff33aa59ae7ef8d643077708e823191c229ac7276f015fdc1f6",
+        "audio_ms": 4445.0,
+        "active5_ms": 3080,
+        "active10_ms": 3110,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 120.48155500087887,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "第一，洗净蔬菜，第二，切成小块，第三，放入锅中。",
+            "第一，洗净蔬菜，第二，切成小块，第三，放入锅中！",
+            "第一，洗净蔬菜，第二，切成小块，第三，放入锅中，。",
+            "第一，洗净蔬菜，第二，切成小块，第三，放入锅中。，。",
+            "第一洗净蔬菜第二切成小块第三放入锅中。"
+          ],
+          "tts_text": "第一，洗净蔬菜，第二，切成小块，第三，放入锅中。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          3360,
+          1440,
+          5760,
+          4920,
+          1800,
+          5760,
+          5760,
+          5760,
+          3480,
+          1920,
+          5760,
+          4200,
+          2520,
+          5760,
+          5760,
+          5760,
+          2280,
+          2760,
+          5760,
+          4440,
+          2520,
+          5760,
+          5760,
+          3840
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 90,
+            "complete": true,
+            "frame0": [
+              439,
+              356,
+              1386,
+              433,
+              1191,
+              1215,
+              1206,
+              1480,
+              1430,
+              508,
+              1010,
+              61,
+              1867,
+              1627,
+              1000,
+              307
+            ],
+            "frames": 73,
+            "terminal_line": 93,
+            "terminal": "ok",
+            "text24": "第一，洗净蔬菜，第二，切成小块，第三，放入锅中。",
+            "chunks": 25,
+            "wall_ms": 4132.1,
+            "candidate": "第一，洗净蔬菜，第二，切成小块，第三，放入锅中。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 16767,
+        "confirm4_ms": 25,
+        "lead5_ms": 0,
+        "tail5_ms": 55,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#15",
+          "heard": "第一，洗净蔬菜；第二，切成小块；第三，放入锅中。",
+          "ref_chars": 18,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      },
+      "On": {
+        "first_ms": 116.60573599510826,
+        "raw_voice_ms": 116.60573599510826,
+        "raw_sustained_ms": 116.60573599510826,
+        "total_ms": 4105.997259990545,
+        "raw_underrun_ms": 117.84843400586396,
+        "text": "第一，洗净蔬菜，第二，切成小块，第三，放入锅中。",
+        "tag": "list_0",
+        "sha256": "16d6272e87ac7ff33aa59ae7ef8d643077708e823191c229ac7276f015fdc1f6",
+        "audio_ms": 4445.0,
+        "active5_ms": 3080,
+        "active10_ms": 3110,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 116.60573599510826,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "第一，洗净蔬菜，第二，切成小块，第三，放入锅中。",
+            "第一，洗净蔬菜，第二，切成小块，第三，放入锅中！",
+            "第一，洗净蔬菜，第二，切成小块，第三，放入锅中，。",
+            "第一，洗净蔬菜，第二，切成小块，第三，放入锅中。，。",
+            "第一洗净蔬菜第二切成小块第三放入锅中。"
+          ],
+          "tts_text": "第一，洗净蔬菜，第二，切成小块，第三，放入锅中。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          3360,
+          1440,
+          5760,
+          4920,
+          1800,
+          5760,
+          5760,
+          5760,
+          3480,
+          1920,
+          5760,
+          4200,
+          2520,
+          5760,
+          5760,
+          5760,
+          2280,
+          2760,
+          5760,
+          4440,
+          2520,
+          5760,
+          5760,
+          3840
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 97,
+            "complete": true,
+            "frame0": [
+              439,
+              356,
+              1386,
+              433,
+              1191,
+              1215,
+              1206,
+              1480,
+              1430,
+              508,
+              1010,
+              61,
+              1867,
+              1627,
+              1000,
+              307
+            ],
+            "frames": 73,
+            "terminal_line": 100,
+            "terminal": "ok",
+            "text24": "第一，洗净蔬菜，第二，切成小块，第三，放入锅中。",
+            "chunks": 25,
+            "wall_ms": 4103.9,
+            "candidate": "第一，洗净蔬菜，第二，切成小块，第三，放入锅中。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 16767,
+        "confirm4_ms": 25,
+        "lead5_ms": 0,
+        "tail5_ms": 55,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#39",
+          "heard": "第一，洗净蔬菜；第二，切成小块；第三，放入锅中。",
+          "ref_chars": 18,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      }
+    },
+    "numbers": {
+      "ack": false,
+      "strict_both": true,
+      "same": {
+        "pcm": true,
+        "packet": true,
+        "gateway": true,
+        "codes": true,
+        "frames": true,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 0,
+      "delta": {
+        "first_ms": -2.7128060028189793,
+        "raw_voice_ms": -2.7128060028189793,
+        "raw_sustained_ms": -2.6264219923177734,
+        "total_ms": -7.174694008426741,
+        "raw_underrun_ms": 0.08638401050120592
+      },
+      "Off": {
+        "first_ms": 119.70834499516059,
+        "raw_voice_ms": 149.7083449951606,
+        "raw_sustained_ms": 579.8358719883254,
+        "total_ms": 1702.3455589951482,
+        "raw_underrun_ms": 40.12752699316479,
+        "text": "今天气温为零下三度到五度。",
+        "tag": "numbers_0",
+        "sha256": "b4a3ba581aca4e213a0e52479602e389238d198824599dee99fa33643892f1c8",
+        "audio_ms": 2360.0,
+        "active5_ms": 1845,
+        "active10_ms": 1840,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 579.8358719883254,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "今天气温为零下三度到五度。",
+            "今天气温为零下三度到五度！",
+            "今天气温为零下三度到五度，。",
+            "今天气温为零下三度到五度。，。"
+          ],
+          "tts_text": "今天气温为零下三度到五度。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          2880,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          1920
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 94,
+            "complete": true,
+            "frame0": [
+              439,
+              356,
+              1854,
+              819,
+              903,
+              388,
+              595,
+              1804,
+              1902,
+              691,
+              505,
+              768,
+              1114,
+              93,
+              360,
+              476
+            ],
+            "frames": 30,
+            "terminal_line": 97,
+            "terminal": "ok",
+            "text24": "今天气温为零下三度到五度。",
+            "chunks": 11,
+            "wall_ms": 1700.6,
+            "candidate": "今天气温为零下三度到五度。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 20479,
+        "confirm4_ms": 440,
+        "lead5_ms": 30,
+        "tail5_ms": 20,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#16",
+          "heard": "今天气温为零下三度到五度。",
+          "ref_chars": 12,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      },
+      "On": {
+        "first_ms": 116.99553899234161,
+        "raw_voice_ms": 146.9955389923416,
+        "raw_sustained_ms": 577.2094499960076,
+        "total_ms": 1695.1708649867214,
+        "raw_underrun_ms": 40.213911003666,
+        "text": "今天气温为零下三度到五度。",
+        "tag": "numbers_0",
+        "sha256": "b4a3ba581aca4e213a0e52479602e389238d198824599dee99fa33643892f1c8",
+        "audio_ms": 2360.0,
+        "active5_ms": 1845,
+        "active10_ms": 1840,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 577.2094499960076,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "今天气温为零下三度到五度。",
+            "今天气温为零下三度到五度！",
+            "今天气温为零下三度到五度，。",
+            "今天气温为零下三度到五度。，。"
+          ],
+          "tts_text": "今天气温为零下三度到五度。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          2880,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          1920
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 101,
+            "complete": true,
+            "frame0": [
+              439,
+              356,
+              1854,
+              819,
+              903,
+              388,
+              595,
+              1804,
+              1902,
+              691,
+              505,
+              768,
+              1114,
+              93,
+              360,
+              476
+            ],
+            "frames": 30,
+            "terminal_line": 104,
+            "terminal": "ok",
+            "text24": "今天气温为零下三度到五度。",
+            "chunks": 11,
+            "wall_ms": 1693.2,
+            "candidate": "今天气温为零下三度到五度。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 20479,
+        "confirm4_ms": 440,
+        "lead5_ms": 30,
+        "tail5_ms": 20,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#40",
+          "heard": "今天气温为零下三度到五度。",
+          "ref_chars": 12,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      }
+    },
+    "digits": {
+      "ack": false,
+      "strict_both": true,
+      "same": {
+        "pcm": true,
+        "packet": true,
+        "gateway": true,
+        "codes": true,
+        "frames": true,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 0,
+      "delta": {
+        "first_ms": -3.255224000895396,
+        "raw_voice_ms": -3.255224000895396,
+        "raw_sustained_ms": -3.255224000895396,
+        "total_ms": -11.536563004483469,
+        "raw_underrun_ms": -0.3514690068550408
+      },
+      "Off": {
+        "first_ms": 120.46884899609722,
+        "raw_voice_ms": 140.46884899609722,
+        "raw_sustained_ms": 140.46884899609722,
+        "total_ms": 1970.032817000174,
+        "raw_underrun_ms": 0.3514690068550408,
+        "text": "请在 9:35 乘坐 G102 次列车。",
+        "tag": "digits_0",
+        "sha256": "39ca394b6d76631f25d94cf761344117fb40d17c1aae91d9036e4673fff9f376",
+        "audio_ms": 2800.0,
+        "active5_ms": 2630,
+        "active10_ms": 2630,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 145.46884899609722,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "请在 9:35 乘坐 G102 次列车。",
+            "请在 9:35 乘坐 G102 次列车！",
+            "请在 9:35 乘坐 G102 次列车，。",
+            "请在 9:35 乘坐 G102 次列车。，。"
+          ],
+          "tts_text": "请在 9:35 乘坐 G102 次列车。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 956,
+            "line": 98,
+            "complete": true,
+            "frame0": [
+              956,
+              903,
+              34,
+              60,
+              52,
+              1147,
+              1309,
+              837,
+              1150,
+              769,
+              17,
+              191,
+              1295,
+              1577,
+              650,
+              68
+            ],
+            "frames": 35,
+            "terminal_line": 101,
+            "terminal": "ok",
+            "text24": "请在 9:35 乘坐 G102 次列车。",
+            "chunks": 12,
+            "wall_ms": 1968.1,
+            "candidate": "请在 9:35 乘坐 G102 次列车。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 19711,
+        "confirm4_ms": 45,
+        "lead5_ms": 25,
+        "tail5_ms": 75,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#17",
+          "heard": "请在九点三十五乘坐G幺零二次列车。",
+          "ref_chars": 14,
+          "edits": 8,
+          "deletions": 0,
+          "insertions": 2,
+          "substitutions": 6
+        }
+      },
+      "On": {
+        "first_ms": 117.21362499520183,
+        "raw_voice_ms": 137.21362499520183,
+        "raw_sustained_ms": 137.21362499520183,
+        "total_ms": 1958.4962539956905,
+        "raw_underrun_ms": 0,
+        "text": "请在 9:35 乘坐 G102 次列车。",
+        "tag": "digits_0",
+        "sha256": "39ca394b6d76631f25d94cf761344117fb40d17c1aae91d9036e4673fff9f376",
+        "audio_ms": 2800.0,
+        "active5_ms": 2630,
+        "active10_ms": 2630,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 142.21362499520183,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "请在 9:35 乘坐 G102 次列车。",
+            "请在 9:35 乘坐 G102 次列车！",
+            "请在 9:35 乘坐 G102 次列车，。",
+            "请在 9:35 乘坐 G102 次列车。，。"
+          ],
+          "tts_text": "请在 9:35 乘坐 G102 次列车。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 956,
+            "line": 105,
+            "complete": true,
+            "frame0": [
+              956,
+              903,
+              34,
+              60,
+              52,
+              1147,
+              1309,
+              837,
+              1150,
+              769,
+              17,
+              191,
+              1295,
+              1577,
+              650,
+              68
+            ],
+            "frames": 35,
+            "terminal_line": 108,
+            "terminal": "ok",
+            "text24": "请在 9:35 乘坐 G102 次列车。",
+            "chunks": 12,
+            "wall_ms": 1956.4,
+            "candidate": "请在 9:35 乘坐 G102 次列车。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 19711,
+        "confirm4_ms": 45,
+        "lead5_ms": 25,
+        "tail5_ms": 75,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#41",
+          "heard": "请在九点三十五乘坐G幺零二次列车。",
+          "ref_chars": 14,
+          "edits": 8,
+          "deletions": 0,
+          "insertions": 2,
+          "substitutions": 6
+        }
+      }
+    },
+    "english": {
+      "ack": false,
+      "strict_both": true,
+      "same": {
+        "pcm": true,
+        "packet": true,
+        "gateway": true,
+        "codes": true,
+        "frames": true,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 0,
+      "delta": {
+        "first_ms": -3.5824310034513474,
+        "raw_voice_ms": -3.5824310034513474,
+        "raw_sustained_ms": -3.5824310034513474,
+        "total_ms": -13.808250005240552,
+        "raw_underrun_ms": -0.5027689947746694
+      },
+      "Off": {
+        "first_ms": 120.31569100508932,
+        "raw_voice_ms": 150.31569100508932,
+        "raw_sustained_ms": 150.31569100508932,
+        "total_ms": 2044.984584004851,
+        "raw_underrun_ms": 0.5027689947746694,
+        "text": "请打开 Wi-Fi，然后检查 USB 连接。",
+        "tag": "english_0",
+        "sha256": "3e5423fca766bf7d57f1e607d62d64737e4795829330ef5b6ceff7b8b8fa01a9",
+        "audio_ms": 2860.0,
+        "active5_ms": 2325,
+        "active10_ms": 2330,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 145.31569100508932,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "请打开 Wi-Fi，然后检查 USB 连接。",
+            "请打开 Wi-Fi，然后检查 USB 连接！",
+            "请打开 Wi-Fi，然后检查 USB 连接，。",
+            "请打开 Wi-Fi，然后检查 USB 连接。，。",
+            "请打开WiFi然后检查USB连接。"
+          ],
+          "tts_text": "请打开 Wi-Fi，然后检查 USB 连接。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          5760,
+          5760,
+          5760,
+          5760,
+          5280,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          1920
+        ],
+        "attempts": [
+          {
+            "first": 956,
+            "line": 102,
+            "complete": true,
+            "frame0": [
+              956,
+              903,
+              34,
+              60,
+              52,
+              1147,
+              1905,
+              1012,
+              1120,
+              1263,
+              1362,
+              1123,
+              1164,
+              1824,
+              1396,
+              1256
+            ],
+            "frames": 36,
+            "terminal_line": 105,
+            "terminal": "ok",
+            "text24": "请打开 Wi-Fi，然后检查 USB 连接。",
+            "chunks": 13,
+            "wall_ms": 2043.1,
+            "candidate": "请打开 Wi-Fi，然后检查 USB 连接。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 24191,
+        "confirm4_ms": 45,
+        "lead5_ms": 25,
+        "tail5_ms": 25,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#18",
+          "heard": "请打开WiFi，然后检查USB连接。",
+          "ref_chars": 16,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      },
+      "On": {
+        "first_ms": 116.73326000163797,
+        "raw_voice_ms": 146.73326000163797,
+        "raw_sustained_ms": 146.73326000163797,
+        "total_ms": 2031.1763339996105,
+        "raw_underrun_ms": 0,
+        "text": "请打开 Wi-Fi，然后检查 USB 连接。",
+        "tag": "english_0",
+        "sha256": "3e5423fca766bf7d57f1e607d62d64737e4795829330ef5b6ceff7b8b8fa01a9",
+        "audio_ms": 2860.0,
+        "active5_ms": 2325,
+        "active10_ms": 2330,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 141.73326000163797,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "请打开 Wi-Fi，然后检查 USB 连接。",
+            "请打开 Wi-Fi，然后检查 USB 连接！",
+            "请打开 Wi-Fi，然后检查 USB 连接，。",
+            "请打开 Wi-Fi，然后检查 USB 连接。，。",
+            "请打开WiFi然后检查USB连接。"
+          ],
+          "tts_text": "请打开 Wi-Fi，然后检查 USB 连接。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          5760,
+          5760,
+          5760,
+          5760,
+          5280,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          1920
+        ],
+        "attempts": [
+          {
+            "first": 956,
+            "line": 109,
+            "complete": true,
+            "frame0": [
+              956,
+              903,
+              34,
+              60,
+              52,
+              1147,
+              1905,
+              1012,
+              1120,
+              1263,
+              1362,
+              1123,
+              1164,
+              1824,
+              1396,
+              1256
+            ],
+            "frames": 36,
+            "terminal_line": 112,
+            "terminal": "ok",
+            "text24": "请打开 Wi-Fi，然后检查 USB 连接。",
+            "chunks": 13,
+            "wall_ms": 2029.1,
+            "candidate": "请打开 Wi-Fi，然后检查 USB 连接。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 24191,
+        "confirm4_ms": 45,
+        "lead5_ms": 25,
+        "tail5_ms": 25,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#42",
+          "heard": "请打开WiFi，然后检查USB连接。",
+          "ref_chars": 16,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      }
+    },
+    "decimal": {
+      "ack": false,
+      "strict_both": true,
+      "same": {
+        "pcm": true,
+        "packet": true,
+        "gateway": true,
+        "codes": true,
+        "frames": true,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 0,
+      "delta": {
+        "first_ms": -3.14948899904266,
+        "raw_voice_ms": -3.14948899904266,
+        "raw_sustained_ms": -3.3267750003142282,
+        "total_ms": -9.95221600169316,
+        "raw_underrun_ms": -0.17728600127156824
+      },
+      "Off": {
+        "first_ms": 120.02038399805315,
+        "raw_voice_ms": 120.02038399805315,
+        "raw_sustained_ms": 450.1976699993247,
+        "total_ms": 2772.1565999963786,
+        "raw_underrun_ms": 0.17728600127156824,
+        "text": "把音量调到百分之三十五，速度设为一点二五倍。",
+        "tag": "decimal_0",
+        "sha256": "4c17a915a3db2e67699260b957aeeafd36d036c81586d058c719f916f75fe0e7",
+        "audio_ms": 3695.0,
+        "active5_ms": 2835,
+        "active10_ms": 2860,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 425.1976699993247,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "把音量调到百分之三十五，速度设为一点二五倍。",
+            "把音量调到百分之三十五，速度设为一点二五倍！",
+            "把音量调到百分之三十五，速度设为一点二五倍，。",
+            "把音量调到百分之三十五，速度设为一点二五倍。，。",
+            "把音量调到百分之三十五速度设为一点二五倍。"
+          ],
+          "tts_text": "把音量调到百分之三十五，速度设为一点二五倍。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          5520,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          4200,
+          2160,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          3840
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 106,
+            "complete": true,
+            "frame0": [
+              439,
+              1227,
+              1386,
+              900,
+              452,
+              1115,
+              1138,
+              1244,
+              499,
+              1596,
+              1446,
+              139,
+              1833,
+              142,
+              778,
+              64
+            ],
+            "frames": 49,
+            "terminal_line": 109,
+            "terminal": "ok",
+            "text24": "把音量调到百分之三十五，速度设为一点二五倍。",
+            "chunks": 17,
+            "wall_ms": 2770.4,
+            "candidate": "把音量调到百分之三十五，速度设为一点二五倍。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 19455,
+        "confirm4_ms": 340,
+        "lead5_ms": 0,
+        "tail5_ms": 30,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#19",
+          "heard": "把音量调到百分之三十五，速度设为一点二五倍。",
+          "ref_chars": 20,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      },
+      "On": {
+        "first_ms": 116.87089499901049,
+        "raw_voice_ms": 116.87089499901049,
+        "raw_sustained_ms": 446.8708949990105,
+        "total_ms": 2762.2043839946855,
+        "raw_underrun_ms": 0,
+        "text": "把音量调到百分之三十五，速度设为一点二五倍。",
+        "tag": "decimal_0",
+        "sha256": "4c17a915a3db2e67699260b957aeeafd36d036c81586d058c719f916f75fe0e7",
+        "audio_ms": 3695.0,
+        "active5_ms": 2835,
+        "active10_ms": 2860,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 421.8708949990105,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "把音量调到百分之三十五，速度设为一点二五倍。",
+            "把音量调到百分之三十五，速度设为一点二五倍！",
+            "把音量调到百分之三十五，速度设为一点二五倍，。",
+            "把音量调到百分之三十五，速度设为一点二五倍。，。",
+            "把音量调到百分之三十五速度设为一点二五倍。"
+          ],
+          "tts_text": "把音量调到百分之三十五，速度设为一点二五倍。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          5520,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          4200,
+          2160,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          3840
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 113,
+            "complete": true,
+            "frame0": [
+              439,
+              1227,
+              1386,
+              900,
+              452,
+              1115,
+              1138,
+              1244,
+              499,
+              1596,
+              1446,
+              139,
+              1833,
+              142,
+              778,
+              64
+            ],
+            "frames": 49,
+            "terminal_line": 116,
+            "terminal": "ok",
+            "text24": "把音量调到百分之三十五，速度设为一点二五倍。",
+            "chunks": 17,
+            "wall_ms": 2760.2,
+            "candidate": "把音量调到百分之三十五，速度设为一点二五倍。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 19455,
+        "confirm4_ms": 340,
+        "lead5_ms": 0,
+        "tail5_ms": 30,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#43",
+          "heard": "把音量调到百分之三十五，速度设为一点二五倍。",
+          "ref_chars": 20,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      }
+    },
+    "longform": {
+      "ack": false,
+      "strict_both": true,
+      "same": {
+        "pcm": true,
+        "packet": true,
+        "gateway": true,
+        "codes": true,
+        "frames": true,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 0,
+      "delta": {
+        "first_ms": -5.955518994596787,
+        "raw_voice_ms": -5.955518994596787,
+        "raw_sustained_ms": -5.955518994596787,
+        "total_ms": -32.0647780172294,
+        "raw_underrun_ms": -0.7675910164834931
+      },
+      "Off": {
+        "first_ms": 160.07952099607792,
+        "raw_voice_ms": 190.07952099607792,
+        "raw_sustained_ms": 190.07952099607792,
+        "total_ms": 5318.844663008349,
+        "raw_underrun_ms": 16.03004700562451,
+        "text": "先沿着河边的小路往前走，看到一座木桥时右转，过了桥再沿着石阶往上走，就到图书馆的南门了。",
+        "tag": "longform_0",
+        "sha256": "0351284e89a085dd764a9750ad6c9bd55a88a12a53ee6b7eabf12e4de258fe12",
+        "audio_ms": 6620.0,
+        "active5_ms": 5865,
+        "active10_ms": 5910,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 190.07952099607792,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "先沿着河边的小路往前走，看到一座木桥时右转，过了桥再沿着石阶往上走，就到图书馆的南门了。",
+            "先沿着河边的小路往前走，看到一座木桥时右转，过了桥再沿着石阶往上走，就到图书馆的南门了！",
+            "先沿着河边的小路往前走，看到一座木桥时右转，过了桥再沿着石阶往上走，就到图书馆的南门了，。",
+            "先沿着河边的小路往前走，看到一座木桥时右转，过了桥再沿着石阶往上走，就到图书馆的南门了。，。",
+            "先沿着河边的小路往前走看到一座木桥时右转过了桥再沿着石阶往上走就到图书馆的南门了。"
+          ],
+          "tts_text": "先沿着河边的小路往前走，看到一座木桥时右转，过了桥再沿着石阶往上走，就到图书馆的南门了。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3480,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          3000,
+          1440,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          240,
+          4800,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          600,
+          5160,
+          5760,
+          5760,
+          5760,
+          5760,
+          1920
+        ],
+        "attempts": [
+          {
+            "first": 956,
+            "line": 111,
+            "complete": true,
+            "frame0": [
+              956,
+              340,
+              791,
+              291,
+              466,
+              861,
+              957,
+              709,
+              770,
+              1609,
+              1320,
+              960,
+              478,
+              484,
+              1522,
+              221
+            ],
+            "frames": 93,
+            "terminal_line": 114,
+            "terminal": "ok",
+            "text24": "先沿着河边的小路往前走，看到一座木桥时右转，过了",
+            "chunks": 32,
+            "wall_ms": 5316.9,
+            "candidate": "先沿着河边的小路往前走，看到一座木桥时右转，过了桥再沿着石阶往上走，就到图书馆的南门了。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 18175,
+        "confirm4_ms": 50,
+        "lead5_ms": 30,
+        "tail5_ms": 45,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#20",
+          "heard": "先沿着河边的小路往前走，看到一座木桥时右转，过了桥再沿着石阶往上走，就到图书馆的南门了。",
+          "ref_chars": 40,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      },
+      "On": {
+        "first_ms": 154.12400200148113,
+        "raw_voice_ms": 184.12400200148113,
+        "raw_sustained_ms": 184.12400200148113,
+        "total_ms": 5286.77988499112,
+        "raw_underrun_ms": 15.262455989141017,
+        "text": "先沿着河边的小路往前走，看到一座木桥时右转，过了桥再沿着石阶往上走，就到图书馆的南门了。",
+        "tag": "longform_0",
+        "sha256": "0351284e89a085dd764a9750ad6c9bd55a88a12a53ee6b7eabf12e4de258fe12",
+        "audio_ms": 6620.0,
+        "active5_ms": 5865,
+        "active10_ms": 5910,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 184.12400200148113,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "先沿着河边的小路往前走，看到一座木桥时右转，过了桥再沿着石阶往上走，就到图书馆的南门了。",
+            "先沿着河边的小路往前走，看到一座木桥时右转，过了桥再沿着石阶往上走，就到图书馆的南门了！",
+            "先沿着河边的小路往前走，看到一座木桥时右转，过了桥再沿着石阶往上走，就到图书馆的南门了，。",
+            "先沿着河边的小路往前走，看到一座木桥时右转，过了桥再沿着石阶往上走，就到图书馆的南门了。，。",
+            "先沿着河边的小路往前走看到一座木桥时右转过了桥再沿着石阶往上走就到图书馆的南门了。"
+          ],
+          "tts_text": "先沿着河边的小路往前走，看到一座木桥时右转，过了桥再沿着石阶往上走，就到图书馆的南门了。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3480,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          3000,
+          1440,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          240,
+          4800,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          5760,
+          600,
+          5160,
+          5760,
+          5760,
+          5760,
+          5760,
+          1920
+        ],
+        "attempts": [
+          {
+            "first": 956,
+            "line": 118,
+            "complete": true,
+            "frame0": [
+              956,
+              340,
+              791,
+              291,
+              466,
+              861,
+              957,
+              709,
+              770,
+              1609,
+              1320,
+              960,
+              478,
+              484,
+              1522,
+              221
+            ],
+            "frames": 93,
+            "terminal_line": 121,
+            "terminal": "ok",
+            "text24": "先沿着河边的小路往前走，看到一座木桥时右转，过了",
+            "chunks": 32,
+            "wall_ms": 5284.6,
+            "candidate": "先沿着河边的小路往前走，看到一座木桥时右转，过了桥再沿着石阶往上走，就到图书馆的南门了。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 18175,
+        "confirm4_ms": 50,
+        "lead5_ms": 30,
+        "tail5_ms": 45,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#44",
+          "heard": "先沿着河边的小路往前走，看到一座木桥时右转，过了桥再沿着石阶往上走，就到图书馆的南门了。",
+          "ref_chars": 40,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      }
+    },
+    "rhetorical": {
+      "ack": false,
+      "strict_both": true,
+      "same": {
+        "pcm": true,
+        "packet": true,
+        "gateway": true,
+        "codes": true,
+        "frames": true,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 0,
+      "delta": {
+        "first_ms": 1.757915990310721,
+        "raw_voice_ms": 1.757915990310721,
+        "raw_sustained_ms": 1.757915990310721,
+        "total_ms": -3.755336001631804,
+        "raw_underrun_ms": 0
+      },
+      "Off": {
+        "first_ms": 276.70862700324506,
+        "raw_voice_ms": 306.70862700324506,
+        "raw_sustained_ms": 306.70862700324506,
+        "total_ms": 1623.4937520057429,
+        "raw_underrun_ms": 0,
+        "text": "真的可以吗？我有点担心。",
+        "tag": "rhetorical_0",
+        "sha256": "c7cf44f6b0ca809fe8965cbdae46b1af020167c7826f57b1f4757b18d32b88ef",
+        "audio_ms": 1755.0,
+        "active5_ms": 1475,
+        "active10_ms": 1480,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 306.70862700324506,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "真的可以吗，我有点担心。",
+            "真的可以吗，我有点担心！",
+            "真的可以吗，我有点担心，。",
+            "真的可以吗，我有点担心。，。"
+          ],
+          "tts_text": "真的可以吗，我有点担心。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          5280,
+          5760,
+          5760,
+          5520,
+          2520,
+          5760,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 468,
+            "line": 115,
+            "complete": true,
+            "frame0": [
+              468,
+              506,
+              928,
+              677,
+              735,
+              407,
+              1155,
+              1034,
+              993,
+              844,
+              1657,
+              1047,
+              914,
+              781,
+              82,
+              803
+            ],
+            "frames": 29,
+            "terminal_line": 118,
+            "terminal": "ok",
+            "text24": "真的可以吗，我有点担心。",
+            "chunks": 10,
+            "wall_ms": 1622.1,
+            "candidate": "真的可以吗，我有点担心。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 12543,
+        "confirm4_ms": 55,
+        "lead5_ms": 30,
+        "tail5_ms": 50,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#21",
+          "heard": "真的可以吗？我有点担心。",
+          "ref_chars": 10,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      },
+      "On": {
+        "first_ms": 278.4665429935558,
+        "raw_voice_ms": 308.4665429935558,
+        "raw_sustained_ms": 308.4665429935558,
+        "total_ms": 1619.738416004111,
+        "raw_underrun_ms": 0,
+        "text": "真的可以吗？我有点担心。",
+        "tag": "rhetorical_0",
+        "sha256": "c7cf44f6b0ca809fe8965cbdae46b1af020167c7826f57b1f4757b18d32b88ef",
+        "audio_ms": 1755.0,
+        "active5_ms": 1475,
+        "active10_ms": 1480,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 308.4665429935558,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "真的可以吗，我有点担心。",
+            "真的可以吗，我有点担心！",
+            "真的可以吗，我有点担心，。",
+            "真的可以吗，我有点担心。，。"
+          ],
+          "tts_text": "真的可以吗，我有点担心。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          5280,
+          5760,
+          5760,
+          5520,
+          2520,
+          5760,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 468,
+            "line": 122,
+            "complete": true,
+            "frame0": [
+              468,
+              506,
+              928,
+              677,
+              735,
+              407,
+              1155,
+              1034,
+              993,
+              844,
+              1657,
+              1047,
+              914,
+              781,
+              82,
+              803
+            ],
+            "frames": 29,
+            "terminal_line": 125,
+            "terminal": "ok",
+            "text24": "真的可以吗，我有点担心。",
+            "chunks": 10,
+            "wall_ms": 1617.7,
+            "candidate": "真的可以吗，我有点担心。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 12543,
+        "confirm4_ms": 55,
+        "lead5_ms": 30,
+        "tail5_ms": 50,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#45",
+          "heard": "真的可以吗？我有点担心。",
+          "ref_chars": 10,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      }
+    },
+    "quotation": {
+      "ack": false,
+      "strict_both": true,
+      "same": {
+        "pcm": true,
+        "packet": true,
+        "gateway": true,
+        "codes": true,
+        "frames": true,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 0,
+      "delta": {
+        "first_ms": -0.5798390047857538,
+        "raw_voice_ms": -0.5798390047857538,
+        "raw_sustained_ms": -0.5798390047857538,
+        "total_ms": -8.355525016668253,
+        "raw_underrun_ms": -0.37356000393629074
+      },
+      "Off": {
+        "first_ms": 118.8334640028188,
+        "raw_voice_ms": 148.8334640028188,
+        "raw_sustained_ms": 148.8334640028188,
+        "total_ms": 1795.7388250069926,
+        "raw_underrun_ms": 90.11292800249066,
+        "text": "他说：“不用等我，你们先走吧。”",
+        "tag": "quotation_0",
+        "sha256": "8d4a6c76568b60298cb61b95a3305b70628b5d3c15646ef6e39216334fc73645",
+        "audio_ms": 2130.0,
+        "active5_ms": 1630,
+        "active10_ms": 1660,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 148.8334640028188,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "他说：“不用等我，你们先走吧，”。",
+            "他说：“不用等我，你们先走吧，”！",
+            "他说：“不用等我，你们先走吧，”，。",
+            "他说：“不用等我，你们先走吧，”。，。"
+          ],
+          "tts_text": "他说：“不用等我，你们先走吧，”。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          1680,
+          5760,
+          5760,
+          3000,
+          4320,
+          5760,
+          5760,
+          1920,
+          5640,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 468,
+            "line": 119,
+            "complete": true,
+            "frame0": [
+              468,
+              506,
+              682,
+              1670,
+              689,
+              1908,
+              1298,
+              812,
+              632,
+              1004,
+              743,
+              1377,
+              527,
+              781,
+              1772,
+              803
+            ],
+            "frames": 32,
+            "terminal_line": 122,
+            "terminal": "ok",
+            "text24": "他说：“不用等我，你们先走吧，”。",
+            "chunks": 11,
+            "wall_ms": 1794.0,
+            "candidate": "他说：“不用等我，你们先走吧，”。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 20095,
+        "confirm4_ms": 55,
+        "lead5_ms": 30,
+        "tail5_ms": 40,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#22",
+          "heard": "他说：“不用等我，你们先走吧。”",
+          "ref_chars": 11,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      },
+      "On": {
+        "first_ms": 118.25362499803305,
+        "raw_voice_ms": 148.25362499803305,
+        "raw_sustained_ms": 148.25362499803305,
+        "total_ms": 1787.3832999903243,
+        "raw_underrun_ms": 89.73936799855437,
+        "text": "他说：“不用等我，你们先走吧。”",
+        "tag": "quotation_0",
+        "sha256": "8d4a6c76568b60298cb61b95a3305b70628b5d3c15646ef6e39216334fc73645",
+        "audio_ms": 2130.0,
+        "active5_ms": 1630,
+        "active10_ms": 1660,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 148.25362499803305,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "他说：“不用等我，你们先走吧，”。",
+            "他说：“不用等我，你们先走吧，”！",
+            "他说：“不用等我，你们先走吧，”，。",
+            "他说：“不用等我，你们先走吧，”。，。"
+          ],
+          "tts_text": "他说：“不用等我，你们先走吧，”。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          1680,
+          5760,
+          5760,
+          3000,
+          4320,
+          5760,
+          5760,
+          1920,
+          5640,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 468,
+            "line": 126,
+            "complete": true,
+            "frame0": [
+              468,
+              506,
+              682,
+              1670,
+              689,
+              1908,
+              1298,
+              812,
+              632,
+              1004,
+              743,
+              1377,
+              527,
+              781,
+              1772,
+              803
+            ],
+            "frames": 32,
+            "terminal_line": 129,
+            "terminal": "ok",
+            "text24": "他说：“不用等我，你们先走吧，”。",
+            "chunks": 11,
+            "wall_ms": 1785.4,
+            "candidate": "他说：“不用等我，你们先走吧，”。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 20095,
+        "confirm4_ms": 55,
+        "lead5_ms": 30,
+        "tail5_ms": 40,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#46",
+          "heard": "他说：“不用等我，你们先走吧。”",
+          "ref_chars": 11,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      }
+    },
+    "repeat": {
+      "ack": false,
+      "strict_both": true,
+      "same": {
+        "pcm": true,
+        "packet": true,
+        "gateway": true,
+        "codes": true,
+        "frames": true,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 0,
+      "delta": {
+        "first_ms": -0.13979399227537215,
+        "raw_voice_ms": -0.13979399227537215,
+        "raw_sustained_ms": -0.13979399227537215,
+        "total_ms": -6.1474679823732,
+        "raw_underrun_ms": -0.07097299734596163
+      },
+      "Off": {
+        "first_ms": 118.40407499403227,
+        "raw_voice_ms": 118.40407499403227,
+        "raw_sustained_ms": 258.40407499403227,
+        "total_ms": 1238.2877149939304,
+        "raw_underrun_ms": 0.07097299734596163,
+        "text": "等等，让我再想一想。",
+        "tag": "repeat_0",
+        "sha256": "7e709f745fbdff66983b515b3e681e12f43d504df8c577b67276922126565d0b",
+        "audio_ms": 1635.0,
+        "active5_ms": 1045,
+        "active10_ms": 1060,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 263.40407499403227,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "等等，让我再想一想。",
+            "等等，让我再想一想！",
+            "等等，让我再想一想，。",
+            "等等，让我再想一想。，。",
+            "等等让我再想一想。"
+          ],
+          "tts_text": "等等，让我再想一想。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          5760,
+          5040,
+          4440,
+          4800,
+          5760,
+          5760,
+          3840
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 123,
+            "complete": true,
+            "frame0": [
+              439,
+              1227,
+              1386,
+              1315,
+              1422,
+              1203,
+              371,
+              1074,
+              27,
+              1452,
+              1697,
+              1362,
+              1622,
+              1399,
+              230,
+              1209
+            ],
+            "frames": 22,
+            "terminal_line": 126,
+            "terminal": "ok",
+            "text24": "等等，让我再想一想。",
+            "chunks": 8,
+            "wall_ms": 1236.5,
+            "candidate": "等等，让我再想一想。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 16319,
+        "confirm4_ms": 170,
+        "lead5_ms": 0,
+        "tail5_ms": 55,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#23",
+          "heard": "等等，让我再想一想。",
+          "ref_chars": 8,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      },
+      "On": {
+        "first_ms": 118.2642810017569,
+        "raw_voice_ms": 118.2642810017569,
+        "raw_sustained_ms": 258.2642810017569,
+        "total_ms": 1232.1402470115572,
+        "raw_underrun_ms": 0,
+        "text": "等等，让我再想一想。",
+        "tag": "repeat_0",
+        "sha256": "7e709f745fbdff66983b515b3e681e12f43d504df8c577b67276922126565d0b",
+        "audio_ms": 1635.0,
+        "active5_ms": 1045,
+        "active10_ms": 1060,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 263.2642810017569,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "等等，让我再想一想。",
+            "等等，让我再想一想！",
+            "等等，让我再想一想，。",
+            "等等，让我再想一想。，。",
+            "等等让我再想一想。"
+          ],
+          "tts_text": "等等，让我再想一想。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          3840,
+          5760,
+          5040,
+          4440,
+          4800,
+          5760,
+          5760,
+          3840
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 130,
+            "complete": true,
+            "frame0": [
+              439,
+              1227,
+              1386,
+              1315,
+              1422,
+              1203,
+              371,
+              1074,
+              27,
+              1452,
+              1697,
+              1362,
+              1622,
+              1399,
+              230,
+              1209
+            ],
+            "frames": 22,
+            "terminal_line": 133,
+            "terminal": "ok",
+            "text24": "等等，让我再想一想。",
+            "chunks": 8,
+            "wall_ms": 1230.1,
+            "candidate": "等等，让我再想一想。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 16319,
+        "confirm4_ms": 170,
+        "lead5_ms": 0,
+        "tail5_ms": 55,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#47",
+          "heard": "等等，让我再想一想。",
+          "ref_chars": 8,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      }
+    },
+    "end": {
+      "ack": false,
+      "strict_both": true,
+      "same": {
+        "pcm": true,
+        "packet": true,
+        "gateway": true,
+        "codes": true,
+        "frames": true,
+        "terminal": true
+      },
+      "drift": false,
+      "primary_frame_equal": true,
+      "final_frame_differences": 0,
+      "delta": {
+        "first_ms": -0.04010999691672623,
+        "raw_voice_ms": -0.04010999691672623,
+        "raw_sustained_ms": -0.04010999691672623,
+        "total_ms": -4.145258993958123,
+        "raw_underrun_ms": -0.7395849970635027
+      },
+      "Off": {
+        "first_ms": 118.3873690024484,
+        "raw_voice_ms": 148.3873690024484,
+        "raw_sustained_ms": 148.3873690024484,
+        "total_ms": 777.0068389945664,
+        "raw_underrun_ms": 90.16451199539006,
+        "text": "欢迎下次再来。",
+        "tag": "end_0",
+        "sha256": "aab624dafd82c8a1cc367c3daa22ac0959d012a8bf563a3e689fee61dffe25e4",
+        "audio_ms": 1030.0,
+        "active5_ms": 935,
+        "active10_ms": 940,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 148.3873690024484,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "欢迎下次再来。",
+            "欢迎下次再来！",
+            "欢迎下次再来，。",
+            "欢迎下次再来。，。"
+          ],
+          "tts_text": "欢迎下次再来。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          1680,
+          5760,
+          5760,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 127,
+            "complete": true,
+            "frame0": [
+              439,
+              105,
+              141,
+              1557,
+              1047,
+              1953,
+              34,
+              1508,
+              1789,
+              2033,
+              743,
+              1377,
+              1160,
+              1529,
+              82,
+              803
+            ],
+            "frames": 14,
+            "terminal_line": 130,
+            "terminal": "ok",
+            "text24": "欢迎下次再来。",
+            "chunks": 5,
+            "wall_ms": 775.2,
+            "candidate": "欢迎下次再来。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 23679,
+        "confirm4_ms": 50,
+        "lead5_ms": 30,
+        "tail5_ms": 55,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#24",
+          "heard": "欢迎下次再来。",
+          "ref_chars": 6,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      },
+      "On": {
+        "first_ms": 118.34725900553167,
+        "raw_voice_ms": 148.34725900553167,
+        "raw_sustained_ms": 148.34725900553167,
+        "total_ms": 772.8615800006082,
+        "raw_underrun_ms": 89.42492699832655,
+        "text": "欢迎下次再来。",
+        "tag": "end_0",
+        "sha256": "aab624dafd82c8a1cc367c3daa22ac0959d012a8bf563a3e689fee61dffe25e4",
+        "audio_ms": 1030.0,
+        "active5_ms": 935,
+        "active10_ms": 940,
+        "clip_fraction": 0.0,
+        "raw_sustained5_ms": 148.34725900553167,
+        "gateway": {
+          "failed": false,
+          "tail_cut": false,
+          "attempts": 1,
+          "candidates": [
+            "欢迎下次再来。",
+            "欢迎下次再来！",
+            "欢迎下次再来，。",
+            "欢迎下次再来。，。"
+          ],
+          "tts_text": "欢迎下次再来。"
+        },
+        "strict": true,
+        "rb_status": "ok",
+        "packet_samples": [
+          1680,
+          5760,
+          5760,
+          5760,
+          5760
+        ],
+        "attempts": [
+          {
+            "first": 439,
+            "line": 134,
+            "complete": true,
+            "frame0": [
+              439,
+              105,
+              141,
+              1557,
+              1047,
+              1953,
+              34,
+              1508,
+              1789,
+              2033,
+              743,
+              1377,
+              1160,
+              1529,
+              82,
+              803
+            ],
+            "frames": 14,
+            "terminal_line": 137,
+            "terminal": "ok",
+            "text24": "欢迎下次再来。",
+            "chunks": 5,
+            "wall_ms": 770.4,
+            "candidate": "欢迎下次再来。",
+            "mapping": "order+prefix"
+          }
+        ],
+        "peak": 23679,
+        "confirm4_ms": 50,
+        "lead5_ms": 30,
+        "tail5_ms": 55,
+        "hits5_ms": null,
+        "asr": {
+          "source": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/rbFB07/readback.jsonl#48",
+          "heard": "欢迎下次再来。",
+          "ref_chars": 6,
+          "edits": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 0
+        }
+      }
+    }
+  }
+}

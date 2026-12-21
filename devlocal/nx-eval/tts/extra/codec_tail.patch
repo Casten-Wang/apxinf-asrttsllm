@@ -1,0 +1,242 @@
+--- a/apxinf-unified/crates/apxinf-model/src/qwen3_tts/code2wav.rs
++++ b/apxinf-unified/crates/apxinf-model/src/qwen3_tts/code2wav.rs
+@@ -495,6 +495,64 @@
+     })
+ }
+ 
++// Optional streaming-only crop. Keep the original bucket, codes, RoPE,
++// pre-transformer, ConvNeXt and decoder stem. Gather a contiguous interval
++// AFTER S5. Every downstream operator is causal and translation equivariant
++// for shifts by whole stem rows. Shape-dependent cuDNN rounding still needs
++// exact PCM validation on each target before enabling this experiment.
++const STEM_ROWS: usize = UPSAMPLING_RATIOS[0] * UPSAMPLING_RATIOS[1];
++
++fn codec_tail_width(frames: usize, context: usize) -> usize {
++    use std::sync::OnceLock;
++    static WIDTH: OnceLock<usize> = OnceLock::new();
++    let width = *WIDTH.get_or_init(|| {
++        match std::env::var("APXINF_TTS_CODEC_TAIL_FRAMES")
++            .ok()
++            .and_then(|s| s.parse::<usize>().ok())
++        {
++            Some(n @ (8 | 16 | 24 | 32)) => n,
++            _ => 0,
++        }
++    });
++    if width == 0
++        || !(17..=28).contains(&frames)
++        || context < 14
++        || context >= frames
++        || frames - context > 3
++        || bucket_frames(frames) != 48
++    {
++        return 0;
++    }
++    // Reverse the final k=7 and four blocks. Each residual stack reads
++    // 6*(1+3+9) earlier rows. For stride s and k=2s, transposed convolution
++    // needs one extra row beyond ceil(margin/s). Margins: 6,29,28,23,14.
++    let residual = (CONV_KERNEL - 1) * RESIDUAL_DILATIONS.iter().sum::<usize>();
++    let mut margin = CONV_KERNEL - 1;
++    for &rate in UPSAMPLE_RATES.iter().rev() {
++        margin = (margin + residual).div_ceil(rate) + 1;
++    }
++    if (context - frames.saturating_sub(width)) * STEM_ROWS < margin {
++        0
++    } else {
++        width
++    }
++}
++
++fn codec_read_slice() -> bool {
++    use std::sync::OnceLock;
++    static ENABLED: OnceLock<bool> = OnceLock::new();
++    *ENABLED.get_or_init(|| {
++        super::int8_ckpt::env_flag_opt("APXINF_TTS_CODEC_READ_SLICE").unwrap_or(false)
++    })
++}
++
++fn tail_indices(frames: usize, width: usize) -> Vec<i32> {
++    let start = frames.saturating_sub(width) * STEM_ROWS;
++    (start..start + width * STEM_ROWS)
++        .map(|i| i as i32)
++        .collect()
++}
++
+ /// One captured codec forward for a fixed frame count. Replay replaces the
+ /// per-operator prepare/synchronize walk that dominated first-audio latency.
+ struct CodecGraph {
+@@ -519,9 +577,23 @@
+     pub fn finish(mut self) -> Result<Vec<f32>> {
+         let wav = self
+             .wav
+-            .take()
++            .as_ref()
+             .ok_or_else(|| Error::Other("code2wav pending window already finished".into()))?;
+-        let values = read_f32(&self.ctx, &wav)?;
++        if codec_read_slice() {
++            let emitted = view_rows(
++                wav,
++                self.context * TOTAL_UPSAMPLE,
++                (self.frames - self.context) * TOTAL_UPSAMPLE,
++                1,
++            )?;
++            // Retain the handle until read_f32 synchronizes. Drop still waits
++            // if constructing the view or synchronizing fails.
++            let values = read_f32(&self.ctx, &emitted)?;
++            self.wav = None;
++            return Ok(values);
++        }
++        let values = read_f32(&self.ctx, wav)?;
++        self.wav = None;
+         Ok(values[self.context * TOTAL_UPSAMPLE..self.frames * TOTAL_UPSAMPLE].to_vec())
+     }
+ }
+@@ -538,8 +610,8 @@
+     ctx: Arc<Context>,
+     weights: RefCell<Weights>,
+     device_id: usize,
+-    graphs: RefCell<std::collections::HashMap<usize, CodecGraph>>,
+-    graph_order: RefCell<Vec<usize>>,
++    graphs: RefCell<std::collections::HashMap<(usize, usize), CodecGraph>>,
++    graph_order: RefCell<Vec<(usize, usize)>>,
+     /// One arena every captured window sub-allocates from; see
+     /// [`shared_arena_bytes`]. Held here only so the block outlives the graphs;
+     /// each `PreparedPhase` retains its own view of it.
+@@ -597,11 +669,11 @@
+             let mut weights = self.weights.borrow_mut();
+             return forward(&self.ctx, &mut weights, codes, frames, tap);
+         }
+-        self.decode_captured(codes, frames)
++        self.decode_captured(codes, frames, 0)
+     }
+ 
+     /// Rewrite the graph's fixed inputs, then replay its captured traversal.
+-    fn decode_captured(&self, codes: &[i32], frames: usize) -> Result<Tensor> {
++    fn decode_captured(&self, codes: &[i32], frames: usize, tail_width: usize) -> Result<Tensor> {
+         // A window past the bucket ceiling cannot be captured (its arena would
+         // be several GB) and padding down to the ceiling would drop frames, so
+         // take the uncaptured path: slower, but correct.
+@@ -620,8 +692,16 @@
+             padded.resize(graph_frames * N_Q, 0);
+             &padded
+         };
+-        if !self.graphs.borrow().contains_key(&graph_frames) {
+-            let indices = prepare_indices(&self.ctx, graph_codes, graph_frames)?;
++        // Source start changes each replay, but gathered width stays fixed.
++        // Full-output callers may coexist with cropped streaming callers.
++        let key = (graph_frames, tail_width);
++        let tail = tail_indices(frames, tail_width);
++        if !self.graphs.borrow().contains_key(&key) {
++            let mut indices = prepare_indices(&self.ctx, graph_codes, graph_frames)?;
++            if tail_width > 0 {
++                indices.tail = Some(upload_i32(&self.ctx, &tail, &[tail.len()])?);
++                eprintln!("[qwen3-tts] codec S5 tail={tail_width} source={graph_frames}");
++            }
+             let slot: RefCell<Option<Tensor>> = RefCell::new(None);
+             // Reuse the resident arena when this window fits in it. Each capture
+             // still gets its own `GraphWorkspace` over the same block, so its
+@@ -672,16 +752,30 @@
+                 phase.workspace_capacity()
+             );
+             let mut graphs = self.graphs.borrow_mut();
+-            graphs.insert(graph_frames, CodecGraph { phase, indices, out });
++            graphs.insert(
++                key,
++                CodecGraph {
++                    phase,
++                    indices,
++                    out,
++                },
++            );
+             let mut order = self.graph_order.borrow_mut();
+-            order.push(graph_frames);
++            order.push(key);
+             while order.len() > max_codec_graphs() {
+                 let victim = order.remove(0);
+                 graphs.remove(&victim);
+             }
+         }
+         let graphs = self.graphs.borrow();
+-        let graph = graphs.get(&graph_frames).expect("inserted above");
++        let graph = graphs.get(&key).expect("inserted above");
++        if let Some(ids) = &graph.indices.tail {
++            let bytes: Vec<u8> = tail.iter().flat_map(|i| i.to_le_bytes()).collect();
++            CudaBuffer::from_tensor(ids)
++                .map_err(Error::Cuda)?
++                .copy_from_host_on(&bytes, self.ctx.stream())
++                .map_err(|error| Error::Other(format!("code2wav S5 indices: {error}")))?;
++        }
+         rewrite_indices(&self.ctx, &graph.indices, graph_codes, graph_frames)?;
+         graph.phase.replay()?;
+         Ok(graph.out.clone())
+@@ -723,12 +817,18 @@
+                 "code2wav window of {frames} frames needs context < frames, got {context}"
+             )));
+         }
+-        let wav = self.decode(codes, frames)?;
++        let width = codec_tail_width(frames, context);
++        let offset = if width > 0 {
++            frames.saturating_sub(width)
++        } else {
++            0
++        };
++        let wav = self.decode_captured(codes, frames, width)?;
+         Ok(PendingWindow {
+             ctx: Arc::clone(&self.ctx),
+             wav: Some(wav),
+-            context,
+-            frames,
++            context: context - offset,
++            frames: frames - offset,
+         })
+     }
+ 
+@@ -867,6 +967,7 @@
+ pub struct DecodeIndices {
+     ids: Tensor,
+     positions: Tensor,
++    tail: Option<Tensor>,
+ }
+ 
+ impl DecodeIndices {
+@@ -934,7 +1035,11 @@
+     let ids = upload_i32(ctx, &quantizer_major, &[N_Q, frames])?;
+     let positions: Vec<i32> = (0..frames as i32).collect();
+     let positions = upload_i32(ctx, &positions, &[frames])?;
+-    Ok(DecodeIndices { ids, positions })
++    Ok(DecodeIndices {
++        ids,
++        positions,
++        tail: None,
++    })
+ }
+ 
+ fn forward_uploaded(
+@@ -944,7 +1049,11 @@
+     frames: usize,
+     mut tap: Option<&mut Tap>,
+ ) -> Result<Tensor> {
+-    let DecodeIndices { ids, positions } = indices;
++    let DecodeIndices {
++        ids,
++        positions,
++        tail,
++    } = indices;
+ 
+     // ---- S0: split residual vector quantizer ------------------------------
+     let first = alloc(ctx, &[frames, CB_DIM])?;
+@@ -1411,6 +1520,14 @@
+     capture!(tap, ctx, "decoder.0.conv", &block_input);
+     if halts(&tap, "s5-decoder-0") {
+         return Ok(block_input);
++    }
++
++    if let Some(row_ids) = tail {
++        rows = row_ids.shape().dims()[0];
++        let cropped = alloc(ctx, &[rows, DECODER_DIM])?;
++        ops::embedding_gather(ctx, &block_input, row_ids, &cropped)
++            .map_err(|error| Error::Other(format!("code2wav S5 gather: {error}")))?;
++        block_input = cropped;
+     }
+ 
+     // ---- S6..S9: decoder blocks ------------------------------------------

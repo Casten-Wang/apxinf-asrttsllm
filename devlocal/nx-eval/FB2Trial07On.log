@@ -1,0 +1,50 @@
+===== [START] 2026-12-18T14:53:30Z (epoch 1797605610) =====
+  uptime:  22:53:30 up 1 day, 11:59,  0 users,  load average: 0.36, 1.17, 1.44
+  loadavg: 0.36 1.17 1.44 2/406 233534
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2757       10383          42        2502       12499
+    交换：       7821         360        7461
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=306000000 gpu_temp_mC=66406 tj_temp_mC=68312 cpu_temp_mC=68312
+  tegrastats: 12-18-2026 22:53:31 RAM 2911/15644MB (lfb 289x4MB) SWAP 361/7822MB (cached 1MB) CPU [4%@729,1%@729,0%@729,3%@729,3%@729,0%@729,9%@729,1%@729] GR3D_FREQ 0% cv0@63.156C cpu@67.75C soc2@61.75C soc0@64.468C cv1@64.343C gpu@65.718C tj@67.75C soc1@63.125C cv2@60C VDD_IN 5856mW/6163mW VDD_CPU_GPU_CV 1078mW/1309mW VDD_SOC 1541mW/1540mW
+tts before MiB 12496
+tts ready 17.25 MiB 9727
+RUN tts/fallback/FB2Trial07/payload1720385867249f88/probe.py FB2Trial07 FB2Trial07 On 334189007a10f20922cf64049031e52367cfa7ebefd624fecaf9e995833147fe 38de7b56c12251a4ae52760937d4a82b8bac5737b2b62dd43857f11edad2d725
+ack {'failed': False, 'tail_cut': False, 'attempts': 1, 'candidates': ['知道了。', '知道了！', '知道了，。', '知道了。，。'], 'tts_text': '知道了。'} 450 512.1754059946397
+name {'failed': False, 'tail_cut': False, 'attempts': 1, 'candidates': ['林晓雨。', '林晓雨！', '林晓雨，。', '林晓雨。，。'], 'tts_text': '林晓雨。'} 560 772.710888995789
+confirm {'failed': False, 'tail_cut': False, 'attempts': 1, 'candidates': ['我听清楚了，你说的是苏州，对吗？', '我听清楚了，你说的是苏州，对吗！', '我听清楚了，你说的是苏州，对吗。', '我听清楚了，你说的是苏州，对吗，。', '我听清楚了，你说的是苏州，对吗。，。', '我听清楚了你说的是苏州对吗。'], 'tts_text': '我听清楚了，你说的是苏州，对吗？'} 1810 2292.8749560087454
+pause {'failed': False, 'tail_cut': False, 'attempts': 1, 'candidates': ['小明，记得你住在北京。', '小明，记得你住在北京！', '小明，记得你住在北京，。', '小明，记得你住在北京。，。'], 'tts_text': '小明，记得你住在北京。'} 1410 1613.5420399950817
+joined {'failed': False, 'tail_cut': False, 'attempts': 1, 'candidates': ['小明，记得你住在北京。', '小明，记得你住在北京！', '小明，记得你住在北京，。', '小明，记得你住在北京。，。', '小明记得你住在北京。'], 'tts_text': '小明，记得你住在北京。'} 1410 1614.2482370050857
+retry {'failed': False, 'tail_cut': False, 'attempts': 2, 'candidates': ['苹果可以当零食。', '苹果可以当零食！', '苹果可以当零食，。', '苹果可以当零食。，。'], 'onset_retry_v1': True, 'tts_text': '苹果可以当零食。'} 1220 1664.0989349980373
+retry_alt {'failed': False, 'tail_cut': False, 'attempts': 1, 'candidates': ['苹果可以当零食！', '苹果可以当零食。', '苹果可以当零食，。', '苹果可以当零食。，。'], 'tts_text': '苹果可以当零食！'} 1130 938.3458560041618
+story {'failed': False, 'tail_cut': False, 'attempts': 2, 'candidates': ['安静地享受时光。', '安静地享受时光！', '安静地享受时光，。', '安静地享受时光。，。'], 'onset_retry_v1': True, 'tts_text': '安静地享受时光。'} 1210 1665.977197990287
+fruit {'failed': False, 'tail_cut': False, 'attempts': 2, 'candidates': ['猕猴桃和柚子都含有维生素。', '猕猴桃和柚子都含有维生素！', '猕猴桃和柚子都含有维生素，。', '猕猴桃和柚子都含有维生素。，。'], 'onset_retry_v1': True, 'tts_text': '猕猴桃和柚子都含有维生素。'} 1810 2127.803972005495
+correction {'failed': False, 'tail_cut': False, 'attempts': 1, 'candidates': ['刚才说错了，集合地点改在北门。', '刚才说错了，集合地点改在北门！', '刚才说错了，集合地点改在北门，。', '刚才说错了，集合地点改在北门。，。', '刚才说错了集合地点改在北门。'], 'tts_text': '刚才说错了，集合地点改在北门。'} 1940 1783.9453420019709
+negative {'failed': False, 'tail_cut': False, 'attempts': 1, 'candidates': ['请不要关灯，也别调高空调温度。', '请不要关灯，也别调高空调温度！', '请不要关灯，也别调高空调温度，。', '请不要关灯，也别调高空调温度。，。', '请不要关灯也别调高空调温度。'], 'tts_text': '请不要关灯，也别调高空调温度。'} 2120 1958.6968369985698
+date {'failed': False, 'tail_cut': False, 'attempts': 1, 'candidates': ['会议定在十二月二十三号下午两点半。', '会议定在十二月二十三号下午两点半！', '会议定在十二月二十三号下午两点半，。', '会议定在十二月二十三号下午两点半。，。'], 'tts_text': '会议定在十二月二十三号下午两点半。'} 2470 1864.1718849976314
+currency {'failed': False, 'tail_cut': False, 'attempts': 1, 'candidates': ['这次一共花了一百零三元五角。', '这次一共花了一百零三元五角！', '这次一共花了一百零三元五角，。', '这次一共花了一百零三元五角。，。'], 'tts_text': '这次一共花了一百零三元五角。'} 1930 1794.0362009976525
+[gw-tts] tail-cut clause=0 attempt=2/5 text='银行门口停着一辆自行车。'
+polyphone {'failed': False, 'tail_cut': True, 'attempts': 2, 'candidates': ['银行门口停着一辆自行车。', '银行门口停着一辆自行车！', '银行门口停着一辆自行车，。', '银行门口停着一辆自行车。，。'], 'onset_retry_v1': True, 'tts_text': '银行门口停着一辆自行车。', 'error': 'silence_stall'} 10 1358.6762619961519
+list {'failed': False, 'tail_cut': False, 'attempts': 1, 'candidates': ['第一，洗净蔬菜，第二，切成小块，第三，放入锅中。', '第一，洗净蔬菜，第二，切成小块，第三，放入锅中！', '第一，洗净蔬菜，第二，切成小块，第三，放入锅中，。', '第一，洗净蔬菜，第二，切成小块，第三，放入锅中。，。', '第一洗净蔬菜第二切成小块第三放入锅中。'], 'tts_text': '第一，洗净蔬菜，第二，切成小块，第三，放入锅中。'} 3110 4105.997259990545
+numbers {'failed': False, 'tail_cut': False, 'attempts': 1, 'candidates': ['今天气温为零下三度到五度。', '今天气温为零下三度到五度！', '今天气温为零下三度到五度，。', '今天气温为零下三度到五度。，。'], 'tts_text': '今天气温为零下三度到五度。'} 1840 1695.1708649867214
+digits {'failed': False, 'tail_cut': False, 'attempts': 1, 'candidates': ['请在 9:35 乘坐 G102 次列车。', '请在 9:35 乘坐 G102 次列车！', '请在 9:35 乘坐 G102 次列车，。', '请在 9:35 乘坐 G102 次列车。，。'], 'tts_text': '请在 9:35 乘坐 G102 次列车。'} 2630 1958.4962539956905
+english {'failed': False, 'tail_cut': False, 'attempts': 1, 'candidates': ['请打开 Wi-Fi，然后检查 USB 连接。', '请打开 Wi-Fi，然后检查 USB 连接！', '请打开 Wi-Fi，然后检查 USB 连接，。', '请打开 Wi-Fi，然后检查 USB 连接。，。', '请打开WiFi然后检查USB连接。'], 'tts_text': '请打开 Wi-Fi，然后检查 USB 连接。'} 2330 2031.1763339996105
+decimal {'failed': False, 'tail_cut': False, 'attempts': 1, 'candidates': ['把音量调到百分之三十五，速度设为一点二五倍。', '把音量调到百分之三十五，速度设为一点二五倍！', '把音量调到百分之三十五，速度设为一点二五倍，。', '把音量调到百分之三十五，速度设为一点二五倍。，。', '把音量调到百分之三十五速度设为一点二五倍。'], 'tts_text': '把音量调到百分之三十五，速度设为一点二五倍。'} 2860 2762.2043839946855
+longform {'failed': False, 'tail_cut': False, 'attempts': 1, 'candidates': ['先沿着河边的小路往前走，看到一座木桥时右转，过了桥再沿着石阶往上走，就到图书馆的南门了。', '先沿着河边的小路往前走，看到一座木桥时右转，过了桥再沿着石阶往上走，就到图书馆的南门了！', '先沿着河边的小路往前走，看到一座木桥时右转，过了桥再沿着石阶往上走，就到图书馆的南门了，。', '先沿着河边的小路往前走，看到一座木桥时右转，过了桥再沿着石阶往上走，就到图书馆的南门了。，。', '先沿着河边的小路往前走看到一座木桥时右转过了桥再沿着石阶往上走就到图书馆的南门了。'], 'tts_text': '先沿着河边的小路往前走，看到一座木桥时右转，过了桥再沿着石阶往上走，就到图书馆的南门了。'} 5910 5286.77988499112
+rhetorical {'failed': False, 'tail_cut': False, 'attempts': 1, 'candidates': ['真的可以吗，我有点担心。', '真的可以吗，我有点担心！', '真的可以吗，我有点担心，。', '真的可以吗，我有点担心。，。'], 'tts_text': '真的可以吗，我有点担心。'} 1480 1619.738416004111
+quotation {'failed': False, 'tail_cut': False, 'attempts': 1, 'candidates': ['他说：“不用等我，你们先走吧，”。', '他说：“不用等我，你们先走吧，”！', '他说：“不用等我，你们先走吧，”，。', '他说：“不用等我，你们先走吧，”。，。'], 'tts_text': '他说：“不用等我，你们先走吧，”。'} 1660 1787.3832999903243
+repeat {'failed': False, 'tail_cut': False, 'attempts': 1, 'candidates': ['等等，让我再想一想。', '等等，让我再想一想！', '等等，让我再想一想，。', '等等，让我再想一想。，。', '等等让我再想一想。'], 'tts_text': '等等，让我再想一想。'} 1060 1232.1402470115572
+end {'failed': False, 'tail_cut': False, 'attempts': 1, 'candidates': ['欢迎下次再来。', '欢迎下次再来！', '欢迎下次再来，。', '欢迎下次再来。，。'], 'tts_text': '欢迎下次再来。'} 940 772.8615800006082
+min MiB 8118 reaped ['tts', 'probe']
+===== [END] 2026-12-18T14:54:36Z (epoch 1797605676) =====
+  uptime:  22:54:36 up 1 day, 12:00,  0 users,  load average: 0.22, 0.98, 1.36
+  loadavg: 0.22 0.98 1.36 2/405 233662
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2749        7829          42        5065       12568
+    交换：       7821         360        7461
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=71531 tj_temp_mC=74156 cpu_temp_mC=73968
+  tegrastats: 12-18-2026 22:54:37 RAM 2905/15644MB (lfb 164x4MB) SWAP 361/7822MB (cached 1MB) CPU [3%@729,0%@1984,0%@1984,0%@1984,0%@729,3%@729,3%@729,0%@729] GR3D_FREQ 0% cv0@67.812C cpu@72.25C soc2@66.281C soc0@68.875C cv1@68.625C gpu@70.343C tj@72.25C soc1@67.5C cv2@64.312C VDD_IN 7542mW/8306mW VDD_CPU_GPU_CV 1231mW/1768mW VDD_SOC 2770mW/2922mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T140619Z_223962.log 2026-12-18T14:54:37Z =====

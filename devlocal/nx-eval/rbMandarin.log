@@ -1,0 +1,102 @@
+===== [START] 2026-12-18T12:06:36Z (epoch 1797595596) =====
+  uptime:  20:06:36 up 1 day,  9:12,  0 users,  load average: 1.21, 1.65, 1.79
+  loadavg: 1.21 1.65 1.79 5/431 201864
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2794        6740          44        6108       12521
+    交换：       7821         349        7472
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=65906 tj_temp_mC=68218 cpu_temp_mC=68218
+  tegrastats: 12-18-2026 20:06:37 RAM 2918/15644MB (lfb 183x4MB) SWAP 350/7822MB (cached 1MB) CPU [0%@729,1%@729,0%@729,0%@729,0%@729,0%@729,2%@729,0%@729] GR3D_FREQ 0% cv0@62.375C cpu@67.125C soc2@60.968C soc0@63.687C cv1@63.5C gpu@65.406C tj@67.125C soc1@62.156C cv2@59.281C VDD_IN 5702mW/6009mW VDD_CPU_GPU_CV 770mW/924mW VDD_SOC 1695mW/1849mW
+asr before MiB 12516
+asr ready 5.83 MiB 11734
+RUN readback/readback.py --tts runs/langA --tts runs/langB --tts runs/langT23 --tts runs/sweepT23
+tts:runs/langA ack_0 ok 0.0
+tts:runs/langA name_0 ok 0.6666666666666666
+tts:runs/langA confirm_0 ok 0.0
+tts:runs/langA pause_0 ok 0.0
+tts:runs/langA joined_0 ok 0.0
+tts:runs/langA retry_0 ok 1.0
+tts:runs/langA retry_alt_0 ok 0.0
+tts:runs/langA story_0 ok 1.0
+tts:runs/langA fruit_0 ok 0.0
+tts:runs/langA correction_0 ok 0.0
+tts:runs/langA negative_0 ok 0.0
+tts:runs/langA date_0 ok 0.0
+tts:runs/langA currency_0 ok 0.07692307692307693
+tts:runs/langA polyphone_0 ok 1.0
+tts:runs/langA list_0 ok 0.0
+tts:runs/langA numbers_0 ok 0.0
+tts:runs/langA digits_0 ok 0.5714285714285714
+tts:runs/langA english_0 ok 0.0
+tts:runs/langA decimal_0 ok 0.0
+tts:runs/langA longform_0 ok 0.0
+tts:runs/langA rhetorical_0 ok 1.0
+tts:runs/langA quotation_0 ok 0.0
+tts:runs/langA repeat_0 ok 0.0
+tts:runs/langA end_0 ok 0.0
+tts:runs/langB ack_0 ok 0.0
+tts:runs/langB name_0 ok 0.6666666666666666
+tts:runs/langB confirm_0 ok 0.0
+tts:runs/langB pause_0 ok 0.0
+tts:runs/langB joined_0 ok 0.0
+tts:runs/langB retry_0 ok 1.0
+tts:runs/langB retry_alt_0 ok 0.0
+tts:runs/langB story_0 ok 1.0
+tts:runs/langB fruit_0 ok 0.0
+tts:runs/langB correction_0 ok 0.0
+tts:runs/langB negative_0 ok 0.0
+tts:runs/langB date_0 ok 0.0
+tts:runs/langB currency_0 ok 0.07692307692307693
+tts:runs/langB polyphone_0 ok 1.0
+tts:runs/langB list_0 ok 0.0
+tts:runs/langB numbers_0 ok 0.0
+tts:runs/langB digits_0 ok 0.5714285714285714
+tts:runs/langB english_0 ok 0.0
+tts:runs/langB decimal_0 ok 0.0
+tts:runs/langB longform_0 ok 0.0
+tts:runs/langB rhetorical_0 ok 1.0
+tts:runs/langB quotation_0 ok 0.0
+tts:runs/langB repeat_0 ok 0.0
+tts:runs/langB end_0 ok 0.0
+tts:runs/langT23 ack_0 ok 0.0
+tts:runs/langT23 name_0 ok 0.6666666666666666
+tts:runs/langT23 confirm_0 ok 0.0
+tts:runs/langT23 pause_0 ok 0.0
+tts:runs/langT23 joined_0 ok 0.0
+tts:runs/langT23 retry_0 ok 1.0
+tts:runs/langT23 retry_alt_0 ok 0.0
+tts:runs/langT23 story_0 ok 1.0
+tts:runs/langT23 fruit_0 ok 0.0
+tts:runs/langT23 correction_0 ok 0.0
+tts:runs/langT23 negative_0 ok 0.0
+tts:runs/langT23 date_0 ok 0.0
+tts:runs/langT23 currency_0 ok 0.07692307692307693
+tts:runs/langT23 polyphone_0 ok 1.0
+tts:runs/langT23 list_0 ok 0.0
+tts:runs/langT23 numbers_0 ok 0.0
+tts:runs/langT23 digits_0 ok 0.5714285714285714
+tts:runs/langT23 english_0 ok 0.0
+tts:runs/langT23 decimal_0 ok 0.0
+tts:runs/langT23 longform_0 ok 0.0
+tts:runs/langT23 rhetorical_0 ok 1.0
+tts:runs/langT23 quotation_0 ok 0.0
+tts:runs/langT23 repeat_0 ok 0.0
+tts:runs/langT23 end_0 ok 0.0
+tts:runs/sweepT23 short_0 ok 0.0
+tts:runs/sweepT23 med_0 ok 0.0
+tts:runs/sweepT23 long_0 ok 0.0
+tts:runs/sweepT23 xlong_0 ok 0.0
+tts:runs/sweepT23 command_0 ok 0.0
+min MiB 10245 reaped ['asr', 'probe']
+===== [END] 2026-12-18T12:07:05Z (epoch 1797595625) =====
+  uptime:  20:07:05 up 1 day,  9:12,  0 users,  load average: 0.94, 1.54, 1.74
+  loadavg: 0.94 1.54 1.74 2/432 201958
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2783        6126          44        6733       12532
+    交换：       7821         349        7472
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=67625 tj_temp_mC=70281 cpu_temp_mC=70281
+  tegrastats: 12-18-2026 20:07:06 RAM 2912/15644MB (lfb 186x4MB) SWAP 350/7822MB (cached 1MB) CPU [1%@729,0%@729,4%@729,2%@729,0%@729,0%@729,0%@729,3%@729] GR3D_FREQ 0% cv0@63.531C cpu@68.218C soc2@62.375C soc0@64.843C cv1@64.687C gpu@66.718C tj@68.218C soc1@63.562C cv2@60.437C VDD_IN 7083mW/8001mW VDD_CPU_GPU_CV 1077mW/1538mW VDD_SOC 2463mW/2692mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T110842Z_184741.log 2026-12-18T12:07:06Z =====

@@ -1,0 +1,27 @@
+===== [START] 2026-12-18T10:41:51Z (epoch 1797590511) =====
+  uptime:  18:41:51 up 1 day,  7:47,  0 users,  load average: 0.42, 0.89, 1.25
+  loadavg: 0.42 0.89 1.25 2/406 180162
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2818        5675          48        7149       12493
+    交换：       7821         242        7579
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=70531 tj_temp_mC=72125 cpu_temp_mC=72125
+  tegrastats: 12-18-2026 18:41:52 RAM 2951/15644MB (lfb 72x4MB) SWAP 242/7822MB (cached 1MB) CPU [2%@729,1%@729,0%@729,0%@729,1%@729,3%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@67.156C cpu@71.625C soc2@65.687C soc0@68.406C cv1@68.125C gpu@69.687C tj@71.625C soc1@67.187C cv2@63.843C VDD_IN 5858mW/6011mW VDD_CPU_GPU_CV 925mW/1079mW VDD_SOC 1695mW/1695mW
+RUN tokenizer_check.py native
+{'mode': 'native', 'vocab': 151705, 'digest': '5922b7e581305911e9f4e6900fb634c029a6dec4c5403d50d2fe7b9b232d5915', 'load_s': 0.5612284380040364, 'maxrss_kib': 147272}
+RUN tokenizer_check.py auto
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{'mode': 'auto', 'vocab': 151705, 'digest': '5922b7e581305911e9f4e6900fb634c029a6dec4c5403d50d2fe7b9b232d5915', 'load_s': 2.710046581996721, 'maxrss_kib': 221960}
+min MiB 12291 reaped ['probe']
+===== [END] 2026-12-18T10:41:58Z (epoch 1797590518) =====
+  uptime:  18:41:58 up 1 day,  7:47,  0 users,  load average: 0.51, 0.89, 1.24
+  loadavg: 0.51 0.89 1.24 1/407 180265
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2827        5640          48        7175       12484
+    交换：       7821         242        7579
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=68906 tj_temp_mC=70968 cpu_temp_mC=71187
+  tegrastats: 12-18-2026 18:42:00 RAM 2951/15644MB (lfb 72x4MB) SWAP 242/7822MB (cached 1MB) CPU [8%@729,0%@729,0%@729,0%@729,0%@729,3%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@66.125C cpu@70.406C soc2@64.5C soc0@67.281C cv1@67.062C gpu@68.531C tj@70.406C soc1@66.125C cv2@62.843C VDD_IN 5858mW/6011mW VDD_CPU_GPU_CV 925mW/1079mW VDD_SOC 1541mW/1541mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T101749Z_176111.log 2026-12-18T10:42:00Z =====

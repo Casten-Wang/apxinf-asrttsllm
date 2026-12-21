@@ -1,0 +1,68 @@
+INFO:     Started server process [470668]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18400 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59388 - "WebSocket /ws/voice" [accepted]
+INFO:     connection open
+[gw] LLM_STOP_HOLD_CLAUSE=1
+[gw] turn_end lag=1.1ms trigger=vad_hangover speech=3.15s
+[gw] asr spec=True wait=135.9ms used=True
+[gw] llm_start at=136.0ms
+[gw] ttfa=450.6 | asr_wait=135.9 asr_ms=279.7 llm_ttft=86.2 first_clause_ready=306.9 tts_first=143.6 | clause='今天天气'
+[gw] turn_end lag=1.2ms trigger=vad_hangover speech=2.66s
+[gw] asr spec=True wait=168.3ms used=True
+[gw] llm_start at=168.3ms
+[gw] ttfa=445.2 | asr_wait=168.2 asr_ms=309.2 llm_ttft=43.4 first_clause_ready=301.3 tts_first=143.8 | clause='《小王子》'
+[gw] turn_end lag=0.9ms trigger=vad_hangover speech=1.33s
+[gw] asr spec=True wait=115.5ms used=True
+[gw] llm_start at=115.5ms
+[gw] ttfa=411.6 | asr_wait=115.5 asr_ms=258.9 llm_ttft=61.1 first_clause_ready=266.4 tts_first=145.1 | clause='一加一'
+[gw] turn_end lag=1.0ms trigger=vad_hangover speech=2.29s
+[gw] asr spec=True wait=96.8ms used=True
+[gw] llm_start at=96.8ms
+[gw] ttfa=336.1 | asr_wait=96.8 asr_ms=246.2 llm_ttft=60.6 first_clause_ready=192.2 tts_first=143.8 | clause='杭州有很多'
+[gw] turn_end lag=1.0ms trigger=vad_hangover speech=1.38s
+[gw] asr spec=True wait=112.7ms used=True
+[gw] llm_start at=112.8ms
+[gw] ttfa=488.8 | asr_wait=112.7 asr_ms=271.1 llm_ttft=163.9 first_clause_ready=342.6 tts_first=146.1 | clause='保持规律作'
+[gw] turn_end lag=0.9ms trigger=vad_hangover speech=1.74s
+[gw] asr spec=True wait=111.5ms used=True
+[gw] llm_start at=111.5ms
+[gw] ttfa=453.6 | asr_wait=111.5 asr_ms=270.7 llm_ttft=162.4 first_clause_ready=310.1 tts_first=143.4 | clause='有一天，'
+[gw] turn_end lag=1.0ms trigger=vad_hangover speech=2.75s
+[gw] asr spec=True wait=71.5ms used=True
+[gw] llm_start at=71.6ms
+[gw] ttfa=357.2 | asr_wait=71.5 asr_ms=219.5 llm_ttft=104.7 first_clause_ready=213.1 tts_first=144.0 | clause='我是Dee'
+[gw] turn_end lag=0.8ms trigger=vad_hangover speech=0.88s
+[gw] asr spec=True wait=13.6ms used=True
+[gw] llm_start at=13.7ms
+[gw] turn_end lag=0.9ms trigger=vad_hangover speech=2.14s
+[gw] asr spec=True wait=58.4ms used=True
+[gw] llm_start at=58.5ms
+[gw] ttfa=372.1 | asr_wait=58.4 asr_ms=207.8 llm_ttft=105.4 first_clause_ready=227.8 tts_first=144.3 | clause='夏天吃西瓜'
+INFO:     127.0.0.1:57234 - "WebSocket /ws/voice" [accepted]
+INFO:     connection open
+[gw] LLM_STOP_HOLD_CLAUSE=1
+[gw] turn_end lag=1.0ms trigger=vad_hangover speech=2.59s
+[gw] asr spec=True wait=97.5ms used=True
+[gw] llm_start at=97.6ms
+[gw] ttfa=436.2 | asr_wait=97.5 asr_ms=238.3 llm_ttft=62.5 first_clause_ready=292.4 tts_first=143.8 | clause='学好英语，'
+[gw] turn_end lag=1.0ms trigger=vad_hangover speech=2.24s
+[gw] asr spec=True wait=118.2ms used=True
+[gw] llm_start at=118.2ms
+[gw] ttfa=385.4 | asr_wait=118.2 asr_ms=268.4 llm_ttft=60.6 first_clause_ready=241.0 tts_first=144.3 | clause='周末在家'
+[gw] turn_end lag=0.8ms trigger=vad_hangover speech=2.96s
+[gw] asr spec=True wait=327.1ms used=True
+[gw] llm_start at=327.1ms
+[gw] ttfa=619.5 | asr_wait=327.1 asr_ms=247.3 llm_ttft=59.1 first_clause_ready=476.7 tts_first=142.7 | clause='刚才你问'
+[gw] turn_end lag=0.9ms trigger=vad_hangover speech=0.88s
+[gw] asr spec=True wait=32.9ms used=True
+[gw] llm_start at=32.9ms
+[gw] turn_end lag=1.3ms trigger=vad_hangover speech=0.96s
+[gw] asr spec=True wait=1.5ms used=True
+[gw] llm_start at=1.5ms
+[gw] ttfa=247.4 | asr_wait=1.5 asr_ms=123.6 llm_ttft=68.1 first_clause_ready=104.2 tts_first=142.7 | clause='再见！' spec_adopt=1 spec_lead_ms=0.6 spec_waste_ms=0.0
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [470668]

@@ -1,0 +1,33 @@
+test_cancel_at_marker (protocol_on_interrupt.Protocol) ... ok
+test_early_marker_bad_ack_and_stale_turn (protocol_on_interrupt.Protocol) ... ok
+test_legacy_and_guard_matrix (protocol_on_interrupt.Protocol) ... ok
+test_native_again_silent_error_tail_or_cancellation (protocol_on_interrupt.Protocol) ... ok
+test_no_cross_connection_retry (protocol_on_interrupt.Protocol) ... ok
+test_no_native_on_healthy_partial_or_empty (protocol_on_interrupt.Protocol) ... ok
+test_recorded_pcm_eligibility (protocol_on_interrupt.Protocol) ... ok
+test_same_text_once_and_no_lead_bleed (protocol_on_interrupt.Protocol) ... ok
+test_actual_cancel_at_marker (__main__.C11) ... ok
+test_bad_or_lost_ack (__main__.C11) ... ok
+test_c11_forwarded_pause_on_stall (__main__.C11) ... ok
+test_c11_turns_and_history (__main__.C11) ... ok
+test_confirmation_restart (__main__.C11) ... ok
+test_disabled_wire_equivalence (__main__.C11) ... ok
+test_expire_before_or_after_ack (__main__.C11) ... ok
+test_first_only_and_allowlist (__main__.C11) ... ok
+test_pending_asr_denies_retry_without_adopting_failed_turn (__main__.C11) ... ok
+test_real_two_clause_scope (__main__.C11) ... ok
+test_recorded_640 (__main__.C11) ... ok
+test_short_impulses_and_partial_packets (__main__.C11) ... ok
+test_trailer_loss_after_retry (__main__.C11) ... ok
+test_w23_transform_is_unreachable (__main__.C11) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 13.418s
+
+OK
+langA eligible ['retry', 'story', 'fruit', 'polyphone', 'rhetorical'] late [('fruit', 3900.0)] untouched 468 ['confirm', 'joined']
+langB eligible ['retry', 'story', 'fruit', 'polyphone', 'rhetorical'] late [('fruit', 3900.0)] untouched 468 ['confirm', 'joined']
+langT23 eligible ['retry', 'story', 'fruit', 'polyphone', 'rhetorical'] late [('fruit', 3900.0)] untouched 468 ['confirm', 'joined']
+640 ms langA eligible ['retry', 'story', 'fruit', 'polyphone', 'rhetorical']
+640 ms langB eligible ['retry', 'story', 'fruit', 'polyphone', 'rhetorical']
+640 ms langT23 eligible ['retry', 'story', 'fruit', 'polyphone', 'rhetorical']

@@ -1,0 +1,27 @@
+C11 / Interrupt 静音回退离线移植
+
+结论
+本目录是供独立 TTS 试验通过后评估的候选补丁。保持默认关闭。没有修改原应用、配置、保护、旧测试或 native 库，未运行模型、设备或网络服务。未交付发布臂。
+
+在本目录复核（Python 3.9、NumPy、系统 patch、shasum）
+  shasum -a 256 -c release.sha256
+  python3 -B port.py
+  python3 -B -W error test_port.py
+  python3 -B -W error verify.py
+
+port.py 默认校验输入，在内存重建原 W23 app_v2.patch 和新差异，逐字节核对磁盘上的差异及结果指纹。仅 --generate 会重写本目录下的差异和 patched.sha256。所有测试用例的应用副本都在本目录内临时创建，严格 -p1 -F 0 应用差异，拒绝 offset / fuzz。inputs.sha256 以 nx-eval 为根，包含原 C11、Interrupt、W、原补丁、原测试与主要回放清单。归档 PCM 按清单逐项校验。patched.sha256 以隔离副本的应用根为准。release.sha256 以本目录为根。tests.log、verify.log 是一次执行记录，计时及临时目录名每次会变化。
+
+冲突与行为
+1. 直接套用 W23 的字符串变换时，C11 先执行未确认首响的 break，根本到不了旧握手。新逻辑在 C11 确认分支前检查握手，ACK 后清空前滚、确认窗、计数、残余字节和静音状态。保留连续 10 个 5 ms 窗内至少 4 个活动窗的确认条件。曾出现过单个活动窗、触发包后段有声音、含不完整窗、已经发出 PCM 均禁止新重试。原标点候选仍可在没有发出 PCM 时继续。
+2. 网关与 worker 都需 TTS_ONSET_FALLBACK_V1=1。仅 robust 24 kHz、completion_v1、stop_silence_v1、阈值 0.010、640 或 900 ms、clause_idx=0 的第一个候选可以协商。worker 仅在纯前静音停流且 runner 显式支持时发送 Q1NS。网关等标记至多 300 ms，最后一次 await 之后再验轮次和取消状态，同连接非阻塞发送 R。worker 等待上限 500 ms，恢复原 timeout。每次合成请求最多再调 native 一次，文本、最大时长、连接不变。保留零帧和 Q1OK/Q1NO/Q1ER/Q1ST 完成语义。
+3. 普通轮检查 stop、epoch 和首次出声。推测轮检查对象、状态、溢出、首次 PCM 和采用后的有效 epoch。最终 ASR 等待期间允许仍有效的普通推测首包缓冲，拒绝旧轮 ACK。复现过该窗口内已失败的无声首句仍被判为可采用的情况。补丁改走既有 pre_error，测试确认随后只播放正常新轮。代价是该窄路径可能重新发起 LLM 请求。已发 ACK 无法撤回已开始的 native 计算，旧连接关闭及轮次检查负责隔离输出。
+4. 原 W Protocol 使用其自己的环境。若强行注入 C11 的 TTS_STREAM_QUIET=1，其中两个 stall 断言会观察到额外 180 ms 静音。独立 C11 用例严格对照原 Interrupt，明确要求主合成与重试后的 stall 都保留这 180 ms，且均不可重复播放。旧断言和 C11 行为都未改。
+
+离线结果
+22 项通过，含原 Protocol 的 8 项、C11 的 14 项。真实 Unix socketpair、模拟 runner、模拟 ASR / SSE / 客户端，覆盖握手合并与分片、ACK 异常、首句与第二句、旧 worker、取消、切换、尾部状态丢失、5 至 15 ms 瞬态、150 ms 预缓冲内已有 PCM 等。30 组普通轮、已采用推测和预生成推测覆盖 KV 开关与成功、未完成、异常、主请求短前缀、全静音。失败与截断保留原音频未确认历史提示并清理 KV。未设置开关和显式 0 都与原 C11 比较模拟传输。
+langA、langB、langT23 共 72 条按原包长及原文本逐条作为首句回放。640 ms 关闭时全部 PCM、请求及结果元数据与未改 C11 一致。开启时每组仅 retry、story、fruit、polyphone、rhetorical 获得资格，其余每组 19 条保持原 PCM 和结果元数据。fruit 是原始前静音约 3900 ms 的迟响例，绝非全静音。命中后播放的是测试波形。不能据此计算救回率、语义准确率、首响收益或主观音质。
+未改的 dialogue.interrupt.verify.exercise 及 check_release.suite 在 0 和 1 下均通过。每侧含 32 个 ASR 切换、7 个采集/取消、3 个应答发送失败、252 个完成状态轮次、120 个 worker 对照、54 个直接取消竞态及后续轮等。详见 verify.log。旧测试不包含真正支持该重试的模型，故另做以上协议回归。
+
+集成边界
+需先独立确认带 native.patch、supports_onset_retry_v1=True 的同一锁定库，APXINF_TTS_ZH_ONSET=0。全局改首码与本功能同时打开时 worker 在加载前拒绝启动。旧库无法执行新重试。onset_retry_v1 表示发出同连接重试许可，不能独自证明 native 改过首码或语音正确。具体首码选择仍由 native 决定。握手对原首句是否在 640 ms 后才真实起声无法预知，存在替换迟响正确音频的风险。
+独立试验把整条文本都作为 clause 0。实际 C11 包含标点清洗、分句、预生成、采用、打断、KV、首包预缓冲，后续句没有新重试资格。在保护条件不变的独立应用副本上，仍需对相同 native 库开关两臂复核真实首响、可懂度和回读、截断与漏句、重试次数、额外耗时和资源，尤其检查正常迟响样本和推测交接。此补丁本身不代表上线建议。

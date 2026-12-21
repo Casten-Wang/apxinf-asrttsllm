@@ -1,0 +1,178 @@
+--- a/gateway/app.py	2026-12-18 12:01:21
++++ b/gateway/app.py	2026-12-18 12:01:58
+@@ -80,13 +80,31 @@
+             if msg["type"] == "websocket.disconnect":
+                 break
+             if msg.get("bytes") is not None:
+-                await session.handle_pcm_chunk(msg["bytes"])
++                if os.environ.get("EDGE_WS_GUARD", "0") == "1":
++                    try:
++                        await session.handle_pcm_chunk(msg["bytes"])
++                    except Exception as exc:
++                        print(f"[gw] edge_ws_guard pcm error: {exc!r}", flush=True)
++                else:
++                    await session.handle_pcm_chunk(msg["bytes"])
+             elif msg.get("text") is not None:
+                 try:
+                     data = json.loads(msg["text"])
+                 except json.JSONDecodeError:
+                     continue
+-                await session.handle_control(data)
++                if os.environ.get("EDGE_WS_GUARD", "0") == "1":
++                    if not isinstance(data, dict):
++                        print(
++                            f"[gw] edge_ws_guard ignored non-dict JSON: {type(data).__name__}",
++                            flush=True,
++                        )
++                        continue
++                    try:
++                        await session.handle_control(data)
++                    except Exception as exc:
++                        print(f"[gw] edge_ws_guard control error: {exc!r}", flush=True)
++                else:
++                    await session.handle_control(data)
+     except WebSocketDisconnect:
+         pass
+     finally:
+--- a/gateway/session_orchestrator.py	2026-12-18 12:01:21
++++ b/gateway/session_orchestrator.py	2026-12-18 12:01:58
+@@ -165,6 +165,9 @@
+         self.history: List[Dict[str, str]] = [{"role": "system", "content": self.system_prompt}]
+ 
+         self._pcm_tail = np.zeros(0, dtype=np.int16)
++        # EDGE_PCM_ALIGN=1 (default OFF): carry a trailing odd PCM byte across
++        # arbitrary/truncated WS binary chunks instead of raising in frombuffer.
++        self._pcm_byte_tail: bytes = b""
+         self._speech_buf: List[np.ndarray] = []
+         self._in_speech = False
+         self._speech_frames = 0
+@@ -246,6 +249,30 @@
+                 / max(1, self.td.hop_size)
+             ),
+         )
++        # EDGE_MAX_BUFFER_SECONDS>0 (default OFF/0): also cap TOTAL buffered
++        # utterance duration (speech + internal pauses/pre-roll), not only the
++        # speech-frame count, so pause-heavy >=30s audio cannot exceed the ASR
++        # request limit.  Trigger="edge_max_buffer".
++        try:
++            edge_max_buf_seconds = float(
++                os.environ.get("EDGE_MAX_BUFFER_SECONDS", "0") or "0"
++            )
++        except Exception:
++            edge_max_buf_seconds = 0.0
++        self._edge_max_buf_seconds = edge_max_buf_seconds if edge_max_buf_seconds > 0 else 0.0
++        self._edge_max_buf_frames = (
++            max(
++                1,
++                int(
++                    self._edge_max_buf_seconds
++                    * 16000.0
++                    / max(1, self.td.hop_size)
++                ),
++            )
++            if self._edge_max_buf_seconds > 0
++            else 0
++        )
++        self._buf_total_frames = 0
+         self.smart_turn_cooldown_s = 0.25
+         # Start ASR the moment the speaker goes quiet instead of after the whole
+         # hangover: the buffer only grows by trailing silence before the turn is
+@@ -507,12 +534,17 @@
+             self._resume_llm()
+ 
+     async def handle_control(self, msg: Dict[str, Any]) -> None:
++        edge_ws_guard = os.environ.get("EDGE_WS_GUARD", "0") == "1"
++        if edge_ws_guard and not isinstance(msg, dict):
++            return
+         mtype = msg.get("type")
+         if mtype == "reset":
+             self.epoch += 1
+             await self._cancel_active("reset")
+             await self._drop_spec(reason="reset")
+             self.history = [{"role": "system", "content": self.system_prompt}]
++            if os.environ.get("EDGE_PCM_ALIGN", "0") == "1":
++                self._pcm_byte_tail = b""
+             self._reset_vad_buffers()
+             await self._set_state("idle")
+         elif mtype == "barge_in":
+@@ -522,7 +554,10 @@
+             await self._set_state("listening")
+         elif mtype == "text_turn":
+             # Direct text input (useful for CLI/web text fallback or debugging)
+-            text = (msg.get("text") or "").strip()
++            raw_text = msg.get("text")
++            if edge_ws_guard and not isinstance(raw_text, str):
++                raw_text = ""
++            text = (raw_text or "").strip()
+             if text:
+                 self.epoch += 1
+                 await self._cancel_active("new_text_turn")
+@@ -1467,13 +1502,24 @@
+         self._in_speech = False
+         self._speech_frames = 0
+         self._silence_frames = 0
++        self._buf_total_frames = 0
+         self._reset_text_endpoint()
+ 
+     async def handle_pcm_chunk(self, pcm_bytes: bytes) -> None:
+         """Ingest raw 16kHz s16le mono PCM bytes from browser/client."""
+         if not pcm_bytes:
+             return
+-        chunk = np.frombuffer(pcm_bytes, dtype=np.int16)
++        if os.environ.get("EDGE_PCM_ALIGN", "0") == "1":
++            data = self._pcm_byte_tail + pcm_bytes
++            even = len(data) & ~1
++            self._pcm_byte_tail = data[even:]
++            if even == 0:
++                # Keep the single odd byte buffered until the next chunk.
++                self._last_chunk_ts = time.perf_counter()
++                return
++            chunk = np.frombuffer(data[:even], dtype=np.int16)
++        else:
++            chunk = np.frombuffer(pcm_bytes, dtype=np.int16)
+         self._last_chunk_ts = time.perf_counter()
+         if len(self._pcm_tail) > 0:
+             samples = np.concatenate([self._pcm_tail, chunk])
+@@ -1500,6 +1546,7 @@
+             self._silence_frames = 0
+             self._speech_frames += 1
+             self._speech_buf.append(frame_s16)
++            self._buf_total_frames += 1
+ 
+             if not self._in_speech and self._speech_frames >= self.vad_onset_frames:
+                 self._in_speech = True
+@@ -1517,10 +1564,23 @@
+                 # duplicate full-buffer ASR request.
+                 await self._finalize_user_turn(trigger="max_speech_len")
+                 return
++            if (
++                self._edge_max_buf_frames > 0
++                and self._buf_total_frames >= self._edge_max_buf_frames
++            ):
++                await self._finalize_user_turn(trigger="edge_max_buffer")
++                return
+         else:
+             if self._in_speech:
+                 self._speech_buf.append(frame_s16)
++                self._buf_total_frames += 1
+                 self._silence_frames += 1
++                if (
++                    self._edge_max_buf_frames > 0
++                    and self._buf_total_frames >= self._edge_max_buf_frames
++                ):
++                    await self._finalize_user_turn(trigger="edge_max_buffer")
++                    return
+ 
+                 if (
+                     self.spec_asr_frames > 0
+@@ -1598,8 +1658,10 @@
+                 # Keep small pre-roll of 4 frames (~64ms) before speech onset
+                 self._speech_frames = 0
+                 self._speech_buf.append(frame_s16)
++                self._buf_total_frames += 1
+                 if len(self._speech_buf) > 4:
+                     self._speech_buf.pop(0)
++                    self._buf_total_frames = max(0, self._buf_total_frames - 1)
+ 
+     async def _finalize_user_turn(self, trigger: str) -> None:
+         if not self._speech_buf:

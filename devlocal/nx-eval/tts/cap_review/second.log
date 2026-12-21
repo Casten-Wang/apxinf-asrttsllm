@@ -1,0 +1,56 @@
+patching file 'gateway/clause_splitter.py'
+.refB-common 25 matching 1 changed [] calls (154, 154, 163) broad ['w02_sky', 'w03_fruits', 'w05_cpu_gpu', 'q_y03', 'n01_short_statement', 'n04_q_pause350']
+devJS 10 matching 0 changed [('s1_t01', 13, 9, 0, [])] calls (38, 38, 41) broad ['w02_sky', 'n02_short_command', 'n04_q_pause350', 's1_t01']
+devJS23 10 matching 0 changed [('s1_t01', 13, 9, 0, [])] calls (38, 38, 41) broad ['w02_sky', 'n02_short_command', 'n04_q_pause350', 's1_t01']
+fitZP04 9 matching 1 changed [('s1_t01', 13, 9, 0, [])] calls (18, 18, 19) broad ['n02_short_command', 's1_t01']
+devZ23 7 matching 0 changed [('s1_t01', 14, 9, 1, [])] calls (33, 34, 36) broad ['w06_long_input', 's1_t01']
+fitCap06 4 matching 1 changed [] calls (8, 8, 8) broad []
+/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/tmp3mivziv3/candidate -5度。 ['-5度。', '-5度！', '-5度，。', '-5度。，。']
+/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/tmp3mivziv3/candidate 3.14元。 ['3.14元。', '3.14元！', '3.14元，。', '3.14元。，。']
+/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/tmp3mivziv3/candidate 明天，-7度。 ['明天，-7度。', '明天，-7度！', '明天，-7度，。', '明天，-7度。，。']
+/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/tmp3mivziv3/candidate 气温为-3.5度。 ['气温为-3.5度。', '气温为-3.5度！', '气温为-3.5度，。', '气温为-3.5度。，。']
+/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/tmp3mivziv3/candidate 9:35发车。 ['9:35发车。', '9:35发车！', '9:35发车，。', '9:35发车。，。']
+PASS /Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/tmp3mivziv3/candidate 896 streams 3584 retry variants
+Patched J/JK: PASS 46 scenarios, keyed retries, two concurrent sessions, stale cleanup
+J replay of devB deltas: offsets out of range in 15/16 original epochs, 0 patched. Historical splits unchanged.
+Passed 42 packet/resume cases + 6 clock checks. Ordinary 165+165ms and adopted 165+165ms. TTFA unchanged.
+B/D/J/patched no-onset retry, exhaustion & post-onset stall passed. J inflight immediately after close 1 -> 0.
+All 10 ttsB packet replays byte-identical through J and patched gateway. med 5ms hits 115/460ms, 10ms first 460ms.
+Passed 252 turns in ordinary/live/buffered with both PCM writers, 36 original false successes reproduced.
+Passed 120 worker protocol comparisons. Healthy PCM byte exact. No audible retries. History and KV verified.
+Passed 84 normal/partial/disabled/long turns and 30 next-turn chains
+Passed 37 LLM/UI failures, cancellations, stale epochs, keys and owners, plus two concurrent sessions
+Passed 54 direct races and following turns for /Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/tmp3mivziv3/candidate
+[gw] turn_end lag=1.4ms trigger=explicit_eos speech=32.03s
+[gw] turn_end lag=1.4ms trigger=explicit_eos speech=32.03s
+.[gw] turn_end lag=0.5ms trigger=explicit_eos speech=32.03s
+[gw] asr spec=True wait=0.4ms used=False
+[gw] llm_start at=1.0ms
+.[gw] turn_end lag=3.0ms trigger=max_speech_len speech=28.00s
+[gw] asr spec=False wait=0.1ms used=False
+[gw] llm_start at=0.2ms
+.[gw] turn_end lag=3.9ms trigger=max_speech_len speech=36.00s
+[gw] asr spec=False wait=0.2ms used=False
+[gw] llm_start at=0.8ms
+[gw] turn_end lag=0.3ms trigger=edge_max_buffer speech=36.00s
+[gw] asr spec=False wait=0.1ms used=False
+[gw] llm_start at=0.8ms
+.[gw] turn_end lag=3.8ms trigger=explicit_eos speech=32.00s
+[gw] asr spec=False wait=0.3ms used=False
+[gw] turn_end lag=3.4ms trigger=explicit_eos speech=32.00s
+[gw] asr spec=False wait=0.3ms used=False
+.[gw] turn_end lag=3.9ms trigger=explicit_eos speech=34.99s
+[gw] asr spec=False wait=0.3ms used=False
+[gw] llm_start at=0.9ms
+.[gw] turn_end lag=0.4ms trigger=explicit_eos speech=32.05s
+[gw] asr spec=True wait=0.4ms used=True
+[gw] llm_start at=0.4ms
+[gw] turn_end lag=0.6ms trigger=explicit_eos speech=32.05s
+[gw] asr spec=True wait=1.0ms used=True
+[gw] llm_start at=1.0ms
+.....
+----------------------------------------------------------------------
+Ran 12 tests in 0.126s
+
+OK
+PASS /Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/tmp3mivziv3/candidate /Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/tmp3mivziv3/Release10/gateway

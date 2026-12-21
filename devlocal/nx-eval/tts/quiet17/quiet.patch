@@ -1,0 +1,49 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -3288,6 +3288,9 @@
+                     # A legacy worker ignores the extra field.
+                     if os.environ.get("TTS_STOP_SILENCE") == "1" and sr == 24000:
+                         request["stop_silence_v1"] = [threshold, abort_ms, stall_ms]
++                        if (attempt == 0 and len(candidates) > 1 and completion and confirm_onset
++                                and os.environ.get("TTS_QUIET400") == "1"):
++                            request["quiet_first_v1"] = True
+                     req = (json.dumps(request, ensure_ascii=False) + "\n").encode("utf-8")
+                     await asyncio.wait_for(loop.sock_sendall(sock, req), timeout=30.0)
+                     sent_ts = time.perf_counter()
+--- a/workers/qwen3_tts_server.py
++++ b/workers/qwen3_tts_server.py
+@@ -102,6 +102,23 @@
+                 self.quiet_ms += 5
+                 if self.quiet_ms >= (self.stall_ms if self.voiced else self.abort_ms):
+                     raise GatewayCut("stall" if self.voiced else "no-onset")
++
++
++class QuietFirst(SilenceLimit):
++    """Cancel an exceptionally quiet first attempt while a retry is available."""
++    packets = 0
++    prefix_quiet = True
++
++    def observe(self, pcm):
++        super().observe(pcm)
++        if self.packets >= 2 or not self.prefix_quiet:
++            return
++        size = (3840, 5760)[self.packets]
++        self.packets += 1
++        self.prefix_quiet = (pcm.size == size and int(pcm.min()) >= -16
++                             and int(pcm.max()) <= 16)
++        if self.packets == 2 and self.prefix_quiet and not self.voiced:
++            raise GatewayCut("quiet-first-400")
+ 
+ 
+ def read_request(conn: socket.socket):
+@@ -126,6 +143,10 @@
+         limit = SilenceLimit(*options)
+     completion = (os.environ.get("TTS_COMPLETION_V1") == "1"
+                   and request.get("completion_v1") is True)
++    if (completion and limit is not None and options == [0.01, 640, 1200]
++            and request.get("quiet_first_v1") is True
++            and os.environ.get("TTS_QUIET400") == "1"):
++        limit = QuietFirst(*options)
+     return request["text"].strip(), limit, completion
+ 
+ 

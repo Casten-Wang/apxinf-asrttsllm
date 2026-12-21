@@ -1,0 +1,317 @@
+{
+  "namespace": "nx-robustness-tts",
+  "date": "2026-12-18",
+  "scope": "Bounded TTS robustness fix pass from suite3 multi-turn/audio-quality findings: whole-clause silent emission / blind spot (s2 E t14) and residual internal gaps / duplicate spoken prefix (s1 F t09/t14), plus spec-turn metadata bridge.",
+  "constraints": {
+    "production_untouched": true,
+    "production_protected": [
+      "ports 8100-8104",
+      "/home/wwxq/apxopt/nx_stack/app",
+      "production processes",
+      "production apxinf_py.so/models"
+    ],
+    "isolated_ports": [
+      18400,
+      18401,
+      18402,
+      18403,
+      18404,
+      18409
+    ],
+    "lock": "/home/wwxq/apxopt/scripts/nx_locked.sh",
+    "historical_runs_modified": false,
+    "other_agent_patch_namespaces_untouched": [
+      "nx-robustness-degraded",
+      "nx-robustness-edge",
+      "nx-voice-endpoint"
+    ],
+    "default_env_gate_off": true
+  },
+  "patches": [
+    {
+      "file": "gateway_tts_robustness.patch",
+      "lines": 550,
+      "bytes": 24532,
+      "sha256": "a34ab9ee7be2fcb97fd76273cb7264f9e461f09de0243f0bb5d847adcf79c8f9",
+      "applies_to": "gateway/session_orchestrator.py",
+      "base_stack": "app_base + suite3 gateway patches (gateway_session_orchestrator, spec_turn, llm_hold, clause_split, text_endpoint, optional tts_punct)",
+      "purpose": "Robust canonical candidates, 5ms RMS speech detection, no-silent fallback, bounded retries, gap cap, stall tail cut, failure/tailcut telemetry, spec-loop metadata bridge; env-gated default OFF.",
+      "local_apply_verification": {
+        "result": "applies cleanly and py_compile passes on fresh app_base + ordered suite3 E/F stack; rendered session_orchestrator.py matches NX bundle (sha256 cef93ab14a06ad8a47f8f79b2c84ab9d1ab587a1f7db141bcab0b55def04de12)"
+      }
+    },
+    {
+      "file": "nx_system_probe_speech_metrics.patch",
+      "lines": 155,
+      "bytes": 6589,
+      "sha256": "0f996e7691a6b4ce79f461138a5e707f95b5989dc05c39cc6a2f65405a6b9896",
+      "applies_to": "nx_system_probe.py",
+      "purpose": "Per-turn 5ms RMS PCM activity/silence metrics, clause metadata preservation, strict checks for failed/low-speech clauses, |clause_speech_mismatch_ms|>120ms, whole-PCM all-silent."
+    }
+  ],
+  "env_gates": {
+    "TTS_ROBUST_STREAM": {
+      "default": "0 (OFF)",
+      "role": "master switch"
+    },
+    "TTS_ROBUST_GAP_CAP_MS": {
+      "default": "180",
+      "role": "max held/flushed silence padding ms"
+    },
+    "TTS_ROBUST_STALL_MS": {
+      "default": "1200",
+      "role": "effective tail stall bound max(TTS_TAIL_ABORT_MS, this) after speech"
+    },
+    "existing_TTS_RETRY_ABORT_MS": {
+      "default": "900",
+      "role": "pre-speech no-onset abort per attempt"
+    },
+    "existing_TTS_TAIL_ABORT_MS": {
+      "default": "600",
+      "role": "legacy tail abort floor"
+    },
+    "existing_TTS_TRIM_THRESHOLD": {
+      "default": "0.010",
+      "role": "5ms RMS speech threshold"
+    },
+    "probe_strict_thresholds": {
+      "abs_clause_speech_mismatch_ms_gt": 120.0,
+      "clause_low_speech_ratio_lt": 0.5,
+      "all_silent_pcm_audio_ms_gt": 300.0,
+      "all_silent_pcm_active_ms_lt": 50.0
+    }
+  },
+  "nx_verification": {
+    "job4b": {
+      "runs": [
+        "20261218T050815Z_mt_robust_s2r2",
+        "20261218T050815Z_mt_robust_s1r2"
+      ],
+      "nx_root": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/",
+      "cells": [
+        "default_p1_AE_A_i0 (s2 pre_E)",
+        "default_p1_AE_E_i1 (s2 robust_E)",
+        "default_p1_AF_A_i0 (s1 pre_F)",
+        "default_p1_AF_F_i1 (s1 robust_F)"
+      ],
+      "turns": "14 per cell same-WS (1 connection), 2 warmup excluded, 12 measured per cell",
+      "robust_env": "TTS_ROBUST_STREAM=1,TTS_ROBUST_GAP_CAP_MS=180,TTS_ROBUST_STALL_MS=1200",
+      "notes": "Behavioral pre/post fixed issue 1 and 2; robust metadata was missing on spec-live turns because gateway_spec_turn._spec_tts_loop bypassed meta bridge; found and fixed, re-verified in job5.",
+      "metrics_local": "/tmp/suite4/fix_metrics.json",
+      "artifact_copy": "docs/assets/nx_tts_robustness_fix_metrics.json"
+    },
+    "job5": {
+      "runs": [
+        "20261218T060538Z_mt_robust_meta_s2",
+        "20261218T060538Z_mt_robust_meta_s1"
+      ],
+      "nx_root": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/",
+      "purpose": "Focused NX re-verification of updated spec-loop metadata bridge patch (same 14-turn A/E and A/F cells, audio analysis, isolated ASR readback on 18409).",
+      "status": "completed_verified",
+      "completed_utc": "2026-12-18T06:49:46Z",
+      "cells": [
+        "default_p1_AE_A_i0 (s2 pre_E)",
+        "default_p1_AE_E_i1 (s2 robust_E)",
+        "default_p1_AF_A_i0 (s1 pre_F)",
+        "default_p1_AF_F_i1 (s1 robust_F)"
+      ],
+      "turns": "14 per cell same-WS (1 connection), 2 warmup excluded, 12 measured per cell; connections_used=1, same_connection_verified=true, distinct_ws_obj_ids=1, errors=[]",
+      "robust_env": "TTS_ROBUST_STREAM=1,TTS_ROBUST_GAP_CAP_MS=180,TTS_ROBUST_STALL_MS=1200 (plus TTS_PUNCT_DEDUP=1 for F)",
+      "results": {
+        "robust_clause_metadata": "robust_E 44/44 measured clauses populated; robust_F 72/72 clauses populated (failed=false, speech_ms numeric, attempts, tail_cut=false); legacy pre_E/pre_F remain null (expected default OFF)",
+        "clause_speech_mismatch_ms": "all 12/12 measured rows in robust_E and robust_F = 0.0 (pcm_active_ms == sum clause speech_ms); clause_audio_mismatch_ms 0.0",
+        "clauses_failed": 0,
+        "clauses_tail_cut": 0,
+        "clauses_speech_low": 0,
+        "strict_failures": [],
+        "probe_health": "pass=true",
+        "errors": [],
+        "readback": "56/56 ok; pre_E 0.0469/max 0.5, robust_E 0.0239/max 0.3, pre_F 0.0373/max 0.2152, robust_F 0.0425/max 0.2025; repeat_ge8=0",
+        "behavior_reproduced": "ASR/LLM/readback text and clause segmentation identical to job4b; minor run-to-run TTFA/underrun variance",
+        "key_turns": "s2 robust_E t14: 3 clauses audio 560/1110/1355 ms, speech 395/870/1235 ms, 0 retries/tail-cuts; CER 0.0. s1 robust_F t09: only clause8 1 no-onset retry, 0 speech_then; readback no duplicate prefix (CER 0.2025). s1 robust_F t14: speech 610/925/735=2270 ms, max_internal_gap 140 ms.",
+        "runner_gates": "rc=1 both runs only replay gate failed (same as baseline); strong_terminal_no_regression not_evaluable; clock_gate pass=true (median 1.173 GHz); memory pass=true (MemAvailable min 2686.1/2703.7 MiB, swap growth 0/512 KB)",
+        "outer_exit": "JOB5_RC=1 propagates runner rc=1 from replay gate; cleanup passed"
+      },
+      "memory_ledger_steady_to_final_rss_kb": {
+        "s2": {
+          "gateway": "127916->129512 (+1596)",
+          "asr": "2864384->2859664 (-4720)",
+          "tts": "5216452->5211968 (-4484)",
+          "llm": "3827840->3823436 (-4404)"
+        },
+        "s1": {
+          "gateway": "125636->127176 (+1540)",
+          "asr": "2831316->2831316 (0)",
+          "tts": "5208780->5208820 (+40)",
+          "llm": "3852996->3853108 (+112)"
+        }
+      },
+      "cleanup": "log active_marker absent; ports 18400,18401,18402,18403,18404,18409 all free=True; both summaries all_verified_stopped=true, ports_free all true, active_marker_removed=true; remote payload removed; production untouched",
+      "metrics_local": "/tmp/suite5/fix_metrics.json",
+      "artifact_copy": "docs/assets/nx_tts_robustness_fix_metrics_job5.json",
+      "nx_fetch_archive": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T060538Z_mt_robust_meta_s2/work/suite4_fetch.tar.gz",
+      "local_fetch_dir": "/tmp/suite5/fetch/",
+      "notes": "job5 verified the spec-loop metadata bridge end-to-end on real spec-live turns."
+    },
+    "aborted_first_attempt": {
+      "runs": [
+        "20261218T045633Z_mt_robust_s2",
+        "20261218T045633Z_mt_robust_s1"
+      ],
+      "reason": "probe UnboundLocalError pcm_act_sr fixed with nonlocal before job4b; failed run dirs left on NX, not used in metrics"
+    }
+  },
+  "key_results_job4b_measured_12_rows_per_cell": {
+    "s2_pre_E": {
+      "log_retries": 6,
+      "failed": 0,
+      "tailcut": 1,
+      "internal_gaps_ge300": 0,
+      "max_internal_gap_ms": 210,
+      "t14_readback_cer": 0.5,
+      "t14_pcm_trailing_silence_ms_probe": 1405,
+      "t14_total_underrun_ms": 3647.8,
+      "readback_cer_mean": 0.055
+    },
+    "s2_robust_E": {
+      "log_retries": 7,
+      "failed": 0,
+      "tailcut": 0,
+      "internal_gaps_ge300": 0,
+      "max_internal_gap_ms": 160,
+      "t14_readback_cer": 0.0,
+      "t14_pcm_trailing_silence_ms_probe": 55,
+      "t14_total_underrun_ms": 226.0,
+      "readback_cer_mean": 0.028
+    },
+    "s1_pre_F": {
+      "log_retries": 4,
+      "retry_speech_then_silence": 1,
+      "failed": 0,
+      "tailcut": 0,
+      "internal_gaps_ge300": 3,
+      "internal_gaps_ge500": 2,
+      "max_internal_gap_ms": 630,
+      "t09_readback_len_ratio": 0.823,
+      "t09_duplicate_prefix": true,
+      "readback_cer_mean": 0.04
+    },
+    "s1_robust_F": {
+      "log_retries": 4,
+      "retry_speech_then_silence": 0,
+      "failed": 0,
+      "tailcut": 0,
+      "internal_gaps_ge300": 0,
+      "internal_gaps_ge500": 0,
+      "max_internal_gap_ms": 150,
+      "t09_readback_len_ratio": 0.797,
+      "t09_duplicate_prefix": false,
+      "readback_cer_mean": 0.046
+    }
+  },
+  "representative_wavs": {
+    "dir": "docs/assets/audio/multiturn/",
+    "index": "docs/assets/audio/multiturn/fix_selected_wav_index.json",
+    "files": {
+      "fix_mt_s2_pre_E_t14.wav": {
+        "scenario": "s2",
+        "variant": "pre_E",
+        "turn": 14,
+        "duration_ms": 3350.0,
+        "max_internal_gap_ms": 60,
+        "readback_cer": 0.5,
+        "sha256": "347e529a3a3302d36f3f73b15e99ba72c5dc0d52aa313b3579f8d4e0166a44c5"
+      },
+      "fix_mt_s2_robust_E_t14.wav": {
+        "scenario": "s2",
+        "variant": "robust_E",
+        "turn": 14,
+        "duration_ms": 3025.0,
+        "max_internal_gap_ms": 50,
+        "readback_cer": 0.0,
+        "sha256": "8f6d3aee39e1d65ad2d800f9d2e745ce393eae3fdedc8a2b4eab316755a0ca93"
+      },
+      "fix_mt_s1_pre_F_t09.wav": {
+        "scenario": "s1",
+        "variant": "pre_F",
+        "turn": 9,
+        "duration_ms": 15130.0,
+        "max_internal_gap_ms": 630,
+        "readback_cer": 0.2152,
+        "sha256": "42c6ac3b70c66efe20b7d28711e4c4079374f67f0c95270b4587c8cb43e80035"
+      },
+      "fix_mt_s1_robust_F_t09.wav": {
+        "scenario": "s1",
+        "variant": "robust_F",
+        "turn": 9,
+        "duration_ms": 12675.0,
+        "max_internal_gap_ms": 140,
+        "readback_cer": 0.2025,
+        "sha256": "c6bcb7fb3e45f8167df749f7bd545fa918a765f43e5882fd0175534bcab2fc74"
+      },
+      "fix_mt_s1_pre_F_t14.wav": {
+        "scenario": "s1",
+        "variant": "pre_F",
+        "turn": 14,
+        "duration_ms": 2980.0,
+        "max_internal_gap_ms": 360,
+        "readback_cer": 0.0667,
+        "sha256": "03e7631fdb323b859a5229601271931ce0e4eb590a06ba4a20aae45e4f47bbf1"
+      },
+      "fix_mt_s1_robust_F_t14.wav": {
+        "scenario": "s1",
+        "variant": "robust_F",
+        "turn": 14,
+        "duration_ms": 2750.0,
+        "max_internal_gap_ms": 140,
+        "readback_cer": 0.1333,
+        "sha256": "e4b92401bf162f41fddd24dce734f9c2e677dc4534eea4cd520f4ec9b6cbb834"
+      }
+    },
+    "human_mos": "not performed (unavailable); WAVs for user listening"
+  },
+  "audio_quality_tools": {
+    "offline_analysis": "audio_analysis.py 10ms frames, silent if max|int16|<=100",
+    "readback_asr": "isolated qwen3-asr-1.7b-apxinf on 127.0.0.1:18409",
+    "utmos_dnsmos_pesq": "unavailable (not installed; not downloaded)",
+    "human_mos": "unavailable / not performed"
+  },
+  "report": "docs/REPORT-2026-1218-NX-tts-robustness-fix.md",
+  "key_results_job5_measured_12_rows_per_cell": {
+    "s2_robust_E": {
+      "clauses_metadata": "44/44",
+      "clause_speech_mismatch_ms": "0.0 (12/12)",
+      "ttfa_p50_p90_max_ms": "684.6/767.9/1709.5",
+      "total_underrun_p50_p90_max_ms": "215.0/1091.0/1138.3",
+      "max_gap_p50_p90_max_ms": "334.1/1375.4/1405.5",
+      "internal_gaps_ge300": "0",
+      "internal_gaps_ge500": "0",
+      "max_internal_gap_ms": 160,
+      "first_to_second_gap_p50_p90_max_ms": "35.0/70.0/80.0",
+      "trailing_silence_max_ms": 65,
+      "readback_cer_mean_max": "0.028/0.3",
+      "readback_exact": "10/12",
+      "log_retries": 7,
+      "failed": 0,
+      "tailcut": 0
+    },
+    "s1_robust_F": {
+      "clauses_metadata": "72/72",
+      "clause_speech_mismatch_ms": "0.0 (12/12)",
+      "ttfa_p50_p90_max_ms": "780.2/1172.3/1729.8",
+      "total_underrun_p50_p90_max_ms": "257.5/1303.8/1914.9",
+      "max_gap_p50_p90_max_ms": "567.0/1486.9/1732.6",
+      "internal_gaps_ge300": "0",
+      "internal_gaps_ge500": "0",
+      "max_internal_gap_ms": 150,
+      "first_to_second_gap_p50_p90_max_ms": "65.0/70.0/70.0",
+      "trailing_silence_max_ms": 65,
+      "readback_cer_mean_max": "0.046/0.203",
+      "readback_exact": "8/12",
+      "log_retries": 4,
+      "retry_speech_then_silence": 0,
+      "failed": 0,
+      "tailcut": 0
+    }
+  }
+}

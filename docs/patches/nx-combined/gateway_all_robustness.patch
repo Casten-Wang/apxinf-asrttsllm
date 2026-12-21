@@ -1,0 +1,1393 @@
+--- a/gateway/app.py	2026-12-18 16:12:17
++++ b/gateway/app.py	2026-12-18 16:12:17
+@@ -80,13 +80,31 @@
+             if msg["type"] == "websocket.disconnect":
+                 break
+             if msg.get("bytes") is not None:
+-                await session.handle_pcm_chunk(msg["bytes"])
++                if os.environ.get("EDGE_WS_GUARD", "0") == "1":
++                    try:
++                        await session.handle_pcm_chunk(msg["bytes"])
++                    except Exception as exc:
++                        print(f"[gw] edge_ws_guard pcm error: {exc!r}", flush=True)
++                else:
++                    await session.handle_pcm_chunk(msg["bytes"])
+             elif msg.get("text") is not None:
+                 try:
+                     data = json.loads(msg["text"])
+                 except json.JSONDecodeError:
+                     continue
+-                await session.handle_control(data)
++                if os.environ.get("EDGE_WS_GUARD", "0") == "1":
++                    if not isinstance(data, dict):
++                        print(
++                            f"[gw] edge_ws_guard ignored non-dict JSON: {type(data).__name__}",
++                            flush=True,
++                        )
++                        continue
++                    try:
++                        await session.handle_control(data)
++                    except Exception as exc:
++                        print(f"[gw] edge_ws_guard control error: {exc!r}", flush=True)
++                else:
++                    await session.handle_control(data)
+     except WebSocketDisconnect:
+         pass
+     finally:
+--- a/gateway/session_orchestrator.py	2026-12-18 16:12:17
++++ b/gateway/session_orchestrator.py	2026-12-18 16:12:17
+@@ -165,6 +165,9 @@
+         self.history: List[Dict[str, str]] = [{"role": "system", "content": self.system_prompt}]
+ 
+         self._pcm_tail = np.zeros(0, dtype=np.int16)
++        # EDGE_PCM_ALIGN=1 (default OFF): carry a trailing odd PCM byte across
++        # arbitrary/truncated WS binary chunks instead of raising in frombuffer.
++        self._pcm_byte_tail: bytes = b""
+         self._speech_buf: List[np.ndarray] = []
+         self._in_speech = False
+         self._speech_frames = 0
+@@ -233,6 +236,76 @@
+ 
+         # Tuning parameters (16ms per 256-sample frame @ 16kHz)
+         self.vad_onset_frames = int(os.environ.get("VAD_ONSET_FRAMES", "4"))       # ~64 ms
++        # Env-gated barge-in guards (both default OFF = legacy instant cut on
++        # the first 4 speech frames).  VAD_BARGE_MIN_FRAMES delays a barge-in
++        # decision until that many consecutive speech frames are observed
++        # (short backchannels/noise blips below this never interrupt TTS).
++        # VAD_BARGE_PROB_MIN additionally requires the confirming frame's VAD
++        # probability to reach this threshold.
++        self._barge_min_frames = max(
++            0, int(os.environ.get("VAD_BARGE_MIN_FRAMES", "0") or "0")
++        )
++        self._barge_prob_min = float(
++            os.environ.get("VAD_BARGE_PROB_MIN", "0") or "0"
++        )
++        # Env-gated server-side echo guard (default OFF): suppress mic frames
++        # that correlate with recently transmitted assistant PCM while the
++        # assistant is thinking/speaking.  Prevents an acoustic loopback /
++        # leakback path from triggering a speech barge-in against the
++        # assistant's own voice.  Correlation is scale-invariant so attenuated
++        # echo (-12/-20 dB) is still detected.
++        #
++        # v4 detector: same v3 full+half+position-lock correlation, but the
++        # assistant reference ring is materialized on a virtual real-time
++        # playout timeline instead of being appended at TTS send time.  TTS
++        # streams faster than real time (observed lead up to ~0.9 s on a single
++        # reply), so appending at send time pushed the actually-heard echo out
++        # of the 900 ms search window and caused long uncorrelated gaps.  The
++        # ring now mirrors sequential client playback (start = send + 20 ms or
++        # previous playout end, silence inserted on underrun), so echo stays
++        # aligned within the search window regardless of TTS lead.
++        # Requires BARGE_IN_ECHO_GUARD=1; all tuning knobs are env-gated with
++        # safe defaults and default-OFF behavior is unchanged.
++        self._echo_guard = os.environ.get("BARGE_IN_ECHO_GUARD", "0") == "1"
++        self._echo_corr_min = float(
++            os.environ.get("BARGE_IN_ECHO_CORR_MIN", "0.95") or "0.95"
++        )
++        self._echo_half_min = float(
++            os.environ.get("BARGE_IN_ECHO_HALF_MIN", "0.98") or "0.98"
++        )
++        self._echo_weak_min = float(
++            os.environ.get("BARGE_IN_ECHO_WEAK_MIN", "0.40") or "0.40"
++        )
++        self._echo_half_weak_min = float(
++            os.environ.get("BARGE_IN_ECHO_HALF_WEAK_MIN", "0.55") or "0.55"
++        )
++        self._echo_ring_ms = max(300, int(float(os.environ.get("BARGE_IN_ECHO_RING_MS", "2500") or "2500")))
++        self._echo_search_ms = max(64, int(float(os.environ.get("BARGE_IN_ECHO_SEARCH_MS", "900") or "900")))
++        self._echo_win_ms = max(16, int(float(os.environ.get("BARGE_IN_ECHO_WIN_MS", "32") or "32")))
++        self._echo_min_consec = max(1, int(float(os.environ.get("BARGE_IN_ECHO_MIN_CONSEC", "2") or "2")))
++        self._echo_lag_tol = max(1, int(float(os.environ.get("BARGE_IN_ECHO_LAG_TOL", "192") or "192")))
++        self._echo_weak_tol = max(1, int(float(os.environ.get("BARGE_IN_ECHO_WEAK_TOL", "384") or "384")))
++        self._echo_bridge_frames = max(0, int(float(os.environ.get("BARGE_IN_ECHO_BRIDGE_FRAMES", "4") or "4")))
++        self._echo_tail_s = max(0.0, float(os.environ.get("BARGE_IN_ECHO_TAIL_S", "0.6") or "0.6"))
++        self._echo_debug = os.environ.get("BARGE_IN_ECHO_DEBUG", "0") == "1"
++        self._echo_ring = np.zeros(0, dtype=np.float32)
++        self._echo_last_ts = 0.0
++        self._echo_max_lag_s = self._echo_ring_ms / 1000.0 + 0.5
++        self._echo_win = self._echo_win_ms * 16
++        self._echo_half = max(64, self._echo_win // 2)
++        if self._echo_half * 2 > self._echo_win:
++            self._echo_win = self._echo_half * 2
++        self._echo_mic = np.zeros(0, dtype=np.float32)
++        self._echo_streak = 0
++        self._echo_miss = 0
++        self._echo_lock = False
++        self._echo_last_pos = -1
++        self._echo_total = 0
++        self._echo_cache = None
++        self._echo_playout = os.environ.get("BARGE_IN_ECHO_PLAYOUT", "1") == "1"
++        self._echo_play_end = 0.0
++        self._echo_pending = []
++        self._echo_mat_t = None
+         self.vad_hangover_frames = int(os.environ.get("VAD_HANGOVER_FRAMES", "18"))  # ~288 ms
+         self.max_wait_frames = int(os.environ.get("VAD_MAX_WAIT_FRAMES", "62"))    # ~1000 ms
+         # Qwen3-ASR accepts at most 30 s per request. Finalize before that so a
+@@ -246,6 +319,49 @@
+                 / max(1, self.td.hop_size)
+             ),
+         )
++        # EDGE_MAX_BUFFER_SECONDS>0 (default OFF/0): also cap TOTAL buffered
++        # utterance duration (speech + internal pauses/pre-roll), not only the
++        # speech-frame count, so pause-heavy >=30s audio cannot exceed the ASR
++        # request limit.  Trigger="edge_max_buffer".
++        try:
++            edge_max_buf_seconds = float(
++                os.environ.get("EDGE_MAX_BUFFER_SECONDS", "0") or "0"
++            )
++        except Exception:
++            edge_max_buf_seconds = 0.0
++        self._edge_max_buf_seconds = edge_max_buf_seconds if edge_max_buf_seconds > 0 else 0.0
++        self._edge_max_buf_frames = (
++            max(
++                1,
++                int(
++                    self._edge_max_buf_seconds
++                    * 16000.0
++                    / max(1, self.td.hop_size)
++                ),
++            )
++            if self._edge_max_buf_seconds > 0
++            else 0
++        )
++        self._buf_total_frames = 0
++        # EDGE_NOISE_GUARD=1 (default OFF): reject steady broadband noise
++        # (e.g. -40 dBFS white noise) before provisional ASR / turn start so a
++        # VAD false positive cannot trigger a hallucinated ASR/LLM/TTS turn.
++        self._edge_noise_guard = os.environ.get("EDGE_NOISE_GUARD", "0") == "1"
++        self._edge_noise_latched = False
++        # EDGE_TTS_PREBUFFER_MS (default 0 = OFF): hold initial turn audio until
++        # this much PCM is buffered before sending the first chunk.  Trades
++        # TTFA (roughly +N ms) for gap tolerance on multi-clause replies.
++        try:
++            self._edge_tts_prebuffer_ms = max(
++                0.0, float(os.environ.get("EDGE_TTS_PREBUFFER_MS", "0") or "0")
++            )
++        except Exception:
++            self._edge_tts_prebuffer_ms = 0.0
++        if self._edge_tts_prebuffer_ms > 0.0:
++            print(
++                "[gw] EDGE_TTS_PREBUFFER_MS=%.1f" % self._edge_tts_prebuffer_ms,
++                flush=True,
++            )
+         self.smart_turn_cooldown_s = 0.25
+         # Start ASR the moment the speaker goes quiet instead of after the whole
+         # hangover: the buffer only grows by trailing silence before the turn is
+@@ -441,7 +557,302 @@
+             await self._await_tasks(bg, timeout=0.2)
+         self._bg_tasks.clear()
+         await self._client.aclose()
++
++    def _echo_reset_track(self) -> None:
++        self._echo_streak = 0
++        self._echo_miss = 0
++        self._echo_lock = False
++        self._echo_last_pos = -1
++
++    def _echo_append_audio(self, pcm_bytes: bytes, sr: int) -> None:
++        if not self._echo_guard or not pcm_bytes or sr <= 0:
++            return
++        try:
++            arr = np.frombuffer(pcm_bytes, dtype="<i2").astype(np.float32) / 32768.0
++            if sr != 16000 and len(arr) > 1:
++                n_out = int(round(len(arr) * 16000.0 / float(sr)))
++                if n_out <= 0:
++                    return
++                x = np.arange(n_out, dtype=np.float32) * (float(sr) / 16000.0)
++                arr = np.interp(
++                    x, np.arange(len(arr), dtype=np.float32), arr
++                ).astype(np.float32)
++            if len(arr) == 0:
++                return
++            now = time.perf_counter()
++            if self._echo_playout:
++                if self._echo_mat_t is None:
++                    self._echo_mat_t = now
++                dur = len(arr) / 16000.0
++                if self._echo_play_end <= now + 0.02:
++                    start = now + 0.02
++                else:
++                    start = self._echo_play_end
++                end = start + dur
++                self._echo_play_end = end
++                self._echo_pending.append([start, end, arr])
++                self._echo_last_ts = now
++                self._echo_cache = None
++                return
++            ring = np.concatenate([self._echo_ring, arr])
++            self._echo_total += len(arr)
++            max_len = int(self._echo_ring_ms * 16)
++            if len(ring) > max_len:
++                ring = ring[-max_len:]
++            self._echo_ring = ring.astype(np.float32, copy=False)
++            self._echo_last_ts = now
++            self._echo_cache = None
++        except Exception:
++            return
+ 
++    def _echo_materialize(self, now: float, frame_len: int) -> None:
++        if not self._echo_playout:
++            return
++        if self._echo_mat_t is None:
++            self._echo_mat_t = now
++            return
++        target = max(self._echo_mat_t + frame_len / 16000.0, now)
++        if target - self._echo_mat_t > self._echo_ring_ms / 1000.0 + 1.0:
++            self._echo_ring = np.zeros(0, dtype=np.float32)
++            self._echo_total = 0
++            self._echo_cache = None
++            self._echo_pending = [seg for seg in self._echo_pending if seg[1] > target]
++            self._echo_reset_track()
++            self._echo_mat_t = target
++            return
++        n_new = int(round((target - self._echo_mat_t) * 16000.0))
++        if n_new <= 0:
++            return
++        buf = np.zeros(n_new, dtype=np.float32)
++        keep = []
++        for seg in self._echo_pending:
++            s, e, arr = seg
++            if e <= self._echo_mat_t:
++                continue
++            keep.append(seg)
++            ov_s = max(s, self._echo_mat_t)
++            ov_e = min(e, target)
++            if ov_e <= ov_s:
++                continue
++            i0 = int(round((ov_s - s) * 16000.0))
++            i1 = int(round((ov_e - s) * 16000.0))
++            i0 = max(0, min(len(arr), i0))
++            i1 = max(0, min(len(arr), i1))
++            j0 = int(round((ov_s - self._echo_mat_t) * 16000.0))
++            j0 = max(0, min(n_new, j0))
++            m = min(i1 - i0, n_new - j0)
++            if m > 0:
++                buf[j0 : j0 + m] = arr[i0 : i0 + m]
++        self._echo_pending = keep
++        self._echo_mat_t = target
++        ring = np.concatenate([self._echo_ring, buf])
++        self._echo_total += n_new
++        max_len = int(self._echo_ring_ms * 16)
++        if len(ring) > max_len:
++            ring = ring[-max_len:]
++        self._echo_ring = ring.astype(np.float32, copy=False)
++        self._echo_cache = None
++
++    def _echo_local_corr(
++        self,
++        r: np.ndarray,
++        w_half: np.ndarray,
++        ring_base: int,
++        h: np.ndarray,
++        abs_lo: int,
++        abs_hi: int,
++    ) -> Tuple[float, int]:
++        half = len(h)
++        a0 = max(0, int(abs_lo - ring_base))
++        a1 = min(len(r) - half, int(abs_hi - ring_base))
++        if a1 < a0:
++            return (0.0, -1)
++        hn = float(np.sqrt(np.dot(h, h)))
++        if hn < 1e-3:
++            return (0.0, -1)
++        seg = r[a0 : a1 + half]
++        dots = np.correlate(seg, h, "valid")
++        vals = dots / (w_half[a0 : a1 + 1] * hn + 1e-6)
++        j = int(np.argmax(vals))
++        return (float(vals[j]), int(ring_base + a0 + j))
++
++    def _is_assistant_echo(self, frame_s16: np.ndarray) -> bool:
++        if not self._echo_guard:
++            return False
++        try:
++            f = frame_s16.astype(np.float32)
++            frame_len = len(f)
++            now = time.perf_counter()
++            play_active = (
++                self._echo_play_end > 0.0
++                and now <= self._echo_play_end + max(self._echo_tail_s, 0.3)
++            )
++            recent_send = (
++                self._echo_tail_s > 0.0
++                and self._echo_last_ts > 0.0
++                and (now - self._echo_last_ts) <= self._echo_tail_s
++            )
++            active = self.state in ("thinking", "speaking") or play_active or recent_send
++            max_lag = max(
++                self._echo_max_lag_s,
++                (self._echo_play_end - self._echo_last_ts) + 1.0,
++            )
++            if active:
++                self._echo_materialize(now, frame_len)
++            if len(self._echo_mic) == 0:
++                mic = f.copy()
++            else:
++                mic = np.concatenate([self._echo_mic, f])
++            if len(mic) > self._echo_win:
++                mic = mic[-self._echo_win :]
++            self._echo_mic = mic
++            if len(self._echo_ring) < self._echo_win or len(mic) < self._echo_win:
++                self._echo_reset_track()
++                return False
++            if not active or (self._echo_last_ts > 0.0 and (now - self._echo_last_ts) > max_lag):
++                self._echo_reset_track()
++                return False
++            mnorm = float(np.sqrt(np.dot(mic, mic)))
++            if mnorm < 1e-3:
++                self._echo_reset_track()
++                return False
++            max_search = max(self._echo_win, self._echo_search_ms * 16)
++            r = self._echo_ring[-max_search:] if len(self._echo_ring) > max_search else self._echo_ring
++            if len(r) < self._echo_win:
++                self._echo_reset_track()
++                return False
++            ring_base = int(self._echo_total - len(r))
++            win = self._echo_win
++            half = self._echo_half
++            cache = self._echo_cache
++            if cache is None or cache[0] != len(r) or cache[1] != self._echo_total:
++                nfft = 1
++                while nfft < len(r) + win:
++                    nfft <<= 1
++                fr = np.fft.rfft(r, nfft)
++                e = np.concatenate([[0.0], np.cumsum(r.astype(np.float64) ** 2)])
++                wf = np.sqrt(np.maximum(e[win:] - e[:-win], 1e-12))
++                wh = np.sqrt(np.maximum(e[half:] - e[:-half], 1e-12))
++                cache = (len(r), self._echo_total, nfft, fr, wf, wh)
++                self._echo_cache = cache
++            _, _, nfft, fr, wf, wh = cache
++            n_valid = len(r) - win + 1
++            fm = np.fft.rfft(mic, nfft)
++            corr = np.fft.irfft(fr * np.conj(fm), nfft)[:n_valid]
++            cc = corr / (wf * mnorm + 1e-6)
++            k = int(np.argmax(cc))
++            cfull = float(cc[k])
++            pos_full = int(ring_base + k)
++            pred_start = (
++                self._echo_last_pos + frame_len if self._echo_last_pos >= 0 else -1
++            )
++            pred_h1 = pred_start
++            pred_h2 = (
++                self._echo_last_pos + frame_len + half
++                if self._echo_last_pos >= 0
++                else -1
++            )
++            strong_full = False
++            if cfull >= self._echo_corr_min and (
++                pred_start < 0 or abs(pos_full - pred_start) <= self._echo_lag_tol
++            ):
++                strong_full = True
++            h1c = 0.0
++            h2c = 0.0
++            a1 = -1
++            a2 = -1
++            if pred_start >= 0:
++                h1 = mic[:half]
++                h2 = mic[half:]
++                h1c, a1 = self._echo_local_corr(
++                    r, wh, ring_base, h1,
++                    pred_h1 - self._echo_weak_tol, pred_h1 + self._echo_weak_tol,
++                )
++                h2c, a2 = self._echo_local_corr(
++                    r, wh, ring_base, h2,
++                    pred_h2 - self._echo_weak_tol, pred_h2 + self._echo_weak_tol,
++                )
++            strong_half = False
++            if (
++                not strong_full
++                and h1c >= self._echo_half_min
++                and h2c >= self._echo_half_min
++                and a1 >= 0
++                and a2 >= 0
++                and abs(a1 - pred_h1) <= self._echo_lag_tol
++                and abs(a2 - pred_h2) <= self._echo_lag_tol
++                and abs((a2 - a1) - half) <= max(self._echo_lag_tol, half)
++            ):
++                strong_half = True
++            strong = strong_full or strong_half
++            if strong_full:
++                new_pos = pos_full
++            elif strong_half:
++                new_pos = a1
++            else:
++                new_pos = -1
++            weak_hit = False
++            weak_mode = ""
++            if (
++                not strong
++                and self._echo_lock
++                and pred_start >= 0
++                and self._echo_miss < self._echo_bridge_frames
++            ):
++                if cfull >= self._echo_weak_min and abs(pos_full - pred_start) <= self._echo_weak_tol:
++                    weak_hit = True
++                    weak_mode = "f"
++                    new_pos = pos_full
++                elif a2 >= 0 and h2c >= self._echo_half_weak_min and abs(a2 - pred_h2) <= self._echo_weak_tol:
++                    weak_hit = True
++                    weak_mode = "h2"
++                    new_pos = a2 - half
++                elif a1 >= 0 and h1c >= self._echo_half_weak_min and abs(a1 - pred_h1) <= self._echo_weak_tol:
++                    weak_hit = True
++                    weak_mode = "h1"
++                    new_pos = a1
++            mode = "reset"
++            if strong:
++                if pred_start >= 0 and new_pos >= 0 and abs(new_pos - pred_start) <= self._echo_lag_tol:
++                    self._echo_streak += 1
++                else:
++                    self._echo_streak = 1
++                self._echo_last_pos = new_pos
++                self._echo_miss = 0
++                self._echo_lock = True
++                mode = "strongF" if strong_full else "strongH"
++                if strong_full and strong_half:
++                    mode = "strongFH"
++            elif weak_hit:
++                self._echo_miss += 1
++                if new_pos >= 0:
++                    self._echo_last_pos = new_pos
++                mode = "weak_" + weak_mode
++            else:
++                self._echo_reset_track()
++            suppressed = (strong and self._echo_streak >= self._echo_min_consec) or weak_hit
++            if self._echo_debug:
++                print(
++                    "[gw-echo] corr=%.3f h1=%.3f h2=%.3f threshold=%.2f pos=%d pred=%d consec=%d miss=%d mode=%s suppressed=%d"
++                    % (
++                        cfull,
++                        h1c,
++                        h2c,
++                        self._echo_corr_min,
++                        pos_full,
++                        pred_start,
++                        self._echo_streak,
++                        self._echo_miss,
++                        mode,
++                        int(suppressed),
++                    ),
++                    flush=True,
++                )
++            return bool(suppressed)
++        except Exception:
++            self._echo_reset_track()
++            return False
++
+     def _trc(self, stage: str, **fields: Any) -> None:
+         if not self._trace:
+             return
+@@ -462,6 +873,8 @@
+         task.add_done_callback(self._bg_tasks.discard)
+ 
+     async def send_audio(self, pcm_bytes: bytes, sample_rate: int, epoch: int, clause_idx: int) -> None:
++        if self._echo_guard:
++            self._echo_append_audio(pcm_bytes, sample_rate)
+         async with self._ws_lock:
+             try:
+                 # 8-byte header: [epoch: u32][sample_rate: u32] + s16le PCM
+@@ -507,12 +920,17 @@
+             self._resume_llm()
+ 
+     async def handle_control(self, msg: Dict[str, Any]) -> None:
++        edge_ws_guard = os.environ.get("EDGE_WS_GUARD", "0") == "1"
++        if edge_ws_guard and not isinstance(msg, dict):
++            return
+         mtype = msg.get("type")
+         if mtype == "reset":
+             self.epoch += 1
+             await self._cancel_active("reset")
+             await self._drop_spec(reason="reset")
+             self.history = [{"role": "system", "content": self.system_prompt}]
++            if os.environ.get("EDGE_PCM_ALIGN", "0") == "1":
++                self._pcm_byte_tail = b""
+             self._reset_vad_buffers()
+             await self._set_state("idle")
+         elif mtype == "barge_in":
+@@ -522,7 +940,10 @@
+             await self._set_state("listening")
+         elif mtype == "text_turn":
+             # Direct text input (useful for CLI/web text fallback or debugging)
+-            text = (msg.get("text") or "").strip()
++            raw_text = msg.get("text")
++            if edge_ws_guard and not isinstance(raw_text, str):
++                raw_text = ""
++            text = (raw_text or "").strip()
+             if text:
+                 self.epoch += 1
+                 await self._cancel_active("new_text_turn")
+@@ -910,13 +1331,90 @@
+                 chars=len(text),
+             )
+         return cls, frames
++
++    @staticmethod
++    def _edge_noise_metrics(audio_s16: np.ndarray) -> Tuple[float, float, int]:
++        """Return (median spectral flatness, median ZCR, active frames).
+ 
++        Frames are 32 ms (512 samples) with 16 ms hop over non-silent frames
++        (RMS >= -50 dBFS) so digital silence / low-level tails do not skew the
++        statistic.  Harmonic speech has median flatness <= ~0.02 while steady
++        white noise is ~0.55 with ZCR ~0.5.
++        """
++        x = audio_s16.astype(np.float32) / 32768.0
++        fl, hop = 512, 256
++        if len(x) < fl:
++            return -1.0, -1.0, 0
++        try:
++            frames = np.lib.stride_tricks.sliding_window_view(x, fl)[::hop]
++        except Exception:
++            return -1.0, -1.0, 0
++        if len(frames) > 512:
++            sel = np.linspace(0, len(frames) - 1, 512).astype(np.int64)
++            frames = frames[sel]
++        rms = np.sqrt(np.mean(frames * frames, axis=1))
++        active = rms >= 10.0 ** (-50.0 / 20.0)
++        n = int(np.count_nonzero(active))
++        if n < 3:
++            return -1.0, -1.0, n
++        fr = frames[active]
++        win = np.hanning(fl).astype(np.float32)
++        p = np.abs(np.fft.rfft(fr * win, axis=1)) ** 2
++        flat = np.exp(np.mean(np.log(p + 1e-20), axis=1)) / (
++            np.mean(p, axis=1) + 1e-20
++        )
++        zcr = np.mean(np.abs(np.diff(np.sign(fr), axis=1)) > 0, axis=1)
++        return float(np.median(flat)), float(np.median(zcr)), n
++
++    def _edge_is_noise_like(self, audio_s16: np.ndarray) -> Tuple[bool, float, float, int]:
++        if not self._edge_noise_guard:
++            return False, 0.0, 0.0, 0
++        flat, zcr, n = self._edge_noise_metrics(audio_s16)
++        if n < 3:
++            return False, flat, zcr, n
++        return (flat >= 0.25 and zcr >= 0.20), flat, zcr, n
++
++    async def _edge_prebuffer_pcm(self, pcm_gen: Any, sr: int):
++        """Hold the first clause's PCM until EDGE_TTS_PREBUFFER_MS is buffered."""
++        need = int(self._edge_tts_prebuffer_ms / 1000.0 * sr) * 2
++        buf = bytearray()
++        try:
++            async for pcm in pcm_gen:
++                if not pcm:
++                    continue
++                buf.extend(pcm)
++                if len(buf) >= need:
++                    yield bytes(buf)
++                    buf.clear()
++                    break
++            if buf:
++                yield bytes(buf)
++                buf.clear()
++            async for pcm in pcm_gen:
++                yield pcm
++        finally:
++            await pcm_gen.aclose()
++
+     def _launch_spec(self) -> None:
+         if not self._speech_buf:
+             return
+         audio_s16 = np.concatenate(self._speech_buf)
+         if len(audio_s16) < 3200:
+             return
++        if self._edge_noise_guard and self._spec_task is None:
++            if self._edge_noise_latched:
++                return
++            hit, flat, zcr, n = self._edge_is_noise_like(audio_s16)
++            if hit:
++                self._edge_noise_latched = True
++                if self._trace:
++                    self._trc(
++                        "edge_noise_guard_skip_spec",
++                        flat=round(flat, 3),
++                        zcr=round(zcr, 3),
++                        active=n,
++                    )
++                return
+         if self._spec_task is None:
+             if self._trace:
+                 self._trc(
+@@ -1121,9 +1619,18 @@
+                     sr = self.tts_stream_sr
+                     first_ms: Optional[float] = None
+                     audio_parts: List[bytes] = []
++                    spec_robust_mode = (
++                        os.environ.get("TTS_ROBUST_STREAM", "0") == "1"
++                    )
++                    spec_clause_meta: Dict[str, Any] = {}
+                     if self.tts_stream_addr:
+                         sr = self.tts_stream_sr
+-                        pcm_gen = self._tts_stream_clause(clause, spec.epoch, clause_idx)
++                        pcm_gen = self._tts_stream_clause(
++                            clause,
++                            spec.epoch,
++                            clause_idx,
++                            meta=spec_clause_meta if spec_robust_mode else None,
++                        )
+                         try:
+                             async for pcm in pcm_gen:
+                                 if not self._spec_alive(spec):
+@@ -1156,7 +1663,9 @@
+                                         spec.overflow = True
+                         finally:
+                             await pcm_gen.aclose()
+-                        if first_ms is None:
++                        if first_ms is None and not (
++                            spec_robust_mode and spec_clause_meta.get("failed")
++                        ):
+                             raise RuntimeError("tts stream produced no audio")
+                         tts_ms = (time.perf_counter() - t_tts0) * 1000.0
+                         audio_bytes = b"".join(audio_parts)
+@@ -1195,6 +1704,24 @@
+                                         spec.overflow = True
+                         finally:
+                             self._tts_dec()
++                    spec_clause_extra: Dict[str, Any] = {}
++                    if spec_robust_mode:
++                        spec_failed = bool(spec_clause_meta.get("failed"))
++                        spec_speech_ms = self._tts_pcm_active_ms(
++                            audio_bytes,
++                            sr,
++                            float(os.environ.get("TTS_TRIM_THRESHOLD", "0.010")),
++                        )
++                        spec_clause_extra = {
++                            "failed": spec_failed,
++                            "speech_ms": round(spec_speech_ms, 1),
++                            "attempts": int(spec_clause_meta.get("attempts") or 0),
++                            "tail_cut": bool(spec_clause_meta.get("tail_cut")),
++                        }
++                        if spec_failed:
++                            spec_clause_extra["error"] = (
++                                spec_clause_meta.get("error") or "no_speech_onset"
++                            )
+                     done_ev = (
+                         "clause_done",
+                         clause_idx,
+@@ -1202,7 +1729,8 @@
+                         round(tts_ms, 2),
+                         sr,
+                         round(len(audio_bytes) / 2.0 / sr * 1000.0, 1),
+-                        round(first_ms, 2),
++                        round(first_ms, 2) if first_ms is not None else None,
++                        spec_clause_extra,
+                     )
+                     if spec.live:
+                         await spec.out_q.put(done_ev)
+@@ -1316,7 +1844,11 @@
+             self._set_state_nowait("speaking")
+             speaking_sent = True
+ 
+-        async def emit_pcm(pcm: bytes, clause_idx: int, sr: int) -> None:
++        edge_prebuf_active = self._edge_tts_prebuffer_ms > 0.0
++        edge_prebuf_buf = bytearray()
++        edge_prebuf_sr = 0
++
++        async def emit_pcm_now(pcm: bytes, clause_idx: int, sr: int) -> None:
+             nonlocal speaking_sent
+             if not speaking_sent:
+                 self._set_state_nowait("speaking")
+@@ -1358,20 +1890,65 @@
+                     ),
+                     flush=True,
+                 )
++
++        async def emit_pcm(pcm: bytes, clause_idx: int, sr: int) -> None:
++            nonlocal edge_prebuf_active, edge_prebuf_sr
++            if edge_prebuf_active:
++                if clause_idx == 0:
++                    edge_prebuf_sr = sr
++                    edge_prebuf_buf.extend(pcm)
++                    need = int(self._edge_tts_prebuffer_ms / 1000.0 * sr) * 2
++                    if len(edge_prebuf_buf) < need:
++                        return
++                    out = bytes(edge_prebuf_buf)
++                    edge_prebuf_buf.clear()
++                    edge_prebuf_active = False
++                    await emit_pcm_now(out, 0, sr)
++                    return
++                edge_prebuf_active = False
++                if edge_prebuf_buf:
++                    out = bytes(edge_prebuf_buf)
++                    edge_prebuf_buf.clear()
++                    await emit_pcm_now(out, 0, edge_prebuf_sr or sr)
++                await emit_pcm_now(pcm, clause_idx, sr)
++                return
++            await emit_pcm_now(pcm, clause_idx, sr)
+ 
+         async def emit_clause_done(ev: Tuple[Any, ...]) -> None:
+-            _, clause_idx, clause, tts_ms, sr, audio_ms, _ = ev
+-            await self.send_json(
+-                {
+-                    "type": "tts_clause",
+-                    "epoch": epoch,
+-                    "clause_idx": clause_idx,
+-                    "text": clause,
+-                    "tts_ms": tts_ms,
+-                    "sample_rate": sr,
+-                    "audio_ms": audio_ms,
+-                }
+-            )
++            if len(ev) >= 8:
++                (
++                    _,
++                    clause_idx,
++                    clause,
++                    tts_ms,
++                    sr,
++                    audio_ms,
++                    _,
++                    clause_extra,
++                ) = ev[:8]
++            else:
++                _, clause_idx, clause, tts_ms, sr, audio_ms, _ = ev
++                clause_extra = {}
++            payload = {
++                "type": "tts_clause",
++                "epoch": epoch,
++                "clause_idx": clause_idx,
++                "text": clause,
++                "tts_ms": tts_ms,
++                "sample_rate": sr,
++                "audio_ms": audio_ms,
++            }
++            if clause_extra:
++                payload.update(clause_extra)
++                if clause_extra.get("failed"):
++                    metrics["tts_failed_clauses"] = (
++                        int(metrics.get("tts_failed_clauses") or 0) + 1
++                    )
++                if clause_extra.get("tail_cut"):
++                    metrics["tts_tail_cuts_clauses"] = (
++                        int(metrics.get("tts_tail_cuts_clauses") or 0) + 1
++                    )
++            await self.send_json(payload)
+             metrics["clauses"] = clause_idx + 1
+ 
+         try:
+@@ -1421,6 +1998,10 @@
+                     raise ev[1]
+                 elif kind == "tts_error":
+                     raise ev[1]
++            if edge_prebuf_buf and epoch == self.epoch:
++                out = bytes(edge_prebuf_buf)
++                edge_prebuf_buf.clear()
++                await emit_pcm_now(out, 0, edge_prebuf_sr or self.tts_stream_sr)
+             if full_reply and epoch == self.epoch:
+                 self.history.append({"role": "assistant", "content": full_reply})
+                 self._trim_history()
+@@ -1467,13 +2048,25 @@
+         self._in_speech = False
+         self._speech_frames = 0
+         self._silence_frames = 0
++        self._buf_total_frames = 0
++        self._edge_noise_latched = False
+         self._reset_text_endpoint()
+ 
+     async def handle_pcm_chunk(self, pcm_bytes: bytes) -> None:
+         """Ingest raw 16kHz s16le mono PCM bytes from browser/client."""
+         if not pcm_bytes:
+             return
+-        chunk = np.frombuffer(pcm_bytes, dtype=np.int16)
++        if os.environ.get("EDGE_PCM_ALIGN", "0") == "1":
++            data = self._pcm_byte_tail + pcm_bytes
++            even = len(data) & ~1
++            self._pcm_byte_tail = data[even:]
++            if even == 0:
++                # Keep the single odd byte buffered until the next chunk.
++                self._last_chunk_ts = time.perf_counter()
++                return
++            chunk = np.frombuffer(data[:even], dtype=np.int16)
++        else:
++            chunk = np.frombuffer(pcm_bytes, dtype=np.int16)
+         self._last_chunk_ts = time.perf_counter()
+         if len(self._pcm_tail) > 0:
+             samples = np.concatenate([self._pcm_tail, chunk])
+@@ -1490,6 +2083,16 @@
+         self._pcm_tail = samples[offset:].copy()
+ 
+     async def _process_frame(self, frame_s16: np.ndarray) -> None:
++        if self._is_assistant_echo(frame_s16):
++            if not self._in_speech:
++                # Drop echo frames that slipped into barge-detection speech
++                # accumulation so they cannot complete an onset or leak into
++                # the next user utterance buffer.
++                self._speech_frames = 0
++                self._speech_buf.clear()
++            if self._trace:
++                self._trc("barge_echo_suppressed")
++            return
+         prob, is_speech = self.td.process_vad_frame(frame_s16)
+ 
+         if is_speech:
+@@ -1500,15 +2103,29 @@
+             self._silence_frames = 0
+             self._speech_frames += 1
+             self._speech_buf.append(frame_s16)
++            self._buf_total_frames += 1
+ 
+-            if not self._in_speech and self._speech_frames >= self.vad_onset_frames:
+-                self._in_speech = True
+-                self._speech_start_ts = time.perf_counter()
+-                # Barge-in if assistant is currently thinking or speaking
+-                if self.state in ("thinking", "speaking"):
+-                    self.epoch += 1
+-                    await self._cancel_active("speech_barge_in")
+-                await self._set_state("listening", vad_prob=round(prob, 3))
++            barge_active = self.state in ("thinking", "speaking")
++            barge_need_frames = self.vad_onset_frames
++            if barge_active and self._barge_min_frames > barge_need_frames:
++                barge_need_frames = self._barge_min_frames
++            if not self._in_speech and self._speech_frames >= barge_need_frames:
++                if (
++                    barge_active
++                    and self._barge_prob_min > 0.0
++                    and prob < self._barge_prob_min
++                ):
++                    # Not enough VAD confidence yet: keep buffering frames and
++                    # retry on the next consecutive speech frame.
++                    pass
++                else:
++                    self._in_speech = True
++                    self._speech_start_ts = time.perf_counter()
++                    # Barge-in if assistant is currently thinking or speaking
++                    if barge_active:
++                        self.epoch += 1
++                        await self._cancel_active("speech_barge_in")
++                    await self._set_state("listening", vad_prob=round(prob, 3))
+             if self._speech_frames >= self.max_speech_frames:
+                 # A live SpecTurn was already dropped by the speech-return
+                 # branch above (or is discarded in _run_full_turn).  Do NOT
+@@ -1517,10 +2134,23 @@
+                 # duplicate full-buffer ASR request.
+                 await self._finalize_user_turn(trigger="max_speech_len")
+                 return
++            if (
++                self._edge_max_buf_frames > 0
++                and self._buf_total_frames >= self._edge_max_buf_frames
++            ):
++                await self._finalize_user_turn(trigger="edge_max_buffer")
++                return
+         else:
+             if self._in_speech:
+                 self._speech_buf.append(frame_s16)
++                self._buf_total_frames += 1
+                 self._silence_frames += 1
++                if (
++                    self._edge_max_buf_frames > 0
++                    and self._buf_total_frames >= self._edge_max_buf_frames
++                ):
++                    await self._finalize_user_turn(trigger="edge_max_buffer")
++                    return
+ 
+                 if (
+                     self.spec_asr_frames > 0
+@@ -1598,8 +2228,10 @@
+                 # Keep small pre-roll of 4 frames (~64ms) before speech onset
+                 self._speech_frames = 0
+                 self._speech_buf.append(frame_s16)
++                self._buf_total_frames += 1
+                 if len(self._speech_buf) > 4:
+                     self._speech_buf.pop(0)
++                    self._buf_total_frames = max(0, self._buf_total_frames - 1)
+ 
+     async def _finalize_user_turn(self, trigger: str) -> None:
+         if not self._speech_buf:
+@@ -1628,6 +2260,47 @@
+                 return
+             await self._drop_spec(reason="blip")
+             await self._set_state("idle")
++            return
++
++        if self._edge_noise_guard:
++            hit, flat, zcr, n = self._edge_is_noise_like(audio_s16)
++            if hit:
++                if spec_task is not None and not spec_task.done():
++                    spec_task.cancel()
++                await self._await_tasks([spec_task], timeout=0.2)
++                await self._drop_spec(reason="edge_noise_guard")
++                print(
++                    "[gw] edge_noise_guard drop speech=%.2fs flat=%.3f "
++                    "zcr=%.3f active=%d trigger=%s"
++                    % (len(audio_s16) / 16000.0, flat, zcr, n, trigger),
++                    flush=True,
++                )
++                if self._active_task is not None and not self._active_task.done():
++                    return
++                await self._set_state("idle")
++                return
++
++        # Env-gated barge-in guard: while the assistant is thinking/speaking,
++        # a short buffered utterance shorter than VAD_BARGE_MIN_FRAMES is a
++        # backchannel or noise blip.  Drop it here (instead of finalizing a
++        # new_turn that would cancel the active reply) when the endpoint
++        # (explicit_eos / text_endpoint / vad_hangover) fires before the
++        # speech duration reaches the threshold.  Default OFF: unchanged.
++        if (
++            self._barge_min_frames > 0
++            and self.state in ("thinking", "speaking")
++            and len(audio_s16) <= self._barge_min_frames * int(self.td.hop_size)
++        ):
++            if spec_task is not None and not spec_task.done():
++                spec_task.cancel()
++            await self._await_tasks([spec_task], timeout=0.2)
++            if self._trace:
++                self._trc(
++                    "barge_short_ignored",
++                    speech_ms=round(len(audio_s16) / 16.0, 1),
++                    need_frames=self._barge_min_frames,
++                    trigger=trigger,
++                )
+             return
+ 
+         self.epoch += 1
+@@ -1929,7 +2602,327 @@
+             return None
+         return int(hits[0]) * win * 2
+ 
+-    async def _tts_stream_clause(self, clause: str, epoch: int, clause_idx: int):
++    @staticmethod
++    def _tts_pcm_active_ms(
++        data: bytes, sr: int, threshold: float = 0.010, win_ms: float = 5.0
++    ) -> float:
++        if not data:
++            return 0.0
++        win = max(1, int(round(sr * win_ms / 1000.0)))
++        n_win = (len(data) // 2) // win
++        if n_win <= 0:
++            return 0.0
++        arr = np.frombuffer(data[: n_win * win * 2], dtype=np.int16).astype(np.float32)
++        arr = arr.reshape(n_win, win) * (1.0 / 32768.0)
++        rms = np.sqrt(np.mean(arr * arr, axis=1))
++        return float(np.count_nonzero(rms > threshold)) * win_ms
++
++    @staticmethod
++    def _tts_robust_clean_text(text: str) -> str:
++        """Canonical, TTS-safe clause text (used only when TTS_ROBUST_STREAM=1)."""
++        t = str(text or "")
++        if not t:
++            return t
++        t = t.replace("\ufffd", "，")
++        t = t.replace("\r\n", "\n").replace("\r", "\n")
++        t = re.sub(r"\s*\n+\s*", "，", t)
++        t = re.sub(r"[*_`#>]+", "", t)
++        t = re.sub(r"(^|[，,、；;：:。！？!?])\s*[-•·]+\s*", r"\1", t)
++        t = re.sub(r"[ \t\u3000]+", " ", t)
++        t = re.sub(r"\s*([，,、；;：:。！？!?])\s*", r"\1", t).strip()
++        t = re.sub(r"[，,、；;：:\s]+$", "", t)
++        t = re.sub(r"([。！？!?])(?:[。！？!?，,、；;：:]+)+$", r"\1", t)
++        if not t:
++            return ""
++        if t[-1] not in "。！？!?.":
++            t += "。"
++        return t
++
++    def _tts_robust_candidates(self, clause: str) -> List[str]:
++        base = self._tts_clause_base(clause)
++        clean = self._tts_robust_clean_text(base)
++        out: List[str] = []
++
++        def add(cand: str) -> None:
++            if cand and cand not in out and len(out) < 10:
++                out.append(cand)
++
++        add(clean)
++        if clean:
++            core = clean.rstrip("。！？!?.")
++            if core:
++                if clean[-1] in "？?":
++                    add(core + "？")
++                add(core + "！")
++                add(core + "。")
++                add(core + "，。")
++                add(core + "。，。")
++                plain = re.sub(r"[^\w\u4e00-\u9fff]+", "", core)
++                if plain:
++                    add(plain + "。")
++        try:
++            for cand in self._tts_clause_candidates(clause):
++                add(cand)
++        except Exception:
++            pass
++        return out or ([clean] if clean else [str(clause)])
++
++    async def _tts_stream_clause_robust(
++        self,
++        clause: str,
++        epoch: int,
++        clause_idx: int,
++        meta: Optional[Dict[str, Any]] = None,
++    ):
++        """Robust streaming TTS clause consumer (env-gated TTS_ROBUST_STREAM=1).
++
++        Differences vs the legacy path (all only active with the env gate ON):
++        - canonical punctuation / markdown-cleaned candidates are tried first
++          (fixes E's ``。、。。`` / colon double-punctuation silent clauses even
++          when TTS_PUNCT_DEDUP is OFF);
++        - an all-silent / no-onset request never yields silence as if it were
++          valid speech; after bounded candidate retries it returns ``failed``;
++        - trailing silence is held back instead of being streamed immediately,
++          and internal/trailing silence is capped to TTS_ROBUST_GAP_CAP_MS;
++        - a partial clause that already emitted speech is not retried (avoids
++          duplicated spoken prefixes); tail abort just drops the held tail.
++        """
++        loop = asyncio.get_running_loop()
++        t_gen = time.perf_counter()
++        host, port = self._tts_stream_host, self._tts_stream_port
++        sr = int(getattr(self, "tts_stream_sr", 24000) or 24000)
++        threshold = float(os.environ.get("TTS_TRIM_THRESHOLD", "0.010"))
++        preroll_ms = float(os.environ.get("TTS_TRIM_PREROLL_MS", "30"))
++        abort_ms = float(os.environ.get("TTS_RETRY_ABORT_MS", "900"))
++        tail_abort_ms = float(os.environ.get("TTS_TAIL_ABORT_MS", "600"))
++        stall_ms = max(
++            tail_abort_ms,
++            float(os.environ.get("TTS_ROBUST_STALL_MS", "1200")),
++        )
++        gap_cap_ms = max(0.0, float(os.environ.get("TTS_ROBUST_GAP_CAP_MS", "180")))
++        win_ms = 5.0
++        win = max(1, int(round(sr * win_ms / 1000.0)))
++        win_bytes = win * 2
++        cap_windows = int(round(gap_cap_ms / win_ms)) if gap_cap_ms > 0.0 else 0
++        preroll_windows = max(0, int(round(preroll_ms / win_ms)))
++        candidates = self._tts_robust_candidates(clause)
++        if meta is None:
++            meta = {}
++        meta["failed"] = True
++        meta["tail_cut"] = False
++        meta["attempts"] = 0
++        meta["candidates"] = list(candidates)
++        meta.pop("error", None)
++        inc = getattr(self, "_tts_inc", None)
++        dec = getattr(self, "_tts_dec", None)
++        counted = False
++        if callable(inc):
++            inc()
++            counted = True
++        try:
++            for attempt, tts_text in enumerate(candidates):
++                meta["attempts"] = attempt + 1
++                sock = None
++                emitted = False
++                tail_aborted = False
++                failed_error: Optional[str] = None
++                try:
++                    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
++                    sock.setblocking(False)
++                    try:
++                        sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
++                    except OSError:
++                        pass
++                    await asyncio.wait_for(
++                        loop.sock_connect(sock, (host, port)), timeout=30.0
++                    )
++                    req = (
++                        json.dumps({"text": tts_text}, ensure_ascii=False) + "\n"
++                    ).encode("utf-8")
++                    await asyncio.wait_for(loop.sock_sendall(sock, req), timeout=30.0)
++                    sent_ts = time.perf_counter()
++                    if self._trace:
++                        self._trc(
++                            "tts_connected",
++                            setup_ms=round((sent_ts - t_gen) * 1000.0, 2),
++                            chars=len(tts_text),
++                            attempt=attempt,
++                        )
++                    chunk_idx = 0
++                    buf = bytearray()
++                    rem = bytearray()
++                    pending_win: List[bytes] = []
++                    lead_ms = 0.0
++                    held_sil = bytearray()
++                    tail_sil_ms = 0.0
++                    trimming = True
++                    while True:
++                        while len(buf) < 4:
++                            chunk = await asyncio.wait_for(
++                                loop.sock_recv(sock, 65536), timeout=60.0
++                            )
++                            if not chunk:
++                                break
++                            buf.extend(chunk)
++                        if len(buf) < 4:
++                            break
++                        n = struct.unpack_from("<I", buf, 0)[0]
++                        del buf[:4]
++                        if n == 0:
++                            break
++                        while len(buf) < n:
++                            chunk = await asyncio.wait_for(
++                                loop.sock_recv(sock, max(65536, n - len(buf))),
++                                timeout=60.0,
++                            )
++                            if not chunk:
++                                break
++                            buf.extend(chunk)
++                        if len(buf) < n:
++                            break
++                        body = bytes(buf[:n])
++                        del buf[:n]
++                        chunk_idx += 1
++                        if self._trace:
++                            self._trc(
++                                "tts_chunk",
++                                idx=clause_idx,
++                                n=chunk_idx,
++                                bytes=len(body),
++                                ms=round((time.perf_counter() - sent_ts) * 1000.0, 2),
++                                attempt=attempt,
++                            )
++                        rem.extend(body)
++                        nwin = len(rem) // win_bytes
++                        if nwin <= 0:
++                            continue
++                        data = bytes(rem[: nwin * win_bytes])
++                        del rem[: nwin * win_bytes]
++                        arr = (
++                            np.frombuffer(data, dtype=np.int16)
++                            .astype(np.float32)
++                            .reshape(nwin, win)
++                            * (1.0 / 32768.0)
++                        )
++                        rms = np.sqrt(np.mean(arr * arr, axis=1))
++                        out = bytearray()
++                        for wi in range(nwin):
++                            w = data[wi * win_bytes : (wi + 1) * win_bytes]
++                            act = float(rms[wi]) > threshold
++                            if trimming:
++                                if not act:
++                                    lead_ms += win_ms
++                                    pending_win.append(w)
++                                    if len(pending_win) > preroll_windows:
++                                        pending_win.pop(0)
++                                    if lead_ms >= abort_ms:
++                                        break
++                                else:
++                                    for pw in pending_win:
++                                        out.extend(pw)
++                                    pending_win.clear()
++                                    out.extend(w)
++                                    trimming = False
++                                    emitted = True
++                            else:
++                                if act:
++                                    if held_sil:
++                                        out.extend(held_sil)
++                                        held_sil.clear()
++                                    out.extend(w)
++                                    tail_sil_ms = 0.0
++                                else:
++                                    tail_sil_ms += win_ms
++                                    if tail_sil_ms >= stall_ms:
++                                        tail_aborted = True
++                                        break
++                                    if (
++                                        cap_windows > 0
++                                        and len(held_sil) < cap_windows * win_bytes
++                                    ):
++                                        held_sil.extend(w)
++                        if out:
++                            yield bytes(out)
++                        if tail_aborted:
++                            break
++                        if trimming and lead_ms >= abort_ms:
++                            break
++                    if not trimming and emitted and not tail_aborted:
++                        if held_sil:
++                            yield bytes(held_sil)
++                            held_sil.clear()
++                        if rem:
++                            yield bytes(rem)
++                            rem.clear()
++                except asyncio.CancelledError:
++                    raise
++                except Exception as exc:
++                    failed_error = repr(exc)
++                    if self._trace:
++                        self._trc(
++                            "tts_attempt_error", attempt=attempt, error=repr(exc)
++                        )
++                finally:
++                    if sock is not None:
++                        try:
++                            sock.shutdown(socket.SHUT_RDWR)
++                        except OSError:
++                            pass
++                        try:
++                            sock.close()
++                        except OSError:
++                            pass
++                if emitted:
++                    meta["failed"] = False
++                    meta["tail_cut"] = bool(tail_aborted)
++                    meta["tts_text"] = tts_text
++                    if failed_error:
++                        meta["error"] = failed_error
++                    if tail_aborted:
++                        print(
++                            "[gw-tts] tail-cut clause=%d attempt=%d/%d text=%r"
++                            % (
++                                clause_idx,
++                                attempt + 1,
++                                len(candidates),
++                                tts_text,
++                            ),
++                            flush=True,
++                        )
++                    return
++                if attempt < len(candidates) - 1:
++                    print(
++                        "[gw-tts] retry clause=%d attempt=%d/%d text=%r "
++                        "(no speech onset)"
++                        % (
++                            clause_idx,
++                            attempt + 1,
++                            len(candidates),
++                            tts_text,
++                        ),
++                        flush=True,
++                    )
++                    continue
++                meta["failed"] = True
++                meta["error"] = failed_error or "no_speech_onset"
++                meta["tts_text"] = tts_text
++                print(
++                    "[gw-tts] FAILED clause=%d attempts=%d text=%r (%s)"
++                    % (clause_idx, len(candidates), tts_text, meta["error"]),
++                    flush=True,
++                )
++                return
++        finally:
++            if counted and callable(dec):
++                dec()
++
++    async def _tts_stream_clause(
++        self,
++        clause: str,
++        epoch: int,
++        clause_idx: int,
++        meta: Optional[Dict[str, Any]] = None,
++    ):
+         """Yield PCM chunks for one clause as the TTS thread produces them.
+ 
+         Uses non-blocking sockets directly on the event loop instead of a
+@@ -1947,12 +2940,25 @@
+           default 600 ms; normal clauses end with <=120 ms), close early too;
+           non-final candidates retry the next variant, the final candidate
+           just drops the dead tail.
++        - TTS_ROBUST_STREAM=1: use the robust streaming path below (canonical
++          candidates, no silent fallback, bounded gap cap and failure telemetry).
+         """
++        if os.environ.get("TTS_ROBUST_STREAM", "0") == "1":
++            async for pcm in self._tts_stream_clause_robust(
++                clause, epoch, clause_idx, meta=meta
++            ):
++                yield pcm
++            return
+         loop = asyncio.get_running_loop()
+         t_gen = time.perf_counter()
+         host, port = self._tts_stream_host, self._tts_stream_port
+         sr = int(getattr(self, "tts_stream_sr", 24000) or 24000)
+         retry_silent = os.environ.get("TTS_RETRY_SILENT", "0") == "1"
++        # Default OFF: after a clause has already emitted audible PCM, a
++        # tail-silence abort on a non-final punctuation candidate falls through
++        # to the retry path and yields the same prefix a second time.  When ON,
++        # never retry a candidate that already emitted audio (accept the cut).
++        no_dup_prefix = os.environ.get("TTS_RETRY_NO_DUP_PREFIX", "0") == "1"
+         trim_lead = os.environ.get("TTS_TRIM_LEAD", "0") == "1" or retry_silent
+         threshold = float(os.environ.get("TTS_TRIM_THRESHOLD", "0.010"))
+         preroll_bytes = int(float(os.environ.get("TTS_TRIM_PREROLL_MS", "30")) * sr / 1000.0) * 2
+@@ -2087,7 +3093,9 @@
+                             sock.close()
+                         except OSError:
+                             pass
+-                if emitted and not (tail_aborted and not last_attempt):
++                if emitted and (
++                    no_dup_prefix or not (tail_aborted and not last_attempt)
++                ):
+                     if tail_aborted:
+                         print(
+                             "[gw-tts] tail-cut clause=%d attempt=%d/%d text=%r"
+@@ -2194,6 +3202,8 @@
+                     # Off the critical path: don't wait for the state WS frame
+                     # before opening the TTS stream / sending the request.
+                     self._set_state_nowait("speaking")
++                robust_mode = os.environ.get("TTS_ROBUST_STREAM", "0") == "1"
++                clause_meta: Dict[str, Any] = {}
+                 if self._trace:
+                     self._trc(
+                         "tts_clause_start",
+@@ -2224,7 +3234,14 @@
+                         sr = self.tts_stream_sr
+                         audio_parts: List[bytes] = []
+                         first_ms = None
+-                        pcm_gen = self._tts_stream_clause(clause, epoch, clause_idx)
++                        pcm_gen = self._tts_stream_clause(
++                            clause,
++                            epoch,
++                            clause_idx,
++                            meta=clause_meta if robust_mode else None,
++                        )
++                        if self._edge_tts_prebuffer_ms > 0.0 and clause_idx == 0:
++                            pcm_gen = self._edge_prebuffer_pcm(pcm_gen, sr)
+                         try:
+                             async for pcm in pcm_gen:
+                                 if epoch != self.epoch:
+@@ -2301,7 +3318,9 @@
+                                 audio_ms=round(len(audio_bytes) / 2.0 / sr * 1000.0, 1),
+                                 first_ms=round(first_ms, 2) if first_ms is not None else None,
+                             )
+-                        if first_ms is None:
++                        if first_ms is None and not (
++                            robust_mode and clause_meta.get("failed")
++                        ):
+                             raise RuntimeError("tts stream produced no audio")
+                     else:
+                         self._tts_inc()
+@@ -2342,17 +3361,38 @@
+                         if not keep_paused:
+                             self._resume_llm()
+ 
+-                await self.send_json(
+-                    {
+-                        "type": "tts_clause",
+-                        "epoch": epoch,
+-                        "clause_idx": clause_idx,
+-                        "text": clause,
+-                        "tts_ms": round(tts_ms, 2),
+-                        "sample_rate": sr,
+-                        "audio_ms": round(len(audio_bytes) / 2.0 / sr * 1000.0, 1),
+-                    }
+-                )
++                clause_payload = {
++                    "type": "tts_clause",
++                    "epoch": epoch,
++                    "clause_idx": clause_idx,
++                    "text": clause,
++                    "tts_ms": round(tts_ms, 2),
++                    "sample_rate": sr,
++                    "audio_ms": round(len(audio_bytes) / 2.0 / sr * 1000.0, 1),
++                }
++                if robust_mode:
++                    failed = bool(clause_meta.get("failed"))
++                    speech_ms = self._tts_pcm_active_ms(
++                        audio_bytes,
++                        sr,
++                        float(os.environ.get("TTS_TRIM_THRESHOLD", "0.010")),
++                    )
++                    clause_payload["failed"] = failed
++                    clause_payload["speech_ms"] = round(speech_ms, 1)
++                    clause_payload["attempts"] = int(clause_meta.get("attempts") or 0)
++                    clause_payload["tail_cut"] = bool(clause_meta.get("tail_cut"))
++                    if failed:
++                        clause_payload["error"] = (
++                            clause_meta.get("error") or "no_speech_onset"
++                        )
++                        metrics["tts_failed_clauses"] = (
++                            int(metrics.get("tts_failed_clauses") or 0) + 1
++                        )
++                    if clause_meta.get("tail_cut"):
++                        metrics["tts_tail_cuts_clauses"] = (
++                            int(metrics.get("tts_tail_cuts_clauses") or 0) + 1
++                        )
++                await self.send_json(clause_payload)
+                 clause_idx += 1
+                 metrics["clauses"] = clause_idx
+ 

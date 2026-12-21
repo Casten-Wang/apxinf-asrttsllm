@@ -1,0 +1,56 @@
+===== [START] 2026-12-18T13:42:54Z (epoch 1797601374) =====
+  uptime:  21:42:54 up 1 day, 10:48,  0 users,  load average: 0.21, 0.66, 1.21
+  loadavg: 0.21 0.66 1.21 5/411 220333
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2765        8054          43        4824       12551
+    交换：       7821         360        7461
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=72437 tj_temp_mC=74312 cpu_temp_mC=74312
+  tegrastats: 12-18-2026 21:42:55 RAM 2903/15644MB (lfb 206x4MB) SWAP 360/7822MB (cached 1MB) CPU [1%@1984,11%@1984,1%@1984,5%@1984,0%@729,1%@729,12%@729,2%@729] GR3D_FREQ 0% cv0@69.718C cpu@73.625C soc2@67.875C soc0@70.718C cv1@70.312C gpu@72.031C tj@73.625C soc1@69.718C cv2@66.125C VDD_IN 6010mW/6010mW VDD_CPU_GPU_CV 1079mW/1079mW VDD_SOC 1695mW/1695mW
+tts before MiB 12549
+tts ready 16.34 MiB 9485
+RUN tts/clause_eval.py dev
+ack 1 450 499
+name 1 560 780
+confirm 1 1810 2513
+[gw-tts] tail-cut clause=0 attempt=1/5 text='小明。记得你住在北京。'
+pause 1 460 1720
+joined 1 1410 2128
+[gw-tts] retry clause=0 attempt=1/4 text='苹果可以当零食。' (no speech onset)
+retry 2 1130 2119
+retry_alt 1 1130 971
+[gw-tts] retry clause=0 attempt=1/4 text='安静地享受时光。' (no speech onset)
+story 2 1230 2122
+[gw-tts] retry clause=0 attempt=1/4 text='猕猴桃和柚子都含有维生素。' (no speech onset)
+fruit 2 1880 3082
+correction 1 1940 1933
+negative 1 2120 2127
+date 1 2470 2034
+currency 1 1930 1940
+[gw-tts] retry clause=0 attempt=1/4 text='银行门口停着一辆自行车。' (no speech onset)
+polyphone 2 1590 2846
+list 1 3110 4596
+numbers 1 1840 1844
+digits 1 2630 2136
+english 1 2330 2232
+decimal 1 2860 3057
+longform 1 5910 5951
+[gw-tts] retry clause=0 attempt=1/5 text='真的可以吗？我有点担心。' (no speech onset)
+[gw-tts] retry clause=0 attempt=2/5 text='真的可以吗？我有点担心！' (no speech onset)
+rhetorical 3 1470 4958
+quotation 1 1680 2277
+repeat 1 1060 1313
+end 1 940 779
+min MiB 8972 reaped ['tts', 'probe']
+===== [END] 2026-12-18T13:44:09Z (epoch 1797601449) =====
+  uptime:  21:44:09 up 1 day, 10:49,  0 users,  load average: 0.21, 0.58, 1.14
+  loadavg: 0.21 0.58 1.14 2/412 220574
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2759        8196          43        4687       12557
+    交换：       7821         360        7461
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=510000000 gpu_temp_mC=76656 tj_temp_mC=79406 cpu_temp_mC=79406
+  tegrastats: 12-18-2026 21:44:10 RAM 2901/15644MB (lfb 276x4MB) SWAP 360/7822MB (cached 1MB) CPU [3%@729,0%@729,0%@729,3%@729,0%@729,0%@729,1%@729,0%@729] GR3D_FREQ 0% cv0@73.062C cpu@76.875C soc2@71.031C soc0@73.656C cv1@73.468C gpu@75.187C tj@76.875C soc1@72.75C cv2@69.093C VDD_IN 7696mW/8537mW VDD_CPU_GPU_CV 1385mW/1922mW VDD_SOC 2770mW/2922mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T125953Z_210553.log 2026-12-18T13:44:11Z =====

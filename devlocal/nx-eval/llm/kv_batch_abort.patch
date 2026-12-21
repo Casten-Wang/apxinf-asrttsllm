@@ -1,0 +1,52 @@
+--- a/llm-server/src/main.rs
++++ b/llm-server/src/main.rs
+@@ -474,7 +474,12 @@
+     let first_result = sampler.sample(match NextTokenLogits::last(&logits, state.vocab_size) {
+         Ok(v) => v,
+         Err(e) => {
+-            let _ = write_sse_event(&mut stream, &json!({"error": e.to_string()}).to_string());
++            let msg = json!({"error": e.to_string()}).to_string();
++            if req.stream {
++                let _ = write_sse_event(&mut stream, &msg);
++            } else {
++                let _ = write_json(&mut stream, "500 Internal Server Error", &msg);
++            }
+             return;
+         }
+     });
+@@ -484,7 +489,12 @@
+     let first = match first_result {
+         Ok(s) => s,
+         Err(e) => {
+-            let _ = write_sse_event(&mut stream, &json!({"error": e.to_string()}).to_string());
++            let msg = json!({"error": e.to_string()}).to_string();
++            if req.stream {
++                let _ = write_sse_event(&mut stream, &msg);
++            } else {
++                let _ = write_json(&mut stream, "500 Internal Server Error", &msg);
++            }
+             return;
+         }
+     };
+@@ -681,10 +691,17 @@
+             return;
+         }
+     } else {
+-        let text = state
+-            .tokenizer
+-            .decode_with_options(&generated_ids, true)
+-            .unwrap_or_default();
++        let text = match state.tokenizer.decode_with_options(&generated_ids, true) {
++            Ok(text) => text,
++            Err(_) => {
++                let _ = write_json(
++                    &mut stream,
++                    "500 Internal Server Error",
++                    r#"{"error":"tokenizer decode failed"}"#,
++                );
++                return;
++            }
++        };
+         let resp = json!({
+             "choices": [{"message": {"role": "assistant", "content": text}, "index": 0}],
+             "usage": {

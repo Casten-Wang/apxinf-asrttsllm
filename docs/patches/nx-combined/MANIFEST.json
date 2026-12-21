@@ -1,0 +1,280 @@
+{
+ "schema_version": 1,
+ "suite": "nx-combined (unified robustness patch integration for clean app_E)",
+ "date": "2026-12-18",
+ "generated_utc": "2026-12-18T08:49:47Z",
+ "base": "clean app_E (includes gateway_session_orchestrator, gateway_spec_turn, gateway_llm_hold, gateway_clause_split, gateway_text_endpoint, gateway_tts_punct, asr_worker_raw_pcm)",
+ "base_app_E_hashes": {
+  "gateway/app.py": "08d221f3f2846be24607cda918c15db6dd14798c74b3b79eeedae4de8b7d955c",
+  "gateway/session_orchestrator.py": "b82768659cd9cf389c0053eff10a666a588b779eeb5a0aa59ada672fcf475cc6",
+  "gateway/clause_splitter.py": "5b460fce2e3571cd37a8d6041092d5f310c362037c5729a709d906665591d072",
+  "gateway/turn_detector.py": "7a2e145f132b6212ca0c0b6b7bf1b9cc5a3d455428615541d9568d3e2b286ceb"
+ },
+ "combined_app_hashes": {
+  "gateway/app.py": "ec5049d06bf24c26ca2df5d0223eb8ab8f9c7354a151ba4f56d5d1464b259e32",
+  "gateway/session_orchestrator.py": "356c96891db7e6dc22dbf0c1b9014233b8f4858cbd96de4632e1da71d5a37a62",
+  "gateway/clause_splitter.py": "5b460fce2e3571cd37a8d6041092d5f310c362037c5729a709d906665591d072",
+  "gateway/turn_detector.py": "7a2e145f132b6212ca0c0b6b7bf1b9cc5a3d455428615541d9568d3e2b286ceb"
+ },
+ "base_probe": {
+  "file": "nx_system_probe.py",
+  "sha256": "930df6c6338bd7296e9680079d2d008e5ab613e572c3bcb491197f24a506b20f",
+  "patched_sha256": "c9ee243b3e16b4bb42e5b7e0db5e9a57dfedda95449094f506dad7bc5782f075"
+ },
+ "artifacts": {
+  "combined_gateway_patch": {
+   "path": "docs/patches/nx-combined/gateway_all_robustness.patch",
+   "sha256": "74494ed4cb2d210ca426a96dbbf46b30a60a81429178dd407e032d38e8851eb3",
+   "bytes": 62395,
+   "lines": 1393
+  },
+  "probe_patch": {
+   "path": "docs/patches/nx-combined/nx_system_probe_speech_metrics.patch",
+   "sha256": "0f996e7691a6b4ce79f461138a5e707f95b5989dc05c39cc6a2f65405a6b9896",
+   "bytes": 6589,
+   "lines": 155
+  },
+  "readme": {
+   "path": "docs/patches/nx-combined/README.md",
+   "sha256": "94c0d1f5921afa8936c347e796b9f4effaccf3ff2332831dc85bb3c664aa6417",
+   "bytes": 14478
+  },
+  "report": {
+   "path": "docs/REPORT-2026-1218-NX-combined-regression.md",
+   "sha256": "d563489f5a38f3d2806d063feb3cd042ff4ec77516d88a1ae7b180435edde85b",
+   "bytes": 30572
+  },
+  "combined_regression_manifest": {
+   "path": "docs/assets/combined_regression_manifest.json",
+   "sha256": "fd2db3bb9ec2ef413fed4bf77c47239058d313b5bd51ee6d5443b3cbbeb5f2a5",
+   "bytes": 278121
+  },
+  "this_manifest": {
+   "path": "docs/patches/nx-combined/MANIFEST.json"
+  }
+ },
+ "source_patches": [
+  {
+   "path": "docs/patches/nx-robustness-degraded/0001-gateway-barge-echo-guard.patch",
+   "sha256": "28ad4d129c3a7bfe9d2784d07294e798aa601af3b6c8e398bc44f4e4a3ac62e2",
+   "lines": 396,
+   "apply_order": 1,
+   "apply_rc": 0,
+   "note": "echo guard + playout ring buffer; default BARGE_IN_ECHO_GUARD=0"
+  },
+  {
+   "path": "docs/patches/nx-robustness-degraded/0002-gateway-barge-min-frames.patch",
+   "sha256": "03099b0757d215cb41e637dcaa21300544cead00392d023a6a4bf16c4ca827e5",
+   "lines": 87,
+   "apply_order": 2,
+   "apply_rc": 0,
+   "note": "barge min frames; default VAD_BARGE_MIN_FRAMES=0"
+  },
+  {
+   "path": "docs/patches/nx-robustness-degraded/0003-gateway-tts-retry-no-dup-prefix.patch",
+   "sha256": "89e3418608bf407f3d1b8ad5923651e394221c236628635334ccffb28e34586d",
+   "lines": 25,
+   "apply_order": 3,
+   "apply_rc": 0,
+   "note": "legacy TTS retry no dup prefix; default TTS_RETRY_NO_DUP_PREFIX=0"
+  },
+  {
+   "path": "docs/patches/nx-robustness-tts/gateway_tts_robustness.patch",
+   "sha256": "a34ab9ee7be2fcb97fd76273cb7264f9e461f09de0243f0bb5d847adcf79c8f9",
+   "lines": 550,
+   "apply_order": 4,
+   "apply_rc": 0,
+   "note": "robust TTS stream + clause metadata; default TTS_ROBUST_STREAM=0"
+  },
+  {
+   "path": "docs/patches/nx-robustness-edge/gateway_edge_robustness.patch",
+   "sha256": "5ffe736808f8d75196f04acd4d9fa0f33dbb0de9e4e0a5f0d43c287cc121a5a6",
+   "lines": 178,
+   "apply_order": 5,
+   "apply_rc": 0,
+   "note": "EDGE_WS_GUARD / EDGE_PCM_ALIGN / EDGE_MAX_BUFFER_SECONDS; all default OFF/0"
+  },
+  {
+   "path": "docs/patches/nx-robustness-edge/gateway_edge_followup.patch",
+   "sha256": "5d01bcbd32496db8844e09db569c9233971f09958a287ed012121303b8235970",
+   "lines": 215,
+   "apply_order": 6,
+   "apply_rc": "8/9 hunks clean; 1 hunk resolved (EDGE_TTS_PREBUFFER_MS wrapper inserted after robust TTS multiline call); defaults OFF/0",
+   "note": "EDGE_NOISE_GUARD / EDGE_TTS_PREBUFFER_MS; defaults OFF/0"
+  }
+ ],
+ "apply_order": [
+  "docs/patches/nx-robustness-degraded/0001-gateway-barge-echo-guard.patch",
+  "docs/patches/nx-robustness-degraded/0002-gateway-barge-min-frames.patch",
+  "docs/patches/nx-robustness-degraded/0003-gateway-tts-retry-no-dup-prefix.patch",
+  "docs/patches/nx-robustness-tts/gateway_tts_robustness.patch",
+  "docs/patches/nx-robustness-edge/gateway_edge_robustness.patch",
+  "docs/patches/nx-robustness-edge/gateway_edge_followup.patch"
+ ],
+ "conflict_resolution": {
+  "patch": "docs/patches/nx-robustness-edge/gateway_edge_followup.patch",
+  "hunk": "@@ -2659,6 +2805,8 @@ (normal-turn loop after _tts_stream_clause call)",
+  "reason": "gateway_tts_robustness.patch changed same call to multiline with meta=...",
+  "resolution": "kept multiline _tts_stream_clause(..., meta=clause_meta if robust_mode else None) call and inserted EDGE_TTS_PREBUFFER_MS wrapper immediately after it (clause_idx == 0 and self._edge_tts_prebuffer_ms > 0.0: pcm_gen = self._edge_prebuffer_pcm(pcm_gen, sr)); spec-turn emit_pcm wrapper applied cleanly.",
+  "semantics_changed": false
+ },
+ "default_OFF_gates": {
+  "BARGE_IN_ECHO_GUARD": "0",
+  "BARGE_IN_ECHO_PLAYOUT": "1 (inactive when guard off)",
+  "BARGE_IN_ECHO_tunables": "default v4 values (CORR_MIN=0.95, HALF_MIN=0.98, WEAK_MIN=0.40, HALF_WEAK_MIN=0.55, RING_MS=2500, SEARCH_MS=900, WIN_MS=32, MIN_CONSEC=2, LAG_TOL=192, WEAK_TOL=384, BRIDGE_FRAMES=4, TAIL_S=0.6, DEBUG=0)",
+  "VAD_BARGE_MIN_FRAMES": "0",
+  "VAD_BARGE_PROB_MIN": "0.0",
+  "TTS_RETRY_NO_DUP_PREFIX": "0",
+  "TTS_ROBUST_STREAM": "0",
+  "TTS_ROBUST_GAP_CAP_MS": "180",
+  "TTS_ROBUST_STALL_MS": "1200",
+  "EDGE_WS_GUARD": "0",
+  "EDGE_PCM_ALIGN": "0",
+  "EDGE_MAX_BUFFER_SECONDS": "0",
+  "EDGE_NOISE_GUARD": "0",
+  "EDGE_TTS_PREBUFFER_MS": "0",
+  "VAD_TEXT_QUESTION_FRAMES": "12 (existing base E)"
+ },
+ "profiles": {
+  "OFF": "base E env only; all robustness gates default OFF",
+  "FULL": "base E env + TTS_ROBUST_STREAM=1,TTS_ROBUST_GAP_CAP_MS=180,TTS_ROBUST_STALL_MS=1200 + TTS_RETRY_NO_DUP_PREFIX=1 + BARGE_IN_ECHO_GUARD=1,BARGE_IN_ECHO_PLAYOUT=1 + VAD_BARGE_MIN_FRAMES=28 + EDGE_WS_GUARD=1,EDGE_PCM_ALIGN=1,EDGE_MAX_BUFFER_SECONDS=28 + EDGE_NOISE_GUARD=1 + VAD_TEXT_QUESTION_FRAMES=30 + EDGE_TTS_PREBUFFER_MS=0",
+  "SAFE": "same as FULL except VAD_BARGE_MIN_FRAMES=0, VAD_TEXT_QUESTION_FRAMES=12, EDGE_TTS_PREBUFFER_MS=0"
+ },
+ "verification": {
+  "fresh_apply": {
+   "tree": "fresh copy of clean app_E",
+   "command": "patch -p1 --forward < gateway_all_robustness.patch",
+   "rc": 0,
+   "cmp_identical_to_combined_tree": true,
+   "py_compile": "ok"
+  },
+  "probe_patch": {
+   "command": "patch -p1 < nx_system_probe_speech_metrics.patch",
+   "rc": 0,
+   "py_compile": "ok",
+   "patched_sha256": "c9ee243b3e16b4bb42e5b7e0db5e9a57dfedda95449094f506dad7bc5782f075"
+  },
+  "combined_regression": {
+   "status": "completed",
+   "run_id": "2026-12-18 UTC 08:22:45Z-08:43:01Z",
+   "total_wall_s": 1215.81,
+   "isolated_ports": "18400-18409",
+   "production_ports_untouched": "8100-8104",
+   "driver_errors": [],
+   "profiles": [
+    "OFF",
+    "FULL",
+    "SAFE"
+   ],
+   "key_results": {
+    "clean_w00_off_full_safe_ttfa_ms": [
+     646.2,
+     673.2,
+     687.4
+    ],
+    "clean_w00_off_full_safe_max_underrun_ms": [
+     0.0,
+     130.0,
+     125.1
+    ],
+    "true_interrupt_stop_onset_ms_off_full_safe": [
+     40.3,
+     429.4,
+     41.9
+    ],
+    "backchannel_barge_off_full_safe": {
+     "en_mid": [
+      1,
+      0,
+      1
+     ],
+     "haode_clause1": [
+      1,
+      0,
+      1
+     ]
+    },
+    "echo_loopback_barge_off_full_safe": [
+     3,
+     0,
+     0
+    ],
+    "edge_gate_pass_off_full_safe": [
+     "2/4",
+     "4/4",
+     "3/4"
+    ],
+    "e02_no_turn_off_full_safe": [
+     false,
+     true,
+     true
+    ],
+    "e09_pass_off_full_safe": [
+     false,
+     true,
+     false
+    ],
+    "protocol_pass_off_full_safe": [
+     "2/10",
+     "10/10",
+     "10/10"
+    ],
+    "protocol_tracebacks_off_full_safe": [
+     8,
+     0,
+     0
+    ],
+    "multiturn_strict_failures_off_full_safe": [
+     0,
+     0,
+     0
+    ],
+    "multiturn_max_underrun_mean_max_ms": {
+     "OFF": [
+      491.71,
+      1245.9
+     ],
+     "FULL": [
+      864.79,
+      1449.1
+     ],
+     "SAFE": [
+      866.81,
+      1450.6
+     ]
+    },
+    "clause_metadata_full_safe": {
+     "clauses_failed": 0,
+     "clauses_speech_low": 0,
+     "clause_speech_mismatch_ms": "all 0.0",
+     "clause_audio_mismatch_ms": "all 0.0",
+     "tail_cut_markers": 9
+    },
+    "babble_still_barges_off_full_safe": [
+     true,
+     true,
+     true
+    ]
+   },
+   "cleanup": {
+    "marker_exists_before": false,
+    "marker_exists_after": false,
+    "runtime_exists_after": false,
+    "ports_18400_18409_all_free": true,
+    "leftover_pidfiles": [],
+    "leftover_workers": 0,
+    "own_remote_dirs_removed": true,
+    "production_app_dir_exists_untouched": true,
+    "evidence": "docs/assets/combined_regression_manifest.json#cleanup_evidence"
+   }
+  }
+ },
+ "honest_caveats": [
+  "FULL VAD_BARGE_MIN_FRAMES=28 adds ~389 ms true-interrupt stop latency and drops <=448 ms short commands/backchannels.",
+  "SAFE has VAD_BARGE_MIN_FRAMES=0 and VAD_TEXT_QUESTION_FRAMES=12: backchannels still cut old reply and e09 still fails; white noise still cuts old reply before noise guard drops the turn.",
+  "babble -18 dBFS still triggers barge in all profiles.",
+  "TTS_ROBUST_STREAM regresses realtime underrun/max_gap (clean 0->125-130 ms; multiturn mean max_underrun 491.71->~865 ms, max 1245.9->1449-1451 ms) while clause speech metadata is strict-matched and no duplicate prefix occurs.",
+  "EDGE_MAX_BUFFER_SECONDS=28 and EDGE_TTS_PREBUFFER_MS>0 not exercised by short combined regression inputs.",
+  "NX has no physical mic/speaker; all injection is deterministic simulation."
+ ]
+}

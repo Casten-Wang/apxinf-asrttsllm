@@ -1,0 +1,17 @@
+--- a/llm-server/src/main.rs
++++ b/llm-server/src/main.rs
+@@ -970,8 +970,12 @@
+     let state = ServerState {
+-        kv_reuse: std::env::var("APXINF_LLM_KV_REUSE").as_deref() == Ok("1"),
+-        kv_prompt_only: std::env::var("APXINF_LLM_KV_PROMPT_ONLY").as_deref() == Ok("1"),
++        // Decode rows need not match a cold W8A8 prefill of the same IDs.
++        // Require explicit prompt-only opt-in, otherwise remain fully cold.
++        // The live length still includes all successfully forwarded rows.
++        kv_reuse: std::env::var("APXINF_LLM_KV_REUSE").as_deref() == Ok("1")
++            && std::env::var("APXINF_LLM_KV_PROMPT_ONLY").as_deref() == Ok("1"),
++        kv_prompt_only: true,
+         kv_debug: std::env::var("APXINF_LLM_KV_DEBUG").as_deref() == Ok("1"),
+         kv_entry: RefCell::new(None),
+         kv_hits: Cell::new(0),
+         model: Mutex::new(model),
+         sampler: RefCell::new(None),

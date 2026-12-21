@@ -1,0 +1,162 @@
+--- a/llm-server/src/kv_reuse.rs
++++ b/llm-server/src/kv_reuse.rs
+@@ -5,8 +5,10 @@
+     pub turn: u64,
+     pub messages: Vec<M>,
+     pub thinking: bool,
+-    pub tokens: Vec<u32>,
+-    pub prompt_len: usize,
++    // Only IDs materialized via prefill may be considered for reuse.
++    pub prompt: Vec<u32>,
++    // Count successful decode forwards for device length validation only.
++    pub live_len: usize,
+ }
+ 
+ pub struct Plan {
+@@ -38,7 +40,7 @@
+ 
+ impl<M: PartialEq> Request<'_, M> {
+     pub fn plan(self, old: Option<Entry<M>>, enabled: bool, prompt_only: bool) -> Plan {
+-        if !enabled {
++        if !enabled || !prompt_only {
+             return Plan::miss("disabled", false);
+         }
+         let (Some(session), Some(turn)) = (self.session, self.turn) else {
+@@ -68,16 +70,13 @@
+         }
+         // Template rendering may change assistant delimiters or BPE boundaries.
+         // Recompute at least the last token to obtain logits.
+-        let limit = if prompt_only {
+-            old.prompt_len
+-        } else {
+-            old.tokens.len()
+-        };
++        if old.live_len < old.prompt.len() {
++            return Plan::miss("length", false);
++        }
+         let cached = old
+-            .tokens
++            .prompt
+             .iter()
+             .zip(self.prompt)
+-            .take(limit)
+             .take_while(|(a, b)| a == b)
+             .count()
+             .min(self.prompt.len().saturating_sub(1));
+@@ -86,7 +85,7 @@
+         }
+         Plan {
+             cached,
+-            live: old.tokens.len(),
++            live: old.live_len,
+             reason: "hit",
+             save: true,
+         }
+@@ -102,8 +101,8 @@
+             turn: 1,
+             messages: vec![10, 20],
+             thinking: false,
+-            tokens: vec![1, 2, 3, 4, 5],
+-            prompt_len: 3,
++            prompt: vec![1, 2, 3],
++            live_len: 5,
+         }
+     }
+     fn req<'a>() -> Request<'a, u32> {
+@@ -118,18 +117,22 @@
+     }
+     #[test]
+     fn exact_only() {
+-        let hit = req().plan(Some(old()), true, false);
+-        assert_eq!((hit.cached, hit.live), (5, 5));
+-        assert_eq!(req().plan(Some(old()), true, true).cached, 3);
++        let hit = req().plan(Some(old()), true, true);
++        assert_eq!((hit.cached, hit.live), (3, 5));
++        assert_eq!(req().plan(Some(old()), true, false).reason, "disabled");
++        let mut short = old();
++        short.live_len = 2;
++        assert_eq!(req().plan(Some(short), true, true).reason, "length");
+         for (prompt, n) in [
+-            (&[1, 2, 3, 4, 8, 6][..], 4),
++            (&[1, 2, 3, 4, 8, 6][..], 3),
++            (&[1, 9, 3], 1),
+             (&[1, 2, 3], 2),
+             (&[9, 2, 3], 0),
+             (&[1], 0),
+         ] {
+             let mut r = req();
+             r.prompt = prompt;
+-            assert_eq!(r.plan(Some(old()), true, false).cached, n);
++            assert_eq!(r.plan(Some(old()), true, true).cached, n);
+         }
+     }
+     #[test]
+@@ -137,37 +140,37 @@
+         for key in [None, Some(""), Some("xyz")] {
+             let mut r = req();
+             r.session = key;
+-            assert_eq!(r.plan(Some(old()), true, false).cached, 0);
++            assert_eq!(r.plan(Some(old()), true, true).cached, 0);
+         }
+         for turn in [None, Some(0), Some(1), Some(3)] {
+             let mut r = req();
+             r.turn = turn;
+-            let p = r.plan(Some(old()), true, false);
++            let p = r.plan(Some(old()), true, true);
+             assert_eq!((p.cached, p.save), (0, false));
+         }
+         let mut entry = old();
+         entry.turn = u64::MAX;
+-        assert_eq!(req().plan(Some(entry), true, false).cached, 0);
++        assert_eq!(req().plan(Some(entry), true, true).cached, 0);
+     }
+     #[test]
+     fn edited_or_trimmed_history_and_reset() {
+         for messages in [&[10, 30][..], &[10, 21, 30, 40]] {
+             let mut r = req();
+             r.messages = messages;
+-            assert_eq!(r.plan(Some(old()), true, false).reason, "history");
++            assert_eq!(r.plan(Some(old()), true, true).reason, "history");
+         }
+         let mut r = req();
+         r.thinking = true;
+-        assert_eq!(r.plan(Some(old()), true, false).reason, "history");
++        assert_eq!(r.plan(Some(old()), true, true).reason, "history");
+         let mut r = req();
+         r.reset = true;
+-        assert_eq!(r.plan(Some(old()), true, false).reason, "reset");
++        assert_eq!(r.plan(Some(old()), true, true).reason, "reset");
+         assert_eq!(req().plan(Some(old()), false, false).reason, "disabled");
+     }
+     #[test]
+     fn aborted_transaction_has_no_entry() {
+         let mut slot = Some(old());
+-        assert_eq!(req().plan(slot.take(), true, false).cached, 5);
+-        assert_eq!(req().plan(slot.take(), true, false).reason, "cold");
++        assert_eq!(req().plan(slot.take(), true, true).cached, 3);
++        assert_eq!(req().plan(slot.take(), true, true).reason, "cold");
+     }
+ }
+--- a/llm-server/src/main.rs
++++ b/llm-server/src/main.rs
+@@ -713,16 +713,15 @@
+         }
+     }
+     if plan.save {
+-        let prompt_len = prompt_tokens.len();
+-        let mut tokens = prompt_tokens;
+-        tokens.extend_from_slice(&generated_ids[..forwarded]);
++        // Re-prefill the previous answer from the next rendered prompt.
++        let Some(live_len) = prompt_tokens.len().checked_add(forwarded) else { return; };
+         state.kv_entry.replace(Some(kv_reuse::Entry {
+             session: req.kv_session_id.unwrap(),
+             turn: req.kv_turn.unwrap(),
+             messages: req.messages,
+             thinking: enable_thinking,
+-            tokens,
+-            prompt_len,
++            prompt: prompt_tokens,
++            live_len,
+         }));
+     }
+     if profile {

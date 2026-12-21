@@ -1,0 +1,268 @@
+--- a/crates/apxinf-model/src/qwen3_tts/code_predictor.rs
++++ b/crates/apxinf-model/src/qwen3_tts/code_predictor.rs
+@@ -342,7 +342,20 @@
+             let mut q = view_rows(&ws.q, 0, tokens, PRED_HEADS * PRED_HEAD_DIM)?;
+             let mut k = view_rows(&ws.k, 0, tokens, PRED_KV_HEADS * PRED_HEAD_DIM)?;
+             let mut fused = false;
+-            if bf16_qkv_fuse_enabled()
++            if super::int8_ckpt::w8a8_pred_enabled() && tokens == 1 {
++                if let Some(result) =
++                    super::int8_ckpt::gemv_qkv(ctx, &normed, &qw, &kw, &vw, &q, &k, &v)
++                {
++                    result.map_err(|error| {
++                        Error::Other(format!(
++                            "predictor layer {layer} W8A8 fused qkv gemv: {error}"
++                        ))
++                    })?;
++                    fused = true;
++                }
++            }
++            if !fused
++                && bf16_qkv_fuse_enabled()
+                 && tokens == 1
+                 && super::tiled::find(&qw).is_none()
+             {
+@@ -491,7 +504,20 @@
+         let dw = weights.get(ctx, &format!("{p}.mlp.down.w"))?;
+         let inner = view_rows(&ws.inner, 0, tokens, PRED_INTER)?;
+         let mut fused_swiglu = false;
+-        if bf16_swiglu_fuse_enabled()
++        if super::int8_ckpt::w8a8_pred_enabled() && tokens == 1 {
++            if let Some(result) =
++                super::int8_ckpt::gemv_swiglu(ctx, &guw, &normed2, &inner)
++            {
++                result.map_err(|error| {
++                    Error::Other(format!(
++                        "predictor layer {layer} W8A8 fused swiglu gemv: {error}"
++                    ))
++                })?;
++                fused_swiglu = true;
++            }
++        }
++        if !fused_swiglu
++            && bf16_swiglu_fuse_enabled()
+             && tokens == 1
+             && super::tiled::find(&guw).is_none()
+         {
+--- a/crates/apxinf-model/src/qwen3_tts/decoder.rs
++++ b/crates/apxinf-model/src/qwen3_tts/decoder.rs
+@@ -88,6 +88,14 @@
+                 "qwen3-tts INT8 gemm: weight {b_dims:?} is not a registered INT8 projection"
+             )))
+         });
++    }
++    if a_dims[0] == 1
++        && b.dtype() == apxinf_core::DType::BF16
++        && super::int8_ckpt::w8a8_pred_enabled()
++    {
++        if let Some(result) = super::int8_ckpt::gemm(ctx, a, b, out) {
++            return result;
++        }
+     }
+     if a_dims[0] == 2 && row_gemv_rows2_enabled(a, b, out) && super::w8::find(b).is_none() {
+         if ops::gemv_stream_pair(ctx, b, a, out, 1.0).is_ok() {
+--- a/crates/apxinf-model/src/qwen3_tts/int8_ckpt.rs
++++ b/crates/apxinf-model/src/qwen3_tts/int8_ckpt.rs
+@@ -153,6 +153,109 @@
+     Ok(q)
+ }
+ 
++/// `APXINF_QWEN3TTS_W8A8_PRED=1` registers the code predictor's single-row
++/// projections as per-output-column W8A8 weights (the talker INT8 checkpoint
++/// recipe) and routes their single-row GEMV / fused QKV / fused SwiGLU calls
++/// through the native INT8 kernels. Default OFF: changes numerics and adds
++/// device memory for int8 copies.
++pub(crate) fn w8a8_pred_enabled() -> bool {
++    static ENABLED: OnceLock<bool> = OnceLock::new();
++    *ENABLED.get_or_init(|| env_flag_opt("APXINF_QWEN3TTS_W8A8_PRED").unwrap_or(false))
++}
++
++/// Round half to even, matching `numpy.rint` used by `scripts/quantize_int8.py`.
++fn round_half_even(value: f32) -> f32 {
++    let floor = value.floor();
++    let diff = value - floor;
++    if diff > 0.5 {
++        floor + 1.0
++    } else if diff < 0.5 {
++        floor
++    } else if (floor as i64) % 2 == 0 {
++        floor
++    } else {
++        floor + 1.0
++    }
++}
++
++/// Quantize a host BF16 `[K, N]` matrix with the talker checkpoint recipe:
++/// symmetric per-output-column scale (`amax / 127`, `1.0` for an all-zero
++/// column), round half to even, clamp to `[-127, 127]`. Returns the CPU I8
++/// `[K, N]` payload, its F32 `[N]` scale and the stored dims. Shapes the
++/// native row-channel GEMV cannot serve return `None`.
++pub(crate) fn quantize_host_columns(
++    key: &str,
++    host: &Tensor,
++) -> Result<Option<(Tensor, Tensor, [usize; 2])>> {
++    let dims = host.shape().dims();
++    if dims.len() != 2 || host.dtype() != DType::BF16 {
++        return Ok(None);
++    }
++    let (k, n) = (dims[0], dims[1]);
++    if k == 0 || n == 0 || k % 16 != 0 || k > 48 * 1024 {
++        return Ok(None);
++    }
++    let src = host
++        .as_bf16()
++        .map_err(|error| Error::Other(format!("{key}: W8A8 host weight: {error}")))?;
++    if src.len() != k * n {
++        return Err(Error::Other(format!(
++            "{key}: W8A8 host weight len {} != {k}x{n}",
++            src.len()
++        )));
++    }
++    let mut values = vec![0i8; k * n];
++    let mut scales = vec![0.0f32; n];
++    for col in 0..n {
++        let mut amax = 0.0f32;
++        for row in 0..k {
++            let value = src[row * n + col].to_f32().abs();
++            if value > amax {
++                amax = value;
++            }
++        }
++        let scale = if amax > 0.0 { amax / 127.0 } else { 1.0 };
++        scales[col] = scale;
++        for row in 0..k {
++            let scaled = src[row * n + col].to_f32() / scale;
++            values[row * n + col] = round_half_even(scaled).clamp(-127.0, 127.0) as i8;
++        }
++    }
++    Ok(Some((
++        Tensor::from_i8(Shape::new(vec![k, n]), &values)?,
++        Tensor::from_f32(Shape::new(vec![n]), &scales)?,
++        [k, n],
++    )))
++}
++
++/// Register an already-quantized CPU weight against the device address of its
++/// BF16 operand: call sites only see the BF16 tensor, exactly like `w8.rs`.
++pub(crate) fn register_quantized(
++    ctx: &Context,
++    key: &str,
++    device_weight: &Tensor,
++    q: Tensor,
++    scale: Tensor,
++    dims: [usize; 2],
++) -> Result<()> {
++    let (q_dev, layout) = ops::gemm::RepackedWeight::upload_row_channel(ctx, &q)
++        .map_err(|error| Error::Other(format!("{key}: W8A8 predictor upload: {error}")))?;
++    let scale_dev = transfers::to_cuda(&scale, ctx.device_id())?;
++    let address = address(device_weight).ok_or_else(|| {
++        Error::Other(format!("{key}: W8A8 predictor weight is not on the device"))
++    })?;
++    lock(registry()).insert(
++        address,
++        Entry {
++            q: q_dev,
++            scale: scale_dev,
++            layout,
++            dims,
++        },
++    );
++    Ok(())
++}
++
+ /// How many registered weights the uploader placed in the canonical layout (4),
+ /// which means an extra packed `in*out` copy lives on the device. Layout 1 (NK)
+ /// is the native W8A8 representation and costs nothing beyond the payload.
+--- a/crates/apxinf-model/src/qwen3_tts/model.rs
++++ b/crates/apxinf-model/src/qwen3_tts/model.rs
+@@ -166,6 +166,10 @@
+     pub fn load(directory: &Path, device_id: usize, autotune: bool) -> Result<Self> {
+         let ctx = Context::new_with_autotune(device_id, autotune).map_err(Error::Cuda)?;
+         let mut weights = Weights::load(directory)?;
++        let w8a8_pred = weights.register_w8a8_pred(&ctx)?;
++        if w8a8_pred > 0 {
++            eprintln!("[qwen3-tts] predictor W8A8: {w8a8_pred} projections registered");
++        }
+         weights.register_w8(&ctx)?;
+         eprintln!(
+             "[qwen3-tts] talker weights loaded: {} bytes, {} tensors (consumed {} HF keys, skipped {})",
+--- a/crates/apxinf-model/src/qwen3_tts/weights.rs
++++ b/crates/apxinf-model/src/qwen3_tts/weights.rs
+@@ -957,6 +957,48 @@
+             super::w8::register(ctx, &device)?;
+         }
+         Ok(())
++    }
++
++    /// Code-predictor W8A8 (`APXINF_QWEN3TTS_W8A8_PRED=1`): quantize the
++    /// predictor's rank-2 projections from the host BF16 weights with the
++    /// talker checkpoint's per-output-column recipe and register them against
++    /// the uploaded BF16 tensors. Runs before `upload_all`, so every BF16 key
++    /// is still resident on the host. Mutually exclusive with the weight-only
++    /// `W8` copies, which consume the host map first.
++    pub fn register_w8a8_pred(&mut self, ctx: &Context) -> Result<usize> {
++        if !super::int8_ckpt::w8a8_pred_enabled() {
++            return Ok(0);
++        }
++        if super::w8::enabled() {
++            eprintln!(
++                "[qwen3-tts] APXINF_QWEN3TTS_W8 and APXINF_QWEN3TTS_W8A8_PRED are mutually exclusive; predictor W8A8 disabled"
++            );
++            return Ok(0);
++        }
++        let mut keys: Vec<String> = self
++            .host
++            .keys()
++            .filter(|key| w8a8_pred_eligible(key))
++            .cloned()
++            .collect();
++        keys.sort();
++        let mut registered = 0usize;
++        for key in keys {
++            let quantized = {
++                let host = self
++                    .host
++                    .get(&key)
++                    .ok_or_else(|| Error::Other(format!("missing qwen3-tts weight {key}")))?;
++                super::int8_ckpt::quantize_host_columns(&key, host)?
++            };
++            let Some((q, scale, dims)) = quantized else {
++                continue;
++            };
++            let device = self.get(ctx, &key)?;
++            super::int8_ckpt::register_quantized(ctx, &key, &device, q, scale, dims)?;
++            registered += 1;
++        }
++        Ok(registered)
+     }
+ 
+     /// Upload a tensor once and return a shallow clone of the device tensor.
+@@ -1012,6 +1054,28 @@
+     }
+ }
+ 
++/// Predictor projections registered for the `APXINF_QWEN3TTS_W8A8_PRED`
++/// single-row path: the six layer linears and the fifteen codebook heads.
++/// `predictor.smtp.w` uses a biased GEMM and stays BF16; the packed q|k
++/// weight belongs to the separate `QK_PACK` switch.
++fn w8a8_pred_eligible(key: &str) -> bool {
++    if key.starts_with("predictor.head.") && key.ends_with(".w") {
++        return true;
++    }
++    if !key.starts_with("predictor.layers.") {
++        return false;
++    }
++    const SUFFIXES: [&str; 6] = [
++        ".self_attn.q.w",
++        ".self_attn.k.w",
++        ".self_attn.v.w",
++        ".self_attn.o.w",
++        ".mlp.gate_up.w",
++        ".mlp.down.w",
++    ];
++    SUFFIXES.iter().any(|suffix| key.ends_with(suffix))
++}
++
+ /// Host tensor by key, checked BF16.
+ fn raw<'a>(tensors: &'a HashMap<String, Tensor>, key: &str) -> Result<&'a Tensor> {
+     let tensor = tensors

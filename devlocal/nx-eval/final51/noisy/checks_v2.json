@@ -1,0 +1,45 @@
+{
+  "rows": 355,
+  "accepted_times_unchanged": [
+    "clean10",
+    "base",
+    "pause",
+    "hard",
+    "extra",
+    "noise27",
+    "noise",
+    "silence",
+    "two_turns",
+    "other_tails"
+  ],
+  "ten_second_pairs": 100,
+  "lost_active_ms": {
+    "mix_20_6": [
+      [
+        7272.0,
+        7288.0
+      ]
+    ],
+    "mix_20_6_more": [
+      [
+        7272.0,
+        7288.0
+      ]
+    ]
+  },
+  "first_turn_content": {
+    "base": 11,
+    "v1": 11,
+    "v2": 11
+  },
+  "seed5104": {
+    "max_min": 2.0168876226268795,
+    "previous_max_min": 1.2577275240634989,
+    "ratio": 1.3641078180309307,
+    "p": 0.3474331498146057,
+    "p_next": 0.5335160493850708
+  },
+  "weak_tail_ms": 1696,
+  "zero_release_ms": 16,
+  "timeout": "text_asr_timeout(sil=90)"
+}

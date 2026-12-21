@@ -1,0 +1,118 @@
+===== [START] 2026-12-18T18:12:28Z (epoch 1797617548) =====
+  uptime:  02:12:28 up 1 day, 15:18,  0 users,  load average: 0.49, 0.56, 0.45
+  loadavg: 0.49 0.56 0.45 1/407 257238
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2746        7772          57        5124       12568
+    交换：       7821         362        7459
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=70000 tj_temp_mC=71906 cpu_temp_mC=71906
+  tegrastats: 12-19-2026 02:12:29 RAM 2845/15644MB (lfb 162x4MB) SWAP 362/7822MB (cached 1MB) CPU [2%@729,2%@729,3%@729,5%@729,4%@729,9%@729,7%@729,3%@729] GR3D_FREQ 0% cv0@66.906C cpu@71.187C soc2@65.125C soc0@67.843C cv1@67.812C gpu@69.218C tj@71.187C soc1@66.531C cv2@63.343C VDD_IN 6164mW/6394mW VDD_CPU_GPU_CV 1232mW/1309mW VDD_SOC 1695mW/1772mW
+llm before MiB 12558
+llm ready 12.77 MiB 10841
+tts before MiB 10841
+tts ready 18.68 MiB 5687
+asr before MiB 5687
+asr ready 7.38 MiB 3208
+gw before MiB 3208
+gw ready 1.13 MiB 3150
+RUN paced14/voice.py clean_w00_weather clean_w03_fruits clean_q_f09 clean_n07_open_trailing noise_white_s20_w00 noise_white_s05_w00 noise_white_s00_w00 noise_pink_s20_w00 noise_pink_s10_w00 noise_pink_s05_w00 noise_pink_s00_w00 noise_babble_s20_w00 noise_babble_s10_w00 noise_babble_s05_w00 noise_babble_s00_w00 noise_tv_s20_w00 noise_tv_s10_w00 noise_tv_s00_w00 noise_music_s20_w00 noise_music_s10_w00 noise_music_s05_w00 noise_music_s00_w00 noise_white_s10_n01_short_statement noise_white_s00_n01_short_statement noise_babble_s10_n01_short_statement noise_babble_s00_n01_short_statement noise_white_s10_w03_fruits noise_babble_s10_w03_fruits noise_music_s00_w03_fruits noise_white_s00_n07_open_trailing noise_babble_s10_n07_open_trailing noise_babble_s00_n07_open_trailing noise_music_s00_n07_open_trailing noise_tv_s00_n07_open_trailing noise_babble_s10_n06_open_pause1000 noise_babble_s00_n06_open_pause1000 noise_babble_s05_n04_q_pause350 noise_babble_s00_n04_q_pause350 noise_babble_s10_n05_s_pause600 noise_babble_s00_n05_s_pause600 noise_babble_s10_w_10s noise_babble_s00_w_10s noise_white_s00_w_10s noise_babble_s10_p04_long_pause600 noise_babble_s00_p04_long_pause600 reverb_rt25_w00_weather reverb_rt50_w00_weather reverb_rt50_w03_fruits reverb_rt50_q_f09 echo_delay60ms_12db_w00_weather echo_delay120ms_06db_w00_weather leakback_m12db_w00_weather leakback_m6db_w03_fruits leakback_m15db_q_f09 leakback_only_asst_3p5s gain_m20db_w00_weather gain_m30db_w00_weather gain_m20db_w03_fruits gain_m20db_n07_open_trailing clip_hard12db_w00_weather clip_soft_tanh12db_w00_weather clip_hard20db_w03_fruits band_telephone_w00_weather band_telephone_w03_fruits band_lp4k_8k_w00_weather dc_offset_0p08_w00 hum_50hz_m24db_w00_weather drop_w00_weather_50ms drop_w00_weather_100ms drop_w00_weather_200ms drop_w03_fruits_150p150ms drop_q_f09_200ms drop_w00_weather_400p300ms gap_400ms_at450ms_w00_weather gap_500ms_at750ms_n01_short_statement gap_1000ms_at850ms_w03_fruits gap_500ms_at1300ms_n07_open_trailing pacing_burst_w00_weather pacing_jitter_random_w00_weather pacing_stall_w03_fruits fmt44100_mono_w00_weather fmt48000_mono_w03_fruits fmt16000_stereo_w00_weather fmt48000_stereo_q_f09 fmt44100_stereo_n07_open_trailing raw48000_mono_w00_weather raw16000_stereo_w00_weather
+clean_w00_weather_clean_w00_weather 742.41 243.24999999999977 37 None None
+clean_w03_fruits_clean_w03_fruits 813.26 906.7900000000002 69 None None
+clean_q_f09_clean_q_f09 1941.17 1525.0900000000001 129 None None
+clean_n07_open_trailing_clean_n07_open_trailing 1342.07 0 12 None None
+noise_white_s20_w00_noise_white_s20_w00 628.39 246.74999999999977 37 None None
+noise_white_s05_w00_noise_white_s05_w00 None None 0 TimeoutError('no turn') None
+noise_white_s00_w00_noise_white_s00_w00 None None 0 TimeoutError('no turn') None
+noise_pink_s20_w00_noise_pink_s20_w00 613.65 243.73999999999978 37 None None
+noise_pink_s10_w00_noise_pink_s10_w00 656.69 247.5 37 None None
+noise_pink_s05_w00_noise_pink_s05_w00 496.46 242.92000000000007 37 None None
+noise_pink_s00_w00_noise_pink_s00_w00 353.3 244.2900000000002 37 None None
+noise_babble_s20_w00_noise_babble_s20_w00 742.16 246.28999999999974 37 None None
+noise_babble_s10_w00_noise_babble_s10_w00 756.33 244.01000000000045 37 None None
+noise_babble_s05_w00_noise_babble_s05_w00 729.77 239.51000000000022 37 None None
+noise_babble_s00_w00_noise_babble_s00_w00 733.33 246.86000000000013 37 None None
+noise_tv_s20_w00_noise_tv_s20_w00 707.48 244.91999999999985 37 None None
+noise_tv_s10_w00_noise_tv_s10_w00 773.34 246.32999999999993 37 None None
+noise_tv_s00_w00_noise_tv_s00_w00 729.92 243.8800000000001 37 None None
+noise_music_s20_w00_noise_music_s20_w00 907.85 244.80000000000018 37 None None
+noise_music_s10_w00_noise_music_s10_w00 716.48 248.16999999999985 37 None None
+noise_music_s05_w00_noise_music_s05_w00 714.79 248.11000000000013 37 None None
+noise_music_s00_w00_noise_music_s00_w00 741.41 242.8800000000001 37 None None
+noise_white_s10_n01_short_statement_noise_white_s10_n01_short_statement 827.18 200.52999999999975 79 None None
+noise_white_s00_n01_short_statement_noise_white_s00_n01_short_statement None None 0 TimeoutError('no turn') None
+noise_babble_s10_n01_short_statement_noise_babble_s10_n01_short_statement 827.24 286.78 79 None None
+noise_babble_s00_n01_short_statement_noise_babble_s00_n01_short_statement 859.14 0 53 None None
+noise_white_s10_w03_fruits_noise_white_s10_w03_fruits 813.22 903.98 69 None None
+noise_babble_s10_w03_fruits_noise_babble_s10_w03_fruits 827.36 890.5399999999995 69 None None
+noise_music_s00_w03_fruits_noise_music_s00_w03_fruits 828.88 762.7799999999997 69 None None
+noise_white_s00_n07_open_trailing_noise_white_s00_n07_open_trailing None None 0 TimeoutError('no turn') None
+noise_babble_s10_n07_open_trailing_noise_babble_s10_n07_open_trailing 1359.3 0 12 None None
+noise_babble_s00_n07_open_trailing_noise_babble_s00_n07_open_trailing 1374.77 0 12 None None
+noise_music_s00_n07_open_trailing_noise_music_s00_n07_open_trailing 1375.37 0 12 None None
+noise_tv_s00_n07_open_trailing_noise_tv_s00_n07_open_trailing 1360.2 0 12 None None
+noise_babble_s10_n06_open_pause1000_noise_babble_s10_n06_open_pause1000 837.07 155.20999999999992 34 None None
+noise_babble_s00_n06_open_pause1000_noise_babble_s00_n06_open_pause1000 856.69 153.0799999999998 34 None None
+noise_babble_s05_n04_q_pause350_noise_babble_s05_n04_q_pause350 711.43 338.0200000000002 65 None None
+noise_babble_s00_n04_q_pause350_noise_babble_s00_n04_q_pause350 702.61 335.56000000000006 65 None None
+noise_babble_s10_n05_s_pause600_noise_babble_s10_n05_s_pause600 853.42 22.779999999999745 30 None None
+noise_babble_s00_n05_s_pause600_noise_babble_s00_n05_s_pause600 854.09 1765.2199999999998 39 None None
+noise_babble_s10_w_10s_noise_babble_s10_w_10s 1347.43 0 2 None None
+noise_babble_s00_w_10s_noise_babble_s00_w_10s 1226.54 2180.26 46 None None
+noise_white_s00_w_10s_noise_white_s00_w_10s None None 0 TimeoutError('no turn') None
+noise_babble_s10_p04_long_pause600_noise_babble_s10_p04_long_pause600 856.89 1862.9299999999992 220 None None
+noise_babble_s00_p04_long_pause600_noise_babble_s00_p04_long_pause600 854.51 1773.1000000000001 220 None None
+reverb_rt25_w00_weather_reverb_rt25_w00_weather 424.7 244.67999999999984 37 None None
+reverb_rt50_w00_weather_reverb_rt50_w00_weather 51.64 243.8299999999996 37 None None
+reverb_rt50_w03_fruits_reverb_rt50_w03_fruits 205.05 901.6200000000001 69 None None
+reverb_rt50_q_f09_reverb_rt50_q_f09 1322.89 1520.1300000000003 129 None None
+echo_delay60ms_12db_w00_weather_echo_delay60ms_12db_w00_weather 625.54 240.98000000000025 37 None None
+echo_delay120ms_06db_w00_weather_echo_delay120ms_06db_w00_weather 674.43 243.08000000000038 37 None None
+leakback_m12db_w00_weather_leakback_m12db_w00_weather 692.77 247.02999999999997 37 None None
+leakback_m6db_w03_fruits_leakback_m6db_w03_fruits 830.34 924.1499999999994 69 None None
+leakback_m15db_q_f09_leakback_m15db_q_f09 1943.49 1526.1400000000008 129 None None
+leakback_only_asst_3p5s_leakback_only_asst_3p5s 861.82 246.90999999999985 20 None None
+gain_m20db_w00_weather_gain_m20db_w00_weather 672.59 241.0 37 None None
+gain_m30db_w00_weather_gain_m30db_w00_weather 657.45 242.87000000000012 37 None None
+gain_m20db_w03_fruits_gain_m20db_w03_fruits 812.68 900.9600000000012 69 None None
+gain_m20db_n07_open_trailing_gain_m20db_n07_open_trailing 1340.95 0 12 None None
+clip_hard12db_w00_weather_clip_hard12db_w00_weather 673.29 245.1500000000001 37 None None
+clip_soft_tanh12db_w00_weather_clip_soft_tanh12db_w00_weather 650.19 246.23000000000002 37 None None
+clip_hard20db_w03_fruits_clip_hard20db_w03_fruits 812.42 898.4300000000003 69 None None
+band_telephone_w00_weather_band_telephone_w00_weather 659.72 241.79999999999995 37 None None
+band_telephone_w03_fruits_band_telephone_w03_fruits 812.98 889.26 69 None None
+band_lp4k_8k_w00_weather_band_lp4k_8k_w00_weather 482.62 127.36000000000013 37 None None
+dc_offset_0p08_w00_dc_offset_0p08_w00 929.15 243.04999999999995 37 None None
+hum_50hz_m24db_w00_weather_hum_50hz_m24db_w00_weather 689.62 240.3499999999999 37 None None
+drop_w00_weather_50ms_drop_w00_weather_50ms 674.29 246.22000000000003 37 None None
+drop_w00_weather_100ms_drop_w00_weather_100ms 672.44 242.24 37 None None
+drop_w00_weather_200ms_drop_w00_weather_200ms 674.41 243.8599999999999 37 None None
+drop_w03_fruits_150p150ms_drop_w03_fruits_150p150ms 813.25 4113.32 125 None None
+drop_q_f09_200ms_drop_q_f09_200ms 1951.39 1052.329999999999 100 None None
+drop_w00_weather_400p300ms_drop_w00_weather_400p300ms 737.93 1560.6100000000001 47 None None
+gap_400ms_at450ms_w00_weather_gap_400ms_at450ms_w00_weather 690.4 248.86000000000013 37 None None
+gap_500ms_at750ms_n01_short_statement_gap_500ms_at750ms_n01_short_statement 810.58 45.840000000000146 37 None None
+gap_1000ms_at850ms_w03_fruits_gap_1000ms_at850ms_w03_fruits -1238.55 0 75 None None
+gap_500ms_at1300ms_n07_open_trailing_gap_500ms_at1300ms_n07_open_trailing 1342.94 0 12 None None
+pacing_burst_w00_weather_pacing_burst_w00_weather 758.77 242.99999999999977 37 None None
+pacing_jitter_random_w00_weather_pacing_jitter_random_w00_weather 661.69 249.96000000000004 37 None None
+pacing_stall_w03_fruits_pacing_stall_w03_fruits 814.05 913.9399999999996 69 None None
+fmt44100_mono_w00_weather_fmt44100_mono_w00_weather 690.31 248.6500000000001 37 None None
+fmt48000_mono_w03_fruits_fmt48000_mono_w03_fruits 813.67 892.5900000000001 69 None None
+fmt16000_stereo_w00_weather_fmt16000_stereo_w00_weather 691.79 243.71000000000004 37 None None
+fmt48000_stereo_q_f09_fmt48000_stereo_q_f09 1969.34 1524.6399999999999 129 None None
+fmt44100_stereo_n07_open_trailing_fmt44100_stereo_n07_open_trailing 1342.22 0 12 None None
+raw48000_mono_w00_weather_raw48000_mono_w00_weather 693.53 244.87000000000012 37 None None
+raw16000_stereo_w00_weather_raw16000_stereo_w00_weather 612.08 246.36000000000013 37 None None
+min MiB 2672 reaped ['llm', 'tts', 'asr', 'gw', 'probe']
+===== [END] 2026-12-18T18:29:58Z (epoch 1797618598) =====
+  uptime:  02:29:58 up 1 day, 15:35,  0 users,  load average: 0.15, 0.20, 0.27
+  loadavg: 0.15 0.20 0.27 2/407 258378
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2752       10511          57        2379       12464
+    交换：       7821         362        7459
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=74281 tj_temp_mC=77031 cpu_temp_mC=77031
+  tegrastats: 12-19-2026 02:29:59 RAM 2848/15644MB (lfb 340x4MB) SWAP 362/7822MB (cached 1MB) CPU [2%@729,0%@729,0%@729,0%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@71.031C cpu@74.906C soc2@69.062C soc0@71.656C cv1@71.437C gpu@73.187C tj@74.906C soc1@70.781C cv2@67.156C VDD_IN 6932mW/7774mW VDD_CPU_GPU_CV 1232mW/1616mW VDD_SOC 2310mW/2616mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T174004Z_253319.log 2026-12-18T18:29:59Z =====

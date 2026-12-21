@@ -1,0 +1,40 @@
+--- a/gateway/clause_splitter.py
++++ b/gateway/clause_splitter.py
+@@ -59,6 +59,11 @@
+         self.boundaries: List[int] = []
+         self.buf = ""
+         self.first_emitted = False
++        self._emitted_count = 0
++        try:
++            self._second_soft_min = int(os.getenv("CLAUSE_SECOND_SOFT_MIN_CHARS", "0"))
++        except ValueError:
++            self._second_soft_min = 0
+         self._url_notice = os.getenv("TTS_URL_NOTICE") == "1"
+         self._url_pending = ""
+         self._in_url = False
+@@ -157,6 +162,7 @@
+             pause = "，" if lead and lead[-1] not in self.STRONG_PUNCT else ""
+             out.append(Clause(lead + pause + "链接请看屏幕。"))
+             self.first_emitted = True
++            self._emitted_count += 1
+             self._in_url = True
+             pos = match.end()
+         return out
+@@ -173,6 +179,9 @@
+             min_c = self.next_min_chars if self.first_emitted else self.first_min_chars
+             max_c = self.next_max_chars if self.first_emitted else self.first_max_chars
+             soft_min = self.next_soft_min_chars if self.first_emitted else 0
++            # Count emitted clauses, including notices, not delta or punctuation count.
++            if self._emitted_count == 1 and self._second_soft_min > 0:
++                soft_min = self._second_soft_min
+             eff_min = min(min_c, soft_min) if soft_min > 0 else min_c
+             if len(self.buf) < eff_min:
+                 break
+@@ -238,6 +247,7 @@
+                 ends_punct = tail[-1:] in (self.STRONG_PUNCT | self.SOFT_PUNCT | {".", "\u2026"})
+                 out.append(Clause(chunk, needs_continuation=not ends_punct))
+                 self.first_emitted = True
++                self._emitted_count += 1
+ 
+         return out
+ 

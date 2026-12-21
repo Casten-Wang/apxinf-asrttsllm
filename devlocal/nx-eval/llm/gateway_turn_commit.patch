@@ -1,0 +1,180 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -119,6 +119,7 @@
+         self.full_reply = ""
+         self.llm_ttft_ms: Optional[float] = None
+         self.llm_usage: Any = None
++        self.kv_request: Dict[str, Any] = {}
+         self.llm_error_pre: Optional[BaseException] = None
+         self.tts_done_pre = False
+         self.tts_error_pre: Optional[BaseException] = None
+@@ -991,6 +992,13 @@
+         return {"kv_session_id": self._kv_id, "kv_turn": self._kv_turn,
+                 "kv_reset": self._kv_turn == 1}
+ 
++    def _abort_kv_request(self, key: Dict[str, Any]) -> None:
++        # Late teardown must not invalidate another turn or a newer session.
++        if (key.get("kv_session_id") == self._kv_id
++                and key.get("kv_turn") == self._kv_turn):
++            self._kv_id = uuid.uuid4().hex
++            self._kv_turn = 0
++
+     def _pause_llm(self) -> bool:
+         """SIGSTOP the LLM so the first TTS window runs without contention."""
+         if not self.llm_stop_path or self._llm_paused:
+@@ -1594,9 +1602,10 @@
+ 
+     async def _spec_llm_loop(self, spec: SpecTurn) -> None:
+         """Shadow LLM stream: same payload/shadow history, zero WS sends."""
++        spec.kv_request = self._kv_request()
+         payload = {
+             "messages": spec.shadow_history,
+-            **self._kv_request(),
++            **spec.kv_request,
+             "max_tokens": 256,
+             "temperature": self._gw_llm_temperature,
+             "top_k": self._gw_llm_top_k,
+@@ -1617,6 +1626,8 @@
+                         continue
+                     raw = line[6:].strip()
+                     if raw == "[DONE]":
++                        if self._use_kv and not isinstance(spec.llm_usage, dict):
++                            raise RuntimeError("LLM stream ended before KV usage")
+                         break
+                     data = json.loads(raw)
+                     if "error" in data:
+@@ -1648,11 +1659,7 @@
+                 else:
+                     # A clean EOF may follow a server abort. Do not publish
+                     # the incomplete answer as a committed conversation turn.
+-                    if self._use_kv:
+-                        if payload["kv_session_id"] == self._kv_id:
+-                            self._kv_id = uuid.uuid4().hex
+-                            self._kv_turn = 0
+-                        raise RuntimeError("LLM stream ended before [DONE]")
++                    raise RuntimeError("LLM stream ended before [DONE]")
+             if not self._spec_alive(spec):
+                 return
+             rem = spec.splitter.flush()
+@@ -1948,11 +1955,10 @@
+         full_reply = spec.full_reply if llm_done else ""
+         self._spec_turns_adopted += 1
+         metrics.update(self._spec_metric_fields(spec, True, t_turn_end))
+-        # Commit shadow history only now; assistant message is appended after
+-        # llm_done just like the baseline path.
+-        self.history = spec.shadow_history
+-        if self.history and self.history[-1].get("role") == "user":
+-            self.history[-1]["content"] = user_text
++        # Adoption already required exact user text. Keep the trimmed prompt
++        # private until the entire turn succeeds, including live SSE and TTS.
++        pending_history = spec.shadow_history
++        committed = False
+         speaking_sent = False
+         if spec.first_clause_ready_ts is not None:
+             self._set_state_nowait("speaking")
+@@ -2120,8 +2126,10 @@
+                     raise ev[1]
+             await flush_prebuffer()
+             if full_reply and epoch == self.epoch:
+-                self.history.append({"role": "assistant", "content": full_reply})
+-                self._trim_history()
++                self.history = self._trim_history_copy(
++                    [*pending_history, {"role": "assistant", "content": full_reply}]
++                )
++                committed = True
+                 await self.send_json(
+                     {
+                         "type": "llm_final",
+@@ -2134,6 +2142,8 @@
+                 await self._set_state("idle")
+             self._emit_metrics_jsonl(metrics)
+         finally:
++            if not committed:
++                self._abort_kv_request(spec.kv_request)
+             if self._spec_turn is spec:
+                 try:
+                     pending = await self._await_tasks(
+@@ -3319,10 +3329,10 @@
+         asr_wait_ms: float = 0.0,
+         spec_fields: Optional[Dict[str, Any]] = None,
+     ) -> None:
+-        self.history.append({"role": "user", "content": user_text})
+-        # Keep conversation window bounded by message count and by total
+-        # characters so the LLM prompt always fits the 4096-position KV cache.
+-        self._trim_history()
++        # A failed turn must not trim or append to the committed conversation.
++        pending_history = self._trim_history_copy(
++            [*self.history, {"role": "user", "content": user_text}]
++        )
+ 
+         clause_q: asyncio.Queue[Optional[str]] = asyncio.Queue()
+         splitter = AdaptiveClauseSplitter(
+@@ -3563,11 +3573,13 @@
+                 clause_idx += 1
+                 metrics["clauses"] = clause_idx
+ 
++        committed = False
++        kv_request = self._kv_request()
+         tts_task = asyncio.create_task(tts_consumer())
+         try:
+             payload = {
+-                "messages": self.history,
+-                **self._kv_request(),
++                "messages": pending_history,
++                **kv_request,
+                 "max_tokens": 256,
+                 "temperature": self._gw_llm_temperature,
+                 "top_k": self._gw_llm_top_k,
+@@ -3580,7 +3592,7 @@
+                 self._trc(
+                     "llm_req",
+                     abs_ms=round((time.perf_counter() - t_turn_end) * 1000.0, 2),
+-                    messages=len(self.history),
++                    messages=len(pending_history),
+                     temperature=self._gw_llm_temperature,
+                 )
+             llm_trace_idx = 0
+@@ -3596,6 +3608,8 @@
+                         continue
+                     raw = line[6:].strip()
+                     if raw == "[DONE]":
++                        if self._use_kv and not isinstance(metrics.get("llm_usage"), dict):
++                            raise RuntimeError("LLM stream ended before KV usage")
+                         break
+                     data = json.loads(raw)
+                     if "error" in data:
+@@ -3637,11 +3651,7 @@
+                 else:
+                     # A clean EOF may follow a server abort. Do not publish
+                     # the incomplete answer as a committed conversation turn.
+-                    if self._use_kv:
+-                        if payload["kv_session_id"] == self._kv_id:
+-                            self._kv_id = uuid.uuid4().hex
+-                            self._kv_turn = 0
+-                        raise RuntimeError("LLM stream ended before [DONE]")
++                    raise RuntimeError("LLM stream ended before [DONE]")
+ 
+             rem = splitter.flush()
+             if rem and epoch == self.epoch:
+@@ -3651,8 +3661,10 @@
+ 
+             full_reply = "".join(assistant_chunks).strip()
+             if full_reply and epoch == self.epoch:
+-                self.history.append({"role": "assistant", "content": full_reply})
+-                self._trim_history()
++                self.history = self._trim_history_copy(
++                    [*pending_history, {"role": "assistant", "content": full_reply}]
++                )
++                committed = True
+                 await self.send_json(
+                     {"type": "llm_final", "epoch": epoch, "text": full_reply, "metrics": metrics}
+                 )
+@@ -3662,6 +3674,8 @@
+         except asyncio.CancelledError:
+             raise
+         finally:
++            if not committed:
++                self._abort_kv_request(kv_request)
+             # Always reap tts_consumer, including on LLM HTTP/SSE errors and
+             # other exceptions; otherwise it stays blocked on clause_q.get()
+             # forever and leaks one task per failed turn.

@@ -1,0 +1,71 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -2908,7 +2908,11 @@
+         )
+         t = re.sub(r"[\r\n]+", "", t)
+         t = re.sub(r"[*_`#>]+", "", t)
+-        t = re.sub(r"^\s*(?:[-*•·]|\d+\s*[\.、)）])\s*", "", t)
++        if os.getenv("TTS_PROTECT_NUMBERS") == "1":
++            # A leading decimal or minus sign is content, not a list marker.
++            t = re.sub(r"^\s*(?:[-*•·](?!\d|\.\d)|\d+\s*(?:\.(?!\d)|[、)）]))\s*", "", t)
++        else:
++            t = re.sub(r"^\s*(?:[-*•·]|\d+\s*[\.、)）])\s*", "", t)
+         t = re.sub(r"[ \t]+", " ", t).strip()
+         t = re.sub(r"^[，,、；;：:\s]+", "", t)
+         return t
+@@ -3053,7 +3057,10 @@
+         t = t.replace("\r\n", "\n").replace("\r", "\n")
+         t = re.sub(r"\s*\n+\s*", "，", t)
+         t = re.sub(r"[*_`#>]+", "", t)
+-        t = re.sub(r"(^|[，,、；;：:。！？!?])\s*[-•·]+\s*", r"\1", t)
++        if os.getenv("TTS_PROTECT_NUMBERS") == "1":
++            t = re.sub(r"(^|[，,、；;：:。！？!?])\s*[-•·]+(?!\d|\.\d)\s*", r"\1", t)
++        else:
++            t = re.sub(r"(^|[，,、；;：:。！？!?])\s*[-•·]+\s*", r"\1", t)
+         t = re.sub(r"[ \t\u3000]+", " ", t)
+         t = re.sub(r"\s*([，,、；;：:。！？!?])\s*", r"\1", t).strip()
+         t = re.sub(r"[，,、；;：:\s]+$", "", t)
+@@ -3096,7 +3103,7 @@
+                 add(core + "，。")
+                 add(core + "。，。")
+                 plain = re.sub(r"[^\w\u4e00-\u9fff]+", "", core)
+-                if plain:
++                if plain and not (os.getenv("TTS_PROTECT_NUMBERS") == "1" and re.search(r"\d", core)):
+                     add(plain + "。")
+         try:
+             for cand in self._tts_clause_candidates(clause):
+--- a/gateway/clause_splitter.py
++++ b/gateway/clause_splitter.py
+@@ -68,6 +68,21 @@
+         except ValueError:
+             self.next_soft_min_chars = 0
+ 
++    def _safe_cut(self, cut: int, minimum: int) -> int:
++        # A delta may end just after the ':' of a time, the sign of a
++        # temperature, or the first digit of a decimal. Wait for lookahead.
++        for match in re.finditer(r"[+\-−￥¥$]?[A-Za-z0-9０-９]+(?:[.:：,/\-][A-Za-z0-9０-９]+)*[%％℃]?|[+\-−￥¥$]", self.buf):
++            left, right = match.span()
++            if right < len(self.buf) and self.buf[right] in '.:：,/-' and right+1 == len(self.buf):
++                right += 1
++            if left < cut and (cut < right or cut == right == len(self.buf)):
++                if left >= minimum:
++                    return left
++                if right-left > 64:
++                    return cut
++                return right if right < len(self.buf) else -1
++        return cut
++
+     def feed(self, delta: str) -> List[str]:
+         if not delta:
+             return []
+@@ -130,6 +145,10 @@
+             if split_idx == -1:
+                 break
+ 
++            if os.getenv("TTS_PROTECT_NUMBERS") == "1":
++                split_idx = self._safe_cut(split_idx, min_c)
++                if split_idx <= 0:
++                    break
+             raw_chunk = self.buf[:split_idx]
+             chunk = self._clean(raw_chunk)
+             self.buf = self.buf[split_idx:]

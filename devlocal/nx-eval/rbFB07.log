@@ -1,0 +1,73 @@
+===== [START] 2026-12-18T15:44:27Z (epoch 1797608667) =====
+  uptime:  23:44:27 up 1 day, 12:50,  0 users,  load average: 0.21, 0.35, 0.35
+  loadavg: 0.21 0.35 0.35 5/411 238545
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2770       10572          50        2301       12432
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=69000 tj_temp_mC=70875 cpu_temp_mC=70875
+  tegrastats: 12-18-2026 23:44:28 RAM 2908/15644MB (lfb 328x4MB) SWAP 361/7822MB (cached 1MB) CPU [5%@729,3%@729,0%@729,0%@729,0%@729,13%@729,1%@729,0%@729] GR3D_FREQ 0% cv0@66.031C cpu@70.343C soc2@64.5C soc0@67.156C cv1@67.031C gpu@68.843C tj@70.343C soc1@66C cv2@62.812C VDD_IN 6012mW/6318mW VDD_CPU_GPU_CV 1233mW/1541mW VDD_SOC 1541mW/1618mW
+asr before MiB 12425
+asr ready 6.14 MiB 11585
+RUN readback/readback.py --tts runs/FB2Trial07Off --tts runs/FB2Trial07On
+tts:runs/FB2Trial07Off ack_0 ok 0.0
+tts:runs/FB2Trial07Off name_0 ok 0.6666666666666666
+tts:runs/FB2Trial07Off confirm_0 ok 0.0
+tts:runs/FB2Trial07Off pause_0 ok 0.0
+tts:runs/FB2Trial07Off joined_0 ok 0.0
+tts:runs/FB2Trial07Off retry_0 ok 0.0
+tts:runs/FB2Trial07Off retry_alt_0 ok 0.0
+tts:runs/FB2Trial07Off story_0 ok 0.0
+tts:runs/FB2Trial07Off fruit_0 ok 0.0
+tts:runs/FB2Trial07Off correction_0 ok 0.0
+tts:runs/FB2Trial07Off negative_0 ok 0.0
+tts:runs/FB2Trial07Off date_0 ok 0.0
+tts:runs/FB2Trial07Off currency_0 ok 0.07692307692307693
+tts:runs/FB2Trial07Off polyphone_0 ok 0.0
+tts:runs/FB2Trial07Off list_0 ok 0.0
+tts:runs/FB2Trial07Off numbers_0 ok 0.0
+tts:runs/FB2Trial07Off digits_0 ok 0.5714285714285714
+tts:runs/FB2Trial07Off english_0 ok 0.0
+tts:runs/FB2Trial07Off decimal_0 ok 0.0
+tts:runs/FB2Trial07Off longform_0 ok 0.0
+tts:runs/FB2Trial07Off rhetorical_0 ok 0.0
+tts:runs/FB2Trial07Off quotation_0 ok 0.0
+tts:runs/FB2Trial07Off repeat_0 ok 0.0
+tts:runs/FB2Trial07Off end_0 ok 0.0
+tts:runs/FB2Trial07On ack_0 ok 0.0
+tts:runs/FB2Trial07On name_0 ok 0.6666666666666666
+tts:runs/FB2Trial07On confirm_0 ok 0.0
+tts:runs/FB2Trial07On pause_0 ok 0.0
+tts:runs/FB2Trial07On joined_0 ok 0.0
+tts:runs/FB2Trial07On retry_0 ok 0.0
+tts:runs/FB2Trial07On retry_alt_0 ok 0.0
+tts:runs/FB2Trial07On story_0 ok 0.0
+tts:runs/FB2Trial07On fruit_0 ok 0.0
+tts:runs/FB2Trial07On correction_0 ok 0.0
+tts:runs/FB2Trial07On negative_0 ok 0.0
+tts:runs/FB2Trial07On date_0 ok 0.0
+tts:runs/FB2Trial07On currency_0 ok 0.07692307692307693
+tts:runs/FB2Trial07On polyphone_0 ok 1.0
+tts:runs/FB2Trial07On list_0 ok 0.0
+tts:runs/FB2Trial07On numbers_0 ok 0.0
+tts:runs/FB2Trial07On digits_0 ok 0.5714285714285714
+tts:runs/FB2Trial07On english_0 ok 0.0
+tts:runs/FB2Trial07On decimal_0 ok 0.0
+tts:runs/FB2Trial07On longform_0 ok 0.0
+tts:runs/FB2Trial07On rhetorical_0 ok 0.0
+tts:runs/FB2Trial07On quotation_0 ok 0.0
+tts:runs/FB2Trial07On repeat_0 ok 0.0
+tts:runs/FB2Trial07On end_0 ok 0.0
+min MiB 10151 reaped ['asr', 'probe']
+===== [END] 2026-12-18T15:44:47Z (epoch 1797608687) =====
+  uptime:  23:44:47 up 1 day, 12:50,  0 users,  load average: 0.41, 0.39, 0.37
+  loadavg: 0.41 0.39 0.37 2/415 238667
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2766        9337          50        3540       12437
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=69906 tj_temp_mC=72375 cpu_temp_mC=72000
+  tegrastats: 12-18-2026 23:44:48 RAM 2903/15644MB (lfb 329x4MB) SWAP 361/7822MB (cached 1MB) CPU [3%@729,1%@729,0%@729,2%@729,1%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@66.312C cpu@70.593C soc2@64.718C soc0@67.562C cv1@67.187C gpu@69.281C tj@70.593C soc1@66.312C cv2@63.125C VDD_IN 6932mW/7926mW VDD_CPU_GPU_CV 1232mW/1693mW VDD_SOC 2310mW/2693mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T145438Z_233774.log 2026-12-18T15:44:49Z =====

@@ -1,0 +1,56 @@
+===== [START] 2026-12-21T03:32:51Z (epoch 1797823971) =====
+  uptime:  11:32:51 up 4 days, 38 min,  0 users,  load average: 0.45, 0.31, 0.28
+  loadavg: 0.45 0.31 0.28 1/384 447240
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2736       10245          94        2661       12443
+    交换：       7821         368        7453
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=61718 tj_temp_mC=63906 cpu_temp_mC=63906
+  tegrastats: 12-21-2026 11:32:52 RAM 2830/15644MB (lfb 248x4MB) SWAP 368/7822MB (cached 1MB) CPU [1%@729,2%@729,1%@729,15%@729,0%@729,1%@729,1%@729,0%@729] GR3D_FREQ 0% cv0@58.562C cpu@63.031C soc2@57.125C soc0@59.937C cv1@59.718C gpu@61.093C tj@63.031C soc1@58.812C cv2@55.562C VDD_IN 5548mW/5548mW VDD_CPU_GPU_CV 770mW/770mW VDD_SOC 1541mW/1541mW
+llm before MiB 12438
+llm ready 12.89 MiB 10821
+tts before MiB 10821
+tts ready 19.33 MiB 5929
+asr before MiB 5929
+asr ready 5.63 MiB 3469
+gw before MiB 3469
+gw ready 1.13 MiB 3413
+RUN paced14/voice.py w00_weather w01_greet w02_sky w03_fruits w04_story w05_cpu_gpu w06_long_input q_e08 q_f02 q_f09 q_y03 w_10s w_1s w_1s_boundary w_2s w_30s n01_short_statement n02_short_command n03_math_question n04_q_pause350 n05_s_pause600 n06_open_pause1000 n07_open_trailing p01_qf09_pause660 p04_long_pause600
+w00_weather_w00_weather 933.43 194.0300000000002 37 None None
+w01_greet_w01_greet 542.35 552.6600000000002 66 None None
+w02_sky_w02_sky 1974.1 389.0500000000002 243 None None
+w03_fruits_w03_fruits 693.58 443.6599999999996 70 None None
+w04_story_w04_story 740.78 1556.39 56 None None
+w05_cpu_gpu_w05_cpu_gpu 690.1 60.61000000000013 234 None None
+w06_long_input_w06_long_input 873.57 92.65999999999997 220 None None
+q_e08_q_e08 1003.15 154.86000000000013 49 None None
+q_f02_q_f02 1060.16 3.589999999999918 51 None None
+q_f09_q_f09 1264.18 1218.5000000000002 129 None None
+q_y03_q_y03 1055.03 106.83999999999992 88 None None
+w_10s_w_10s 1836.15 0 1 None None
+w_1s_w_1s 735.28 197.54000000000042 37 None None
+w_1s_boundary_w_1s_boundary 678.41 198.76000000000022 37 None None
+w_2s_w_2s 876.74 0 42 None None
+w_30s_w_30s 1566.3 0 1 None None
+n01_short_statement_n01_short_statement 763.87 148.56000000000017 79 None None
+n02_short_command_n02_short_command 894.5 0 13 None None
+n03_math_question_n03_math_question 622.3 1.5600000000000591 8 None None
+n04_q_pause350_n04_q_pause350 752.19 948.1100000000002 86 None None
+n05_s_pause600_n05_s_pause600 819.83 0 30 None None
+n06_open_pause1000_n06_open_pause1000 942.94 0 34 None None
+n07_open_trailing_n07_open_trailing 1344.27 0 12 None None
+p01_qf09_pause660_p01_qf09_pause660 1244.83 1217.0500000000002 129 None None
+p04_long_pause600_p04_long_pause600 821.08 92.61999999999989 220 None None
+min MiB 2614 reaped ['llm', 'tts', 'asr', 'gw', 'probe']
+===== [END] 2026-12-21T03:40:44Z (epoch 1797824444) =====
+  uptime:  11:40:44 up 4 days, 46 min,  0 users,  load average: 0.20, 0.27, 0.27
+  loadavg: 0.20 0.27 0.27 1/376 448108
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2798       10172          94        2672       12458
+    交换：       7821         282        7539
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=72625 tj_temp_mC=74687 cpu_temp_mC=74812
+  tegrastats: 12-21-2026 11:40:45 RAM 2896/15644MB (lfb 231x4MB) SWAP 282/7822MB (cached 1MB) CPU [3%@729,1%@729,1%@729,10%@729,1%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@69.187C cpu@73.187C soc2@67.343C soc0@69.906C cv1@69.843C gpu@71.593C tj@73.312C soc1@68.843C cv2@65.5C VDD_IN 6929mW/7694mW VDD_CPU_GPU_CV 1232mW/1616mW VDD_SOC 2309mW/2616mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261221T033250Z_447231.log 2026-12-21T03:40:46Z =====

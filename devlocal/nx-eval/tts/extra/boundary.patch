@@ -1,0 +1,38 @@
+--- a/gateway/clause_splitter.py
++++ b/gateway/clause_splitter.py
+@@ -57,7 +57,6 @@
+         # snapping a hard cut back to one of these avoids splitting a word
+         # (e.g. cutting "实时天气" into "实时天|气") without running a tokenizer.
+         self.boundaries: List[int] = []
+-        self._abs = 0
+         self.buf = ""
+         self.first_emitted = False
+         # Optional: allow subsequent clauses to split at SOFT_PUNCT once the
+@@ -73,8 +72,8 @@
+         if not delta:
+             return []
+         self.buf += delta
+-        self._abs += len(delta)
+-        self.boundaries.append(self._abs)
++        # Offsets are relative to the remaining text after each split.
++        self.boundaries.append(len(self.buf))
+         out: List[str] = []
+ 
+         while True:
+@@ -148,9 +147,15 @@
+     def flush(self) -> str:
+         chunk = self._clean(self.buf)
+         self.buf = ""
++        self.boundaries.clear()
+         return Clause(chunk, needs_continuation=False)
+ 
+     @staticmethod
+     def _clean(text: str) -> str:
+         text = re.sub(r"[*_`#>]+", "", text)
+-        return text.strip()
++        text = text.strip()
++        # An LLM delta can send final punctuation after a hard cut. Keep the
++        # transcript intact, but do not synthesize or retry punctuation alone.
++        if text and all(ch.isspace() or ch in "，,、；;：:。！？!?….”’」』）)】]》" for ch in text):
++            return ""
++        return text

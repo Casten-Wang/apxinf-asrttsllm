@@ -1,0 +1,73 @@
+===== [START] 2026-12-18T18:04:28Z (epoch 1797617068) =====
+  uptime:  02:04:28 up 1 day, 15:10,  0 users,  load average: 0.54, 0.34, 0.33
+  loadavg: 0.54 0.34 0.33 2/418 255877
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2769       10131          57        2742       12450
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=70062 tj_temp_mC=72031 cpu_temp_mC=72031
+  tegrastats: 12-19-2026 02:04:29 RAM 2869/15644MB (lfb 228x4MB) SWAP 362/7822MB (cached 1MB) CPU [5%@729,5%@729,1%@729,0%@729,4%@729,0%@729,1%@729,0%@729] GR3D_FREQ 0% cv0@66.718C cpu@71.25C soc2@65.281C soc0@67.875C cv1@67.75C gpu@69.218C tj@71.25C soc1@66.718C cv2@63.531C VDD_IN 5856mW/6086mW VDD_CPU_GPU_CV 924mW/1078mW VDD_SOC 1695mW/1695mW
+asr before MiB 12441
+asr ready 7.36 MiB 11633
+RUN readback/readback.py --tts runs/hold33F32
+tts:runs/hold33F32 h_daily01_0 ok 0.0
+tts:runs/hold33F32 h_short01_0 ok 0.0
+tts:runs/hold33F32 h_story01_0 ok 1.0
+tts:runs/hold33F32 h_pause01_0 ok 0.0625
+tts:runs/hold33F32 h_neg01_0 ok 0.0
+tts:runs/hold33F32 h_num01_0 ok 0.4117647058823529
+tts:runs/hold33F32 h_entity01_0 ok 1.0
+tts:runs/hold33F32 h_mix01_0 ok 0.0
+tts:runs/hold33F32 h_daily02_0 ok 1.0
+tts:runs/hold33F32 h_short02_0 ok 0.0
+tts:runs/hold33F32 h_story02_0 ok 1.0
+tts:runs/hold33F32 h_pause02_0 ok 1.0
+tts:runs/hold33F32 h_neg02_0 ok 0.0
+tts:runs/hold33F32 h_num02_0 ok 0.25
+tts:runs/hold33F32 h_entity02_0 ok 0.0
+tts:runs/hold33F32 h_mix02_0 ok 0.0
+tts:runs/hold33F32 h_daily03_0 ok 0.0
+tts:runs/hold33F32 h_short03_0 ok 0.0
+tts:runs/hold33F32 h_story03_0 ok 1.0
+tts:runs/hold33F32 h_pause03_0 ok 0.55
+tts:runs/hold33F32 h_neg03_0 ok 0.0
+tts:runs/hold33F32 h_num03_0 ok 0.46153846153846156
+tts:runs/hold33F32 h_entity03_0 ok 0.0
+tts:runs/hold33F32 h_mix03_0 ok 0.05263157894736842
+tts:runs/hold33F32 h_daily04_0 ok 0.0
+tts:runs/hold33F32 h_short04_0 ok 0.0
+tts:runs/hold33F32 h_story04_0 ok 0.0
+tts:runs/hold33F32 h_pause04_0 ok 1.0
+tts:runs/hold33F32 h_neg04_0 ok 1.0
+tts:runs/hold33F32 h_num04_0 ok 0.5
+tts:runs/hold33F32 h_entity04_0 ok 0.07142857142857142
+tts:runs/hold33F32 h_mix04_0 ok 0.0
+tts:runs/hold33F32 h_daily05_0 ok 0.0
+tts:runs/hold33F32 h_short05_0 ok 0.0
+tts:runs/hold33F32 h_story05_0 ok 0.0
+tts:runs/hold33F32 h_pause05_0 ok 0.0
+tts:runs/hold33F32 h_neg05_0 ok 0.0
+tts:runs/hold33F32 h_num05_0 ok 0.5
+tts:runs/hold33F32 h_entity05_0 ok 0.07142857142857142
+tts:runs/hold33F32 h_mix05_0 ok 0.14285714285714285
+tts:runs/hold33F32 h_daily06_0 ok 0.3333333333333333
+tts:runs/hold33F32 h_short06_0 ok 0.0
+tts:runs/hold33F32 h_story06_0 ok 0.07692307692307693
+tts:runs/hold33F32 h_pause06_0 ok 0.0
+tts:runs/hold33F32 h_neg06_0 ok 0.0
+tts:runs/hold33F32 h_num06_0 ok 0.4666666666666667
+tts:runs/hold33F32 h_entity06_0 ok 0.15384615384615385
+tts:runs/hold33F32 h_mix06_0 ok 0.0
+min MiB 10165 reaped ['asr', 'probe']
+===== [END] 2026-12-18T18:04:52Z (epoch 1797617092) =====
+  uptime:  02:04:52 up 1 day, 15:10,  0 users,  load average: 0.75, 0.41, 0.35
+  loadavg: 0.75 0.41 0.35 2/419 256000
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2776        9542          57        3325       12443
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=408000000 gpu_temp_mC=70218 tj_temp_mC=72687 cpu_temp_mC=72687
+  tegrastats: 12-19-2026 02:04:53 RAM 2874/15644MB (lfb 228x4MB) SWAP 362/7822MB (cached 1MB) CPU [1%@1984,0%@1984,0%@1984,1%@1984,0%@729,1%@729,1%@729,0%@729] GR3D_FREQ 0% cv0@66.781C cpu@71.125C soc2@65.218C soc0@67.781C cv1@67.531C gpu@69.343C tj@71.125C soc1@66.531C cv2@63.312C VDD_IN 6932mW/7849mW VDD_CPU_GPU_CV 1232mW/1616mW VDD_SOC 2310mW/2616mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T171909Z_250472.log 2026-12-18T18:04:53Z =====

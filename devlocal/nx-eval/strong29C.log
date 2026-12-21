@@ -1,0 +1,47 @@
+===== [START] 2026-12-18T16:23:06Z (epoch 1797610986) =====
+  uptime:  00:23:06 up 1 day, 13:28,  0 users,  load average: 0.19, 0.31, 0.35
+  loadavg: 0.19 0.31 0.35 6/415 243773
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2755       10065          58        2822       12521
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=73656 tj_temp_mC=75875 cpu_temp_mC=75875
+  tegrastats: 12-19-2026 00:23:08 RAM 2892/15644MB (lfb 226x4MB) SWAP 361/7822MB (cached 1MB) CPU [4%@729,0%@729,0%@729,3%@729,0%@729,50%@729,0%@729,1%@729] GR3D_FREQ 0% cv0@71.187C cpu@75.375C soc2@69.031C soc0@71.906C cv1@71.812C gpu@73.25C tj@75.375C soc1@71.125C cv2@67.375C VDD_IN 6778mW/6855mW VDD_CPU_GPU_CV 1694mW/1771mW VDD_SOC 1694mW/1694mW
+tts before MiB 12506
+tts ready 17.87 MiB 9718
+RUN strong29/probe.py
+w03_fruits_a0 1 2790 2683
+w03_fruits_b0 1 1090 1264
+w03_fruits_b1 1 1820 1810
+[gw-tts] retry clause=0 attempt=1/4 text='阳光下的午后。' (no speech onset)
+[gw-tts] retry clause=0 attempt=2/4 text='阳光下的午后！' (no speech onset)
+[gw-tts] retry clause=0 attempt=3/4 text='阳光下的午后，。' (no speech onset)
+w04_story_b0 4 960 2723
+w04_story_b1 1 1310 1041
+w04_story_a0 1 2300 2229
+[gw-tts] retry clause=0 attempt=1/4 text='让人动容，那种无声的温暖。' (no speech onset)
+[gw-tts] retry clause=0 attempt=2/4 text='让人动容，那种无声的温暖！' (no speech onset)
+[gw-tts] retry clause=0 attempt=3/4 text='让人动容，那种无声的温暖，。' (no speech onset)
+q_f09_a0 4 1650 3999
+q_f09_a1 1 1350 1082
+q_f09_b0 1 620 752
+q_f09_b1 1 2390 2329
+n04_q_pause350_b0 1 660 703
+n04_q_pause350_b1 1 2310 2071
+[gw-tts] retry clause=0 attempt=1/4 text='不错的主意，如果天气晴朗。' (no speech onset)
+[gw-tts] tail-cut clause=0 attempt=2/4 text='不错的主意，如果天气晴朗！'
+n04_q_pause350_a0 2 720 2068
+n04_q_pause350_a1 1 1480 1207
+min MiB 8634 reaped ['tts', 'probe']
+===== [END] 2026-12-18T16:24:00Z (epoch 1797611040) =====
+  uptime:  00:24:00 up 1 day, 13:29,  0 users,  load average: 0.32, 0.35, 0.36
+  loadavg: 0.32 0.35 0.36 2/418 243931
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2774        8114          58        4754       12527
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=73656 tj_temp_mC=76062 cpu_temp_mC=75968
+  tegrastats: 12-19-2026 00:24:01 RAM 2902/15644MB (lfb 168x4MB) SWAP 361/7822MB (cached 1MB) CPU [0%@729,0%@729,0%@729,3%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@70.156C cpu@74.156C soc2@68.281C soc0@70.781C cv1@70.625C gpu@72.468C tj@74.281C soc1@69.812C cv2@66.343C VDD_IN 7083mW/8153mW VDD_CPU_GPU_CV 1232mW/1769mW VDD_SOC 2463mW/2769mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T155413Z_240085.log 2026-12-18T16:24:01Z =====

@@ -1,0 +1,42 @@
+--- a/gateway/clause_splitter.py
++++ b/gateway/clause_splitter.py
+@@ -59,6 +59,7 @@
+         self.boundaries: List[int] = []
+         self.buf = ""
+         self.first_emitted = False
++        self._early_second = False
+         self._pending_cut = 0
+         # Optional: allow subsequent clauses to split at SOFT_PUNCT once the
+         # clause reaches this many chars (0 = disabled, legacy behavior).
+@@ -119,6 +120,12 @@
+             min_c = self.next_min_chars if self.first_emitted else self.first_min_chars
+             max_c = self.next_max_chars if self.first_emitted else self.first_max_chars
+             soft_min = self.next_soft_min_chars if self.first_emitted else 0
++            # A received delta can include an initial word after punctuation.
++            # No timer, no lookahead, no change to the serial TTS consumer.
++            if (self._early_second and soft_min > 0 and 7 <= len(self.buf) <= 11
++                    and re.fullmatch(r"[\u4e00-\u9fff]{6,7}[，。；！？][\u4e00-\u9fff]{0,3}", self.buf)):
++                min_c = min(min_c, 7)
++                soft_min = min(soft_min, 7)
+             eff_min = min(min_c, soft_min) if soft_min > 0 else min_c
+             if len(self.buf) < eff_min:
+                 break
+@@ -183,6 +190,10 @@
+                     tail = tail[:-1]
+                 ends_punct = tail[-1:] in (self.STRONG_PUNCT | self.SOFT_PUNCT | {".", "\u2026"})
+                 out.append(Clause(chunk, needs_continuation=not ends_punct))
++                self._early_second = (
++                    not self.first_emitted and os.getenv("CLAUSE_EARLY_SECOND") == "1"
++                    and len(chunk) <= 8 and chunk[-1] in "，。；！？"
++                )
+                 self.first_emitted = True
+ 
+         return out
+@@ -191,6 +202,7 @@
+         chunk = self._clean(self.buf)
+         self.buf = ""
+         self.boundaries.clear()
++        self._early_second = False
+         self._pending_cut = 0
+         return Clause(chunk, needs_continuation=False)
+ 

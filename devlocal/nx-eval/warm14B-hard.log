@@ -1,0 +1,75 @@
+===== [START] 2026-12-18T15:20:14Z (epoch 1797607214) =====
+  uptime:  23:20:14 up 1 day, 12:26,  0 users,  load average: 0.20, 0.27, 0.47
+  loadavg: 0.20 0.27 0.47 3/408 236292
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2758        8227          50        4656       12550
+    交换：       7821         360        7461
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=306000000 gpu_temp_mC=73500 tj_temp_mC=75250 cpu_temp_mC=75250
+  tegrastats: 12-18-2026 23:20:15 RAM 2910/15644MB (lfb 289x4MB) SWAP 360/7822MB (cached 1MB) CPU [63%@1984,2%@1984,1%@1984,3%@1984,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@70.843C cpu@75.218C soc2@68.937C soc0@71.625C cv1@71.375C gpu@72.75C tj@75.218C soc1@70.562C cv2@66.906C VDD_IN 6778mW/6932mW VDD_CPU_GPU_CV 1849mW/1849mW VDD_SOC 1694mW/1771mW
+llm before MiB 12539
+llm ready 12.79 MiB 10821
+tts before MiB 10821
+tts ready 17.46 MiB 5787
+asr before MiB 5787
+asr ready 7.99 MiB 3186
+gw before MiB 3186
+gw ready 1.13 MiB 3126
+RUN paced14/voice.py noise_white_s10_w00 noise_babble_s00_w03_fruits noise_tv_s05_w00 noise_music_s00_n01_short_statement reverb_rt80_w00_weather echo_delay80ms_09db_w03_fruits gain_m30db_w03_fruits clip_hard20db_w00_weather band_telephone_q_f09 drop_w03_fruits_150ms gap_900ms_at450ms_w00_weather hum_60hz_m18db_q_f09 SSB07460029_clean SSB07460029_lp800 SSB07460029_noise0 SSB07460029_mixed SSB07490091_clean SSB07490091_lp800 SSB07490091_noise0 SSB07490091_mixed SSB04070406_clean SSB04070406_lp800 SSB04070406_noise0 SSB04070406_mixed SSB01390365_clean SSB01390365_lp800 SSB01390365_noise0 SSB01390365_mixed SSB05390268_clean SSB05390268_lp800 SSB05390268_noise0 SSB05390268_mixed SSB01970030_clean SSB01970030_lp800 SSB01970030_noise0 SSB01970030_mixed SSB04340422_clean SSB04340422_lp800 SSB04340422_noise0 SSB04340422_mixed SSB03750348_clean SSB03750348_lp800 SSB03750348_noise0 SSB03750348_mixed
+noise_white_s10_w00_noise_white_s10_w00 535.14 252.37000000000057 37 None None
+noise_babble_s00_w03_fruits_noise_babble_s00_w03_fruits 860.22 2100.3599999999997 106 None None
+noise_tv_s05_w00_noise_tv_s05_w00 830.01 245.7299999999998 37 None None
+noise_music_s00_n01_short_statement_noise_music_s00_n01_short_statement 827.7 274.70999999999935 79 None None
+reverb_rt80_w00_weather_reverb_rt80_w00_weather -248.37 250.94999999999982 37 None None
+echo_delay80ms_09db_w03_fruits_echo_delay80ms_09db_w03_fruits 797.89 912.0000000000005 69 None None
+gain_m30db_w03_fruits_gain_m30db_w03_fruits 811.35 896.2000000000005 69 None None
+clip_hard20db_w00_weather_clip_hard20db_w00_weather 693.47 243.7299999999998 37 None None
+band_telephone_q_f09_band_telephone_q_f09 1956.47 1530.3400000000001 129 None None
+drop_w03_fruits_150ms_drop_w03_fruits_150ms 812.57 1428.5899999999997 105 None None
+gap_900ms_at450ms_w00_weather_gap_900ms_at450ms_w00_weather -658.44 0 77 None None
+hum_60hz_m18db_q_f09_hum_60hz_m18db_q_f09 1970.92 1532.3900000000003 129 None None
+SSB07460029_clean_SSB07460029_clean 458.95 1811.39 61 None None
+SSB07460029_lp800_SSB07460029_lp800 422.88 1882.5699999999997 45 None None
+SSB07460029_noise0_SSB07460029_noise0 None None 0 TimeoutError('no turn') None
+SSB07460029_mixed_SSB07460029_mixed 424.91 0 38 None None
+SSB07490091_clean_SSB07490091_clean 565.53 327.24000000000024 62 None None
+SSB07490091_lp800_SSB07490091_lp800 581.62 212.97000000000003 47 None None
+SSB07490091_noise0_SSB07490091_noise0 None None 0 TimeoutError('no turn') None
+SSB07490091_mixed_SSB07490091_mixed 632.88 5502.860000000001 95 None None
+SSB04070406_clean_SSB04070406_clean 444.24 445.18000000000006 29 None None
+SSB04070406_lp800_SSB04070406_lp800 4805.32 2492.500000000001 84 None None
+SSB04070406_noise0_SSB04070406_noise0 None None 0 TimeoutError('no turn') None
+SSB04070406_mixed_SSB04070406_mixed None None 0 TimeoutError('no turn') None
+SSB01390365_clean_SSB01390365_clean 598.3 2644.87 38 None None
+SSB01390365_lp800_SSB01390365_lp800 598.54 2614.6800000000003 38 None None
+SSB01390365_noise0_SSB01390365_noise0 None None 0 TimeoutError('no turn') None
+SSB01390365_mixed_SSB01390365_mixed 633.85 126.08000000000015 46 None None
+SSB05390268_clean_SSB05390268_clean 470.88 0 45 None None
+SSB05390268_lp800_SSB05390268_lp800 517.7 0 45 None None
+SSB05390268_noise0_SSB05390268_noise0 None None 0 TimeoutError('no turn') None
+SSB05390268_mixed_SSB05390268_mixed 785.47 428.80000000000007 90 None None
+SSB01970030_clean_SSB01970030_clean 580.7 2445.1800000000003 103 None None
+SSB01970030_lp800_SSB01970030_lp800 384.37 2328.1500000000005 103 None None
+SSB01970030_noise0_SSB01970030_noise0 None None 0 TimeoutError('no turn') None
+SSB01970030_mixed_SSB01970030_mixed 518.31 228.72000000000025 137 None None
+SSB04340422_clean_SSB04340422_clean 482.33 649.94 84 None None
+SSB04340422_lp800_SSB04340422_lp800 488.77 452.14999999999964 55 None None
+SSB04340422_noise0_SSB04340422_noise0 None None 0 TimeoutError('no turn') None
+SSB04340422_mixed_SSB04340422_mixed None None 0 TimeoutError('no turn') None
+SSB03750348_clean_SSB03750348_clean 453.74 499.9200000000001 23 None None
+SSB03750348_lp800_SSB03750348_lp800 438.23 533.0799999999999 23 None None
+SSB03750348_noise0_SSB03750348_noise0 None None 0 TimeoutError('no turn') None
+SSB03750348_mixed_SSB03750348_mixed None None 0 TimeoutError('no turn') None
+min MiB 2882 reaped ['llm', 'tts', 'asr', 'gw', 'probe']
+===== [END] 2026-12-18T15:30:49Z (epoch 1797607849) =====
+  uptime:  23:30:49 up 1 day, 12:36,  0 users,  load average: 0.20, 0.21, 0.34
+  loadavg: 0.20 0.21 0.34 2/410 237050
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2762       10685          50        2196       12525
+    交换：       7821         360        7461
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=68906 tj_temp_mC=71875 cpu_temp_mC=71687
+  tegrastats: 12-18-2026 23:30:50 RAM 2907/15644MB (lfb 379x4MB) SWAP 361/7822MB (cached 1MB) CPU [0%@729,0%@729,2%@729,1%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@66.125C cpu@70.875C soc2@64.687C soc0@67.5C cv1@67.281C gpu@68.781C tj@70.875C soc1@66.5C cv2@63.125C VDD_IN 5858mW/6241mW VDD_CPU_GPU_CV 1079mW/1310mW VDD_SOC 1541mW/1618mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T142713Z_226781.log 2026-12-18T15:30:50Z =====

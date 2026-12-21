@@ -1,0 +1,69 @@
+===== [START] 2026-12-18T18:11:20Z (epoch 1797617480) =====
+  uptime:  02:11:20 up 1 day, 15:17,  0 users,  load average: 0.50, 0.55, 0.44
+  loadavg: 0.50 0.55 0.44 7/406 256945
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2758        9929          57        2955       12552
+    交换：       7821         362        7459
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=69406 tj_temp_mC=71468 cpu_temp_mC=71468
+  tegrastats: 12-19-2026 02:11:21 RAM 2858/15644MB (lfb 249x4MB) SWAP 362/7822MB (cached 1MB) CPU [2%@1344,4%@1344,3%@1344,7%@1344,7%@883,3%@883,0%@883,6%@883] GR3D_FREQ 0% cv0@66.375C cpu@71.343C soc2@64.75C soc0@67.687C cv1@67.375C gpu@69.187C tj@71.343C soc1@66.406C cv2@63C VDD_IN 6164mW/6394mW VDD_CPU_GPU_CV 1232mW/1386mW VDD_SOC 1695mW/1695mW
+asr before MiB 12541
+asr ready 6.23 MiB 11749
+RUN readback/readback.py --voice runs/warm18B-turns --voice runs/warm18B-controls --voice runs/warm18C-controls
+voice:runs/warm18B-turns s1_t01_s1_t01 ok 0.5
+voice:runs/warm18B-turns s1_t02_s1_t02 ok 0.6153846153846154
+voice:runs/warm18B-turns s1_t03_s1_t03 ok 0.0
+voice:runs/warm18B-turns s1_t04_s1_t04 ok 0.0
+voice:runs/warm18B-turns s1_t05_s1_t05 ok 0.0
+voice:runs/warm18B-turns s1_t06_s1_t06 ok 0.0
+voice:runs/warm18B-turns s1_t07_s1_t07 ok 0.6363636363636364
+voice:runs/warm18B-turns s1_t08_s1_t08 ok 0.0
+voice:runs/warm18B-turns s1_t09_s1_t09 ok 0.0
+voice:runs/warm18B-turns s1_t10_s1_t10 ok 0.0
+voice:runs/warm18B-turns s1_t11_s1_t11 ok 0.25
+voice:runs/warm18B-turns s1_t12_s1_t12 ok 0.16666666666666666
+voice:runs/warm18B-turns s1_t13_s1_t13 ok 0.13333333333333333
+voice:runs/warm18B-turns s1_t14_s1_t14 ok 0.13333333333333333
+voice:runs/warm18B-turns s2_t01_s2_t01 ok 0.0
+voice:runs/warm18B-turns s2_t02_s2_t02 ok 0.21428571428571427
+voice:runs/warm18B-turns s2_t03_s2_t03 ok 0.5
+voice:runs/warm18B-turns s2_t04_s2_t04 ok 0.0
+voice:runs/warm18B-turns s2_t05_s2_t05 ok 0.0
+voice:runs/warm18B-turns s2_t06_s2_t06 ok 0.21428571428571427
+voice:runs/warm18B-turns s2_t07_s2_t07 ok 0.0
+voice:runs/warm18B-turns s2_t08_s2_t08 ok 0.1
+voice:runs/warm18B-turns s2_t09_s2_t09 ok 0.0
+voice:runs/warm18B-turns s2_t10_s2_t10 ok 0.09090909090909091
+voice:runs/warm18B-turns s2_t11_s2_t11 ok 0.17142857142857143
+voice:runs/warm18B-turns s2_t12_s2_t12 ok 0.5333333333333333
+voice:runs/warm18B-turns s2_t13_s2_t13 ok 0.0
+voice:runs/warm18B-turns s2_t14_s2_t14 ok 0.0
+voice:runs/warm18B-controls eos-w00_weather_w00_weather ok 0.0
+voice:runs/warm18B-controls eos-w03_fruits_w03_fruits ok 0.016129032258064516
+voice:runs/warm18B-controls eos-n02_short_command_n02_short_command ok 0.0
+voice:runs/warm18B-controls eos-n04_q_pause350_n04_q_pause350 ok 0.0
+voice:runs/warm18B-controls eos-n05_s_pause600_n05_s_pause600 ok 0.0
+voice:runs/warm18B-controls eos-n06_open_pause1000_n06_open_pause1000 ok 0.0
+voice:runs/warm18B-controls eos-n07_open_trailing_n07_open_trailing ok 0.0
+voice:runs/warm18B-controls eos-p01_qf09_pause660_p01_qf09_pause660 ok 0.010101010101010102
+voice:runs/warm18C-controls eos-w00_weather_w00_weather ok 0.0
+voice:runs/warm18C-controls eos-w03_fruits_w03_fruits ok 0.0
+voice:runs/warm18C-controls eos-n02_short_command_n02_short_command ok 0.0
+voice:runs/warm18C-controls eos-n04_q_pause350_n04_q_pause350 ok 0.09836065573770492
+voice:runs/warm18C-controls eos-n05_s_pause600_n05_s_pause600 ok 0.0
+voice:runs/warm18C-controls eos-n06_open_pause1000_n06_open_pause1000 ok 0.0
+voice:runs/warm18C-controls eos-n07_open_trailing_n07_open_trailing ok 0.0
+voice:runs/warm18C-controls eos-p01_qf09_pause660_p01_qf09_pause660 ok 0.0
+min MiB 10286 reaped ['asr', 'probe']
+===== [END] 2026-12-18T18:11:44Z (epoch 1797617504) =====
+  uptime:  02:11:44 up 1 day, 15:17,  0 users,  load average: 0.59, 0.57, 0.45
+  loadavg: 0.59 0.57 0.45 2/410 257077
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2764        9503          57        3375       12546
+    交换：       7821         362        7459
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=70187 tj_temp_mC=72250 cpu_temp_mC=72250
+  tegrastats: 12-19-2026 02:11:46 RAM 2859/15644MB (lfb 251x4MB) SWAP 362/7822MB (cached 1MB) CPU [0%@729,1%@729,2%@729,1%@729,1%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@66.375C cpu@70.687C soc2@64.843C soc0@67.562C cv1@67.281C gpu@69.406C tj@70.687C soc1@66.406C cv2@63.187C VDD_IN 6932mW/7849mW VDD_CPU_GPU_CV 1078mW/1539mW VDD_SOC 2463mW/2693mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T173846Z_253029.log 2026-12-18T18:11:46Z =====

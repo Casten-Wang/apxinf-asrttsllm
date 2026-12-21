@@ -1,0 +1,3726 @@
+{
+  "source_sha": "4c208f6f06677a22725aa469d8ad461b3050d34d3f3d070f6a6156b8003ce37f",
+  "old_patch_sha": "9b6cffb5c9570e61e61c18f170d7a7801ce6093f30dd0ce723f968a15316b34d",
+  "patch_sha": "9d7d8acf879c4d60e7d7fc4b14c5f25004c5cae981e119bd33fe239638eeb3fe",
+  "results_sha": "24a2db598cd69ac595e60a9478bcf31efc96dd5295f49fa8be38d783f64222a0",
+  "n": 355,
+  "groups": {
+    "target": {
+      "n": 1,
+      "voice": 1,
+      "active_reference": 1,
+      "base": {
+        "single": 0,
+        "multi": 1,
+        "none": 0,
+        "endpoint": 1,
+        "content": 1,
+        "window": 1,
+        "voice_single": 0,
+        "no_active_reference": [],
+        "p95": 760.0,
+        "max": 760.0,
+        "first_only_p95": null,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1": {
+        "single": 1,
+        "multi": 0,
+        "none": 0,
+        "endpoint": 1,
+        "content": 1,
+        "window": 1,
+        "voice_single": 1,
+        "no_active_reference": [],
+        "p95": 216.0,
+        "max": 216.0,
+        "first_only_p95": 216.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v2": {
+        "single": 1,
+        "multi": 0,
+        "none": 0,
+        "endpoint": 1,
+        "content": 1,
+        "window": 1,
+        "voice_single": 1,
+        "no_active_reference": [],
+        "p95": 216.0,
+        "max": 216.0,
+        "first_only_p95": 216.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v1": {
+        "n": 1,
+        "p95": -544.0,
+        "max": -544.0,
+        "changed": [
+          "noise_white_s00_w_10s"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 1,
+        "p95": -544.0,
+        "max": -544.0,
+        "changed": [
+          "noise_white_s00_w_10s"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 1,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    },
+    "clean10": {
+      "n": 1,
+      "voice": 1,
+      "active_reference": 1,
+      "base": {
+        "single": 1,
+        "multi": 0,
+        "none": 0,
+        "endpoint": 1,
+        "content": 1,
+        "window": 1,
+        "voice_single": 1,
+        "no_active_reference": [],
+        "p95": 776.0,
+        "max": 776.0,
+        "first_only_p95": 776.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1": {
+        "single": 1,
+        "multi": 0,
+        "none": 0,
+        "endpoint": 1,
+        "content": 1,
+        "window": 1,
+        "voice_single": 1,
+        "no_active_reference": [],
+        "p95": 776.0,
+        "max": 776.0,
+        "first_only_p95": 776.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v2": {
+        "single": 1,
+        "multi": 0,
+        "none": 0,
+        "endpoint": 1,
+        "content": 1,
+        "window": 1,
+        "voice_single": 1,
+        "no_active_reference": [],
+        "p95": 776.0,
+        "max": 776.0,
+        "first_only_p95": 776.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v1": {
+        "n": 1,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 1,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 1,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    },
+    "base": {
+      "n": 24,
+      "voice": 24,
+      "active_reference": 24,
+      "base": {
+        "single": 23,
+        "multi": 1,
+        "none": 0,
+        "endpoint": 24,
+        "content": 24,
+        "window": 24,
+        "voice_single": 23,
+        "no_active_reference": [],
+        "p95": 766.0,
+        "max": 776.0,
+        "first_only_p95": 766.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1": {
+        "single": 23,
+        "multi": 1,
+        "none": 0,
+        "endpoint": 24,
+        "content": 24,
+        "window": 24,
+        "voice_single": 23,
+        "no_active_reference": [],
+        "p95": 766.0,
+        "max": 776.0,
+        "first_only_p95": 766.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v2": {
+        "single": 23,
+        "multi": 1,
+        "none": 0,
+        "endpoint": 24,
+        "content": 24,
+        "window": 24,
+        "voice_single": 23,
+        "no_active_reference": [],
+        "p95": 766.0,
+        "max": 776.0,
+        "first_only_p95": 766.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v1": {
+        "n": 24,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 24,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 24,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    },
+    "pause": {
+      "n": 10,
+      "voice": 10,
+      "active_reference": 10,
+      "base": {
+        "single": 7,
+        "multi": 3,
+        "none": 0,
+        "endpoint": 10,
+        "content": 10,
+        "window": 10,
+        "voice_single": 7,
+        "no_active_reference": [],
+        "p95": 764.125,
+        "max": 764.125,
+        "first_only_p95": 758.875,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1": {
+        "single": 7,
+        "multi": 3,
+        "none": 0,
+        "endpoint": 10,
+        "content": 10,
+        "window": 10,
+        "voice_single": 7,
+        "no_active_reference": [],
+        "p95": 764.125,
+        "max": 764.125,
+        "first_only_p95": 758.875,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v2": {
+        "single": 7,
+        "multi": 3,
+        "none": 0,
+        "endpoint": 10,
+        "content": 10,
+        "window": 10,
+        "voice_single": 7,
+        "no_active_reference": [],
+        "p95": 764.125,
+        "max": 764.125,
+        "first_only_p95": 758.875,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v1": {
+        "n": 10,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 10,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 10,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    },
+    "hard": {
+      "n": 44,
+      "voice": 44,
+      "active_reference": 43,
+      "base": {
+        "single": 41,
+        "multi": 1,
+        "none": 1,
+        "endpoint": 42,
+        "content": 17,
+        "window": 30,
+        "voice_single": 41,
+        "no_active_reference": [
+          "gain_m30db_w03_fruits"
+        ],
+        "p95": 772.125,
+        "max": 776.0,
+        "first_only_p95": 772.125,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [
+            "reverb_rt80_w00_weather",
+            "SSB07460029_noise0"
+          ],
+          "content": [
+            "noise_white_s10_w00",
+            "reverb_rt80_w00_weather",
+            "SSB07460029_clean",
+            "SSB07460029_lp800",
+            "SSB07460029_noise0",
+            "SSB07460029_mixed",
+            "SSB07490091_clean",
+            "SSB07490091_lp800",
+            "SSB04070406_lp800",
+            "SSB04070406_noise0",
+            "SSB04070406_mixed",
+            "SSB05390268_clean",
+            "SSB05390268_lp800",
+            "SSB05390268_noise0",
+            "SSB05390268_mixed",
+            "SSB01970030_clean",
+            "SSB01970030_lp800",
+            "SSB01970030_noise0",
+            "SSB01970030_mixed",
+            "SSB04340422_clean",
+            "SSB04340422_lp800",
+            "SSB04340422_noise0",
+            "SSB04340422_mixed",
+            "SSB03750348_clean",
+            "SSB03750348_lp800",
+            "SSB03750348_noise0",
+            "SSB03750348_mixed"
+          ],
+          "window": [
+            "noise_white_s10_w00",
+            "SSB07460029_noise0",
+            "SSB07490091_noise0",
+            "SSB04070406_lp800",
+            "SSB04070406_noise0",
+            "SSB01390365_noise0",
+            "SSB01390365_mixed",
+            "SSB05390268_noise0",
+            "SSB01970030_noise0",
+            "SSB04340422_noise0",
+            "SSB04340422_mixed",
+            "SSB03750348_noise0",
+            "SSB03750348_mixed"
+          ]
+        }
+      },
+      "v1": {
+        "single": 41,
+        "multi": 1,
+        "none": 1,
+        "endpoint": 42,
+        "content": 17,
+        "window": 30,
+        "voice_single": 41,
+        "no_active_reference": [
+          "gain_m30db_w03_fruits"
+        ],
+        "p95": 772.125,
+        "max": 776.0,
+        "first_only_p95": 772.125,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [
+            "reverb_rt80_w00_weather",
+            "SSB07460029_noise0"
+          ],
+          "content": [
+            "noise_white_s10_w00",
+            "reverb_rt80_w00_weather",
+            "SSB07460029_clean",
+            "SSB07460029_lp800",
+            "SSB07460029_noise0",
+            "SSB07460029_mixed",
+            "SSB07490091_clean",
+            "SSB07490091_lp800",
+            "SSB04070406_lp800",
+            "SSB04070406_noise0",
+            "SSB04070406_mixed",
+            "SSB05390268_clean",
+            "SSB05390268_lp800",
+            "SSB05390268_noise0",
+            "SSB05390268_mixed",
+            "SSB01970030_clean",
+            "SSB01970030_lp800",
+            "SSB01970030_noise0",
+            "SSB01970030_mixed",
+            "SSB04340422_clean",
+            "SSB04340422_lp800",
+            "SSB04340422_noise0",
+            "SSB04340422_mixed",
+            "SSB03750348_clean",
+            "SSB03750348_lp800",
+            "SSB03750348_noise0",
+            "SSB03750348_mixed"
+          ],
+          "window": [
+            "noise_white_s10_w00",
+            "SSB07460029_noise0",
+            "SSB07490091_noise0",
+            "SSB04070406_lp800",
+            "SSB04070406_noise0",
+            "SSB01390365_noise0",
+            "SSB01390365_mixed",
+            "SSB05390268_noise0",
+            "SSB01970030_noise0",
+            "SSB04340422_noise0",
+            "SSB04340422_mixed",
+            "SSB03750348_noise0",
+            "SSB03750348_mixed"
+          ]
+        }
+      },
+      "v2": {
+        "single": 41,
+        "multi": 1,
+        "none": 1,
+        "endpoint": 42,
+        "content": 17,
+        "window": 30,
+        "voice_single": 41,
+        "no_active_reference": [
+          "gain_m30db_w03_fruits"
+        ],
+        "p95": 772.125,
+        "max": 776.0,
+        "first_only_p95": 772.125,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [
+            "reverb_rt80_w00_weather",
+            "SSB07460029_noise0"
+          ],
+          "content": [
+            "noise_white_s10_w00",
+            "reverb_rt80_w00_weather",
+            "SSB07460029_clean",
+            "SSB07460029_lp800",
+            "SSB07460029_noise0",
+            "SSB07460029_mixed",
+            "SSB07490091_clean",
+            "SSB07490091_lp800",
+            "SSB04070406_lp800",
+            "SSB04070406_noise0",
+            "SSB04070406_mixed",
+            "SSB05390268_clean",
+            "SSB05390268_lp800",
+            "SSB05390268_noise0",
+            "SSB05390268_mixed",
+            "SSB01970030_clean",
+            "SSB01970030_lp800",
+            "SSB01970030_noise0",
+            "SSB01970030_mixed",
+            "SSB04340422_clean",
+            "SSB04340422_lp800",
+            "SSB04340422_noise0",
+            "SSB04340422_mixed",
+            "SSB03750348_clean",
+            "SSB03750348_lp800",
+            "SSB03750348_noise0",
+            "SSB03750348_mixed"
+          ],
+          "window": [
+            "noise_white_s10_w00",
+            "SSB07460029_noise0",
+            "SSB07490091_noise0",
+            "SSB04070406_lp800",
+            "SSB04070406_noise0",
+            "SSB01390365_noise0",
+            "SSB01390365_mixed",
+            "SSB05390268_noise0",
+            "SSB01970030_noise0",
+            "SSB04340422_noise0",
+            "SSB04340422_mixed",
+            "SSB03750348_noise0",
+            "SSB03750348_mixed"
+          ]
+        }
+      },
+      "base_v1": {
+        "n": 42,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 42,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 42,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    },
+    "extra": {
+      "n": 86,
+      "voice": 85,
+      "active_reference": 84,
+      "base": {
+        "single": 84,
+        "multi": 1,
+        "none": 1,
+        "endpoint": 84,
+        "content": 75,
+        "window": 77,
+        "voice_single": 83,
+        "no_active_reference": [
+          "gain_m30db_w00_weather"
+        ],
+        "p95": 776.0,
+        "max": 780.125,
+        "first_only_p95": 776.0,
+        "control_accepted": [
+          "leakback_only_asst_3p5s"
+        ],
+        "uncovered": {
+          "endpoint": [
+            "noise_white_s00_n01_short_statement"
+          ],
+          "content": [
+            "noise_white_s05_w00",
+            "noise_white_s00_w00",
+            "noise_pink_s05_w00",
+            "noise_pink_s00_w00",
+            "noise_white_s00_n01_short_statement",
+            "reverb_rt25_w00_weather",
+            "reverb_rt50_w00_weather",
+            "reverb_rt50_w03_fruits",
+            "reverb_rt50_q_f09",
+            "band_lp4k_8k_w00_weather"
+          ],
+          "window": [
+            "noise_white_s05_w00",
+            "noise_white_s00_w00",
+            "noise_pink_s10_w00",
+            "noise_pink_s05_w00",
+            "noise_pink_s00_w00",
+            "noise_white_s00_n01_short_statement",
+            "band_lp4k_8k_w00_weather"
+          ]
+        }
+      },
+      "v1": {
+        "single": 84,
+        "multi": 1,
+        "none": 1,
+        "endpoint": 84,
+        "content": 75,
+        "window": 77,
+        "voice_single": 83,
+        "no_active_reference": [
+          "gain_m30db_w00_weather"
+        ],
+        "p95": 776.0,
+        "max": 780.125,
+        "first_only_p95": 776.0,
+        "control_accepted": [
+          "leakback_only_asst_3p5s"
+        ],
+        "uncovered": {
+          "endpoint": [
+            "noise_white_s00_n01_short_statement"
+          ],
+          "content": [
+            "noise_white_s05_w00",
+            "noise_white_s00_w00",
+            "noise_pink_s05_w00",
+            "noise_pink_s00_w00",
+            "noise_white_s00_n01_short_statement",
+            "reverb_rt25_w00_weather",
+            "reverb_rt50_w00_weather",
+            "reverb_rt50_w03_fruits",
+            "reverb_rt50_q_f09",
+            "band_lp4k_8k_w00_weather"
+          ],
+          "window": [
+            "noise_white_s05_w00",
+            "noise_white_s00_w00",
+            "noise_pink_s10_w00",
+            "noise_pink_s05_w00",
+            "noise_pink_s00_w00",
+            "noise_white_s00_n01_short_statement",
+            "band_lp4k_8k_w00_weather"
+          ]
+        }
+      },
+      "v2": {
+        "single": 84,
+        "multi": 1,
+        "none": 1,
+        "endpoint": 84,
+        "content": 75,
+        "window": 77,
+        "voice_single": 83,
+        "no_active_reference": [
+          "gain_m30db_w00_weather"
+        ],
+        "p95": 776.0,
+        "max": 780.125,
+        "first_only_p95": 776.0,
+        "control_accepted": [
+          "leakback_only_asst_3p5s"
+        ],
+        "uncovered": {
+          "endpoint": [
+            "noise_white_s00_n01_short_statement"
+          ],
+          "content": [
+            "noise_white_s05_w00",
+            "noise_white_s00_w00",
+            "noise_pink_s05_w00",
+            "noise_pink_s00_w00",
+            "noise_white_s00_n01_short_statement",
+            "reverb_rt25_w00_weather",
+            "reverb_rt50_w00_weather",
+            "reverb_rt50_w03_fruits",
+            "reverb_rt50_q_f09",
+            "band_lp4k_8k_w00_weather"
+          ],
+          "window": [
+            "noise_white_s05_w00",
+            "noise_white_s00_w00",
+            "noise_pink_s10_w00",
+            "noise_pink_s05_w00",
+            "noise_pink_s00_w00",
+            "noise_white_s00_n01_short_statement",
+            "band_lp4k_8k_w00_weather"
+          ]
+        }
+      },
+      "base_v1": {
+        "n": 84,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 84,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 84,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    },
+    "white0": {
+      "n": 8,
+      "voice": 8,
+      "active_reference": 8,
+      "base": {
+        "single": 0,
+        "multi": 8,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 0,
+        "no_active_reference": [],
+        "p95": 760.0,
+        "max": 760.0,
+        "first_only_p95": null,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1": {
+        "single": 3,
+        "multi": 5,
+        "none": 0,
+        "endpoint": 7,
+        "content": 7,
+        "window": 7,
+        "voice_single": 3,
+        "no_active_reference": [],
+        "p95": 760.0,
+        "max": 760.0,
+        "first_only_p95": 216.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [
+            "mix_0_4"
+          ],
+          "content": [
+            "mix_0_4"
+          ],
+          "window": [
+            "mix_0_4"
+          ]
+        }
+      },
+      "v2": {
+        "single": 3,
+        "multi": 5,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 3,
+        "no_active_reference": [],
+        "p95": 760.0,
+        "max": 760.0,
+        "first_only_p95": 216.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v1": {
+        "n": 7,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "mix_0_0",
+          "mix_0_1",
+          "mix_0_2",
+          "mix_0_3",
+          "mix_0_4",
+          "mix_0_5",
+          "mix_0_6",
+          "mix_0_7"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [
+            "mix_0_4"
+          ],
+          "content": [
+            "mix_0_4"
+          ],
+          "window": [
+            "mix_0_4"
+          ]
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 8,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "mix_0_0",
+          "mix_0_1",
+          "mix_0_2",
+          "mix_0_3",
+          "mix_0_4",
+          "mix_0_5",
+          "mix_0_6",
+          "mix_0_7"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 7,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "mix_0_4"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [
+            "mix_0_4"
+          ],
+          "content": [
+            "mix_0_4"
+          ],
+          "window": [
+            "mix_0_4"
+          ]
+        }
+      }
+    },
+    "continued0": {
+      "n": 8,
+      "voice": 8,
+      "active_reference": 8,
+      "base": {
+        "single": 0,
+        "multi": 8,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 0,
+        "no_active_reference": [],
+        "p95": 888.0,
+        "max": 888.0,
+        "first_only_p95": null,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1": {
+        "single": 3,
+        "multi": 5,
+        "none": 0,
+        "endpoint": 7,
+        "content": 7,
+        "window": 7,
+        "voice_single": 3,
+        "no_active_reference": [],
+        "p95": 888.0,
+        "max": 888.0,
+        "first_only_p95": 504.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [
+            "mix_0_4_more"
+          ],
+          "content": [
+            "mix_0_4_more"
+          ],
+          "window": [
+            "mix_0_4_more"
+          ]
+        }
+      },
+      "v2": {
+        "single": 3,
+        "multi": 5,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 3,
+        "no_active_reference": [],
+        "p95": 888.0,
+        "max": 888.0,
+        "first_only_p95": 504.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v1": {
+        "n": 7,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "mix_0_0_more",
+          "mix_0_1_more",
+          "mix_0_2_more",
+          "mix_0_3_more",
+          "mix_0_4_more",
+          "mix_0_5_more",
+          "mix_0_6_more",
+          "mix_0_7_more"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [
+            "mix_0_4_more"
+          ],
+          "content": [
+            "mix_0_4_more"
+          ],
+          "window": [
+            "mix_0_4_more"
+          ]
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 8,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "mix_0_0_more",
+          "mix_0_1_more",
+          "mix_0_2_more",
+          "mix_0_3_more",
+          "mix_0_4_more",
+          "mix_0_5_more",
+          "mix_0_6_more",
+          "mix_0_7_more"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 7,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "mix_0_4_more"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [
+            "mix_0_4_more"
+          ],
+          "content": [
+            "mix_0_4_more"
+          ],
+          "window": [
+            "mix_0_4_more"
+          ]
+        }
+      }
+    },
+    "white5": {
+      "n": 8,
+      "voice": 8,
+      "active_reference": 8,
+      "base": {
+        "single": 1,
+        "multi": 7,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 1,
+        "no_active_reference": [],
+        "p95": 776.0,
+        "max": 776.0,
+        "first_only_p95": 760.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1": {
+        "single": 5,
+        "multi": 3,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 5,
+        "no_active_reference": [],
+        "p95": 760.0,
+        "max": 760.0,
+        "first_only_p95": 760.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v2": {
+        "single": 5,
+        "multi": 3,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 5,
+        "no_active_reference": [],
+        "p95": 760.0,
+        "max": 760.0,
+        "first_only_p95": 760.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v1": {
+        "n": 8,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "mix_5_1",
+          "mix_5_2",
+          "mix_5_3",
+          "mix_5_4",
+          "mix_5_5",
+          "mix_5_6",
+          "mix_5_7"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 8,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "mix_5_1",
+          "mix_5_2",
+          "mix_5_3",
+          "mix_5_4",
+          "mix_5_5",
+          "mix_5_6",
+          "mix_5_7"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 8,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    },
+    "continued5": {
+      "n": 8,
+      "voice": 8,
+      "active_reference": 8,
+      "base": {
+        "single": 1,
+        "multi": 7,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 1,
+        "no_active_reference": [],
+        "p95": 856.0,
+        "max": 856.0,
+        "first_only_p95": 808.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1": {
+        "single": 5,
+        "multi": 3,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 5,
+        "no_active_reference": [],
+        "p95": 856.0,
+        "max": 856.0,
+        "first_only_p95": 808.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v2": {
+        "single": 5,
+        "multi": 3,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 5,
+        "no_active_reference": [],
+        "p95": 856.0,
+        "max": 856.0,
+        "first_only_p95": 808.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v1": {
+        "n": 8,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "mix_5_1_more",
+          "mix_5_2_more",
+          "mix_5_3_more",
+          "mix_5_4_more",
+          "mix_5_5_more",
+          "mix_5_6_more",
+          "mix_5_7_more"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 8,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "mix_5_1_more",
+          "mix_5_2_more",
+          "mix_5_3_more",
+          "mix_5_4_more",
+          "mix_5_5_more",
+          "mix_5_6_more",
+          "mix_5_7_more"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 8,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    },
+    "white10": {
+      "n": 8,
+      "voice": 8,
+      "active_reference": 8,
+      "base": {
+        "single": 3,
+        "multi": 5,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 3,
+        "no_active_reference": [],
+        "p95": 776.0,
+        "max": 776.0,
+        "first_only_p95": 776.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1": {
+        "single": 3,
+        "multi": 5,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 3,
+        "no_active_reference": [],
+        "p95": 776.0,
+        "max": 776.0,
+        "first_only_p95": 776.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v2": {
+        "single": 3,
+        "multi": 5,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 3,
+        "no_active_reference": [],
+        "p95": 776.0,
+        "max": 776.0,
+        "first_only_p95": 776.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v1": {
+        "n": 8,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "mix_10_0",
+          "mix_10_1",
+          "mix_10_2",
+          "mix_10_6",
+          "mix_10_7"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 8,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "mix_10_0",
+          "mix_10_1",
+          "mix_10_2",
+          "mix_10_6",
+          "mix_10_7"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 8,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    },
+    "continued10": {
+      "n": 8,
+      "voice": 8,
+      "active_reference": 8,
+      "base": {
+        "single": 3,
+        "multi": 5,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 3,
+        "no_active_reference": [],
+        "p95": 856.0,
+        "max": 856.0,
+        "first_only_p95": 840.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1": {
+        "single": 3,
+        "multi": 5,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 3,
+        "no_active_reference": [],
+        "p95": 856.0,
+        "max": 856.0,
+        "first_only_p95": 840.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v2": {
+        "single": 3,
+        "multi": 5,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 3,
+        "no_active_reference": [],
+        "p95": 856.0,
+        "max": 856.0,
+        "first_only_p95": 840.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v1": {
+        "n": 8,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "mix_10_0_more",
+          "mix_10_1_more",
+          "mix_10_2_more",
+          "mix_10_6_more",
+          "mix_10_7_more"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 8,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "mix_10_0_more",
+          "mix_10_1_more",
+          "mix_10_2_more",
+          "mix_10_6_more",
+          "mix_10_7_more"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 8,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    },
+    "white20": {
+      "n": 8,
+      "voice": 8,
+      "active_reference": 8,
+      "base": {
+        "single": 5,
+        "multi": 3,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 5,
+        "no_active_reference": [],
+        "p95": 776.0,
+        "max": 776.0,
+        "first_only_p95": 776.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1": {
+        "single": 5,
+        "multi": 3,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 5,
+        "no_active_reference": [],
+        "p95": 776.0,
+        "max": 776.0,
+        "first_only_p95": 776.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v2": {
+        "single": 5,
+        "multi": 3,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 5,
+        "no_active_reference": [],
+        "p95": 776.0,
+        "max": 776.0,
+        "first_only_p95": 776.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v1": {
+        "n": 8,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "mix_20_6",
+          "mix_20_7"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 8,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "mix_20_6",
+          "mix_20_7"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 8,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    },
+    "continued20": {
+      "n": 8,
+      "voice": 8,
+      "active_reference": 8,
+      "base": {
+        "single": 5,
+        "multi": 3,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 5,
+        "no_active_reference": [],
+        "p95": 856.0,
+        "max": 856.0,
+        "first_only_p95": 856.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1": {
+        "single": 5,
+        "multi": 3,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 5,
+        "no_active_reference": [],
+        "p95": 856.0,
+        "max": 856.0,
+        "first_only_p95": 856.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v2": {
+        "single": 5,
+        "multi": 3,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 5,
+        "no_active_reference": [],
+        "p95": 856.0,
+        "max": 856.0,
+        "first_only_p95": 856.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v1": {
+        "n": 8,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "mix_20_6_more",
+          "mix_20_7_more"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 8,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "mix_20_6_more",
+          "mix_20_7_more"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 8,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    },
+    "other_tails": {
+      "n": 28,
+      "voice": 28,
+      "active_reference": 28,
+      "base": {
+        "single": 25,
+        "multi": 3,
+        "none": 0,
+        "endpoint": 28,
+        "content": 28,
+        "window": 26,
+        "voice_single": 25,
+        "no_active_reference": [],
+        "p95": 894.75,
+        "max": 966.875,
+        "first_only_p95": 894.75,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": [
+            "w00_weather_mix0",
+            "w00_weather_mix5"
+          ]
+        }
+      },
+      "v1": {
+        "single": 25,
+        "multi": 3,
+        "none": 0,
+        "endpoint": 28,
+        "content": 28,
+        "window": 26,
+        "voice_single": 25,
+        "no_active_reference": [],
+        "p95": 894.75,
+        "max": 966.875,
+        "first_only_p95": 894.75,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": [
+            "w00_weather_mix0",
+            "w00_weather_mix5"
+          ]
+        }
+      },
+      "v2": {
+        "single": 25,
+        "multi": 3,
+        "none": 0,
+        "endpoint": 28,
+        "content": 28,
+        "window": 26,
+        "voice_single": 25,
+        "no_active_reference": [],
+        "p95": 894.75,
+        "max": 966.875,
+        "first_only_p95": 894.75,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": [
+            "w00_weather_mix0",
+            "w00_weather_mix5"
+          ]
+        }
+      },
+      "base_v1": {
+        "n": 28,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 28,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 28,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    },
+    "two_turns": {
+      "n": 12,
+      "voice": 12,
+      "active_reference": 12,
+      "base": {
+        "single": 0,
+        "multi": 12,
+        "none": 0,
+        "endpoint": 12,
+        "content": 12,
+        "window": 10,
+        "voice_single": 0,
+        "no_active_reference": [],
+        "p95": 856.0,
+        "max": 856.0,
+        "first_only_p95": null,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": [
+            "w00_weather_gap2s_0",
+            "w00_weather_gap2s_5"
+          ]
+        }
+      },
+      "v1": {
+        "single": 0,
+        "multi": 12,
+        "none": 0,
+        "endpoint": 12,
+        "content": 12,
+        "window": 10,
+        "voice_single": 0,
+        "no_active_reference": [],
+        "p95": 856.0,
+        "max": 856.0,
+        "first_only_p95": null,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": [
+            "w00_weather_gap2s_0",
+            "w00_weather_gap2s_5"
+          ]
+        }
+      },
+      "v2": {
+        "single": 0,
+        "multi": 12,
+        "none": 0,
+        "endpoint": 12,
+        "content": 12,
+        "window": 10,
+        "voice_single": 0,
+        "no_active_reference": [],
+        "p95": 856.0,
+        "max": 856.0,
+        "first_only_p95": null,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": [
+            "w00_weather_gap2s_0",
+            "w00_weather_gap2s_5"
+          ]
+        }
+      },
+      "base_v1": {
+        "n": 12,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 12,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 12,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    },
+    "silence": {
+      "n": 1,
+      "voice": 0,
+      "active_reference": 0,
+      "base": {
+        "single": 0,
+        "multi": 0,
+        "none": 1,
+        "endpoint": 0,
+        "content": 0,
+        "window": 0,
+        "voice_single": 0,
+        "no_active_reference": [],
+        "p95": null,
+        "max": null,
+        "first_only_p95": null,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1": {
+        "single": 0,
+        "multi": 0,
+        "none": 1,
+        "endpoint": 0,
+        "content": 0,
+        "window": 0,
+        "voice_single": 0,
+        "no_active_reference": [],
+        "p95": null,
+        "max": null,
+        "first_only_p95": null,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v2": {
+        "single": 0,
+        "multi": 0,
+        "none": 1,
+        "endpoint": 0,
+        "content": 0,
+        "window": 0,
+        "voice_single": 0,
+        "no_active_reference": [],
+        "p95": null,
+        "max": null,
+        "first_only_p95": null,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v1": {
+        "n": 0,
+        "p95": null,
+        "max": null,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 0,
+        "p95": null,
+        "max": null,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 0,
+        "p95": null,
+        "max": null,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    },
+    "noise": {
+      "n": 20,
+      "voice": 0,
+      "active_reference": 0,
+      "base": {
+        "single": 0,
+        "multi": 0,
+        "none": 20,
+        "endpoint": 0,
+        "content": 0,
+        "window": 0,
+        "voice_single": 0,
+        "no_active_reference": [],
+        "p95": null,
+        "max": null,
+        "first_only_p95": null,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1": {
+        "single": 0,
+        "multi": 0,
+        "none": 20,
+        "endpoint": 0,
+        "content": 0,
+        "window": 0,
+        "voice_single": 0,
+        "no_active_reference": [],
+        "p95": null,
+        "max": null,
+        "first_only_p95": null,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v2": {
+        "single": 0,
+        "multi": 0,
+        "none": 20,
+        "endpoint": 0,
+        "content": 0,
+        "window": 0,
+        "voice_single": 0,
+        "no_active_reference": [],
+        "p95": null,
+        "max": null,
+        "first_only_p95": null,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v1": {
+        "n": 0,
+        "p95": null,
+        "max": null,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 0,
+        "p95": null,
+        "max": null,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 0,
+        "p95": null,
+        "max": null,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    },
+    "noise27": {
+      "n": 26,
+      "voice": 0,
+      "active_reference": 0,
+      "base": {
+        "single": 1,
+        "multi": 0,
+        "none": 24,
+        "endpoint": 0,
+        "content": 0,
+        "window": 0,
+        "voice_single": 0,
+        "no_active_reference": [],
+        "p95": null,
+        "max": null,
+        "first_only_p95": null,
+        "control_accepted": [
+          "pink0",
+          "pink1"
+        ],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1": {
+        "single": 1,
+        "multi": 0,
+        "none": 24,
+        "endpoint": 0,
+        "content": 0,
+        "window": 0,
+        "voice_single": 0,
+        "no_active_reference": [],
+        "p95": null,
+        "max": null,
+        "first_only_p95": null,
+        "control_accepted": [
+          "pink0",
+          "pink1"
+        ],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v2": {
+        "single": 1,
+        "multi": 0,
+        "none": 24,
+        "endpoint": 0,
+        "content": 0,
+        "window": 0,
+        "voice_single": 0,
+        "no_active_reference": [],
+        "p95": null,
+        "max": null,
+        "first_only_p95": null,
+        "control_accepted": [
+          "pink0",
+          "pink1"
+        ],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v1": {
+        "n": 0,
+        "p95": null,
+        "max": null,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 0,
+        "p95": null,
+        "max": null,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 0,
+        "p95": null,
+        "max": null,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    },
+    "actual_tail": {
+      "n": 8,
+      "voice": 8,
+      "active_reference": 8,
+      "base": {
+        "single": 0,
+        "multi": 8,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 0,
+        "no_active_reference": [],
+        "p95": 840.0,
+        "max": 840.0,
+        "first_only_p95": null,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1": {
+        "single": 8,
+        "multi": 0,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 8,
+        "no_active_reference": [],
+        "p95": 488.0,
+        "max": 488.0,
+        "first_only_p95": 488.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v2": {
+        "single": 8,
+        "multi": 0,
+        "none": 0,
+        "endpoint": 8,
+        "content": 8,
+        "window": 8,
+        "voice_single": 8,
+        "no_active_reference": [],
+        "p95": 488.0,
+        "max": 488.0,
+        "first_only_p95": 488.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v1": {
+        "n": 8,
+        "p95": -352.0,
+        "max": -352.0,
+        "changed": [
+          "target_5500",
+          "target_5501",
+          "target_5502",
+          "target_5503",
+          "target_5504",
+          "target_5505",
+          "target_5506",
+          "target_5507"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 8,
+        "p95": -352.0,
+        "max": -352.0,
+        "changed": [
+          "target_5500",
+          "target_5501",
+          "target_5502",
+          "target_5503",
+          "target_5504",
+          "target_5505",
+          "target_5506",
+          "target_5507"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 8,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    },
+    "stress0": {
+      "n": 24,
+      "voice": 24,
+      "active_reference": 24,
+      "base": {
+        "single": 1,
+        "multi": 23,
+        "none": 0,
+        "endpoint": 24,
+        "content": 24,
+        "window": 24,
+        "voice_single": 1,
+        "no_active_reference": [],
+        "p95": 856.0,
+        "max": 904.0,
+        "first_only_p95": 776.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1": {
+        "single": 12,
+        "multi": 12,
+        "none": 0,
+        "endpoint": 24,
+        "content": 24,
+        "window": 24,
+        "voice_single": 12,
+        "no_active_reference": [],
+        "p95": 840.0,
+        "max": 904.0,
+        "first_only_p95": 776.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v2": {
+        "single": 12,
+        "multi": 12,
+        "none": 0,
+        "endpoint": 24,
+        "content": 24,
+        "window": 24,
+        "voice_single": 12,
+        "no_active_reference": [],
+        "p95": 840.0,
+        "max": 904.0,
+        "first_only_p95": 776.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v1": {
+        "n": 24,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "stress_5600",
+          "stress_5601",
+          "stress_5602",
+          "stress_5603",
+          "stress_5604",
+          "stress_5605",
+          "stress_5606",
+          "stress_5607",
+          "stress_5608",
+          "stress_5609",
+          "stress_5610",
+          "stress_5611",
+          "stress_5612",
+          "stress_5613",
+          "stress_5614",
+          "stress_5615",
+          "stress_5616",
+          "stress_5618",
+          "stress_5619",
+          "stress_5620",
+          "stress_5621",
+          "stress_5622",
+          "stress_5623"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 24,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "stress_5600",
+          "stress_5601",
+          "stress_5602",
+          "stress_5603",
+          "stress_5604",
+          "stress_5605",
+          "stress_5606",
+          "stress_5607",
+          "stress_5608",
+          "stress_5609",
+          "stress_5610",
+          "stress_5611",
+          "stress_5612",
+          "stress_5613",
+          "stress_5614",
+          "stress_5615",
+          "stress_5616",
+          "stress_5618",
+          "stress_5619",
+          "stress_5620",
+          "stress_5621",
+          "stress_5622",
+          "stress_5623"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 24,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    }
+  },
+  "tiers": {
+    "neutral": {
+      "n": 349,
+      "voice": 301,
+      "active_reference": 299,
+      "base": {
+        "single": 201,
+        "multi": 99,
+        "none": 47,
+        "endpoint": 298,
+        "content": 264,
+        "window": 275,
+        "voice_single": 199,
+        "no_active_reference": [
+          "gain_m30db_w03_fruits",
+          "gain_m30db_w00_weather"
+        ],
+        "p95": 856.0,
+        "max": 966.875,
+        "first_only_p95": 840.0,
+        "control_accepted": [
+          "leakback_only_asst_3p5s",
+          "pink0",
+          "pink1"
+        ],
+        "uncovered": {
+          "endpoint": [
+            "reverb_rt80_w00_weather",
+            "SSB07460029_noise0",
+            "noise_white_s00_n01_short_statement"
+          ],
+          "content": [
+            "noise_white_s10_w00",
+            "reverb_rt80_w00_weather",
+            "SSB07460029_clean",
+            "SSB07460029_lp800",
+            "SSB07460029_noise0",
+            "SSB07460029_mixed",
+            "SSB07490091_clean",
+            "SSB07490091_lp800",
+            "SSB04070406_lp800",
+            "SSB04070406_noise0",
+            "SSB04070406_mixed",
+            "SSB05390268_clean",
+            "SSB05390268_lp800",
+            "SSB05390268_noise0",
+            "SSB05390268_mixed",
+            "SSB01970030_clean",
+            "SSB01970030_lp800",
+            "SSB01970030_noise0",
+            "SSB01970030_mixed",
+            "SSB04340422_clean",
+            "SSB04340422_lp800",
+            "SSB04340422_noise0",
+            "SSB04340422_mixed",
+            "SSB03750348_clean",
+            "SSB03750348_lp800",
+            "SSB03750348_noise0",
+            "SSB03750348_mixed",
+            "noise_white_s05_w00",
+            "noise_white_s00_w00",
+            "noise_pink_s05_w00",
+            "noise_pink_s00_w00",
+            "noise_white_s00_n01_short_statement",
+            "reverb_rt25_w00_weather",
+            "reverb_rt50_w00_weather",
+            "reverb_rt50_w03_fruits",
+            "reverb_rt50_q_f09",
+            "band_lp4k_8k_w00_weather"
+          ],
+          "window": [
+            "noise_white_s10_w00",
+            "SSB07460029_noise0",
+            "SSB07490091_noise0",
+            "SSB04070406_lp800",
+            "SSB04070406_noise0",
+            "SSB01390365_noise0",
+            "SSB01390365_mixed",
+            "SSB05390268_noise0",
+            "SSB01970030_noise0",
+            "SSB04340422_noise0",
+            "SSB04340422_mixed",
+            "SSB03750348_noise0",
+            "SSB03750348_mixed",
+            "noise_white_s05_w00",
+            "noise_white_s00_w00",
+            "noise_pink_s10_w00",
+            "noise_pink_s05_w00",
+            "noise_pink_s00_w00",
+            "noise_white_s00_n01_short_statement",
+            "band_lp4k_8k_w00_weather",
+            "w00_weather_mix0",
+            "w00_weather_mix5",
+            "w00_weather_gap2s_0",
+            "w00_weather_gap2s_5"
+          ]
+        }
+      },
+      "v1": {
+        "single": 235,
+        "multi": 65,
+        "none": 47,
+        "endpoint": 296,
+        "content": 262,
+        "window": 273,
+        "voice_single": 233,
+        "no_active_reference": [
+          "gain_m30db_w03_fruits",
+          "gain_m30db_w00_weather"
+        ],
+        "p95": 856.0,
+        "max": 966.875,
+        "first_only_p95": 840.0,
+        "control_accepted": [
+          "leakback_only_asst_3p5s",
+          "pink0",
+          "pink1"
+        ],
+        "uncovered": {
+          "endpoint": [
+            "reverb_rt80_w00_weather",
+            "SSB07460029_noise0",
+            "noise_white_s00_n01_short_statement",
+            "mix_0_4",
+            "mix_0_4_more"
+          ],
+          "content": [
+            "noise_white_s10_w00",
+            "reverb_rt80_w00_weather",
+            "SSB07460029_clean",
+            "SSB07460029_lp800",
+            "SSB07460029_noise0",
+            "SSB07460029_mixed",
+            "SSB07490091_clean",
+            "SSB07490091_lp800",
+            "SSB04070406_lp800",
+            "SSB04070406_noise0",
+            "SSB04070406_mixed",
+            "SSB05390268_clean",
+            "SSB05390268_lp800",
+            "SSB05390268_noise0",
+            "SSB05390268_mixed",
+            "SSB01970030_clean",
+            "SSB01970030_lp800",
+            "SSB01970030_noise0",
+            "SSB01970030_mixed",
+            "SSB04340422_clean",
+            "SSB04340422_lp800",
+            "SSB04340422_noise0",
+            "SSB04340422_mixed",
+            "SSB03750348_clean",
+            "SSB03750348_lp800",
+            "SSB03750348_noise0",
+            "SSB03750348_mixed",
+            "noise_white_s05_w00",
+            "noise_white_s00_w00",
+            "noise_pink_s05_w00",
+            "noise_pink_s00_w00",
+            "noise_white_s00_n01_short_statement",
+            "reverb_rt25_w00_weather",
+            "reverb_rt50_w00_weather",
+            "reverb_rt50_w03_fruits",
+            "reverb_rt50_q_f09",
+            "band_lp4k_8k_w00_weather",
+            "mix_0_4",
+            "mix_0_4_more"
+          ],
+          "window": [
+            "noise_white_s10_w00",
+            "SSB07460029_noise0",
+            "SSB07490091_noise0",
+            "SSB04070406_lp800",
+            "SSB04070406_noise0",
+            "SSB01390365_noise0",
+            "SSB01390365_mixed",
+            "SSB05390268_noise0",
+            "SSB01970030_noise0",
+            "SSB04340422_noise0",
+            "SSB04340422_mixed",
+            "SSB03750348_noise0",
+            "SSB03750348_mixed",
+            "noise_white_s05_w00",
+            "noise_white_s00_w00",
+            "noise_pink_s10_w00",
+            "noise_pink_s05_w00",
+            "noise_pink_s00_w00",
+            "noise_white_s00_n01_short_statement",
+            "band_lp4k_8k_w00_weather",
+            "mix_0_4",
+            "mix_0_4_more",
+            "w00_weather_mix0",
+            "w00_weather_mix5",
+            "w00_weather_gap2s_0",
+            "w00_weather_gap2s_5"
+          ]
+        }
+      },
+      "v2": {
+        "single": 235,
+        "multi": 65,
+        "none": 47,
+        "endpoint": 298,
+        "content": 264,
+        "window": 275,
+        "voice_single": 233,
+        "no_active_reference": [
+          "gain_m30db_w03_fruits",
+          "gain_m30db_w00_weather"
+        ],
+        "p95": 856.0,
+        "max": 966.875,
+        "first_only_p95": 840.0,
+        "control_accepted": [
+          "leakback_only_asst_3p5s",
+          "pink0",
+          "pink1"
+        ],
+        "uncovered": {
+          "endpoint": [
+            "reverb_rt80_w00_weather",
+            "SSB07460029_noise0",
+            "noise_white_s00_n01_short_statement"
+          ],
+          "content": [
+            "noise_white_s10_w00",
+            "reverb_rt80_w00_weather",
+            "SSB07460029_clean",
+            "SSB07460029_lp800",
+            "SSB07460029_noise0",
+            "SSB07460029_mixed",
+            "SSB07490091_clean",
+            "SSB07490091_lp800",
+            "SSB04070406_lp800",
+            "SSB04070406_noise0",
+            "SSB04070406_mixed",
+            "SSB05390268_clean",
+            "SSB05390268_lp800",
+            "SSB05390268_noise0",
+            "SSB05390268_mixed",
+            "SSB01970030_clean",
+            "SSB01970030_lp800",
+            "SSB01970030_noise0",
+            "SSB01970030_mixed",
+            "SSB04340422_clean",
+            "SSB04340422_lp800",
+            "SSB04340422_noise0",
+            "SSB04340422_mixed",
+            "SSB03750348_clean",
+            "SSB03750348_lp800",
+            "SSB03750348_noise0",
+            "SSB03750348_mixed",
+            "noise_white_s05_w00",
+            "noise_white_s00_w00",
+            "noise_pink_s05_w00",
+            "noise_pink_s00_w00",
+            "noise_white_s00_n01_short_statement",
+            "reverb_rt25_w00_weather",
+            "reverb_rt50_w00_weather",
+            "reverb_rt50_w03_fruits",
+            "reverb_rt50_q_f09",
+            "band_lp4k_8k_w00_weather"
+          ],
+          "window": [
+            "noise_white_s10_w00",
+            "SSB07460029_noise0",
+            "SSB07490091_noise0",
+            "SSB04070406_lp800",
+            "SSB04070406_noise0",
+            "SSB01390365_noise0",
+            "SSB01390365_mixed",
+            "SSB05390268_noise0",
+            "SSB01970030_noise0",
+            "SSB04340422_noise0",
+            "SSB04340422_mixed",
+            "SSB03750348_noise0",
+            "SSB03750348_mixed",
+            "noise_white_s05_w00",
+            "noise_white_s00_w00",
+            "noise_pink_s10_w00",
+            "noise_pink_s05_w00",
+            "noise_pink_s00_w00",
+            "noise_white_s00_n01_short_statement",
+            "band_lp4k_8k_w00_weather",
+            "w00_weather_mix0",
+            "w00_weather_mix5",
+            "w00_weather_gap2s_0",
+            "w00_weather_gap2s_5"
+          ]
+        }
+      },
+      "base_v1": {
+        "n": 296,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "noise_white_s00_w_10s",
+          "mix_0_0",
+          "mix_0_0_more",
+          "mix_0_1",
+          "mix_0_1_more",
+          "mix_0_2",
+          "mix_0_2_more",
+          "mix_0_3",
+          "mix_0_3_more",
+          "mix_0_4",
+          "mix_0_4_more",
+          "mix_0_5",
+          "mix_0_5_more",
+          "mix_0_6",
+          "mix_0_6_more",
+          "mix_0_7",
+          "mix_0_7_more",
+          "mix_5_1",
+          "mix_5_1_more",
+          "mix_5_2",
+          "mix_5_2_more",
+          "mix_5_3",
+          "mix_5_3_more",
+          "mix_5_4",
+          "mix_5_4_more",
+          "mix_5_5",
+          "mix_5_5_more",
+          "mix_5_6",
+          "mix_5_6_more",
+          "mix_5_7",
+          "mix_5_7_more",
+          "mix_10_0",
+          "mix_10_0_more",
+          "mix_10_1",
+          "mix_10_1_more",
+          "mix_10_2",
+          "mix_10_2_more",
+          "mix_10_6",
+          "mix_10_6_more",
+          "mix_10_7",
+          "mix_10_7_more",
+          "mix_20_6",
+          "mix_20_6_more",
+          "mix_20_7",
+          "mix_20_7_more",
+          "target_5500",
+          "target_5501",
+          "target_5502",
+          "target_5503",
+          "target_5504",
+          "target_5505",
+          "target_5506",
+          "target_5507",
+          "stress_5600",
+          "stress_5601",
+          "stress_5602",
+          "stress_5603",
+          "stress_5604",
+          "stress_5605",
+          "stress_5606",
+          "stress_5607",
+          "stress_5608",
+          "stress_5609",
+          "stress_5610",
+          "stress_5611",
+          "stress_5612",
+          "stress_5613",
+          "stress_5614",
+          "stress_5615",
+          "stress_5616",
+          "stress_5618",
+          "stress_5619",
+          "stress_5620",
+          "stress_5621",
+          "stress_5622",
+          "stress_5623"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [
+            "mix_0_4",
+            "mix_0_4_more"
+          ],
+          "content": [
+            "mix_0_4",
+            "mix_0_4_more"
+          ],
+          "window": [
+            "mix_0_4",
+            "mix_0_4_more"
+          ]
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 298,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "noise_white_s00_w_10s",
+          "mix_0_0",
+          "mix_0_0_more",
+          "mix_0_1",
+          "mix_0_1_more",
+          "mix_0_2",
+          "mix_0_2_more",
+          "mix_0_3",
+          "mix_0_3_more",
+          "mix_0_4",
+          "mix_0_4_more",
+          "mix_0_5",
+          "mix_0_5_more",
+          "mix_0_6",
+          "mix_0_6_more",
+          "mix_0_7",
+          "mix_0_7_more",
+          "mix_5_1",
+          "mix_5_1_more",
+          "mix_5_2",
+          "mix_5_2_more",
+          "mix_5_3",
+          "mix_5_3_more",
+          "mix_5_4",
+          "mix_5_4_more",
+          "mix_5_5",
+          "mix_5_5_more",
+          "mix_5_6",
+          "mix_5_6_more",
+          "mix_5_7",
+          "mix_5_7_more",
+          "mix_10_0",
+          "mix_10_0_more",
+          "mix_10_1",
+          "mix_10_1_more",
+          "mix_10_2",
+          "mix_10_2_more",
+          "mix_10_6",
+          "mix_10_6_more",
+          "mix_10_7",
+          "mix_10_7_more",
+          "mix_20_6",
+          "mix_20_6_more",
+          "mix_20_7",
+          "mix_20_7_more",
+          "target_5500",
+          "target_5501",
+          "target_5502",
+          "target_5503",
+          "target_5504",
+          "target_5505",
+          "target_5506",
+          "target_5507",
+          "stress_5600",
+          "stress_5601",
+          "stress_5602",
+          "stress_5603",
+          "stress_5604",
+          "stress_5605",
+          "stress_5606",
+          "stress_5607",
+          "stress_5608",
+          "stress_5609",
+          "stress_5610",
+          "stress_5611",
+          "stress_5612",
+          "stress_5613",
+          "stress_5614",
+          "stress_5615",
+          "stress_5616",
+          "stress_5618",
+          "stress_5619",
+          "stress_5620",
+          "stress_5621",
+          "stress_5622",
+          "stress_5623"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 296,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "mix_0_4",
+          "mix_0_4_more"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [
+            "mix_0_4",
+            "mix_0_4_more"
+          ],
+          "content": [
+            "mix_0_4",
+            "mix_0_4_more"
+          ],
+          "window": [
+            "mix_0_4",
+            "mix_0_4_more"
+          ]
+        }
+      }
+    },
+    "request": {
+      "n": 2,
+      "voice": 2,
+      "active_reference": 2,
+      "base": {
+        "single": 1,
+        "multi": 1,
+        "none": 0,
+        "endpoint": 2,
+        "content": 2,
+        "window": 2,
+        "voice_single": 1,
+        "no_active_reference": [],
+        "p95": 680.0,
+        "max": 680.0,
+        "first_only_p95": 680.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1": {
+        "single": 2,
+        "multi": 0,
+        "none": 0,
+        "endpoint": 2,
+        "content": 2,
+        "window": 2,
+        "voice_single": 2,
+        "no_active_reference": [],
+        "p95": 680.0,
+        "max": 680.0,
+        "first_only_p95": 680.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v2": {
+        "single": 2,
+        "multi": 0,
+        "none": 0,
+        "endpoint": 2,
+        "content": 2,
+        "window": 2,
+        "voice_single": 2,
+        "no_active_reference": [],
+        "p95": 680.0,
+        "max": 680.0,
+        "first_only_p95": 680.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v1": {
+        "n": 2,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "noise_white_s00_w_10s"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 2,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "noise_white_s00_w_10s"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 2,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    },
+    "question": {
+      "n": 2,
+      "voice": 2,
+      "active_reference": 2,
+      "base": {
+        "single": 0,
+        "multi": 2,
+        "none": 0,
+        "endpoint": 1,
+        "content": 1,
+        "window": 1,
+        "voice_single": 0,
+        "no_active_reference": [],
+        "p95": 264.0,
+        "max": 264.0,
+        "first_only_p95": null,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [
+            "noise_white_s00_w_10s"
+          ],
+          "content": [
+            "noise_white_s00_w_10s"
+          ],
+          "window": [
+            "noise_white_s00_w_10s"
+          ]
+        }
+      },
+      "v1": {
+        "single": 1,
+        "multi": 1,
+        "none": 0,
+        "endpoint": 2,
+        "content": 2,
+        "window": 2,
+        "voice_single": 1,
+        "no_active_reference": [],
+        "p95": 264.0,
+        "max": 264.0,
+        "first_only_p95": 216.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v2": {
+        "single": 1,
+        "multi": 1,
+        "none": 0,
+        "endpoint": 2,
+        "content": 2,
+        "window": 2,
+        "voice_single": 1,
+        "no_active_reference": [],
+        "p95": 264.0,
+        "max": 264.0,
+        "first_only_p95": 216.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v1": {
+        "n": 1,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "noise_white_s00_w_10s"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [
+            "noise_white_s00_w_10s"
+          ],
+          "content": [
+            "noise_white_s00_w_10s"
+          ],
+          "window": [
+            "noise_white_s00_w_10s"
+          ]
+        }
+      },
+      "base_v2": {
+        "n": 1,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "noise_white_s00_w_10s"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [
+            "noise_white_s00_w_10s"
+          ],
+          "content": [
+            "noise_white_s00_w_10s"
+          ],
+          "window": [
+            "noise_white_s00_w_10s"
+          ]
+        }
+      },
+      "v1_v2": {
+        "n": 2,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    },
+    "open": {
+      "n": 2,
+      "voice": 2,
+      "active_reference": 2,
+      "base": {
+        "single": 1,
+        "multi": 1,
+        "none": 0,
+        "endpoint": 2,
+        "content": 2,
+        "window": 2,
+        "voice_single": 1,
+        "no_active_reference": [],
+        "p95": 1320.0,
+        "max": 1320.0,
+        "first_only_p95": 1320.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1": {
+        "single": 2,
+        "multi": 0,
+        "none": 0,
+        "endpoint": 2,
+        "content": 2,
+        "window": 2,
+        "voice_single": 2,
+        "no_active_reference": [],
+        "p95": 1320.0,
+        "max": 1320.0,
+        "first_only_p95": 1320.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v2": {
+        "single": 2,
+        "multi": 0,
+        "none": 0,
+        "endpoint": 2,
+        "content": 2,
+        "window": 2,
+        "voice_single": 2,
+        "no_active_reference": [],
+        "p95": 1320.0,
+        "max": 1320.0,
+        "first_only_p95": 1320.0,
+        "control_accepted": [],
+        "uncovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v1": {
+        "n": 2,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "noise_white_s00_w_10s"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "base_v2": {
+        "n": 2,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [
+          "noise_white_s00_w_10s"
+        ],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      },
+      "v1_v2": {
+        "n": 2,
+        "p95": 0.0,
+        "max": 0.0,
+        "changed": [],
+        "new_multi": [],
+        "lost": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        },
+        "recovered": {
+          "endpoint": [],
+          "content": [],
+          "window": []
+        }
+      }
+    }
+  }
+}

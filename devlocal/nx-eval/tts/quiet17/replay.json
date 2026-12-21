@@ -1,0 +1,188 @@
+{
+  "langT23": {
+    "n": 24,
+    "hits": [
+      {
+        "id": "retry",
+        "pcm": "1bc1e21292c37f4590e978fd80d2640971319e83cfd52fc63ed3ceb0ce8945c2",
+        "has_later_activity": false,
+        "original_next_packet_ms": 159.81324200402014
+      },
+      {
+        "id": "story",
+        "pcm": "0007a7656ae36cc705f6b8f55af58c5e9ea3bf5f17c18e92e1f054f07b6d5081",
+        "has_later_activity": false,
+        "original_next_packet_ms": 159.3398429977242
+      },
+      {
+        "id": "fruit",
+        "pcm": "45d629090f954b38e47c60d65a7cc50f07faa4dbcf3a2db25da26a432fe4e9a4",
+        "has_later_activity": true,
+        "original_next_packet_ms": 159.40415699151345
+      },
+      {
+        "id": "polyphone",
+        "pcm": "1a3aee9f146fbf65fb209eea089db652de188569fba3865f3c766af20cb2c88a",
+        "has_later_activity": false,
+        "original_next_packet_ms": 159.53136899042875
+      },
+      {
+        "id": "rhetorical",
+        "pcm": "700777ac05fa2c6f4db622d764bc3fd1b203944c585a8a4917d607262368a7ae",
+        "has_later_activity": false,
+        "original_next_packet_ms": 159.7159140073927
+      }
+    ]
+  },
+  "phraseT23": {
+    "n": 24,
+    "hits": [
+      {
+        "id": "retry",
+        "pcm": "1bc1e21292c37f4590e978fd80d2640971319e83cfd52fc63ed3ceb0ce8945c2",
+        "has_later_activity": false,
+        "original_next_packet_ms": 159.08658401167486
+      },
+      {
+        "id": "story",
+        "pcm": "0007a7656ae36cc705f6b8f55af58c5e9ea3bf5f17c18e92e1f054f07b6d5081",
+        "has_later_activity": false,
+        "original_next_packet_ms": 159.3187270045746
+      },
+      {
+        "id": "polyphone",
+        "pcm": "1a3aee9f146fbf65fb209eea089db652de188569fba3865f3c766af20cb2c88a",
+        "has_later_activity": false,
+        "original_next_packet_ms": 159.57272500963882
+      },
+      {
+        "id": "fruit",
+        "pcm": "45d629090f954b38e47c60d65a7cc50f07faa4dbcf3a2db25da26a432fe4e9a4",
+        "has_later_activity": true,
+        "original_next_packet_ms": 159.90084400982596
+      },
+      {
+        "id": "fruit_pause",
+        "pcm": "1664659df5cd3c2773d71187fc6061bf7e20b46de6750cdbccd86a6e2c03bb50",
+        "has_later_activity": false,
+        "original_next_packet_ms": 159.44193600444123
+      },
+      {
+        "id": "rhetorical",
+        "pcm": "700777ac05fa2c6f4db622d764bc3fd1b203944c585a8a4917d607262368a7ae",
+        "has_later_activity": false,
+        "original_next_packet_ms": 159.2470680043334
+      }
+    ]
+  },
+  "numbersT23": {
+    "n": 20,
+    "hits": []
+  },
+  "hold08T23": {
+    "n": 48,
+    "hits": [
+      {
+        "id": "h_story01",
+        "pcm": "f1c17bd56c9db8bd88aa54900594975a4ea111b5e78438ff17f06b69224593ab",
+        "has_later_activity": false,
+        "original_next_packet_ms": 160.63219601346646
+      },
+      {
+        "id": "h_daily02",
+        "pcm": "112b0e85801d204c110df5746e58bb49630272dd314f814212b7498faf0cdc54",
+        "has_later_activity": false,
+        "original_next_packet_ms": 160.434832010651
+      },
+      {
+        "id": "h_story02",
+        "pcm": "63f8bf7c651602a05f1e4cef992383c6fa62d30fa4c6c56ebfc8ba7c869f60c9",
+        "has_later_activity": false,
+        "original_next_packet_ms": 160.8391610061517
+      },
+      {
+        "id": "h_pause02",
+        "pcm": "8a66e359e8c6f8090ed04981623a707459bf1f39fcf7d4de8661de83f39e8439",
+        "has_later_activity": false,
+        "original_next_packet_ms": 161.62151600292418
+      },
+      {
+        "id": "h_num02",
+        "pcm": "a6c917732b80e3fa3f806a06479b482c556db83c007a631387601f3fac152f12",
+        "has_later_activity": true,
+        "original_next_packet_ms": 160.26217100443318
+      },
+      {
+        "id": "h_short03",
+        "pcm": "36ae85fcac0958304a792c0314c0e563e0e0596aae41b1acca4b00f66da77a93",
+        "has_later_activity": true,
+        "original_next_packet_ms": 160.29355800128542
+      },
+      {
+        "id": "h_story03",
+        "pcm": "661e37f48e14783cc79800af46c8f87c871a34fa6635746e619ca2409eb0a7b2",
+        "has_later_activity": false,
+        "original_next_packet_ms": 160.69577798771206
+      },
+      {
+        "id": "h_pause04",
+        "pcm": "503cc86aa3e1e3c91f752a111cf9023677996612a9fc2d383720f2458c02d5e9",
+        "has_later_activity": false,
+        "original_next_packet_ms": 159.77169800316915
+      }
+    ]
+  },
+  "hold08B": {
+    "n": 48,
+    "hits": [
+      {
+        "id": "h_story01",
+        "pcm": "8cbdf103f297bf68c02ab434d53ac2d2f60f7c5de402133afff3301db62991b6",
+        "has_later_activity": false,
+        "original_next_packet_ms": 160.88980300992262
+      },
+      {
+        "id": "h_daily02",
+        "pcm": "ee671ed6dad6d8fee1f5766499c252f543cb0c9dc6ab4d0dadfa7abef24fadff",
+        "has_later_activity": false,
+        "original_next_packet_ms": 160.1954949874198
+      },
+      {
+        "id": "h_story02",
+        "pcm": "bb84697edae9c8f52222f16b3eded727b937b7f667740afa8282414d80294d77",
+        "has_later_activity": false,
+        "original_next_packet_ms": 160.92255899275187
+      },
+      {
+        "id": "h_pause02",
+        "pcm": "b2adc1994947621e43c12845d4ff0dd9cb6d367c1f3a88db8f45f740133cdd1c",
+        "has_later_activity": false,
+        "original_next_packet_ms": 160.7871060114121
+      },
+      {
+        "id": "h_num02",
+        "pcm": "16b94202dcdee240600c0de17a254d8ccb48b74cef3a8ae268ac4ef2f4650b8b",
+        "has_later_activity": true,
+        "original_next_packet_ms": 160.60902799654286
+      },
+      {
+        "id": "h_short03",
+        "pcm": "4d6c24e365bc19938e37b3ff8a23a1f524718d86ca8d0759674bcfc751d44c09",
+        "has_later_activity": true,
+        "original_next_packet_ms": 160.34825799579266
+      },
+      {
+        "id": "h_story03",
+        "pcm": "91d92d1965f1049958657d63d013b399001a725fb99093ad0f6a1cada965334d",
+        "has_later_activity": false,
+        "original_next_packet_ms": 161.38201499416027
+      },
+      {
+        "id": "h_pause04",
+        "pcm": "166526a8baac433c0c9947544ecb8becde1ff1a6e8e89ecf171fc628f2927d74",
+        "has_later_activity": false,
+        "original_next_packet_ms": 161.2484659999609
+      }
+    ]
+  }
+}

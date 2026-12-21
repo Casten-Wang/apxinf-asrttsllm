@@ -1,0 +1,13 @@
+{
+  "snapshot": "reports/barge41",
+  "verified_files": {
+    "proof.json": 33,
+    "sha256.json": 38
+  },
+  "skipped": [
+    "barge",
+    "recovery"
+  ],
+  "unselected": [],
+  "groups": {}
+}

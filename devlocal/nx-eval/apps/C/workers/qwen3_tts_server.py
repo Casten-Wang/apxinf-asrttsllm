@@ -1,0 +1,195 @@
+"""Qwen3-TTS streaming server (ApxInf native `cuda_qwen3_tts`).
+
+One JSON request line per connection, then raw 24 kHz mono int16 PCM frames:
+
+    client -> {"text": "..."}\n
+    server -> [u32 len][int16 pcm] * n     (len == 0 closes the utterance)
+
+Frames are written from the synthesis thread itself, so audio leaves the box
+while the talker is still generating: the first frame is the earliest audio a
+listener can get.
+
+Plain blocking sockets, one request at a time, on purpose: the ApxInf
+`SpeechRunner` is a PyO3 unsendable object that must stay on the thread that
+created it, and a GIL-starved synthesis thread cannot drive an asyncio loop
+anyway. A single-user voice assistant does not need concurrent TTS requests.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import socket
+import struct
+import sys
+import time
+
+import numpy as np
+
+LIB_DIR = os.environ.get("QWEN3_TTS_LIB_DIR", "/tmp/q3t")
+MODEL_DIR = os.environ.get(
+    "APXINF_TTS_MODEL_DIR",
+    os.environ.get(
+        "QWEN3_TTS_MODEL_DIR",
+        "/home/wwxq/Projects/users/wangchaofan/qwen3-tts/models/Qwen3-TTS-12Hz-1.7B-Base",
+    ),
+)
+HOST = os.environ.get("QWEN3_TTS_HOST", "127.0.0.1")
+PORT = int(os.environ.get("QWEN3_TTS_PORT", "8104"))
+MAX_SECONDS = float(os.environ.get("QWEN3_TTS_MAX_SECONDS", "20.0"))
+
+
+def load():
+    if LIB_DIR and LIB_DIR not in sys.path:
+        sys.path.insert(0, LIB_DIR)
+    import apxinf_py
+
+    t0 = time.perf_counter()
+    runner = apxinf_py.SpeechRunner.from_pretrained(
+        MODEL_DIR, device="cuda:0", model_name="cuda_qwen3_tts"
+    )
+    # One warm pass through the *streaming* path: resident weights, decoder
+    # DRAM, talker/predictor graphs, and the {4,16,48} codec graph buckets the
+    # server actually replays. The old warmup used non-streaming `speak`,
+    # which captures the 96-frame codec bucket with a private ~1.25 GB arena
+    # that is never used in production and is evicted only by the first real
+    # request. The warmup text is long enough to cross the 30-frame window
+    # that lands in the 48-frame bucket with STREAM_FRAMES=2 / MAX_WINDOW=16.
+    runner.speak_stream(
+        "你好，我是你的语音助手，很高兴为你提供帮助。",
+        lambda _chunk: None,
+        max_seconds=budget_seconds("你好，我是你的语音助手，很高兴为你提供帮助。"),
+    )
+    print(
+        f"[q3tts] ready in {time.perf_counter() - t0:.2f}s sr={runner.sample_rate}",
+        flush=True,
+    )
+    return runner
+
+
+def read_request(conn: socket.socket) -> str:
+    buf = b""
+    while b"\n" not in buf and len(buf) < 1 << 20:
+        chunk = conn.recv(4096)
+        if not chunk:
+            break
+        buf += chunk
+    try:
+        return (json.loads(buf.split(b"\n", 1)[0] or b"{}").get("text") or "").strip()
+    except ValueError:
+        return ""
+
+
+def budget_seconds(text: str) -> float:
+    """Upper bound on audio for one clause.
+
+    Found on orin1: the talker sometimes misses EOS on certain short fragments
+    ('抱歉' and '抱歉，' are reproducible) and streams ~19 s of chatter for a
+    2-char input, i.e. ~9.6 s of audio per character against a normal 0.15-0.22.
+    The gateway then keeps playing that garbage and the turn never ends.
+
+    A hard `MAX_SECONDS` cap does not help because 19 s < 20 s. Bound it by the
+    expected speaking time instead: Mandarin runs ~0.2 s/char, so 0.6 s/char is
+    3x headroom, plus 1 s for prosody. Clauses long enough to matter (>=20 chars)
+    are unaffected because they hit MAX_SECONDS first.
+    """
+    chars = len(text.strip())
+    return min(MAX_SECONDS, 1.0 + 0.6 * chars)
+
+
+class PcmWriter:
+    """One reusable packet buffer per synchronous worker. sendall finishes before reuse."""
+
+    def __init__(self, samples=3 * 1920):
+        self._reserve(samples)
+
+    def _reserve(self, samples):
+        self.scratch = np.empty(samples, dtype=np.float32)
+        self.packet = bytearray(4 + 2 * samples)
+        self.payload = np.frombuffer(self.packet, dtype="<i2", offset=4)
+
+    def send(self, conn, arr):
+        values = np.asarray(arr, dtype=np.float32).reshape(-1)
+        n = values.size
+        if n > self.scratch.size:
+            self._reserve(n)
+        clipped = self.scratch[:n]
+        np.clip(values, -1.0, 1.0, out=clipped)
+        np.multiply(clipped, np.float32(32767.0), out=self.payload[:n], casting="unsafe")
+        struct.pack_into("<I", self.packet, 0, 2 * n)
+        conn.sendall(memoryview(self.packet)[:4 + 2 * n])
+
+
+def serve_one(runner, conn: socket.socket, writer=None) -> None:
+    text = read_request(conn)
+    if not text:
+        return
+    stamps = []
+    t0 = time.perf_counter()
+
+    def sink(arr):
+        if writer is not None:
+            writer.send(conn, arr)
+        else:
+            pcm = np.clip(np.asarray(arr, dtype=np.float32), -1.0, 1.0)
+            data = (pcm * 32767.0).astype(np.int16).tobytes()
+            conn.sendall(struct.pack("<I", len(data)) + data)
+        stamps.append(time.perf_counter() - t0)
+
+    budget = budget_seconds(text)
+    audio = runner.speak_stream(text, sink, max_seconds=budget)
+    total = time.perf_counter() - t0
+    if not audio.get("complete"):
+        print(
+            "[q3tts] WARNING no EOS: text=%r chars=%d budget=%.1fs audio=%.2fs "
+            "-> truncated (runaway guard)" % (text[:24], len(text), budget, total),
+            flush=True,
+        )
+    print(
+        "[q3tts] text=%r chunks=%d first=%.1fms total=%.1fms complete=%s"
+        % (
+            text[:24],
+            len(stamps),
+            stamps[0] * 1e3 if stamps else float("nan"),
+            total * 1e3,
+            audio.get("complete"),
+        ),
+        flush=True,
+    )
+
+
+def main() -> None:
+    writer = PcmWriter() if os.environ.get("QWEN3_TTS_REUSE_PCM") == "1" else None
+    runner = load()
+    srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    srv.bind((HOST, PORT))
+    srv.listen(8)
+    print(f"[q3tts] listening on {HOST}:{PORT}", flush=True)
+    while True:
+        conn, _ = srv.accept()
+        # Frames are small (one codec window) and written back-to-back from the
+        # synthesis thread; keep Nagle/delayed-ACK from adding up to ~40 ms to
+        # the first (and every small) PCM frame.
+        try:
+            conn.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+        except OSError:
+            pass
+        conn.settimeout(120.0)
+        try:
+            serve_one(runner, conn, writer)
+        except Exception as error:  # keep serving after a bad request
+            print(f"[q3tts] request failed: {error!r}", flush=True)
+        finally:
+            try:
+                conn.sendall(struct.pack("<I", 0))
+            except OSError:
+                pass
+            try:
+                conn.close()
+            except OSError:
+                pass
+
+
+if __name__ == "__main__":
+    main()

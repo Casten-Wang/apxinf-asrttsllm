@@ -1,0 +1,208 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -18,6 +18,7 @@
+ import signal
+ from fastapi import WebSocket
+ 
++import hint42
+ from clause_splitter import AdaptiveClauseSplitter
+ from turn_detector import TurnDetector
+ 
+@@ -270,6 +271,7 @@
+         system_prompt: str = DEFAULT_SYSTEM_PROMPT,
+     ) -> None:
+         self.ws = ws
++        self._hint42 = hint42.create()
+         self.td = turn_detector
+         self.asr_url = asr_url.rstrip("/")
+         self.llm_url = llm_url.rstrip("/")
+@@ -714,6 +716,9 @@
+         return [system_msg] + rest
+ 
+     async def close(self) -> None:
++        if self._hint42:
++            self._hint42.items.clear()
++        self._hint42 = None
+         await self._cancel_active(reason="close")
+         # Never leave the LLM SIGSTOPped if the client disconnects while a
+         # first-clause TTS request holds the pause.
+@@ -1103,6 +1108,9 @@
+             return
+         mtype = msg.get("type")
+         if mtype == "reset":
++            if self._hint42:
++                self._hint42.items.clear()
++            self._hint42 = hint42.create()
+             self.epoch += 1
+             await self._cancel_active("reset")
+             await self._drop_spec(reason="reset")
+@@ -2024,7 +2032,7 @@
+                     spec_robust_mode = (
+                         os.environ.get("TTS_ROBUST_STREAM", "0") == "1"
+                     )
+-                    spec_clause_meta: Dict[str, Any] = {}
++                    spec_clause_meta: Dict[str, Any] = hint42.Meta()
+                     if self.tts_stream_addr:
+                         sr = self.tts_stream_sr
+                         pcm_gen = self._tts_stream_clause(
+@@ -2123,6 +2131,7 @@
+                             float(os.environ.get("TTS_TRIM_THRESHOLD", "0.010")),
+                         )
+                         spec_clause_extra = {
++                            **hint42.fields(spec_clause_meta),
+                             "failed": spec_failed,
+                             "speech_ms": round(spec_speech_ms, 1),
+                             "attempts": int(spec_clause_meta.get("attempts") or 0),
+@@ -2143,6 +2152,7 @@
+                         round(len(audio_bytes) / 2.0 / sr * 1000.0, 1),
+                         round(first_ms, 2) if first_ms is not None else None,
+                         spec_clause_extra,
++                        spec_clause_meta.pending,
+                     )
+                     if spec.live:
+                         await spec.out_q.put(done_ev)
+@@ -2257,6 +2267,7 @@
+         # Adoption already required exact user text. Keep the trimmed prompt
+         # private until the entire turn succeeds, including live SSE and TTS.
+         pending_history = spec.shadow_history
++        pending_hints = []
+         committed = False
+         speaking_sent = False
+         if spec.first_clause_ready_ts is not None:
+@@ -2383,6 +2394,8 @@
+                         int(metrics.get("tts_tail_cuts_clauses") or 0) + 1
+                     )
+             await self.send_json(payload)
++            if len(ev) > 8:
++                hint42.stage(pending_hints, ev[8])
+             metrics["clauses"] = clause_idx + 1
+ 
+         try:
+@@ -2471,6 +2484,7 @@
+                         [*pending_history, {"role": "assistant", "content": full_reply}]
+                     )
+                     committed = True
++                    hint42.publish(self, pending_hints, epoch)
+             if epoch == self.epoch:
+                 await self._set_state("idle")
+             self._emit_metrics_jsonl(metrics)
+@@ -3388,6 +3402,14 @@
+         meta["failed"] = True
+         meta["tail_cut"] = False
+         meta["attempts"] = 0
++        meta.pop("hint42", None)
++        if isinstance(meta, hint42.Meta):
++            meta.pending = None
++        hints = getattr(self, "_hint42", None)
++        trial = hints.begin(clause, candidates, (host, port, sr, threshold, preroll_ms,
++                            abort_ms, stall_ms, gap_cap_ms), meta) if hints else None
++        if trial:
++            candidates = trial.ordered(candidates)
+         meta["candidates"] = list(candidates)
+         meta.pop("error", None)
+         inc = getattr(self, "_tts_inc", None)
+@@ -3398,7 +3420,11 @@
+             counted = True
+         try:
+             for attempt, tts_text in enumerate(candidates):
++                if trial and self._hint42 is not hints:
++                    raise asyncio.CancelledError
+                 meta["attempts"] = attempt + 1
++                silent = eos = False
++                quiet_only = True
+                 sock = None
+                 emitted = False
+                 # Buffer until at least 20 ms of active windows have accumulated.
+@@ -3474,6 +3500,7 @@
+                                 if len(buf) < 4:
+                                     failed_error = "short_status" if buf else "missing_status"
+                                 else:
++                                    eos = buf == b"Q1OK"
+                                     failed_error = {
+                                         b"Q1OK": None, b"Q1NO": "worker_incomplete",
+                                         b"Q1ER": "worker_error", b"Q1ST": "worker_stop",
+@@ -3519,6 +3546,9 @@
+                             * (1.0 / 32768.0)
+                         )
+                         rms = np.sqrt(np.mean(arr * arr, axis=1))
++                        if trial and quiet_only and not emitted:
++                            # Inspect the entire triggering packet, even windows beyond 640 ms.
++                            quiet_only = not bool(np.any(rms > threshold))
+                         out = bytearray()
+                         for wi in range(nwin):
+                             w = data[wi * win_bytes : (wi + 1) * win_bytes]
+@@ -3582,6 +3612,15 @@
+                             break
+                         if trimming and lead_ms >= abort_ms:
+                             break
++                    if (trial and trial.clean and attempt + 1 < trial.variants
++                            and trimming and quiet_only and not rem and not emitted
++                            and not failed_error and not tail_aborted and lead_ms >= 100):
++                        if lead_ms >= abort_ms:
++                            silent = await hint42.stopped(loop, sock, buf)
++                        else:
++                            silent = eos
++                    if trial and self._hint42 is not hints:
++                        raise asyncio.CancelledError
+                     if not trimming and emitted and not tail_aborted:
+                         if held_sil:
+                             yield bytes(held_sil)
+@@ -3616,6 +3655,8 @@
+                     meta["failed"] = False
+                     meta["tail_cut"] = bool(tail_aborted)
+                     meta["tts_text"] = tts_text
++                    if trial:
++                        trial.finish(meta, attempt, eos and confirmed and not tail_aborted and not failed_error)
+                     if failed_error:
+                         meta["error"] = failed_error
+                     if tail_aborted:
+@@ -3630,6 +3671,8 @@
+                             flush=True,
+                         )
+                     return
++                if trial:
++                    trial.failed(attempt, silent and not failed_error)
+                 if attempt < len(candidates) - 1:
+                     print(
+                         "[gw-tts] retry clause=%d attempt=%d/%d text=%r "
+@@ -3943,6 +3986,7 @@
+             metrics.update(source)
+ 
+         stop_consumer = False
++        pending_hints = []
+ 
+         async def tts_consumer() -> None:
+             clause_idx = 0
+@@ -3959,7 +4003,7 @@
+                     # before opening the TTS stream / sending the request.
+                     self._set_state_nowait("speaking")
+                 robust_mode = os.environ.get("TTS_ROBUST_STREAM", "0") == "1"
+-                clause_meta: Dict[str, Any] = {}
++                clause_meta: Dict[str, Any] = hint42.Meta()
+                 if self._trace:
+                     self._trc(
+                         "tts_clause_start",
+@@ -4153,6 +4197,7 @@
+                         sr,
+                         float(os.environ.get("TTS_TRIM_THRESHOLD", "0.010")),
+                     )
++                    clause_payload.update(hint42.fields(clause_meta))
+                     clause_payload["failed"] = failed
+                     clause_payload["speech_ms"] = round(speech_ms, 1)
+                     clause_payload["attempts"] = int(clause_meta.get("attempts") or 0)
+@@ -4171,6 +4216,7 @@
+                             int(metrics.get("tts_tail_cuts_clauses") or 0) + 1
+                         )
+                 await self.send_json(clause_payload)
++                hint42.stage(pending_hints, clause_meta.pending)
+                 clause_idx += 1
+                 metrics["clauses"] = clause_idx
+ 
+@@ -4314,6 +4360,7 @@
+                     if local:
+                         self._abort_kv_request(kv_request)
+                     committed = True
++                    hint42.publish(self, pending_hints, epoch)
+             if epoch == self.epoch:
+                 await self._set_state("idle")
+             self._emit_metrics_jsonl(metrics)

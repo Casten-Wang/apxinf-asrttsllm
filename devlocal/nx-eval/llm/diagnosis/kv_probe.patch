@@ -1,0 +1,151 @@
+--- a/llm-server/src/main.rs
++++ b/llm-server/src/main.rs
+@@ -28,6 +28,7 @@
+ 
+ #[derive(Deserialize)]
+ struct ChatRequest {
++    kv_probe: Option<String>,
+     kv_session_id: Option<String>,
+     kv_turn: Option<u64>,
+     #[serde(default)]
+@@ -71,6 +72,15 @@
+     tokenizer_vocab_size: usize,
+ }
+ 
++fn kv_layer_hashes(rows: &[Vec<u8>]) -> Vec<String> {
++    use std::hash::{Hash, Hasher};
++    rows.iter().map(|v| {
++        let mut h = std::collections::hash_map::DefaultHasher::new();
++        v.hash(&mut h);
++        format!("{:016x}", h.finish())
++    }).collect()
++}
++
+ struct ServerState {
+     kv_reuse: bool,
+     kv_prompt_only: bool,
+@@ -419,6 +429,11 @@
+         return;
+     }
+ 
++    let probe = if state.kv_debug && std::env::var("APXINF_LLM_KV_PROBE").as_deref() == Ok("1") {
++        req.kv_probe.as_deref().filter(|x| matches!(*x, "live" | "split" | "decode" | "prompt" | "full" | "refill"))
++    } else { None };
++    let previous_prompt = old.as_ref().map_or(0, |e| e.prompt_len);
++    let mut probe_data = None;
+     let valid_turn = req.messages.last().is_some_and(|m| m.role == "user");
+     let mut plan = kv_reuse::Request {
+         session: req.kv_session_id.as_deref(),
+@@ -439,6 +454,47 @@
+ 
+     let t_prof_prefill = if profile { Some(Instant::now()) } else { None };
+     let prefill_result = (|| {
++        // Diagnostics use a fresh, identical predecessor for each arm. Do not
++        // publish diagnostic state or account rebuilt rows as actual hits.
++        if let Some(arm) = probe {
++            let cut = if arm == "prompt" { previous_prompt } else { plan.cached };
++            if previous_prompt == 0 || previous_prompt > plan.cached || plan.cached >= prompt_tokens.len() {
++                return Err(apxinf_core::Error::Contract("probe requires a full predecessor prefix"));
++            }
++            let rebuilt = matches!(arm, "split" | "decode" | "full" | "refill");
++            let live = if rebuilt {
++                llm.reset_checked()?;
++                let base = match arm { "decode" => previous_prompt, "full" | "refill" => prompt_tokens.len(), _ => cut };
++                let initial = llm.prefill(LlmInput::text(&prompt_tokens[..base]))?;
++                llm.backend().synchronize()?;
++                if arm == "full" {
++                    let rows = llm.kv_probe_rows(cut)?;
++                    probe_data = Some((arm, cut, previous_prompt, kv_layer_hashes(&rows), true));
++                    plan = kv_reuse::Plan::miss("probe_full", false);
++                    return Ok(initial);
++                }
++                for pos in base..cut {
++                    llm.forward(&prompt_tokens[pos..pos + 1], pos as u32)?;
++                    // The next forward reuses mapped token and position inputs.
++                    llm.backend().synchronize()?;
++                }
++                base.max(cut)
++            } else { plan.live };
++            let before = llm.kv_probe_rows(cut)?;
++            let logits = llm.resume_text(live, cut, &prompt_tokens[cut..])?
++                .ok_or(apxinf_core::Error::Contract("probe resume declined"))?;
++            let after = llm.kv_probe_rows(cut)?;
++            let intact = before == after;
++            probe_data = Some((arm, cut, previous_prompt, kv_layer_hashes(&before), intact));
++            if rebuilt {
++                plan = kv_reuse::Plan::miss("probe_rebuild", false);
++            } else {
++                plan.cached = cut;
++                plan.save = false;
++                state.kv_hits.set(state.kv_hits.get().saturating_add(1));
++            }
++            return Ok(logits);
++        }
+         if plan.cached > 0 {
+             match llm.resume_text(plan.live, plan.cached, &prompt_tokens[plan.cached..]) {
+                 Ok(Some(logits)) => {
+@@ -673,6 +729,7 @@
+             "choices": [{"delta": {}, "finish_reason": "stop", "index": 0}],
+             "usage": {
+                 "prompt_tokens": prompt_tokens.len(),
++                "kv_probe": probe_data,
+                 "kv_cached_tokens": plan.cached,
+                 "kv_hit": plan.cached > 0,
+                 "kv_hits": state.kv_hits.get(),
+@@ -707,6 +764,7 @@
+             "choices": [{"message": {"role": "assistant", "content": text}, "index": 0}],
+             "usage": {
+                 "prompt_tokens": prompt_tokens.len(),
++                "kv_probe": probe_data,
+                 "kv_cached_tokens": plan.cached,
+                 "kv_hit": plan.cached > 0,
+                 "kv_hits": state.kv_hits.get(),
+--- a/apxinf-unified/crates/apxinf-model/src/llm_trait.rs
++++ b/apxinf-unified/crates/apxinf-model/src/llm_trait.rs
+@@ -213,6 +213,11 @@
+     /// The caller has verified equality of all retained token IDs.
+     fn resume_text(&mut self, _live: usize, _keep: usize, _tail: &[u32]) -> Result<Option<Tensor>> {
+         Ok(None)
++    }
++
++    /// Debug only. Each element contains retained BF16 K then V, head-major.
++    fn kv_probe_rows(&self, _keep: usize) -> Result<Vec<Vec<u8>>> {
++        Err(apxinf_core::Error::Contract("KV probe unavailable"))
+     }
+ 
+     /// Request boundary that propagates backend failures when supported.
+--- a/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/model.rs
++++ b/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/model.rs
+@@ -292,6 +292,32 @@
+         Ok(Some(logits))
+     }
+ 
++    fn kv_probe_rows(&self, keep: usize) -> Result<Vec<Vec<u8>>> {
++        if keep == 0 || keep > self.kv.seq_len() || keep > 512 {
++            return Err(Error::Contract("KV probe prefix outside diagnostic range"));
++        }
++        self.backend.synchronize()?;
++        let cache = self.kv.as_any().downcast_ref::<apxinf_cuda_new::CudaKvCache>()
++            .ok_or(Error::Contract("expected CudaKvCache"))?;
++        let row_bytes = self.config.head_dim * 2;
++        let head_bytes = keep * row_bytes;
++        let mut layers = Vec::with_capacity(self.config.num_hidden_layers);
++        for layer in 0..self.config.num_hidden_layers {
++            let mut bytes = Vec::new();
++            for buf in [cache.k_buffer(layer), cache.v_buffer(layer)] {
++                for head in 0..self.config.num_key_value_heads {
++                    let offset = head * self.kv_capacity * row_bytes;
++                    let start = bytes.len();
++                    bytes.resize(start + head_bytes, 0);
++                    buf.view(offset, head_bytes).map_err(Error::Cuda)?
++                        .copy_to_host(&mut bytes[start..]).map_err(Error::Cuda)?;
++                }
++            }
++            layers.push(bytes);
++        }
++        Ok(layers)
++    }
++
+     fn reset_checked(&mut self) -> Result<()> {
+         self.kv.clear()
+     }

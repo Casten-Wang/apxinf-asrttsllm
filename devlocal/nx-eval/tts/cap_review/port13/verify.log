@@ -1,0 +1,94 @@
+C11 TTS_ONSET_FALLBACK_V1 0
+.ASR provisional/final transitions passed 32
+7 capture and cancellation paths passed
+3 acknowledgement delivery failures passed
+Patched J/JK: PASS 46 scenarios, keyed retries, two concurrent sessions, stale cleanup
+J replay of devB deltas: offsets out of range in 15/16 original epochs, 0 patched. Historical splits unchanged.
+Passed 42 packet/resume cases + 6 clock checks. Ordinary 165+165ms and adopted 165+165ms. TTFA unchanged.
+B/D/J/patched no-onset retry, exhaustion & post-onset stall passed. J inflight immediately after close 1 -> 0.
+All 10 ttsB packet replays byte-identical through J and patched gateway. med 5ms hits 115/460ms, 10ms first 460ms.
+Passed 252 turns in ordinary/live/buffered with both PCM writers, 36 original false successes reproduced.
+Passed 120 worker protocol comparisons. Healthy PCM byte exact. No audible retries. History and KV verified.
+Passed 84 normal/partial/disabled/long turns and 30 next-turn chains
+Passed 37 LLM/UI failures, cancellations, stale epochs, keys and owners, plus two concurrent sessions
+Passed 54 direct races and following turns for /Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/port13/tmpfirmfhhp/test0
+[gw] turn_end lag=1.9ms trigger=explicit_eos speech=32.03s
+[gw] turn_end lag=3.2ms trigger=explicit_eos speech=32.03s
+.[gw] turn_end lag=1.4ms trigger=explicit_eos speech=32.03s
+[gw] asr spec=True wait=1.0ms used=False
+[gw] llm_start at=2.2ms
+.[gw] turn_end lag=3.8ms trigger=max_speech_len speech=28.00s
+[gw] asr spec=False wait=0.2ms used=False
+[gw] llm_start at=0.3ms
+.[gw] turn_end lag=5.9ms trigger=max_speech_len speech=36.00s
+[gw] asr spec=False wait=0.3ms used=False
+[gw] llm_start at=1.1ms
+[gw] turn_end lag=0.4ms trigger=edge_max_buffer speech=36.00s
+[gw] asr spec=False wait=0.2ms used=False
+[gw] llm_start at=1.0ms
+.[gw] turn_end lag=5.1ms trigger=explicit_eos speech=32.00s
+[gw] asr spec=False wait=0.5ms used=False
+[gw] turn_end lag=3.9ms trigger=explicit_eos speech=32.00s
+[gw] asr spec=False wait=0.3ms used=False
+.[gw] turn_end lag=5.9ms trigger=explicit_eos speech=34.99s
+[gw] asr spec=False wait=0.5ms used=False
+[gw] llm_start at=1.4ms
+.[gw] turn_end lag=0.4ms trigger=explicit_eos speech=32.05s
+[gw] asr spec=True wait=0.4ms used=True
+[gw] llm_start at=0.4ms
+[gw] turn_end lag=0.7ms trigger=explicit_eos speech=32.05s
+[gw] asr spec=True wait=1.2ms used=True
+[gw] llm_start at=1.2ms
+.....
+----------------------------------------------------------------------
+Ran 12 tests in 0.176s
+
+OK
+PASS /Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/port13/tmpfirmfhhp/test0 /Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/port13/tmpfirmfhhp/Interrupt/gateway
+C11 TTS_ONSET_FALLBACK_V1 1
+.ASR provisional/final transitions passed 32
+7 capture and cancellation paths passed
+3 acknowledgement delivery failures passed
+Patched J/JK: PASS 46 scenarios, keyed retries, two concurrent sessions, stale cleanup
+J replay of devB deltas: offsets out of range in 15/16 original epochs, 0 patched. Historical splits unchanged.
+Passed 42 packet/resume cases + 6 clock checks. Ordinary 165+165ms and adopted 165+165ms. TTFA unchanged.
+B/D/J/patched no-onset retry, exhaustion & post-onset stall passed. J inflight immediately after close 1 -> 0.
+All 10 ttsB packet replays byte-identical through J and patched gateway. med 5ms hits 115/460ms, 10ms first 460ms.
+Passed 252 turns in ordinary/live/buffered with both PCM writers, 36 original false successes reproduced.
+Passed 120 worker protocol comparisons. Healthy PCM byte exact. No audible retries. History and KV verified.
+Passed 84 normal/partial/disabled/long turns and 30 next-turn chains
+Passed 37 LLM/UI failures, cancellations, stale epochs, keys and owners, plus two concurrent sessions
+Passed 54 direct races and following turns for /Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/port13/tmpfirmfhhp/test1
+[gw] turn_end lag=1.4ms trigger=explicit_eos speech=32.03s
+[gw] turn_end lag=1.6ms trigger=explicit_eos speech=32.03s
+.[gw] turn_end lag=0.6ms trigger=explicit_eos speech=32.03s
+[gw] asr spec=True wait=0.4ms used=False
+[gw] llm_start at=1.3ms
+.[gw] turn_end lag=3.2ms trigger=max_speech_len speech=28.00s
+[gw] asr spec=False wait=0.2ms used=False
+[gw] llm_start at=0.3ms
+.[gw] turn_end lag=4.1ms trigger=max_speech_len speech=36.00s
+[gw] asr spec=False wait=0.2ms used=False
+[gw] llm_start at=0.9ms
+[gw] turn_end lag=0.3ms trigger=edge_max_buffer speech=36.00s
+[gw] asr spec=False wait=0.2ms used=False
+[gw] llm_start at=0.8ms
+.[gw] turn_end lag=3.6ms trigger=explicit_eos speech=32.00s
+[gw] asr spec=False wait=0.3ms used=False
+[gw] turn_end lag=3.7ms trigger=explicit_eos speech=32.00s
+[gw] asr spec=False wait=0.4ms used=False
+.[gw] turn_end lag=4.1ms trigger=explicit_eos speech=34.99s
+[gw] asr spec=False wait=0.3ms used=False
+[gw] llm_start at=1.0ms
+.[gw] turn_end lag=0.9ms trigger=explicit_eos speech=32.05s
+[gw] asr spec=True wait=0.5ms used=True
+[gw] llm_start at=0.5ms
+[gw] turn_end lag=0.7ms trigger=explicit_eos speech=32.05s
+[gw] asr spec=True wait=1.1ms used=True
+[gw] llm_start at=1.1ms
+.....
+----------------------------------------------------------------------
+Ran 12 tests in 0.121s
+
+OK
+PASS /Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/port13/tmpfirmfhhp/test1 /Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/port13/tmpfirmfhhp/Interrupt/gateway

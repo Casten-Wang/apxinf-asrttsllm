@@ -1,0 +1,39 @@
+===== [START] 2026-12-18T10:07:05Z (epoch 1797588425) =====
+  uptime:  18:07:05 up 1 day,  7:12,  0 users,  load average: 0.44, 0.39, 0.20
+  loadavg: 0.44 0.39 0.20 3/378 168218
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2807        8769          41        4066       12511
+    交换：       7821         241        7580
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=68343 tj_temp_mC=70562 cpu_temp_mC=70312
+  tegrastats: 12-18-2026 18:07:06 RAM 2967/15644MB (lfb 339x4MB) SWAP 241/7822MB (cached 1MB) CPU [2%@729,0%@729,9%@729,0%@729,31%@729,1%@729,1%@729,1%@729] GR3D_FREQ 0% cv0@65.093C cpu@69.406C soc2@63.593C soc0@66.437C cv1@66.031C gpu@67.843C tj@69.406C soc1@64.718C cv2@61.75C VDD_IN 6161mW/6391mW VDD_CPU_GPU_CV 1232mW/1309mW VDD_SOC 1694mW/1771mW
+llm before MiB 12504
+llm ready 12.77 MiB 10567
+tts before MiB 10567
+tts ready 19.16 MiB 5600
+asr before MiB 5600
+asr ready 7.96 MiB 2674
+gw before MiB 2674
+gw ready 1.23 MiB 2621
+RUN e2e_stages.py --rounds 2 --json-out runs/smokeA/e2e.json
+# label= input=/home/wwxq/apxopt/nx_harness/data/e2e/input_zh_weather.wav dur=1.04s rounds=2 ws=ws://127.0.0.1:18400/ws/voice
+run	client_ttfa_ms	first_pcm_after_eos_ms	asr_wait_ms	asr_ms	llm_ttft_ms	first_clause_ready_ms	tts_first_ms	ttfa_ms	clauses	first_clause_text	t_asr_msg_rel	t_delta1_rel	t_metrics_msg_rel	t_first_pcm_rel	t_final_rel	error
+min MiB 2140 reaped ['llm', 'tts', 'asr', 'gw', 'probe']
+Traceback (most recent call last):
+  File "/home/wwxq/apxopt/results/nx_eval_953de4/guard.py", line 66, in <module>
+    while p.poll() is None:check();time.sleep(.1)
+  File "/home/wwxq/apxopt/results/nx_eval_953de4/guard.py", line 30, in check
+    if m < 2150*1024 or swap-s>65536 or t>85000 or elapsed>5400 or shutil.disk_usage(root).free<8*2**30 or (root/'STOP').exists(): raise RuntimeError(('safety stop',phase,m,s,t))
+RuntimeError: ('safety stop', 'e2e_stages.py', 2191848, 7761248, 67500)
+===== [END] 2026-12-18T10:07:50Z (epoch 1797588470) =====
+  uptime:  18:07:50 up 1 day,  7:13,  0 users,  load average: 0.82, 0.49, 0.25
+  loadavg: 0.82 0.49 0.25 1/379 168875
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2795       11117          40        1730       12431
+    交换：       7821         242        7579
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=65406 tj_temp_mC=67906 cpu_temp_mC=67906
+  tegrastats: 12-18-2026 18:07:51 RAM 2906/15644MB (lfb 397x4MB) SWAP 242/7822MB (cached 1MB) CPU [0%@729,0%@729,5%@729,0%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@62.093C cpu@66.968C soc2@60.906C soc0@63.656C cv1@63.375C gpu@64.937C tj@66.968C soc1@62.5C cv2@59.312C VDD_IN 5856mW/6163mW VDD_CPU_GPU_CV 924mW/1155mW VDD_SOC 1541mW/1617mW
+===== [EXIT] exit_code=1 log=/home/wwxq/apxopt/logs/nx_locked_20261218T100607Z_168069.log 2026-12-18T10:07:51Z =====

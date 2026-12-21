@@ -1,0 +1,49 @@
+@startuml pipeline_sequence
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Helvetica"
+skinparam shadowing false
+skinparam sequence {
+  ArrowColor #6b7280
+  LifeLineBorderColor #d1d5db
+  ParticipantBackgroundColor #F9FAFB
+  ParticipantBorderColor #d1d5db
+}
+title TTFA 361.7 ms 的时序（p50，orin1）
+
+participant "客户端" as C
+participant "网关\n(VAD/分句/调度)" as G
+participant "ASR\n8101" as A
+participant "LLM\n8102" as L
+participant "TTS\n8104" as T
+
+== 用户说话期（不计入 TTFA） ==
+C -> G: PCM 1.04 s（32 ms/帧，实时）
+G -> G: ten-vad 逐帧判定
+note right of G
+  静音 2 帧即发 ASR（spec）
+  静音 12 帧（192 ms）收句
+end note
+G ->> A: /transcribe（提前发起）
+A -->> G: 文本 + asr_ms 167
+G -> G: t_turn_end（TTFA 起点）\nwait = 0.5 ms
+
+== TTFA 窗口 ==
+G ->> L: chat/completions (stream)
+L -->> G: 首 token　+70.2 ms
+L -->> G: 「无法获取实时天气信息，」　+173 ms
+note right of L
+  13 字 ≈ 13.3 ms/字
+  分句器必须等标点
+end note
+G -> L: SIGSTOP（仅首句合成期间）
+G ->> T: text="我无法获取实时天气信息，"
+T -->> G: 首包 2 帧 PCM　+117.8 ms
+G -> L: SIGCONT
+G -->> C: 首帧 PCM ⏱ TTFA = 361.7 ms
+
+== 后续分句（并行，不出现在 TTFA） ==
+G ->> T: text="建议您查看当地气象预报。…"
+T -->> G: 流式 PCM（5 chunks）
+G -->> C: 音频续播，total 6.96 s
+@enduml

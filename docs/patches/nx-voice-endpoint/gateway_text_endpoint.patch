@@ -1,0 +1,196 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -184,6 +184,32 @@
+         self._dynamic_guard_frames = max(
+             1, int(os.environ.get("VAD_DYNAMIC_GUARD_FRAMES", "8"))
+         )
++        # P2 opt-in text-aware endpointing (default OFF: VAD hangover only).
++        # Provisional ASR text (launched at VAD_SPEC_ASR_FRAMES) is classified
++        # into question/request/neutral/open; each class has its own silence
++        # threshold so questions stay fast while statements/requests tolerate
++        # internal pauses.  When ASR is not ready yet, finalization waits (up
++        # to a bounded cap) instead of cutting at the fixed hangover.
++        self._text_endpoint = os.environ.get("VAD_TEXT_ENDPOINT", "0") == "1"
++        self._text_ep_question_frames = max(
++            1, int(os.environ.get("VAD_TEXT_QUESTION_FRAMES", "12"))
++        )
++        self._text_ep_request_frames = max(
++            1, int(os.environ.get("VAD_TEXT_REQUEST_FRAMES", "48"))
++        )
++        self._text_ep_neutral_frames = max(
++            1, int(os.environ.get("VAD_TEXT_NEUTRAL_FRAMES", "48"))
++        )
++        self._text_ep_open_frames = max(
++            1, int(os.environ.get("VAD_TEXT_OPEN_FRAMES", "80"))
++        )
++        self._text_ep_asr_timeout_frames = max(
++            1, int(os.environ.get("VAD_TEXT_ASR_TIMEOUT_FRAMES", "90"))
++        )
++        self._text_ep_class: Optional[str] = None
++        self._text_ep_target_frames: int = 0
++        self._text_ep_text: str = ""
++        self._text_ep_task: Optional[asyncio.Task[Any]] = None
+         self._clause_before_delta = os.environ.get("GW_CLAUSE_BEFORE_DELTA", "0") == "1"
+         self._llm_stop_only_first = os.environ.get("LLM_STOP_ONLY_FIRST", "0") == "1"
+         # Hold the LLM paused for the WHOLE clause synthesis (serialize
+@@ -790,7 +816,101 @@
+             raise
+         except Exception:
+             self._endpoint_complete = None
++
++    def _reset_text_endpoint(self) -> None:
++        self._text_ep_class = None
++        self._text_ep_target_frames = 0
++        self._text_ep_text = ""
++        self._text_ep_task = None
+ 
++    def _text_endpoint_decision(self, text: str) -> Tuple[str, int]:
++        """Classify provisional ASR text into an endpointing tier.
++
++        SenseVoice/Qwen3-ASR inserts sentence punctuation even at internal
++        pauses (e.g. "这是电影最动人的一幕。" mid-sentence), so punctuation
++        alone cannot distinguish a finished statement from a pause.  The tiers
++        trade latency for pause tolerance:
++          question -> fast (192 ms), request/neutral -> 768 ms, open -> 1280 ms
++        """
++        s = (text or "").strip()
++        if not s:
++            return "neutral", self._text_ep_neutral_frames
++        if s.endswith(("？", "?", "！", "!")):
++            return "question", self._text_ep_question_frames
++        core = re.sub(r"[。\.!！?？…~～\s]+$", "", s)
++        if not core:
++            return "neutral", self._text_ep_neutral_frames
++        if core[-1] in "吗呢嘛吧啊呀啦么":
++            return "question", self._text_ep_question_frames
++        # Explicit open punctuation at the tail (rare after ASR normalization).
++        if s[-1] in "，,、；;：:…-—":
++            return "open", self._text_ep_open_frames
++        open_end_words = (
++            "因为", "所以", "但是", "可是", "不过", "而且", "并且", "然后",
++            "接着", "还有", "另外", "比如", "比如说", "例如", "就是", "如果",
++            "要是", "假如", "虽然", "尽管", "或者", "以及", "由于", "除了",
++            "包括", "和", "跟", "与", "把", "被", "让", "而",
++        )
++        if core.endswith(open_end_words):
++            return "open", self._text_ep_open_frames
++        open_start_words = (
++            "因为", "由于", "虽然", "尽管", "如果", "要是", "假如", "只要",
++            "只有", "无论", "不管", "除了", "比如", "例如", "首先", "第一",
++            "另外", "此外", "然后", "接着", "但是", "可是", "不过", "而且",
++            "并且", "所以", "因此", "包括",
++        )
++        if core.startswith(open_start_words):
++            # A fronted subordinate clause without its main-clause cue is
++            # still open; once the main clause marker appears it is a normal
++            # complete sentence (e.g. "因为...，所以...").
++            if not re.search(
++                r"所以|因此|于是|那么|就|才|但是|可是|不过|而且|并且|然后|最后|结果|还是",
++                core,
++            ):
++                return "open", self._text_ep_open_frames
++        request_starts = (
++            "请", "帮我", "麻烦", "给我", "能不能", "可以帮", "介绍一下",
++            "告诉我", "查一下", "说说", "讲讲", "列举",
++        )
++        if core.startswith(request_starts):
++            return "request", self._text_ep_request_frames
++        return "neutral", self._text_ep_neutral_frames
++
++    def _text_endpoint_poll(self) -> Tuple[Optional[str], int]:
++        """Resolve the cached endpoint tier once provisional ASR is ready."""
++        if self._text_ep_class is not None:
++            return self._text_ep_class, self._text_ep_target_frames
++        task = self._spec_task
++        task_id = id(task) if task is not None else None
++        if task is None:
++            return None, 0
++        if self._text_ep_task is not task_id:
++            # A fresh provisional ASR task for this silence stretch.
++            self._text_ep_task = task_id
++        if not task.done():
++            return None, 0
++        text = ""
++        try:
++            if not task.cancelled() and task.exception() is None:
++                res = task.result()
++                if isinstance(res, dict):
++                    text = (res.get("text") or "").strip()
++        except Exception:
++            text = ""
++        cls, frames = self._text_endpoint_decision(text)
++        self._text_ep_class = cls
++        self._text_ep_target_frames = frames
++        self._text_ep_text = text
++        if self._trace:
++            self._trc(
++                "text_endpoint_ready",
++                cls=cls,
++                frames=frames,
++                silence_frames=self._silence_frames,
++                chars=len(text),
++            )
++        return cls, frames
++
+     def _launch_spec(self) -> None:
+         if not self._speech_buf:
+             return
+@@ -804,6 +924,7 @@
+                     samples=len(audio_s16),
+                     silence_frames=self._silence_frames,
+                 )
++            self._reset_text_endpoint()
+             self._spec_task = asyncio.create_task(self._spec_asr(audio_s16))
+             self._spec_asr_epoch = self.epoch
+         if self.early_turn and self._endpoint_task is None:
+@@ -1346,6 +1467,7 @@
+         self._in_speech = False
+         self._speech_frames = 0
+         self._silence_frames = 0
++        self._reset_text_endpoint()
+ 
+     async def handle_pcm_chunk(self, pcm_bytes: bytes) -> None:
+         """Ingest raw 16kHz s16le mono PCM bytes from browser/client."""
+@@ -1374,6 +1496,7 @@
+             if self._silence_frames:
+                 # Speech came back: the speculative transcript was cut short.
+                 await self._drop_spec(reason="speech_return")
++                self._reset_text_endpoint()
+             self._silence_frames = 0
+             self._speech_frames += 1
+             self._speech_buf.append(frame_s16)
+@@ -1439,7 +1562,33 @@
+                     )
+                     return
+ 
+-                if self._silence_frames >= self.vad_hangover_frames:
++                if self._text_endpoint:
++                    ep_cls, ep_frames = self._text_endpoint_poll()
++                    if ep_cls is not None and self._silence_frames >= ep_frames:
++                        await self._finalize_user_turn(
++                            trigger=f"text_{ep_cls}(sil={self._silence_frames})"
++                        )
++                        return
++                    if (
++                        ep_cls is None
++                        and self._spec_task is None
++                        and self._silence_frames >= self.vad_hangover_frames
++                    ):
++                        # Too short for provisional ASR (<200 ms): close as a
++                        # blip at the legacy hangover instead of waiting.
++                        await self._finalize_user_turn(
++                            trigger=f"text_no_asr(sil={self._silence_frames})"
++                        )
++                        return
++                    if (
++                        ep_cls is None
++                        and self._silence_frames >= self._text_ep_asr_timeout_frames
++                    ):
++                        await self._finalize_user_turn(
++                            trigger=f"text_asr_timeout(sil={self._silence_frames})"
++                        )
++                        return
++                elif self._silence_frames >= self.vad_hangover_frames:
+                     if self._silence_frames >= self.max_wait_frames:
+                         await self._finalize_user_turn(trigger="max_wait_timeout")
+                         return

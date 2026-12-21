@@ -1,0 +1,40 @@
+===== [START] 2026-12-21T03:53:23Z (epoch 1797825203) =====
+  uptime:  11:53:23 up 4 days, 59 min,  0 users,  load average: 0.37, 0.39, 0.32
+  loadavg: 0.37 0.39 0.32 1/376 449175
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2799       10012          94        2831       12409
+    交换：       7821         282        7539
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=70187 tj_temp_mC=72125 cpu_temp_mC=72125
+  tegrastats: 12-21-2026 11:53:24 RAM 2895/15644MB (lfb 265x4MB) SWAP 282/7822MB (cached 1MB) CPU [1%@729,1%@729,0%@729,10%@729,0%@729,0%@729,0%@729,2%@729] GR3D_FREQ 0% cv0@67.218C cpu@71.75C soc2@65.625C soc0@68.437C cv1@68.218C gpu@69.687C tj@71.75C soc1@67.343C cv2@63.937C VDD_IN 5704mW/5857mW VDD_CPU_GPU_CV 925mW/1002mW VDD_SOC 1695mW/1695mW
+llm before MiB 12400
+llm ready 12.9 MiB 10752
+tts before MiB 10752
+tts ready 20.56 MiB 5957
+asr before MiB 5957
+asr ready 5.44 MiB 3459
+gw before MiB 3459
+gw ready 1.23 MiB 3403
+RUN meeting10/meeting_probe.py as4_L_R004S01C01_001-M_0026 as4_L_R004S01C01_004-M_0016 as4_L_R004S01C01_003-M_0032 as4_L_R004S01C01_007-M_0008 as4_L_R004S01C01_002-M_0062 as4_S_R004S02C01_004-F_0238 as4_S_R004S02C01_003-F_0014 as4_S_R004S02C01_005-F_0004 as4_S_R004S02C01_002-F_0004
+as4_L_R004S01C01_001-M_0026_as4_L_R004S01C01_001-M_0026 1087.17 111.23000000000002 21 None None
+as4_L_R004S01C01_004-M_0016_as4_L_R004S01C01_004-M_0016 643.76 187.18000000000006 49 None None
+as4_L_R004S01C01_003-M_0032_as4_L_R004S01C01_003-M_0032 396.97 0 31 None None
+as4_L_R004S01C01_007-M_0008_as4_L_R004S01C01_007-M_0008 691.4 36.299999999999955 77 None None
+as4_L_R004S01C01_002-M_0062_as4_L_R004S01C01_002-M_0062 708.46 82.63999999999987 75 None None
+as4_S_R004S02C01_004-F_0238_as4_S_R004S02C01_004-F_0238 591.28 388.16999999999985 42 None None
+as4_S_R004S02C01_003-F_0014_as4_S_R004S02C01_003-F_0014 956.42 351.47 18 None None
+as4_S_R004S02C01_005-F_0004_as4_S_R004S02C01_005-F_0004 669.19 327.5899999999999 38 None None
+as4_S_R004S02C01_002-F_0004_as4_S_R004S02C01_002-F_0004 777.23 406.27 61 None None
+min MiB 3080 reaped ['llm', 'tts', 'asr', 'gw', 'probe']
+===== [END] 2026-12-21T03:55:52Z (epoch 1797825352) =====
+  uptime:  11:55:52 up 4 days,  1:01,  0 users,  load average: 0.23, 0.37, 0.33
+  loadavg: 0.23 0.37 0.33 2/376 449426
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2793        9971          94        2878       12461
+    交换：       7821         282        7539
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=70593 tj_temp_mC=73125 cpu_temp_mC=73125
+  tegrastats: 12-21-2026 11:55:53 RAM 2887/15644MB (lfb 241x4MB) SWAP 282/7822MB (cached 1MB) CPU [1%@729,0%@729,3%@729,7%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@66.843C cpu@71.156C soc2@65.218C soc0@67.812C cv1@67.562C gpu@69.281C tj@71.156C soc1@66.437C cv2@63.343C VDD_IN 6932mW/7772mW VDD_CPU_GPU_CV 1232mW/1616mW VDD_SOC 2463mW/2693mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261221T035323Z_449166.log 2026-12-21T03:55:54Z =====

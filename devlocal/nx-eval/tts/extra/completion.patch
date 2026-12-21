@@ -1,0 +1,239 @@
+--- a/workers/qwen3_tts_server.py
++++ b/workers/qwen3_tts_server.py
+@@ -4,6 +4,10 @@
+ 
+     client -> {"text": "..."}\n
+     server -> [u32 len][int16 pcm] * n     (len == 0 closes the utterance)
++
++Only when TTS_COMPLETION_V1=1 and the client requests completion_v1=true,
++the final zero has a four-byte trailer: Q1OK (EOS), Q1NO (no EOS), Q1ER
++(error) or Q1ST (silence stop). No extra round trip or PCM format change.
+ 
+ Frames are written from the synthesis thread itself, so audio leaves the box
+ while the talker is still generating: the first frame is the earliest audio a
+@@ -110,9 +114,9 @@
+     try:
+         request = json.loads(buf.split(b"\n", 1)[0] or b"{}")
+     except ValueError:
+-        return "", None
++        return "", None, False
+     if not isinstance(request, dict) or not isinstance(request.get("text"), str):
+-        return "", None
++        return "", None, False
+     options = request.get("stop_silence_v1")
+     limit = None
+     if (os.environ.get("TTS_STOP_SILENCE") == "1"
+@@ -120,7 +124,9 @@
+             and all(type(n) in (int, float) and 0 < n <= 120000 for n in options)
+             and options[0] < 1):
+         limit = SilenceLimit(*options)
+-    return request["text"].strip(), limit
++    completion = (os.environ.get("TTS_COMPLETION_V1") == "1"
++                  and request.get("completion_v1") is True)
++    return request["text"].strip(), limit, completion
+ 
+ 
+ def budget_seconds(text: str) -> float:
+@@ -164,10 +170,21 @@
+         return self.payload[:n]
+ 
+ 
+-def serve_one(runner, conn: socket.socket, writer=None) -> None:
+-    text, limit = read_request(conn)
++def serve_one(runner, conn: socket.socket, writer=None) -> bytes:
++    text, limit, completion = read_request(conn)
+     if not text:
+-        return
++        return b"Q1ER" if completion else b""
++    try:
++        status = synthesize(runner, conn, writer, text, limit)
++    except Exception as error:
++        if not completion:
++            raise
++        print(f"[q3tts] request failed: {error!r}", flush=True)
++        return b"Q1ER"
++    return status if completion else b""
++
++
++def synthesize(runner, conn, writer, text, limit) -> bytes:
+     stamps = []
+     t0 = time.perf_counter()
+ 
+@@ -192,7 +209,7 @@
+     except GatewayCut as exc:
+         elapsed = (time.perf_counter() - t0) * 1000
+         print(f"[q3tts] gateway stop={exc} chunks={len(stamps)} total={elapsed:.1f}ms", flush=True)
+-        return
++        return b"Q1ST"
+     total = time.perf_counter() - t0
+     if not audio.get("complete"):
+         print(
+@@ -211,6 +228,7 @@
+         ),
+         flush=True,
+     )
++    return b"Q1OK" if audio.get("complete") else b"Q1NO"
+ 
+ 
+ def main() -> None:
+@@ -231,13 +249,14 @@
+         except OSError:
+             pass
+         conn.settimeout(120.0)
++        trailer = b""
+         try:
+-            serve_one(runner, conn, writer)
++            trailer = serve_one(runner, conn, writer)
+         except Exception as error:  # keep serving after a bad request
+             print(f"[q3tts] request failed: {error!r}", flush=True)
+         finally:
+             try:
+-                conn.sendall(struct.pack("<I", 0))
++                conn.sendall(struct.pack("<I", 0) + trailer)
+             except OSError:
+                 pass
+             try:
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -1841,6 +1841,8 @@
+                             "attempts": int(spec_clause_meta.get("attempts") or 0),
+                             "tail_cut": bool(spec_clause_meta.get("tail_cut")),
+                         }
++                        if spec_clause_extra["tail_cut"] and spec_clause_meta.get("error"):
++                            spec_clause_extra["error"] = spec_clause_meta["error"]
+                         if spec_failed:
+                             spec_clause_extra["error"] = (
+                                 spec_clause_meta.get("error") or "no_speech_onset"
+@@ -2136,10 +2138,17 @@
+                     raise ev[1]
+             await flush_prebuffer()
+             if full_reply and epoch == self.epoch:
+-                self.history = self._trim_history_copy(
+-                    [*pending_history, {"role": "assistant", "content": full_reply}]
+-                )
+-                committed = True
++                # Preserve the UI transcript, but never feed an unconfirmed
++                # spoken turn into future history or the matching KV session.
++                if os.environ.get("TTS_COMPLETION_V1") == "1" and (
++                    metrics.get("tts_failed_clauses") or metrics.get("tts_tail_cuts_clauses")
++                ):
++                    metrics["history_uncommitted"] = True
++                else:
++                    self.history = self._trim_history_copy(
++                        [*pending_history, {"role": "assistant", "content": full_reply}]
++                    )
++                    committed = True
+                 await self.send_json(
+                     {
+                         "type": "llm_final",
+@@ -2888,6 +2897,7 @@
+         win_bytes = win * 2
+         cap_windows = int(round(gap_cap_ms / win_ms)) if gap_cap_ms > 0.0 else 0
+         preroll_windows = max(0, int(round(preroll_ms / win_ms)))
++        completion = os.environ.get("TTS_COMPLETION_V1") == "1"
+         candidates = self._tts_robust_candidates(clause)
+         if meta is None:
+             meta = {}
+@@ -2920,6 +2930,8 @@
+                         loop.sock_connect(sock, (host, port)), timeout=30.0
+                     )
+                     request = {"text": tts_text}
++                    if completion:
++                        request["completion_v1"] = True
+                     # Opt in only for this exact 24 kHz robust stream contract.
+                     # A legacy worker ignores the extra field.
+                     if os.environ.get("TTS_STOP_SILENCE") == "1" and sr == 24000:
+@@ -2952,10 +2964,32 @@
+                                 break
+                             buf.extend(chunk)
+                         if len(buf) < 4:
++                            if completion:
++                                failed_error = "short_header" if buf else "stream_eof"
+                             break
+                         n = struct.unpack_from("<I", buf, 0)[0]
+                         del buf[:4]
+                         if n == 0:
++                            if completion:
++                                # A legacy zero cannot confirm EOS. A v1 worker
++                                # sends zero and status in the same sendall.
++                                while len(buf) < 4:
++                                    chunk = await asyncio.wait_for(
++                                        loop.sock_recv(sock, 4 - len(buf)), timeout=2.0
++                                    )
++                                    if not chunk:
++                                        break
++                                    buf.extend(chunk)
++                                if len(buf) < 4:
++                                    failed_error = "short_status" if buf else "missing_status"
++                                else:
++                                    failed_error = {
++                                        b"Q1OK": None, b"Q1NO": "worker_incomplete",
++                                        b"Q1ER": "worker_error", b"Q1ST": "worker_stop",
++                                    }.get(bytes(buf[:4]), "invalid_status")
++                            break
++                        if completion and (n % 2 or n > 16 * 1024 * 1024):
++                            failed_error = "invalid_frame_length"
+                             break
+                         while len(buf) < n:
+                             chunk = await asyncio.wait_for(
+@@ -2966,6 +3000,8 @@
+                                 break
+                             buf.extend(chunk)
+                         if len(buf) < n:
++                            if completion:
++                                failed_error = "short_body"
+                             break
+                         body = bytes(buf[:n])
+                         del buf[:n]
+@@ -3047,7 +3083,7 @@
+                 except asyncio.CancelledError:
+                     raise
+                 except Exception as exc:
+-                    failed_error = repr(exc)
++                    failed_error = ("transport_" + type(exc).__name__) if completion else repr(exc)
+                     if self._trace:
+                         self._trc(
+                             "tts_attempt_error", attempt=attempt, error=repr(exc)
+@@ -3063,6 +3099,11 @@
+                         except OSError:
+                             pass
+                 if emitted:
++                    if completion:
++                        if tail_aborted:
++                            failed_error = "silence_stall"
++                        # Once PCM has escaped, retrying would repeat a prefix.
++                        tail_aborted = tail_aborted or bool(failed_error)
+                     meta["failed"] = False
+                     meta["tail_cut"] = bool(tail_aborted)
+                     meta["tts_text"] = tts_text
+@@ -3583,6 +3624,8 @@
+                             int(metrics.get("tts_failed_clauses") or 0) + 1
+                         )
+                     if clause_meta.get("tail_cut"):
++                        if clause_meta.get("error"):
++                            clause_payload["error"] = clause_meta["error"]
+                         metrics["tts_tail_cuts_clauses"] = (
+                             int(metrics.get("tts_tail_cuts_clauses") or 0) + 1
+                         )
+@@ -3678,10 +3721,17 @@
+ 
+             full_reply = "".join(assistant_chunks).strip()
+             if full_reply and epoch == self.epoch:
+-                self.history = self._trim_history_copy(
+-                    [*pending_history, {"role": "assistant", "content": full_reply}]
+-                )
+-                committed = True
++                # Preserve the UI transcript, but never feed an unconfirmed
++                # spoken turn into future history or the matching KV session.
++                if os.environ.get("TTS_COMPLETION_V1") == "1" and (
++                    metrics.get("tts_failed_clauses") or metrics.get("tts_tail_cuts_clauses")
++                ):
++                    metrics["history_uncommitted"] = True
++                else:
++                    self.history = self._trim_history_copy(
++                        [*pending_history, {"role": "assistant", "content": full_reply}]
++                    )
++                    committed = True
+                 await self.send_json(
+                     {"type": "llm_final", "epoch": epoch, "text": full_reply, "metrics": metrics}
+                 )

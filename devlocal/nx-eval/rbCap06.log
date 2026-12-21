@@ -1,0 +1,29 @@
+===== [START] 2026-12-18T13:56:44Z (epoch 1797602204) =====
+  uptime:  21:56:44 up 1 day, 11:02,  0 users,  load average: 0.15, 0.28, 0.70
+  loadavg: 0.15 0.28 0.70 3/403 222510
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2760        7983          43        4899       12558
+    交换：       7821         360        7461
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=73250 tj_temp_mC=75531 cpu_temp_mC=75531
+  tegrastats: 12-18-2026 21:56:45 RAM 2878/15644MB (lfb 215x4MB) SWAP 360/7822MB (cached 1MB) CPU [4%@1984,1%@1984,100%@1984,0%@1984,0%@729,1%@729,1%@729,0%@729] GR3D_FREQ 0% cv0@71C cpu@75.468C soc2@68.906C soc0@71.437C cv1@71.5C gpu@72.968C tj@75.468C soc1@70.625C cv2@67.125C VDD_IN 7391mW/7162mW VDD_CPU_GPU_CV 2310mW/2079mW VDD_SOC 1693mW/1694mW
+asr before MiB 12560
+asr ready 5.93 MiB 11790
+RUN readback/readback.py --voice runs/fitCap06
+voice:runs/fitCap06 w00_weather_w00_weather ok 0.0
+voice:runs/fitCap06 w03_fruits_w03_fruits ok 0.0
+voice:runs/fitCap06 n02_short_command_n02_short_command ok 0.0
+voice:runs/fitCap06 w_30s_w_30s ok 1.0
+min MiB 10302 reaped ['asr', 'probe']
+===== [END] 2026-12-18T13:56:53Z (epoch 1797602213) =====
+  uptime:  21:56:53 up 1 day, 11:02,  0 users,  load average: 0.20, 0.29, 0.70
+  loadavg: 0.20 0.29 0.70 2/405 222626
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2745        7340          43        5557       12572
+    交换：       7821         360        7461
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=72781 tj_temp_mC=75000 cpu_temp_mC=75000
+  tegrastats: 12-18-2026 21:56:54 RAM 2865/15644MB (lfb 187x4MB) SWAP 360/7822MB (cached 1MB) CPU [1%@729,0%@729,0%@729,0%@729,0%@729,0%@729,3%@729,0%@729] GR3D_FREQ 0% cv0@69.781C cpu@73.718C soc2@67.906C soc0@70.468C cv1@70.406C gpu@71.937C tj@73.718C soc1@69.656C cv2@66.125C VDD_IN 6778mW/7926mW VDD_CPU_GPU_CV 1232mW/1769mW VDD_SOC 2002mW/2462mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T130730Z_211828.log 2026-12-18T13:56:54Z =====

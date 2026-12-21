@@ -1,0 +1,312 @@
+===== [START] 2026-12-18T10:45:16Z (epoch 1797590716) =====
+  uptime:  18:45:16 up 1 day,  7:51,  0 users,  load average: 0.30, 0.65, 1.07
+  loadavg: 0.30 0.65 1.07 1/413 180742
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2844       10948          48        1850       12440
+    交换：       7821         246        7575
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=71750 tj_temp_mC=73562 cpu_temp_mC=73562
+  tegrastats: 12-18-2026 18:45:17 RAM 2972/15644MB (lfb 291x4MB) SWAP 246/7822MB (cached 1MB) CPU [5%@729,0%@729,2%@729,0%@729,1%@729,0%@729,64%@729,0%@729] GR3D_FREQ 0% cv0@68.75C cpu@73.218C soc2@67.125C soc0@69.656C cv1@69.718C gpu@70.968C tj@73.218C soc1@68.687C cv2@65.312C VDD_IN 6624mW/6701mW VDD_CPU_GPU_CV 1694mW/1694mW VDD_SOC 1694mW/1694mW
+RUN build.py llm/rebuild.sh
+patching file llm-server/src/main.rs
+patching file llm-server/src/stream_text.rs
+
+running 4 tests
+test tests::reject_non_prefix ... ok
+test tests::first_visible_delta_can_arrive_late ... ok
+test tests::literal_or_truncated_end_matches_batch_decode ... ok
+test tests::split_hanzi_and_next_character ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+warning: apxinf-cuda-new@0.1.0: conv1d cuDNN provider: enabled (/home/wwxq/.nx16g/cudnn9/include)
+warning: apxinf-cuda-new@0.1.0: GEMM targets selected explicitly
+warning: apxinf-cuda-new@0.1.0: GEMM targets: sm_87 (CUTLASS sm_87)
+warning: unused import: `rope::apply_precomputed`
+  --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-cuda-new/src/ops/rope/mod.rs:28:16
+   |
+28 | pub(crate) use rope::apply_precomputed;
+   |                ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-cuda-new/src/ops/quantization/fixed.rs:103:9
+    |
+103 |     let mut values = ctx.allocate_output(Shape::new(vec![rows, inner]), DType::I8)?;
+    |         ----^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-cuda-new/src/ops/quantization/fixed.rs:104:9
+    |
+104 |     let mut scales = ctx.allocate_output(Shape::new(vec![rows]), DType::F32)?;
+    |         ----^^^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: enum `Semantic` is never used
+ --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-cuda-new/src/ops/relative_attention/contracts.rs:9:17
+  |
+9 | pub(crate) enum Semantic {
+  |                 ^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated items `ALL` and `doc_id` are never used
+  --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-cuda-new/src/ops/relative_attention/contracts.rs:14:22
+   |
+13 | impl Semantic {
+   | ------------- associated items in this implementation
+14 |     pub(crate) const ALL: [Self; 1] = [Self::RelativeAttention];
+   |                      ^^^
+15 |
+16 |     pub(crate) fn doc_id(self) -> &'static str {
+   |                   ^^^^^^
+
+warning: variant `Precomputed` is never constructed
+  --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-cuda-new/src/ops/rope/rope.rs:15:5
+   |
+13 | pub(super) enum ApplyRotation<'a> {
+   |                 ------------- variant in this enum
+14 |     PositionOffset(usize),
+15 |     Precomputed {
+   |     ^^^^^^^^^^^
+
+warning: function `apply_precomputed` is never used
+   --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-cuda-new/src/ops/rope/rope.rs:369:15
+    |
+369 | pub(crate) fn apply_precomputed(
+    |               ^^^^^^^^^^^^^^^^^
+
+warning: field `max_seq_len` is never read
+ --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-cpu/src/kv_cache.rs:9:5
+  |
+5 | pub struct CpuKVCache {
+  |            ---------- field in this struct
+...
+9 |     max_seq_len: usize,
+  |     ^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `apxinf-cuda-new` (lib) generated 7 warnings (run `cargo fix --lib -p apxinf-cuda-new` to apply 3 suggestions)
+warning: `apxinf-cpu` (lib) generated 1 warning
+warning: variable does not need to be mutable
+   --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/cuda_gpt_sovits/ops.rs:578:9
+    |
+578 |     let mut out = alloc(ctx, &[rows, cols])?;
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/cuda_gpt_sovits/ops.rs:607:9
+    |
+607 |     let mut out = alloc(ctx, &[rows, cols])?;
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/qwen3_tts/code2wav.rs:1198:17
+     |
+1198 |             let mut pointwise = alloc(ctx, &[rows, out_channels])?;
+     |                 ----^^^^^^^^^
+     |                 |
+     |                 help: remove this `mut`
+
+warning: unused variable: `k_heads`
+   --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/qwen3_tts/code_predictor.rs:302:23
+    |
+302 |         let (q_heads, k_heads) = if switches.qk_norm_rope && switches.qk_rope_pair {
+    |                       ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_k_heads`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/qwen3_tts/decoder.rs:711:13
+    |
+711 |         let mut attn_out = view_rows(&ws.attn_out, 0, tokens, TXT_HEADS * TXT_HEAD_DIM)?;
+    |             ----^^^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: type `DitScratch` is more private than the item `cuda_cosmos_policy::model::blocks::bf16::Bf16Blocks::encode_observation`
+    --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/cuda_cosmos_policy/model/blocks/bf16.rs:2159:5
+     |
+2159 | /     pub fn encode_observation(
+2160 | |         &mut self,
+2161 | |         gemm: &GemmPolicy,
+2162 | |         attention: &AttentionPolicy,
+...    |
+2165 | |         condition_bf16: &Tensor,
+2166 | |     ) -> Result<()> {
+     | |___________________^ method `cuda_cosmos_policy::model::blocks::bf16::Bf16Blocks::encode_observation` is reachable at visibility `pub(in crate::cuda_cosmos_policy::model)`
+     |
+note: but type `DitScratch` is only usable at visibility `pub(in crate::cuda_cosmos_policy::model::blocks::bf16)`
+    --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/cuda_cosmos_policy/model/blocks/bf16.rs:1401:5
+     |
+1401 |     pub(in crate::cuda_cosmos_policy::model::blocks::bf16) struct DitScratch {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     = note: `#[warn(private_interfaces)]` on by default
+
+warning: type `DitScratch` is more private than the item `cuda_cosmos_policy::model::blocks::bf16::Bf16Blocks::denoise_step`
+    --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/cuda_cosmos_policy/model/blocks/bf16.rs:2246:5
+     |
+2246 | /     pub fn denoise_step(
+2247 | |         &self,
+2248 | |         index: usize,
+2249 | |         gemm: &GemmPolicy,
+...    |
+2252 | |         condition: &Tensor,
+2253 | |     ) -> Result<()> {
+     | |___________________^ method `cuda_cosmos_policy::model::blocks::bf16::Bf16Blocks::denoise_step` is reachable at visibility `pub(in crate::cuda_cosmos_policy::model)`
+     |
+note: but type `DitScratch` is only usable at visibility `pub(in crate::cuda_cosmos_policy::model::blocks::bf16)`
+    --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/cuda_cosmos_policy/model/blocks/bf16.rs:1401:5
+     |
+1401 |     pub(in crate::cuda_cosmos_policy::model::blocks::bf16) struct DitScratch {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: field `steps` is never read
+  --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/cuda_cosmos_policy/model/mod.rs:51:5
+   |
+49 | pub(super) struct CosmosPolicyModel {
+   |                   ----------------- field in this struct
+50 |     blocks: Bf16Blocks,
+51 |     steps: usize,
+   |     ^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `last_row` is never used
+ --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/backend.rs:6:15
+  |
+6 | pub(crate) fn last_row(tensor: &Tensor) -> Result<Tensor> {
+  |               ^^^^^^^^
+
+warning: associated function `llama_like` is never used
+  --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/decode_graph.rs:51:12
+   |
+50 | impl DecodeGraphConfig {
+   | ---------------------- associated function in this implementation
+51 |     pub fn llama_like(
+   |            ^^^^^^^^^^
+
+warning: method `run` is never used
+  --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_asr/model/frontend.rs:91:12
+   |
+38 | impl Frontend {
+   | ------------- method in this implementation
+...
+91 |     pub fn run(&self, ctx: &Context, waveform: &Tensor, valid_frames: usize) -> Result<Tensor> {
+   |            ^^^
+
+warning: function `forward_text` is never used
+   --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/d3/model.rs:186:15
+    |
+186 | pub(crate) fn forward_text(
+    |               ^^^^^^^^^^^^
+
+warning: associated function `from_map` is never used
+  --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/gr00t/backbone/vision_weights.rs:59:12
+   |
+58 | impl Qwen3VLVisionWeights {
+   | ------------------------- associated function in this implementation
+59 |     pub fn from_map(cfg: &Qwen3VLConfig, mut tensors: HashMap<String, Tensor>) -> Result<Self> {
+   |            ^^^^^^^^
+
+warning: field `backend` is never read
+  --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/pi05/model/calibration.rs:13:5
+   |
+12 | pub struct Pi05CalibrationObserver {
+   |            ----------------------- field in this struct
+13 |     backend: Arc<Context>,
+   |     ^^^^^^^
+
+warning: method `run` is never used
+  --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/qwen3_asr/frontend.rs:92:12
+   |
+39 | impl Frontend {
+   | ------------- method in this implementation
+...
+92 |     pub fn run(&self, ctx: &Context, waveform: &Tensor, valid_frames: usize) -> Result<Tensor> {
+   |            ^^^
+
+warning: method `set_vision_contract` is never used
+  --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/qwen38/llm.rs:56:19
+   |
+55 | impl Qwen38 {
+   | ----------- method in this implementation
+56 |     pub(crate) fn set_vision_contract(&mut self, contract: crate::vision_preprocess::VisionContract) {
+   |                   ^^^^^^^^^^^^^^^^^^^
+
+warning: method `next_token_host` is never used
+  --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/qwen38/model.rs:57:19
+   |
+52 | impl Scratch {
+   | ------------ method in this implementation
+...
+57 |     pub(crate) fn next_token_host(&self) -> i32 {
+   |                   ^^^^^^^^^^^^^^^
+
+warning: function `decode_step` is never used
+   --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/qwen38/model.rs:531:15
+    |
+531 | pub(crate) fn decode_step(
+    |               ^^^^^^^^^^^
+
+warning: function `set_position` is never used
+   --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/qwen38/model_runner.rs:396:15
+    |
+396 | pub(crate) fn set_position(scratch: &Scratch, pos: usize) {
+    |               ^^^^^^^^^^^^
+
+warning: function `checkpoint` is never used
+  --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/qwen38/weights.rs:16:15
+   |
+16 | pub(crate) fn checkpoint(path: &Path) -> HashMap<String, Tensor> {
+   |               ^^^^^^^^^^
+
+warning: method `denoise_step` is never used
+    --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/smolvla/model.rs:1045:8
+     |
+ 410 | impl SmolVlaModel {
+     | ----------------- method in this implementation
+...
+1045 |     fn denoise_step(&self, state: &Tensor, time: f32, prefix: &PrefixStates) -> Result<Tensor> {
+     |        ^^^^^^^^^^^^
+
+warning: field `hidden` is never read
+    --> /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/apxinf-unified/crates/apxinf-model/src/smolvla/model.rs:1296:5
+     |
+1291 | pub struct PrefixStates {
+     |            ------------ field in this struct
+...
+1296 |     hidden: Tensor,
+     |     ^^^^^^
+
+warning: `apxinf-model` (lib) generated 22 warnings (run `cargo fix --lib -p apxinf-model` to apply 5 suggestions)
+   Compiling apxinf-llm-server v0.1.0 (/home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/src/llm-server)
+    Finished `release` profile [optimized] target(s) in 14.66s
+205b944704719d3ef0daecd628411ec9c6e1b921b0a64cbab3e1b893853b03c9  /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/original/apxinf-llm-server
+3faa6808b9086fcd86841fcf222145ff6344f4f4478e59d90f845a8567753e51  /home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/utf8/apxinf-llm-server
+min MiB 12083 reaped ['probe']
+===== [END] 2026-12-18T10:45:34Z (epoch 1797590734) =====
+  uptime:  18:45:34 up 1 day,  7:51,  0 users,  load average: 0.64, 0.70, 1.08
+  loadavg: 0.64 0.70 1.08 1/415 180923
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2835       10495          48        2312       12449
+    交换：       7821         246        7575
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=69562 tj_temp_mC=71468 cpu_temp_mC=71750
+  tegrastats: 12-18-2026 18:45:35 RAM 2961/15644MB (lfb 293x4MB) SWAP 246/7822MB (cached 1MB) CPU [3%@729,2%@729,3%@729,1%@729,3%@729,1%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@66.812C cpu@70.968C soc2@65C soc0@67.75C cv1@67.593C gpu@69.156C tj@70.968C soc1@66.812C cv2@63.437C VDD_IN 5856mW/6010mW VDD_CPU_GPU_CV 925mW/1079mW VDD_SOC 1541mW/1541mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T102258Z_177631.log 2026-12-18T10:45:35Z =====

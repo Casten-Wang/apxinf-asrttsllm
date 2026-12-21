@@ -1,0 +1,155 @@
+--- a/nx_system_probe.py
++++ b/nx_system_probe.py
+@@ -104,9 +104,20 @@
+     pcm_store = bytearray() if args.save_pcm_dir else None
+     timeout = float(args.timeout)
+     done = False
++    pcm_stats: Dict[str, Any] = {
++        "active_ms": 0.0,
++        "silence_ms": 0.0,
++        "max_silence_ms": 0.0,
++        "cur_silence_ms": 0.0,
++        "windows": 0,
++    }
++    pcm_act_rem = bytearray()
++    pcm_act_sr: Optional[int] = None
++    pcm_win_ms = 5.0
++    pcm_threshold = 0.010
+ 
+     async def reader() -> None:
+-        nonlocal done
++        nonlocal done, pcm_act_sr
+         while not done:
+             try:
+                 msg = await asyncio.wait_for(ws.recv(), timeout=timeout)
+@@ -137,6 +148,32 @@
+                 rec["pcm_chunks_meta"].append(
+                     {"t_abs": now, "bytes": len(body), "sr": sr}
+                 )
++                if body and sr:
++                    if pcm_act_sr is None:
++                        pcm_act_sr = int(sr)
++                    win = max(1, int(round(pcm_act_sr * pcm_win_ms / 1000.0)))
++                    pcm_act_rem.extend(body)
++                    n_win = (len(pcm_act_rem) // 2) // win
++                    if n_win > 0:
++                        data = bytes(pcm_act_rem[: n_win * win * 2])
++                        del pcm_act_rem[: n_win * win * 2]
++                        arr = (
++                            np.frombuffer(data, dtype=np.int16)
++                            .astype(np.float32)
++                            .reshape(n_win, win)
++                            * (1.0 / 32768.0)
++                        )
++                        rms = np.sqrt(np.mean(arr * arr, axis=1))
++                        for rr in rms:
++                            pcm_stats["windows"] += 1
++                            if float(rr) > pcm_threshold:
++                                pcm_stats["active_ms"] += pcm_win_ms
++                                pcm_stats["cur_silence_ms"] = 0.0
++                            else:
++                                pcm_stats["silence_ms"] += pcm_win_ms
++                                pcm_stats["cur_silence_ms"] += pcm_win_ms
++                                if pcm_stats["cur_silence_ms"] > pcm_stats["max_silence_ms"]:
++                                    pcm_stats["max_silence_ms"] = pcm_stats["cur_silence_ms"]
+                 continue
+             data = json.loads(msg)
+             kind = data.get("type")
+@@ -189,6 +226,10 @@
+                         "tts_ms": data.get("tts_ms"),
+                         "audio_ms": data.get("audio_ms"),
+                         "sample_rate": data.get("sample_rate"),
++                        "failed": data.get("failed"),
++                        "speech_ms": data.get("speech_ms"),
++                        "attempts": data.get("attempts"),
++                        "tail_cut": data.get("tail_cut"),
+                     }
+                 )
+                 if rec.get("first_clause_text") is None:
+@@ -235,6 +276,14 @@
+     rec["pcm_sha256"] = pcm_hash.hexdigest()
+     if pcm_store is not None and rec.get("pcm_chunks", 0) > 0:
+         rec["_pcm_store"] = bytes(pcm_store)
++    rec["pcm_active_ms"] = round(pcm_stats["active_ms"], 1)
++    rec["pcm_silence_ms"] = round(pcm_stats["silence_ms"], 1)
++    rec["pcm_max_silence_ms"] = round(pcm_stats["max_silence_ms"], 1)
++    rec["pcm_trailing_silence_ms"] = round(pcm_stats["cur_silence_ms"], 1)
++    tot_win = pcm_stats["active_ms"] + pcm_stats["silence_ms"]
++    rec["pcm_silence_ratio"] = (
++        round(pcm_stats["silence_ms"] / tot_win, 4) if tot_win > 0 else None
++    )
+     if not rec.get("llm_deltas"):
+         rec["llm_deltas"] = ""
+     return rec
+@@ -388,6 +437,10 @@
+                 "text": c.get("text"),
+                 "tts_ms": c.get("tts_ms"),
+                 "audio_ms": c.get("audio_ms"),
++                "failed": c.get("failed"),
++                "speech_ms": c.get("speech_ms"),
++                "attempts": c.get("attempts"),
++                "tail_cut": c.get("tail_cut"),
+             }
+             for c in clauses
+         ]
+@@ -396,6 +449,25 @@
+     rec["clause_audio_mismatch_ms"] = round(
+         (rec.get("pcm_audio_ms") or 0.0) - clause_audio_ms, 1
+     )
++    rec["clauses_failed"] = sum(1 for c in clauses if c.get("failed"))
++    rec["clauses_tail_cut"] = sum(1 for c in clauses if c.get("tail_cut"))
++    speech_vals = [
++        float(c.get("speech_ms"))
++        for c in clauses
++        if isinstance(c.get("speech_ms"), (int, float))
++    ]
++    if clauses and len(speech_vals) == len(clauses):
++        rec["clauses_speech_ms_sum"] = round(sum(speech_vals), 1)
++        rec["clause_speech_mismatch_ms"] = round(
++            (rec.get("pcm_active_ms") or 0.0) - sum(speech_vals), 1
++        )
++        rec["clauses_speech_low"] = sum(
++            1
++            for c in clauses
++            if (c.get("audio_ms") or 0.0) > 50.0
++            and isinstance(c.get("speech_ms"), (int, float))
++            and float(c.get("speech_ms")) < 30.0
++        )
+     if clauses and rec.get("first_clause_text") is None:
+         rec["first_clause_text"] = clauses[0].get("text") or ""
+ 
+@@ -554,6 +626,14 @@
+         "pcm_chunks",
+         "clauses_seen",
+         "clause_audio_mismatch_ms",
++        "clauses_failed",
++        "clauses_tail_cut",
++        "clauses_speech_ms_sum",
++        "clause_speech_mismatch_ms",
++        "pcm_active_ms",
++        "pcm_silence_ratio",
++        "pcm_max_silence_ms",
++        "pcm_trailing_silence_ms",
+     ]
+     summary: Dict[str, Any] = {}
+     for k in summary_keys:
+@@ -595,6 +675,19 @@
+             failures.append(
+                 f"turn{idx}:clause_audio_mismatch={rec.get('clause_audio_mismatch_ms')}"
+             )
++        if rec.get("clauses_failed"):
++            failures.append(f"turn{idx}:failed_clauses={rec.get('clauses_failed')}")
++        if rec.get("clauses_speech_low"):
++            failures.append(f"turn{idx}:low_speech_clauses={rec.get('clauses_speech_low')}")
++        if (
++            isinstance(rec.get("clause_speech_mismatch_ms"), (int, float))
++            and abs(rec["clause_speech_mismatch_ms"]) > 120.0
++        ):
++            failures.append(
++                f"turn{idx}:clause_speech_mismatch={rec.get('clause_speech_mismatch_ms')}"
++            )
++        if (rec.get("pcm_audio_ms") or 0.0) > 300.0 and (rec.get("pcm_active_ms") or 0.0) < 50.0:
++            failures.append(f"turn{idx}:all_silent_pcm_active={rec.get('pcm_active_ms')}")
+     if args.strict:
+         if failures:
+             print("# STRICT_FAIL " + "; ".join(failures), flush=True)

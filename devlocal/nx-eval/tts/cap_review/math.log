@@ -1,0 +1,50 @@
+.{'streams': 2220, 'retries_checked': 8880, 'unchanged': 608, 'dev': [('fitZP04', 'w00_weather', 2, 9), ('fitZP04', 'w03_fruits', 3, 12), ('fitZP04', 'n02_short_command', 3, 12), ('fitZP04', 's1_t01', 3, 13), ('fitZP04', 's1_t02', 3, 13), ('fitZP04', 's1_t03', 2, 8), ('fitZP04', 's1_t04', 1, 4), ('fitZP04', 's1_t05', 1, 4), ('fitZP04', 's1_t06', 1, 4), ('devZ23', 'w06_long_input', 17, 83), ('devZ23', 'w04_story', 4, 16), ('devZ23', 'n04_q_pause350', 3, 13), ('devZ23', 'n05_s_pause600', 2, 8), ('devZ23', 's1_t01', 3, 12), ('devZ23', 's1_t02', 2, 8), ('devZ23', 's1_t03', 4, 18)], 'examples': {'3>2': ['32。', '3大于2。'], '3.14>3': ['3.143。', '3.14大于3。'], '5*8': ['58。', '5乘以8。'], '5 * 8': ['5 8。', '5乘以8。'], '3 >= 2': ['3 = 2。', '3大于等于2。'], '-3.5>-5': ['-3.5-5。', '-3.5大于-5。'], '5 * -2.3': ['5 -2.3。', '5乘以-2.3。'], '10%>9%': ['10%9%。', '10%大于9%。'], '120*45>500': ['12045500。', '120乘以45大于500。'], '２>１': ['２１。', '２大于１。'], '1,250.50 * 2': ['1,250.50 2。', '1,250.50乘以2。'], '3 * 4 * 5': ['3 4 5。', '3乘以4乘以5。']}}
+/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/tmpf51mo2ft/candidate -5度。 ['-5度。', '-5度！', '-5度，。', '-5度。，。']
+/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/tmpf51mo2ft/candidate 3.14元。 ['3.14元。', '3.14元！', '3.14元，。', '3.14元。，。']
+/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/tmpf51mo2ft/candidate 明天，-7度。 ['明天，-7度。', '明天，-7度！', '明天，-7度，。', '明天，-7度。，。']
+/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/tmpf51mo2ft/candidate 气温为-3.5度。 ['气温为-3.5度。', '气温为-3.5度！', '气温为-3.5度，。', '气温为-3.5度。，。']
+/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/tmpf51mo2ft/candidate 9:35发车。 ['9:35发车。', '9:35发车！', '9:35发车，。', '9:35发车。，。']
+PASS /Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/tmpf51mo2ft/candidate 896 streams 3584 retry variants
+Patched J/JK: PASS 46 scenarios, keyed retries, two concurrent sessions, stale cleanup
+J replay of devB deltas: offsets out of range in 15/16 original epochs, 0 patched. Historical splits unchanged.
+Passed 42 packet/resume cases + 6 clock checks. Ordinary 165+165ms and adopted 165+165ms. TTFA unchanged.
+B/D/J/patched no-onset retry, exhaustion & post-onset stall passed. J inflight immediately after close 1 -> 0.
+All 10 ttsB packet replays byte-identical through J and patched gateway. med 5ms hits 115/460ms, 10ms first 460ms.
+Passed 252 turns in ordinary/live/buffered with both PCM writers, 36 original false successes reproduced.
+Passed 120 worker protocol comparisons. Healthy PCM byte exact. No audible retries. History and KV verified.
+Passed 84 normal/partial/disabled/long turns and 30 next-turn chains
+Passed 37 LLM/UI failures, cancellations, stale epochs, keys and owners, plus two concurrent sessions
+Passed 54 direct races and following turns for /Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/tmpf51mo2ft/candidate
+[gw] turn_end lag=1.4ms trigger=explicit_eos speech=32.03s
+[gw] turn_end lag=1.5ms trigger=explicit_eos speech=32.03s
+.[gw] turn_end lag=0.5ms trigger=explicit_eos speech=32.03s
+[gw] asr spec=True wait=0.4ms used=False
+[gw] llm_start at=0.9ms
+.[gw] turn_end lag=3.4ms trigger=max_speech_len speech=28.00s
+[gw] asr spec=False wait=0.2ms used=False
+[gw] llm_start at=0.3ms
+.[gw] turn_end lag=3.9ms trigger=max_speech_len speech=36.00s
+[gw] asr spec=False wait=0.1ms used=False
+[gw] llm_start at=0.7ms
+[gw] turn_end lag=0.4ms trigger=edge_max_buffer speech=36.00s
+[gw] asr spec=False wait=0.2ms used=False
+[gw] llm_start at=0.9ms
+.[gw] turn_end lag=3.4ms trigger=explicit_eos speech=32.00s
+[gw] asr spec=False wait=0.2ms used=False
+[gw] turn_end lag=3.4ms trigger=explicit_eos speech=32.00s
+[gw] asr spec=False wait=0.2ms used=False
+.[gw] turn_end lag=4.3ms trigger=explicit_eos speech=34.99s
+[gw] asr spec=False wait=0.3ms used=False
+[gw] llm_start at=0.9ms
+.[gw] turn_end lag=0.4ms trigger=explicit_eos speech=32.05s
+[gw] asr spec=True wait=0.4ms used=True
+[gw] llm_start at=0.4ms
+[gw] turn_end lag=0.7ms trigger=explicit_eos speech=32.05s
+[gw] asr spec=True wait=1.0ms used=True
+[gw] llm_start at=1.0ms
+.....
+----------------------------------------------------------------------
+Ran 12 tests in 0.121s
+
+OK
+PASS /Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/tmpf51mo2ft/candidate /Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/tts/cap_review/tmpf51mo2ft/Cap/gateway

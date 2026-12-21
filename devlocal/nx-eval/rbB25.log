@@ -1,0 +1,50 @@
+===== [START] 2026-12-18T11:41:49Z (epoch 1797594109) =====
+  uptime:  19:41:49 up 1 day,  8:47,  0 users,  load average: 0.12, 0.67, 1.20
+  loadavg: 0.12 0.67 1.20 1/444 194292
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2811        8078          44        4753       12514
+    交换：       7821         349        7472
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=74437 tj_temp_mC=76406 cpu_temp_mC=76687
+  tegrastats: 12-18-2026 19:41:51 RAM 2914/15644MB (lfb 273x4MB) SWAP 350/7822MB (cached 1MB) CPU [7%@1984,4%@1984,5%@1984,68%@1984,3%@729,5%@729,3%@729,4%@729] GR3D_FREQ 0% cv0@72C cpu@76.187C soc2@69.75C soc0@72.437C cv1@72.406C gpu@73.843C tj@76.187C soc1@71.5C cv2@67.937C VDD_IN 6932mW/6625mW VDD_CPU_GPU_CV 1848mW/1463mW VDD_SOC 1694mW/1772mW
+asr before MiB 12507
+asr ready 6.03 MiB 11595
+RUN readback/readback.py --voice runs/refB-common
+voice:runs/refB-common base_w00_weather ok 0.0
+voice:runs/refB-common base_w01_greet ok 0.0
+voice:runs/refB-common base_w02_sky ok 0.0
+voice:runs/refB-common base_w03_fruits ok 0.016129032258064516
+voice:runs/refB-common base_w04_story ok 0.0
+voice:runs/refB-common base_w05_cpu_gpu ok 0.05853658536585366
+voice:runs/refB-common base_w06_long_input ok 0.0106951871657754
+voice:runs/refB-common base_q_e08 ok 0.0
+voice:runs/refB-common base_q_f02 ok 0.044444444444444446
+voice:runs/refB-common base_q_f09 ok 0.010101010101010102
+voice:runs/refB-common base_q_y03 ok 0.0
+voice:runs/refB-common base_w_10s ok 0.0
+voice:runs/refB-common base_w_1s ok 0.0
+voice:runs/refB-common base_w_1s_boundary ok 0.0
+voice:runs/refB-common base_w_2s ok 0.0
+voice:runs/refB-common base_w_30s ok ['interruption_or_mixed_epochs']
+voice:runs/refB-common base_n01_short_statement ok 0.0
+voice:runs/refB-common base_n02_short_command ok 0.0
+voice:runs/refB-common base_n03_math_question ok 1.2727272727272727
+voice:runs/refB-common base_n04_q_pause350 ok 0.0
+voice:runs/refB-common base_n05_s_pause600 ok 0.0
+voice:runs/refB-common base_n06_open_pause1000 ok 0.0
+voice:runs/refB-common base_n07_open_trailing ok 0.0
+voice:runs/refB-common base_p01_qf09_pause660 ok 0.010101010101010102
+voice:runs/refB-common base_p04_long_pause600 ok 0.0106951871657754
+min MiB 10245 reaped ['asr', 'probe']
+===== [END] 2026-12-18T11:42:19Z (epoch 1797594139) =====
+  uptime:  19:42:19 up 1 day,  8:48,  0 users,  load average: 0.18, 0.64, 1.17
+  loadavg: 0.18 0.64 1.17 2/442 194394
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2810        6894          44        5938       12515
+    交换：       7821         349        7472
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=74843 tj_temp_mC=77218 cpu_temp_mC=77593
+  tegrastats: 12-18-2026 19:42:20 RAM 2913/15644MB (lfb 122x4MB) SWAP 350/7822MB (cached 1MB) CPU [0%@729,1%@729,2%@729,1%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@71.531C cpu@75.281C soc2@69.593C soc0@72.156C cv1@71.968C gpu@73.593C tj@75.375C soc1@71.218C cv2@67.656C VDD_IN 7545mW/8384mW VDD_CPU_GPU_CV 1231mW/1769mW VDD_SOC 2770mW/2922mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T105541Z_182269.log 2026-12-18T11:42:20Z =====

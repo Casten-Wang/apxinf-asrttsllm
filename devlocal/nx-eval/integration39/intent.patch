@@ -1,0 +1,22 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -2591,8 +2591,8 @@
+     def _confirmed_barge(self) -> bool:
+         # A partial transcript is an onset hint only. Never commit it to history
+         # or submit it as the final text. Sustained speech bypasses this hint.
+-        if self._speech_frames == 11 and not self._barge_probe:
+-            audio = np.concatenate(self._speech_buf[-15:])
++        if self._speech_frames == 16 and not self._barge_probe:
++            audio = np.concatenate(self._speech_buf[-20:])
+             if not self._edge_is_noise_like(audio)[0]:
+                 task = asyncio.create_task(self._spec_asr(audio))
+                 self._barge_probe = task
+@@ -2605,7 +2605,7 @@
+             return False
+         text = (task.result() or {}).get("text") or ""
+         matched = bool(re.match(r"^(?:请|先|快|马上|你先|哎|喂|麻烦你)*"
+-                             r"(?:停|取消|暂停|等等|等一下|等会|换|别|不对|不要|打住|错了|重来|重新)",
++                             r"(?:停|取消|暂停|等等|等一下|等会|换|别|不对|不要|打住|错了|重来|重新|算了(?=$|[，,。！!. ]))",
+                              text.strip()))
+         if getattr(self, "_barge_semantic_log", False):
+             self._log_barge_hint(task, matched)

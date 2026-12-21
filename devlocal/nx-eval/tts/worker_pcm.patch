@@ -1,0 +1,67 @@
+--- a/workers/qwen3_tts_server.py
++++ b/workers/qwen3_tts_server.py
+@@ -97,7 +97,30 @@
+     return min(MAX_SECONDS, 1.0 + 0.6 * chars)
+ 
+ 
+-def serve_one(runner, conn: socket.socket) -> None:
++class PcmWriter:
++    """One reusable packet buffer per synchronous worker. sendall finishes before reuse."""
++
++    def __init__(self, samples=3 * 1920):
++        self._reserve(samples)
++
++    def _reserve(self, samples):
++        self.scratch = np.empty(samples, dtype=np.float32)
++        self.packet = bytearray(4 + 2 * samples)
++        self.payload = np.frombuffer(self.packet, dtype="<i2", offset=4)
++
++    def send(self, conn, arr):
++        values = np.asarray(arr, dtype=np.float32).reshape(-1)
++        n = values.size
++        if n > self.scratch.size:
++            self._reserve(n)
++        clipped = self.scratch[:n]
++        np.clip(values, -1.0, 1.0, out=clipped)
++        np.multiply(clipped, np.float32(32767.0), out=self.payload[:n], casting="unsafe")
++        struct.pack_into("<I", self.packet, 0, 2 * n)
++        conn.sendall(memoryview(self.packet)[:4 + 2 * n])
++
++
++def serve_one(runner, conn: socket.socket, writer=None) -> None:
+     text = read_request(conn)
+     if not text:
+         return
+@@ -105,9 +128,12 @@
+     t0 = time.perf_counter()
+ 
+     def sink(arr):
+-        pcm = np.clip(np.asarray(arr, dtype=np.float32), -1.0, 1.0)
+-        data = (pcm * 32767.0).astype(np.int16).tobytes()
+-        conn.sendall(struct.pack("<I", len(data)) + data)
++        if writer is not None:
++            writer.send(conn, arr)
++        else:
++            pcm = np.clip(np.asarray(arr, dtype=np.float32), -1.0, 1.0)
++            data = (pcm * 32767.0).astype(np.int16).tobytes()
++            conn.sendall(struct.pack("<I", len(data)) + data)
+         stamps.append(time.perf_counter() - t0)
+ 
+     budget = budget_seconds(text)
+@@ -133,6 +159,7 @@
+ 
+ 
+ def main() -> None:
++    writer = PcmWriter() if os.environ.get("QWEN3_TTS_REUSE_PCM") == "1" else None
+     runner = load()
+     srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+     srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+@@ -150,7 +177,7 @@
+             pass
+         conn.settimeout(120.0)
+         try:
+-            serve_one(runner, conn)
++            serve_one(runner, conn, writer)
+         except Exception as error:  # keep serving after a bad request
+             print(f"[q3tts] request failed: {error!r}", flush=True)
+         finally:

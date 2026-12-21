@@ -1,0 +1,215 @@
+--- a/gateway/session_orchestrator.py	2026-12-18 12:01:58
++++ b/gateway/session_orchestrator.py	2026-12-18 13:17:32
+@@ -273,6 +273,25 @@
+             else 0
+         )
+         self._buf_total_frames = 0
++        # EDGE_NOISE_GUARD=1 (default OFF): reject steady broadband noise
++        # (e.g. -40 dBFS white noise) before provisional ASR / turn start so a
++        # VAD false positive cannot trigger a hallucinated ASR/LLM/TTS turn.
++        self._edge_noise_guard = os.environ.get("EDGE_NOISE_GUARD", "0") == "1"
++        self._edge_noise_latched = False
++        # EDGE_TTS_PREBUFFER_MS (default 0 = OFF): hold initial turn audio until
++        # this much PCM is buffered before sending the first chunk.  Trades
++        # TTFA (roughly +N ms) for gap tolerance on multi-clause replies.
++        try:
++            self._edge_tts_prebuffer_ms = max(
++                0.0, float(os.environ.get("EDGE_TTS_PREBUFFER_MS", "0") or "0")
++            )
++        except Exception:
++            self._edge_tts_prebuffer_ms = 0.0
++        if self._edge_tts_prebuffer_ms > 0.0:
++            print(
++                "[gw] EDGE_TTS_PREBUFFER_MS=%.1f" % self._edge_tts_prebuffer_ms,
++                flush=True,
++            )
+         self.smart_turn_cooldown_s = 0.25
+         # Start ASR the moment the speaker goes quiet instead of after the whole
+         # hangover: the buffer only grows by trailing silence before the turn is
+@@ -945,6 +964,69 @@
+                 chars=len(text),
+             )
+         return cls, frames
++
++    @staticmethod
++    def _edge_noise_metrics(audio_s16: np.ndarray) -> Tuple[float, float, int]:
++        """Return (median spectral flatness, median ZCR, active frames).
++
++        Frames are 32 ms (512 samples) with 16 ms hop over non-silent frames
++        (RMS >= -50 dBFS) so digital silence / low-level tails do not skew the
++        statistic.  Harmonic speech has median flatness <= ~0.02 while steady
++        white noise is ~0.55 with ZCR ~0.5.
++        """
++        x = audio_s16.astype(np.float32) / 32768.0
++        fl, hop = 512, 256
++        if len(x) < fl:
++            return -1.0, -1.0, 0
++        try:
++            frames = np.lib.stride_tricks.sliding_window_view(x, fl)[::hop]
++        except Exception:
++            return -1.0, -1.0, 0
++        if len(frames) > 512:
++            sel = np.linspace(0, len(frames) - 1, 512).astype(np.int64)
++            frames = frames[sel]
++        rms = np.sqrt(np.mean(frames * frames, axis=1))
++        active = rms >= 10.0 ** (-50.0 / 20.0)
++        n = int(np.count_nonzero(active))
++        if n < 3:
++            return -1.0, -1.0, n
++        fr = frames[active]
++        win = np.hanning(fl).astype(np.float32)
++        p = np.abs(np.fft.rfft(fr * win, axis=1)) ** 2
++        flat = np.exp(np.mean(np.log(p + 1e-20), axis=1)) / (
++            np.mean(p, axis=1) + 1e-20
++        )
++        zcr = np.mean(np.abs(np.diff(np.sign(fr), axis=1)) > 0, axis=1)
++        return float(np.median(flat)), float(np.median(zcr)), n
++
++    def _edge_is_noise_like(self, audio_s16: np.ndarray) -> Tuple[bool, float, float, int]:
++        if not self._edge_noise_guard:
++            return False, 0.0, 0.0, 0
++        flat, zcr, n = self._edge_noise_metrics(audio_s16)
++        if n < 3:
++            return False, flat, zcr, n
++        return (flat >= 0.25 and zcr >= 0.20), flat, zcr, n
++
++    async def _edge_prebuffer_pcm(self, pcm_gen: Any, sr: int):
++        """Hold the first clause's PCM until EDGE_TTS_PREBUFFER_MS is buffered."""
++        need = int(self._edge_tts_prebuffer_ms / 1000.0 * sr) * 2
++        buf = bytearray()
++        try:
++            async for pcm in pcm_gen:
++                if not pcm:
++                    continue
++                buf.extend(pcm)
++                if len(buf) >= need:
++                    yield bytes(buf)
++                    buf.clear()
++                    break
++            if buf:
++                yield bytes(buf)
++                buf.clear()
++            async for pcm in pcm_gen:
++                yield pcm
++        finally:
++            await pcm_gen.aclose()
+ 
+     def _launch_spec(self) -> None:
+         if not self._speech_buf:
+@@ -952,6 +1034,20 @@
+         audio_s16 = np.concatenate(self._speech_buf)
+         if len(audio_s16) < 3200:
+             return
++        if self._edge_noise_guard and self._spec_task is None:
++            if self._edge_noise_latched:
++                return
++            hit, flat, zcr, n = self._edge_is_noise_like(audio_s16)
++            if hit:
++                self._edge_noise_latched = True
++                if self._trace:
++                    self._trc(
++                        "edge_noise_guard_skip_spec",
++                        flat=round(flat, 3),
++                        zcr=round(zcr, 3),
++                        active=n,
++                    )
++                return
+         if self._spec_task is None:
+             if self._trace:
+                 self._trc(
+@@ -1351,7 +1447,11 @@
+             self._set_state_nowait("speaking")
+             speaking_sent = True
+ 
+-        async def emit_pcm(pcm: bytes, clause_idx: int, sr: int) -> None:
++        edge_prebuf_active = self._edge_tts_prebuffer_ms > 0.0
++        edge_prebuf_buf = bytearray()
++        edge_prebuf_sr = 0
++
++        async def emit_pcm_now(pcm: bytes, clause_idx: int, sr: int) -> None:
+             nonlocal speaking_sent
+             if not speaking_sent:
+                 self._set_state_nowait("speaking")
+@@ -1393,6 +1493,29 @@
+                     ),
+                     flush=True,
+                 )
++
++        async def emit_pcm(pcm: bytes, clause_idx: int, sr: int) -> None:
++            nonlocal edge_prebuf_active, edge_prebuf_sr
++            if edge_prebuf_active:
++                if clause_idx == 0:
++                    edge_prebuf_sr = sr
++                    edge_prebuf_buf.extend(pcm)
++                    need = int(self._edge_tts_prebuffer_ms / 1000.0 * sr) * 2
++                    if len(edge_prebuf_buf) < need:
++                        return
++                    out = bytes(edge_prebuf_buf)
++                    edge_prebuf_buf.clear()
++                    edge_prebuf_active = False
++                    await emit_pcm_now(out, 0, sr)
++                    return
++                edge_prebuf_active = False
++                if edge_prebuf_buf:
++                    out = bytes(edge_prebuf_buf)
++                    edge_prebuf_buf.clear()
++                    await emit_pcm_now(out, 0, edge_prebuf_sr or sr)
++                await emit_pcm_now(pcm, clause_idx, sr)
++                return
++            await emit_pcm_now(pcm, clause_idx, sr)
+ 
+         async def emit_clause_done(ev: Tuple[Any, ...]) -> None:
+             _, clause_idx, clause, tts_ms, sr, audio_ms, _ = ev
+@@ -1456,6 +1579,10 @@
+                     raise ev[1]
+                 elif kind == "tts_error":
+                     raise ev[1]
++            if edge_prebuf_buf and epoch == self.epoch:
++                out = bytes(edge_prebuf_buf)
++                edge_prebuf_buf.clear()
++                await emit_pcm_now(out, 0, edge_prebuf_sr or self.tts_stream_sr)
+             if full_reply and epoch == self.epoch:
+                 self.history.append({"role": "assistant", "content": full_reply})
+                 self._trim_history()
+@@ -1503,6 +1630,7 @@
+         self._speech_frames = 0
+         self._silence_frames = 0
+         self._buf_total_frames = 0
++        self._edge_noise_latched = False
+         self._reset_text_endpoint()
+ 
+     async def handle_pcm_chunk(self, pcm_bytes: bytes) -> None:
+@@ -1691,6 +1819,24 @@
+             await self._drop_spec(reason="blip")
+             await self._set_state("idle")
+             return
++
++        if self._edge_noise_guard:
++            hit, flat, zcr, n = self._edge_is_noise_like(audio_s16)
++            if hit:
++                if spec_task is not None and not spec_task.done():
++                    spec_task.cancel()
++                await self._await_tasks([spec_task], timeout=0.2)
++                await self._drop_spec(reason="edge_noise_guard")
++                print(
++                    "[gw] edge_noise_guard drop speech=%.2fs flat=%.3f "
++                    "zcr=%.3f active=%d trigger=%s"
++                    % (len(audio_s16) / 16000.0, flat, zcr, n, trigger),
++                    flush=True,
++                )
++                if self._active_task is not None and not self._active_task.done():
++                    return
++                await self._set_state("idle")
++                return
+ 
+         self.epoch += 1
+         my_epoch = self.epoch
+@@ -2287,6 +2433,8 @@
+                         audio_parts: List[bytes] = []
+                         first_ms = None
+                         pcm_gen = self._tts_stream_clause(clause, epoch, clause_idx)
++                        if self._edge_tts_prebuffer_ms > 0.0 and clause_idx == 0:
++                            pcm_gen = self._edge_prebuffer_pcm(pcm_gen, sr)
+                         try:
+                             async for pcm in pcm_gen:
+                                 if epoch != self.epoch:

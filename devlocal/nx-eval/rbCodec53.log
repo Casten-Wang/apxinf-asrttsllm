@@ -1,0 +1,53 @@
+===== [START] 2026-12-18T21:32:25Z (epoch 1797629545) =====
+  uptime:  05:32:25 up 1 day, 18:38,  0 users,  load average: 0.78, 0.54, 0.48
+  loadavg: 0.78 0.54 0.48 7/388 278012
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2744        9970          64        2928       12562
+    交换：       7821         363        7458
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=68312 tj_temp_mC=70375 cpu_temp_mC=70593
+  tegrastats: 12-19-2026 05:32:26 RAM 2845/15644MB (lfb 248x4MB) SWAP 363/7822MB (cached 1MB) CPU [12%@1113,5%@1113,4%@1113,5%@1113,5%@729,5%@729,4%@729,2%@729] GR3D_FREQ 0% cv0@65.312C cpu@69.906C soc2@63.656C soc0@66.468C cv1@66.312C gpu@67.875C tj@69.906C soc1@65.093C cv2@62.031C VDD_IN 6164mW/6317mW VDD_CPU_GPU_CV 1232mW/1309mW VDD_SOC 1695mW/1695mW
+asr before MiB 12556
+asr ready 6.24 MiB 11709
+RUN readback/readback.py --voice runs/codec53-turns
+voice:runs/codec53-turns s1_t01_s1_t01 ok 0.0625
+voice:runs/codec53-turns s1_t02_s1_t02 ok 0.0
+voice:runs/codec53-turns s1_t03_s1_t03 ok 0.0
+voice:runs/codec53-turns s1_t04_s1_t04 ok 0.0
+voice:runs/codec53-turns s1_t05_s1_t05 ok 0.0
+voice:runs/codec53-turns s1_t06_s1_t06 ok 0.0
+voice:runs/codec53-turns s1_t07_s1_t07 ok 0.0
+voice:runs/codec53-turns s1_t08_s1_t08 ok 0.0
+voice:runs/codec53-turns s1_t09_s1_t09 ok 0.0
+voice:runs/codec53-turns s1_t10_s1_t10 ok 0.0
+voice:runs/codec53-turns s1_t11_s1_t11 ok 0.25
+voice:runs/codec53-turns s1_t12_s1_t12 ok 0.0
+voice:runs/codec53-turns s1_t13_s1_t13 ok 0.0
+voice:runs/codec53-turns s1_t14_s1_t14 ok 0.0
+voice:runs/codec53-turns s2_t01_s2_t01 ok 0.0
+voice:runs/codec53-turns s2_t02_s2_t02 ok 0.0
+voice:runs/codec53-turns s2_t03_s2_t03 ok 0.0
+voice:runs/codec53-turns s2_t04_s2_t04 ok 0.0
+voice:runs/codec53-turns s2_t05_s2_t05 ok 0.0
+voice:runs/codec53-turns s2_t06_s2_t06 ok 0.10714285714285714
+voice:runs/codec53-turns s2_t07_s2_t07 ok 0.0
+voice:runs/codec53-turns s2_t08_s2_t08 ok 0.1
+voice:runs/codec53-turns s2_t09_s2_t09 ok 0.0
+voice:runs/codec53-turns s2_t10_s2_t10 ok 0.13636363636363635
+voice:runs/codec53-turns s2_t11_s2_t11 ok 0.0
+voice:runs/codec53-turns s2_t12_s2_t12 ok 0.0
+voice:runs/codec53-turns s2_t13_s2_t13 ok 0.0
+voice:runs/codec53-turns s2_t14_s2_t14 ok 0.0
+min MiB 10279 reaped ['asr', 'probe']
+===== [END] 2026-12-18T21:32:42Z (epoch 1797629562) =====
+  uptime:  05:32:42 up 1 day, 18:38,  0 users,  load average: 0.74, 0.54, 0.48
+  loadavg: 0.74 0.54 0.48 2/393 278133
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2757        9607          64        3278       12549
+    交换：       7821         363        7458
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=68843 tj_temp_mC=70937 cpu_temp_mC=70937
+  tegrastats: 12-19-2026 05:32:43 RAM 2851/15644MB (lfb 250x4MB) SWAP 363/7822MB (cached 1MB) CPU [1%@729,0%@729,0%@729,0%@729,0%@729,0%@729,1%@729,1%@729] GR3D_FREQ 0% cv0@65.093C cpu@69.875C soc2@63.531C soc0@66.281C cv1@65.968C gpu@67.718C tj@69.875C soc1@65.031C cv2@62.093C VDD_IN 6778mW/7772mW VDD_CPU_GPU_CV 1078mW/1539mW VDD_SOC 2309mW/2616mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T210856Z_275729.log 2026-12-18T21:32:43Z =====

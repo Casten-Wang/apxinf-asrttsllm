@@ -1,0 +1,31 @@
+--- apps/Joint59/gateway/session_orchestrator.py
++++ apps/Joint60/gateway/session_orchestrator.py
+@@ -3422,6 +3422,13 @@
+         cap_windows = int(round(gap_cap_ms / win_ms)) if gap_cap_ms > 0.0 else 0
+         preroll_windows = max(0, int(round(preroll_ms / win_ms)))
+         completion = os.environ.get("TTS_COMPLETION_V1") == "1"
++        # TTS_FAST_ONSET: release an already-buffered onset once two
++        # active 5 ms windows occur within the last 100 ms, instead of
++        # waiting for the 4-of-last-10 (20 ms / 50 ms) gate. Emitted
++        # PCM bytes and trimming are unchanged; only yield time moves.
++        # An isolated click never confirms (all-silent/click-only
++        # clauses still abort/retry exactly as in the base).
++        fast_onset = os.getenv("TTS_FAST_ONSET") == "1"
+         candidates = self._tts_robust_candidates(clause)
+         if meta is None:
+             meta = {}
+@@ -3590,9 +3597,12 @@
+                             if confirm_onset and not confirmed:
+                                 checked_windows += 1
+                                 onset_windows.append(act)
+-                                if len(onset_windows) > 10:
++                                keep = 20 if fast_onset else 10
++                                while len(onset_windows) > keep:
+                                     onset_windows.pop(0)
+-                                confirmed = sum(onset_windows) >= 4
++                                confirmed = sum(onset_windows[-10:]) >= 4
++                                if fast_onset and not confirmed and act:
++                                    confirmed = sum(onset_windows[-20:]) >= 2
+                             if trimming:
+                                 if not act:
+                                     lead_ms += win_ms

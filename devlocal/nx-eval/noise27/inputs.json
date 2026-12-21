@@ -1,0 +1,106 @@
+[
+  {
+    "name": "white0",
+    "sha": "c004875c8da7b2932d88eb50c2b903171939308993086bc0514af1e5e685b92c"
+  },
+  {
+    "name": "chopping0",
+    "sha": "755367d390d573be3eb19ee894b8617d2753f1899fdc861db32907f8ab248da4"
+  },
+  {
+    "name": "fan0",
+    "sha": "0e4835db14c0fdd8ae2ce6130cf4053ef9756b7857acf267eed363ab9cc993b4"
+  },
+  {
+    "name": "beep0",
+    "sha": "57e57e8e597556bb70133345e4cf843f21c092849f920644fc95b8c8bb7388e0"
+  },
+  {
+    "name": "clicks0",
+    "sha": "93e846702fa936459b237752df474cfcec0cbdc42e12d7ad9c81062855a514e9"
+  },
+  {
+    "name": "burst0",
+    "sha": "31827a8b1f61c4d3f509abb17cf88842d5450dee187127444a9081d986b4066c"
+  },
+  {
+    "name": "lowpass0",
+    "sha": "62c590d6aa2592213867cf877a8174d14a9c96f1903195cbc173c45de2e55238"
+  },
+  {
+    "name": "pink0",
+    "sha": "e40332089ba1ad92454f70e017e895368693eeff1c599fe9042b7ca5f287c7d4"
+  },
+  {
+    "name": "white1",
+    "sha": "9aceb671e6e5c1bab1a76d5716468291868087ba6ba0056a06c43693d06b6e4d"
+  },
+  {
+    "name": "chopping1",
+    "sha": "06c6dcba7fae46d82956630da571d1f6b03146414925a6a5684b40e999b81580"
+  },
+  {
+    "name": "fan1",
+    "sha": "0508532fc7f89e22b3381c3bbd7b6a9835f2dfba1b6ff4315f1c64eee458d411"
+  },
+  {
+    "name": "beep1",
+    "sha": "3405b5f660f2bf1799927ffcfef768f488e86bab603ce4ab4544ca5e16094383"
+  },
+  {
+    "name": "clicks1",
+    "sha": "a17ff765dae6ddf387790b54c94155145f2da29ffecd18ffe500063f28a2d660"
+  },
+  {
+    "name": "burst1",
+    "sha": "f13d37253d7f187b10dcf563eb6a530ab9493f1d5c4e4859926f53879b952872"
+  },
+  {
+    "name": "lowpass1",
+    "sha": "9f8f563facab85c1cbfbc59cb41be966d7b04d7fa8e6f48d2243116116e73949"
+  },
+  {
+    "name": "pink1",
+    "sha": "2b3bd65e86d025fbf61b3d3b538445fd06b120f2801ed1c5004d71575c38903b"
+  },
+  {
+    "name": "sweep0",
+    "sha": "2807070ca059a604eace944aa4b4db6ee97e13fe3a0fe72e7f19bd15629f36ef"
+  },
+  {
+    "name": "dual0",
+    "sha": "bb64c6ee0c88e11e6756f2a851e3edee33a072c0acf3f64c46a4a2d9a3091440"
+  },
+  {
+    "name": "chime0",
+    "sha": "f4139103877b92c5c2f7698f87ec84c0e9ee7497a51253a38c6f60a14baa1b06"
+  },
+  {
+    "name": "alarm0",
+    "sha": "434f0e3f72236feb544a5e9d705150ca1ece1e6bbf07f9c426fc4e0668a9b40b"
+  },
+  {
+    "name": "static0",
+    "sha": "10a6ebf9a3e23d0e82727b93a43ed978e702793107612211f528b929b8ebfd9f"
+  },
+  {
+    "name": "sweep1",
+    "sha": "e0ad03be8b9f662cb5503948d6c3eaae8f63d0597133989a487397cbca532d00"
+  },
+  {
+    "name": "dual1",
+    "sha": "0ee1387fc8984da7868aa65a15c11b5d663e58966eb36a4f902b0bf984a899b2"
+  },
+  {
+    "name": "chime1",
+    "sha": "8ba8d81a8f9910710854dbf487029fb721274858698c8bd0b3204878b531c9a4"
+  },
+  {
+    "name": "alarm1",
+    "sha": "1afdc5164ae2509fa4fa0c87ef5f93be1c458ab49d8d3002f11f013669e1f24d"
+  },
+  {
+    "name": "static1",
+    "sha": "556c870e155d5f6dbb15f41c1ee30931deef178ee8e6e9566e06bf6cd04c07b8"
+  }
+]

@@ -1,0 +1,38 @@
+--- a/apxinf-unified/crates/apxinf-cuda-new/native/kernels/custom/gemv.cu
++++ b/apxinf-unified/crates/apxinf-cuda-new/native/kernels/custom/gemv.cu
+@@ -1111,7 +1111,7 @@
+   }
+ }
+ 
+-template <int VQ, int W, int U>
++template <int VQ, int W, int U, int VK = 2>
+ __global__ void bf16_gemv_qkv_kn_persistent_kernel(
+     const __nv_bfloat16* __restrict__ wq, const __nv_bfloat16* __restrict__ wk,
+     const __nv_bfloat16* __restrict__ wv,
+@@ -1119,7 +1119,6 @@
+     __nv_bfloat16* __restrict__ oq, __nv_bfloat16* __restrict__ ok,
+     __nv_bfloat16* __restrict__ ov, int nq, int nk, int nv, int k,
+     float alpha) {
+-  constexpr int VK = 2;
+   const int bq = nq / (32 * VQ);
+   const int bk = nk / (32 * VK);
+   const int bv = nv / (32 * VK);
+@@ -2015,6 +2014,18 @@
+   static const int persist_grid_qkv =
+       bf16_gemv_env("APXINF_TTS_BF16_GRID", 0);
+   if (persist_grid_qkv > 0) {
++    // Orin NX predictor: 16 Q + 8 K + 8 V tiles instead of 16 + 16 + 16.
++    // W and U are unchanged, so each output keeps its original FP32 reduction.
++    static const bool wide_kv = env_flag("APXINF_TTS_BF16_PERSIST_KV4");
++    if (wide_kv && w == 32 && vq == 4 && k == 1024 && nq == 2048 &&
++        nk == 1024 && nv == 1024) {
++      const int tiles = (nq + nk + nv) / 128;
++      const int blocks_kv4 = persist_grid_qkv < tiles ? persist_grid_qkv : tiles;
++      bf16_gemv_qkv_kn_persistent_kernel<4, 32, 4, 4>
++          <<<blocks_kv4, 1024, 0, stream>>>(
++              wq16, wk16, wv16, a16, oq16, ok16, ov16, nq, nk, nv, k, alpha);
++      return cudaGetLastError() == cudaSuccess ? 0 : -3;
++    }
+     const int bq = nq / (32 * vq);
+     const int bk = nk / 64;
+     const int bv = nv / 64;

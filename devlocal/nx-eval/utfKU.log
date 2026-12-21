@@ -1,0 +1,26 @@
+===== [START] 2026-12-18T12:34:57Z (epoch 1797597297) =====
+  uptime:  20:34:57 up 1 day,  9:40,  0 users,  load average: 0.44, 0.52, 0.69
+  loadavg: 0.44 0.52 0.69 2/416 206079
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2776       10349          43        2518       12446
+    交换：       7821         355        7466
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=70250 tj_temp_mC=72625 cpu_temp_mC=72625
+  tegrastats: 12-18-2026 20:34:59 RAM 2888/15644MB (lfb 275x4MB) SWAP 356/7822MB (cached 1MB) CPU [8%@729,9%@729,6%@729,4%@729,8%@729,0%@729,7%@729,1%@729] GR3D_FREQ 0% cv0@67.343C cpu@71.812C soc2@65.687C soc0@68.343C cv1@68.281C gpu@69.875C tj@71.812C soc1@67.25C cv2@64.031C VDD_IN 6010mW/6164mW VDD_CPU_GPU_CV 1079mW/1156mW VDD_SOC 1695mW/1772mW
+llm before MiB 12438
+llm ready 12.07 MiB 10487
+RUN llm/stream_check.py --tokenizer auto --common --require-split --require-kv
+{"mode": "paired", "cases": 33, "tokenizer": true, "split_prefixes": 14, "ids_checked": 33, "kv_hits": 26, "replacements": 1, "intentional_cut_suffixes": 1, "failures": {}}
+min MiB 8305 reaped ['llm', 'probe']
+===== [END] 2026-12-18T12:35:27Z (epoch 1797597327) =====
+  uptime:  20:35:27 up 1 day,  9:41,  0 users,  load average: 0.38, 0.50, 0.68
+  loadavg: 0.38 0.50 0.68 2/419 206231
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2780        8145          43        4718       12442
+    交换：       7821         355        7466
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=72687 tj_temp_mC=74250 cpu_temp_mC=74250
+  tegrastats: 12-18-2026 20:35:28 RAM 2885/15644MB (lfb 188x4MB) SWAP 356/7822MB (cached 1MB) CPU [5%@729,2%@729,0%@729,0%@729,3%@729,2%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@68.437C cpu@72.812C soc2@66.906C soc0@69.531C cv1@69.312C gpu@71.187C tj@72.812C soc1@68.406C cv2@65.031C VDD_IN 7699mW/8538mW VDD_CPU_GPU_CV 1231mW/1769mW VDD_SOC 2770mW/2922mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T120024Z_201082.log 2026-12-18T12:35:28Z =====

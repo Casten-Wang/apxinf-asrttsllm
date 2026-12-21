@@ -1,0 +1,110 @@
+[
+ {
+  "group": "turns12",
+  "id": "q00",
+  "path": "/home/wwxq/apxopt/results/nx_eval_953de4/inputs12/tts_q00.wav",
+  "ref": "请问今天适合去公园散步吗？",
+  "sha256": "028ca4d887755247f203e12effa1632860577205d16f4ee7033a13692dc1e7d6",
+  "sec": 3.32,
+  "category": "feishu12"
+ },
+ {
+  "group": "turns12",
+  "id": "q01",
+  "path": "/home/wwxq/apxopt/results/nx_eval_953de4/inputs12/tts_q01.wav",
+  "ref": "给我推荐一本适合睡前读的书。",
+  "sha256": "e71a27c6535000898dbdacfe6886ef9dc8421173f405f729126dfd750a490519",
+  "sec": 2.6,
+  "category": "feishu12"
+ },
+ {
+  "group": "turns12",
+  "id": "q02",
+  "path": "/home/wwxq/apxopt/results/nx_eval_953de4/inputs12/tts_q02.wav",
+  "ref": "一加一等于几？",
+  "sha256": "a321e66d00428e0e1f71ca9bb3ef78f180662826756936269d7bd4f9a0317528",
+  "sec": 1.32,
+  "category": "feishu12"
+ },
+ {
+  "group": "turns12",
+  "id": "q03",
+  "path": "/home/wwxq/apxopt/results/nx_eval_953de4/inputs12/tts_q03.wav",
+  "ref": "杭州有什么好玩的地方？",
+  "sha256": "5fe5f548d79cec9963dce0ec1c2e4fa7d10517a6f4bc5998446887a5c002f4da",
+  "sec": 2.32,
+  "category": "feishu12"
+ },
+ {
+  "group": "turns12",
+  "id": "q04",
+  "path": "/home/wwxq/apxopt/results/nx_eval_953de4/inputs12/tts_q04.wav",
+  "ref": "怎么才能睡个好觉？",
+  "sha256": "8debc2822a38d11da9556379b28752d0eed4cd3f27c902988860e256258c5874",
+  "sec": 1.32,
+  "category": "feishu12"
+ },
+ {
+  "group": "turns12",
+  "id": "q05",
+  "path": "/home/wwxq/apxopt/results/nx_eval_953de4/inputs12/tts_q05.wav",
+  "ref": "讲一个很短的笑话吧。",
+  "sha256": "2d71746153c24e89f3d5eb31d8bb2d3655557403297915023bc553ff184c98ba",
+  "sec": 1.88,
+  "category": "feishu12"
+ },
+ {
+  "group": "turns12",
+  "id": "q06",
+  "path": "/home/wwxq/apxopt/results/nx_eval_953de4/inputs12/tts_q06.wav",
+  "ref": "用一句话介绍一下你自己。",
+  "sha256": "054fb8454d67c592b8ff259a8bd8b9beb990295754b79fcc8a2e46771f47aff9",
+  "sec": 2.76,
+  "category": "feishu12"
+ },
+ {
+  "group": "turns12",
+  "id": "q07",
+  "path": "/home/wwxq/apxopt/results/nx_eval_953de4/inputs12/tts_q07.wav",
+  "ref": "夏天吃什么水果比较好？",
+  "sha256": "a37e3b69d4b3c4a289bb3144d15c830c704d4d059a81e25dd31b9e4c04cc80e0",
+  "sec": 3.12,
+  "category": "feishu12"
+ },
+ {
+  "group": "turns12",
+  "id": "q08",
+  "path": "/home/wwxq/apxopt/results/nx_eval_953de4/inputs12/tts_q08.wav",
+  "ref": "学习英语有什么好方法？",
+  "sha256": "c46ac0da2b390f7f91b34198a2aa9a4e047119b8c3145c4af2309f3cb5131bf4",
+  "sec": 2.52,
+  "category": "feishu12"
+ },
+ {
+  "group": "turns12",
+  "id": "q09",
+  "path": "/home/wwxq/apxopt/results/nx_eval_953de4/inputs12/tts_q09.wav",
+  "ref": "周末在家可以做些什么？",
+  "sha256": "ea1894aeb9216b1fe07ac4708f17a2c6a09af78dd0dd38ecaed02d5317301256",
+  "sec": 2.32,
+  "category": "feishu12"
+ },
+ {
+  "group": "turns12",
+  "id": "q10",
+  "path": "/home/wwxq/apxopt/results/nx_eval_953de4/inputs12/tts_q10.wav",
+  "ref": "刚才我问的第一个问题是什么？",
+  "sha256": "b35f09ab7382aabd48625293d78625e260329d609215276d68821539674282f9",
+  "sec": 3.04,
+  "category": "feishu12"
+ },
+ {
+  "group": "turns12",
+  "id": "q11",
+  "path": "/home/wwxq/apxopt/results/nx_eval_953de4/inputs12/tts_q11.wav",
+  "ref": "谢谢你，再见。",
+  "sha256": "07e21170ee064d4b503d163b7e5c9a5059c390696dd2e23095a2b3db408c0748",
+  "sec": 2.04,
+  "category": "feishu12"
+ }
+]

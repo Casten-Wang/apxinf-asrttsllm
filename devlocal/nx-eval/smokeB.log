@@ -1,0 +1,51 @@
+===== [START] 2026-12-18T10:04:58Z (epoch 1797588298) =====
+  uptime:  18:04:58 up 1 day,  7:10,  0 users,  load average: 0.18, 0.16, 0.11
+  loadavg: 0.18 0.16 0.11 1/376 167326
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2793        7115          41        5734       12525
+    交换：       7821         240        7581
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=56125 tj_temp_mC=58468 cpu_temp_mC=58468
+  tegrastats: 12-18-2026 18:04:59 RAM 2976/15644MB (lfb 255x4MB) SWAP 241/7822MB (cached 1MB) CPU [0%@729,5%@729,1%@729,11%@729,0%@729,0%@729,1%@729,0%@729] GR3D_FREQ 0% cv0@53.718C cpu@57.593C soc2@51.562C soc0@54.5C cv1@54.156C gpu@55.843C tj@57.593C soc1@54.125C cv2@50.312C VDD_IN 5548mW/5624mW VDD_CPU_GPU_CV 770mW/847mW VDD_SOC 1541mW/1541mW
+llm before MiB 12519
+llm ready 12.84 MiB 10784
+tts before MiB 10784
+tts ready 18.86 MiB 5671
+asr before MiB 5671
+asr ready 7.75 MiB 3168
+gw before MiB 3168
+gw ready 1.02 MiB 3109
+RUN e2e_stages.py --rounds 2 --json-out runs/smokeB/e2e.json
+# label= input=/home/wwxq/apxopt/nx_harness/data/e2e/input_zh_weather.wav dur=1.04s rounds=2 ws=ws://127.0.0.1:18400/ws/voice
+run	client_ttfa_ms	first_pcm_after_eos_ms	asr_wait_ms	asr_ms	llm_ttft_ms	first_clause_ready_ms	tts_first_ms	ttfa_ms	clauses	first_clause_text	t_asr_msg_rel	t_delta1_rel	t_metrics_msg_rel	t_first_pcm_rel	t_final_rel	error
+1	683.2	161.3	1.3	234.4	45.8	108.1	303.2	412.5	3	我无法获取	268.6	319.2	683.6	683.2	6441.1	
+2	557.3	35.0	1.2	133.2	77.2	108.0	309.3	417.8	3	我无法获取	137.8	183.3	557.6	557.3	6353.6	
+# summary (ms)
+# client_ttfa_ms           {'min': 557.3, 'p50': 620.2, 'p90': 683.2, 'max': 683.2, 'n': 2}
+# asr_wait_ms              {'min': 1.2, 'p50': 1.3, 'p90': 1.3, 'max': 1.3, 'n': 2}
+# asr_ms                   {'min': 133.2, 'p50': 183.8, 'p90': 234.4, 'max': 234.4, 'n': 2}
+# llm_ttft_ms              {'min': 45.8, 'p50': 61.5, 'p90': 77.2, 'max': 77.2, 'n': 2}
+# first_clause_ready_ms    {'min': 108.0, 'p50': 108.0, 'p90': 108.1, 'max': 108.1, 'n': 2}
+# tts_first_ms             {'min': 303.2, 'p50': 306.2, 'p90': 309.3, 'max': 309.3, 'n': 2}
+# ttfa_ms                  {'min': 412.5, 'p50': 415.1, 'p90': 417.8, 'max': 417.8, 'n': 2}
+# first_pcm_after_eos_ms   {'min': 35.0, 'p50': 98.2, 'p90': 161.3, 'max': 161.3, 'n': 2}
+# t_first_pcm_rel          {'min': 557.3, 'p50': 620.2, 'p90': 683.2, 'max': 683.2, 'n': 2}
+# t_delta1_rel             {'min': 183.3, 'p50': 251.2, 'p90': 319.2, 'max': 319.2, 'n': 2}
+# t_metrics_msg_rel        {'min': 557.6, 'p50': 620.6, 'p90': 683.6, 'max': 683.6, 'n': 2}
+# t_final_rel              {'min': 6353.6, 'p50': 6397.4, 'p90': 6441.1, 'max': 6441.1, 'n': 2}
+# last_reply=我无法获取实时天气信息，建议您查看当地天气预报或使用天气应用获取最新数据。
+# last_asr_text=今天天气怎么样？
+# json_out=runs/smokeB/e2e.json
+min MiB 2849 reaped ['llm', 'tts', 'asr', 'gw', 'probe']
+===== [END] 2026-12-18T10:05:56Z (epoch 1797588356) =====
+  uptime:  18:05:56 up 1 day,  7:11,  0 users,  load average: 1.03, 0.43, 0.21
+  loadavg: 1.03 0.43 0.21 2/380 167877
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2806       10654          41        2182       12512
+    交换：       7821         241        7580
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=62656 tj_temp_mC=65687 cpu_temp_mC=65312
+  tegrastats: 12-18-2026 18:05:58 RAM 2965/15644MB (lfb 328x4MB) SWAP 241/7822MB (cached 1MB) CPU [1%@729,0%@729,1%@729,4%@729,3%@729,1%@729,1%@729,0%@729] GR3D_FREQ 0% cv0@58.593C cpu@63.125C soc2@57.281C soc0@60C cv1@59.593C gpu@61.875C tj@63.125C soc1@58.75C cv2@55.562C VDD_IN 6313mW/7230mW VDD_CPU_GPU_CV 1077mW/1461mW VDD_SOC 2001mW/2384mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T100458Z_167317.log 2026-12-18T10:05:58Z =====

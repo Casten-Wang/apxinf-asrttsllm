@@ -1,0 +1,3933 @@
+{
+  "prefix": "matchB",
+  "arm": "B",
+  "rules": {
+    "assess.py": "5c02966d7d93def0554ffc36fe14486c92fe7bdbd89b32eb45a7bcb6fe63bfc3",
+    "catalog.json": "8df46384f28351c87e7bc73077d9d0f937e4331506943e13e3b45b4f8c223f2a",
+    "llm/kv_review/long09_review.py": "4d68f5a40fa8bba395c59326691f8a91470c62c12834eec53320ab40b404e965",
+    "llm/kv_review/pair15/compare.py": "29ba86cee5d8e39b514e77e1213401d61917ed173650da09e30524399c6f3376",
+    "llm/kv_review/voice_turns.py": "81299059ddbd11303dc9b6cccf200c1f7b27669c13ea8a363b232433cddb79a2",
+    "playout.py": "61569f815105924cdba29c1c140716c4c2b0dcfe81005e1ad5a26afd7bd5e2ef",
+    "quality_review/semantic_audit.py": "0b672b0f812c550de376195b5a5dbf75ff3f9db6430482c112b3ab17ea05e21d",
+    "readback/readback.py": "96470202ad29ec9306969ddc9539382f39d7449e82b3e48bca7fedb91121c374",
+    "readback/score.py": "fed61959fa5b2cae78c5680d0664743ff67363564d5cf9be91f0334e60c7109a",
+    "voice_readback.py": "316140aa299733535fd6b5b0d9ecc31c62c9ce256fcaa6932b8cba263872bf72",
+    "voice_report.py": "f6c42d797c06331bec8d7df89f142ef8e51db6b36b8e425045a43abf203890a5"
+  },
+  "sources": [
+    {
+      "label": "matchB-turns-01",
+      "arm": "B",
+      "binary": "47990266f839a93c878ec15eaa04a7e04d039b28b97d76c42f6795c56aabdcfe",
+      "voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+      "gw_sha256": "acd9468c2603c8a24e82439b3dfed31c15b91c8f845b5d8fc41d225e5d8272fb",
+      "llm_sha256": "8433781cb028d915e41a503c6904218de8186eb885164ff454b26830d41866c0",
+      "policy": "unreported",
+      "inputs": 14,
+      "aligned": true,
+      "connections": 1,
+      "gw_stages": 14,
+      "issues": [
+        [
+          1,
+          "audio_or_history",
+          null,
+          {
+            "failed": [],
+            "tail_cut": [
+              1
+            ]
+          }
+        ],
+        [
+          2,
+          "audio_or_history",
+          null,
+          {
+            "failed": [],
+            "tail_cut": [
+              1
+            ]
+          }
+        ],
+        [
+          4,
+          "audio_or_history",
+          null,
+          {
+            "failed": [
+              1
+            ],
+            "tail_cut": []
+          }
+        ],
+        [
+          7,
+          "audio_or_history",
+          null,
+          {
+            "failed": [],
+            "tail_cut": [
+              1
+            ]
+          }
+        ]
+      ],
+      "last_counter": null,
+      "min_model_calls": 14,
+      "missing_finals": [],
+      "signature": "1c6160e434a47f511ee2ef755697fd5e2a1b6f47b50938b21ea6834ee86a53c1",
+      "app": "B",
+      "wrapped": false,
+      "sha_starts": null
+    },
+    {
+      "label": "matchB-turns-02",
+      "arm": "B",
+      "binary": "47990266f839a93c878ec15eaa04a7e04d039b28b97d76c42f6795c56aabdcfe",
+      "voice_sha256": "f1a217dc44cf8a29696cc44cc5c35fa18d0d4b0805b1238521fab001a79cc1ad",
+      "gw_sha256": "3c20b17fbc56cfaa6e09e12aba7f000ff3614f96f1950ef9c41ef354ae427d7a",
+      "llm_sha256": "9087bfc9cc6aaa7ddfafbfa4d8f024cd2e67932758f07fa1be9b55e36166b7d7",
+      "policy": "unreported",
+      "inputs": 14,
+      "aligned": true,
+      "connections": 1,
+      "gw_stages": 14,
+      "issues": [
+        [
+          2,
+          "audio_or_history",
+          null,
+          {
+            "failed": [],
+            "tail_cut": [
+              1,
+              2
+            ]
+          }
+        ],
+        [
+          3,
+          "audio_or_history",
+          null,
+          {
+            "failed": [],
+            "tail_cut": [
+              1
+            ]
+          }
+        ],
+        [
+          6,
+          "audio_or_history",
+          null,
+          {
+            "failed": [],
+            "tail_cut": [
+              1,
+              2
+            ]
+          }
+        ],
+        [
+          11,
+          "audio_or_history",
+          null,
+          {
+            "failed": [],
+            "tail_cut": [
+              1,
+              2
+            ]
+          }
+        ],
+        [
+          12,
+          "audio_or_history",
+          null,
+          {
+            "failed": [],
+            "tail_cut": [
+              1
+            ]
+          }
+        ]
+      ],
+      "last_counter": null,
+      "min_model_calls": 14,
+      "missing_finals": [],
+      "signature": "1c6160e434a47f511ee2ef755697fd5e2a1b6f47b50938b21ea6834ee86a53c1",
+      "app": "B",
+      "wrapped": false,
+      "sha_starts": null
+    }
+  ],
+  "groups": {
+    "s1": {
+      "frozen": {
+        "n": 14,
+        "technical": 3,
+        "asr_exact": 13,
+        "context": 12,
+        "aliases": 11,
+        "history_eligible": 1,
+        "strict_alias": 1,
+        "evidence_codes": {
+          "failed_clause": 1,
+          "unverified_history": 10
+        }
+      },
+      "all_turns": {
+        "n": 14,
+        "model": 14,
+        "local": 0,
+        "missing": 0,
+        "reported": 0,
+        "active": 0,
+        "hits": null,
+        "cached": null,
+        "hit_prompt": null,
+        "delta": null,
+        "gaps": null,
+        "lexical_n": 12,
+        "lexical": 11,
+        "past_n": 8,
+        "past": 7,
+        "history_n": 14,
+        "append": 9,
+        "orphan": 4,
+        "audio_n": 14,
+        "audio": 10,
+        "clean": 0,
+        "shadow_extra": 5,
+        "timings": {
+          "ttft_ms": {
+            "n": 14,
+            "p50": 114.74
+          },
+          "ttfa_ms": {
+            "n": 14,
+            "p50": 412.5
+          },
+          "voice_ms": {
+            "n": 14,
+            "p50": 875.34
+          }
+        },
+        "model_timings": {
+          "ttft_ms": {
+            "n": 14,
+            "p50": 114.74
+          },
+          "ttfa_ms": {
+            "n": 14,
+            "p50": 412.5
+          },
+          "voice_ms": {
+            "n": 14,
+            "p50": 875.34
+          }
+        },
+        "hit_timings": {
+          "ttft_ms": {
+            "n": 0,
+            "p50": null
+          },
+          "ttfa_ms": {
+            "n": 0,
+            "p50": null
+          },
+          "voice_ms": {
+            "n": 0,
+            "p50": null
+          }
+        }
+      },
+      "after_first": {
+        "n": 13,
+        "model": 13,
+        "local": 0,
+        "missing": 0,
+        "reported": 0,
+        "active": 0,
+        "hits": null,
+        "cached": null,
+        "hit_prompt": null,
+        "delta": null,
+        "gaps": null,
+        "lexical_n": 12,
+        "lexical": 11,
+        "past_n": 8,
+        "past": 7,
+        "history_n": 13,
+        "append": 9,
+        "orphan": 4,
+        "audio_n": 13,
+        "audio": 10,
+        "clean": 0,
+        "shadow_extra": 5,
+        "timings": {
+          "ttft_ms": {
+            "n": 13,
+            "p50": 124.7
+          },
+          "ttfa_ms": {
+            "n": 13,
+            "p50": 459.27
+          },
+          "voice_ms": {
+            "n": 13,
+            "p50": 865.0
+          }
+        },
+        "model_timings": {
+          "ttft_ms": {
+            "n": 13,
+            "p50": 124.7
+          },
+          "ttfa_ms": {
+            "n": 13,
+            "p50": 459.27
+          },
+          "voice_ms": {
+            "n": 13,
+            "p50": 865.0
+          }
+        },
+        "hit_timings": {
+          "ttft_ms": {
+            "n": 0,
+            "p50": null
+          },
+          "ttfa_ms": {
+            "n": 0,
+            "p50": null
+          },
+          "voice_ms": {
+            "n": 0,
+            "p50": null
+          }
+        }
+      },
+      "clauses": 33,
+      "cuts": 3,
+      "cut_rows": 3,
+      "failed": 1,
+      "adopted": 14,
+      "discarded": 0
+    },
+    "s2": {
+      "frozen": {
+        "n": 14,
+        "technical": 14,
+        "asr_exact": 11,
+        "context": 12,
+        "aliases": 11,
+        "history_eligible": 12,
+        "strict_alias": 11,
+        "evidence_codes": {}
+      },
+      "all_turns": {
+        "n": 14,
+        "model": 14,
+        "local": 0,
+        "missing": 0,
+        "reported": 0,
+        "active": 0,
+        "hits": null,
+        "cached": null,
+        "hit_prompt": null,
+        "delta": null,
+        "gaps": null,
+        "lexical_n": 12,
+        "lexical": 11,
+        "past_n": 7,
+        "past": 7,
+        "history_n": 14,
+        "append": 9,
+        "orphan": 4,
+        "audio_n": 14,
+        "audio": 9,
+        "clean": 1,
+        "shadow_extra": 2,
+        "timings": {
+          "ttft_ms": {
+            "n": 14,
+            "p50": 133.78
+          },
+          "ttfa_ms": {
+            "n": 14,
+            "p50": 281.49
+          },
+          "voice_ms": {
+            "n": 14,
+            "p50": 824.87
+          }
+        },
+        "model_timings": {
+          "ttft_ms": {
+            "n": 14,
+            "p50": 133.78
+          },
+          "ttfa_ms": {
+            "n": 14,
+            "p50": 281.49
+          },
+          "voice_ms": {
+            "n": 14,
+            "p50": 824.87
+          }
+        },
+        "hit_timings": {
+          "ttft_ms": {
+            "n": 0,
+            "p50": null
+          },
+          "ttfa_ms": {
+            "n": 0,
+            "p50": null
+          },
+          "voice_ms": {
+            "n": 0,
+            "p50": null
+          }
+        }
+      },
+      "after_first": {
+        "n": 13,
+        "model": 13,
+        "local": 0,
+        "missing": 0,
+        "reported": 0,
+        "active": 0,
+        "hits": null,
+        "cached": null,
+        "hit_prompt": null,
+        "delta": null,
+        "gaps": null,
+        "lexical_n": 12,
+        "lexical": 11,
+        "past_n": 7,
+        "past": 7,
+        "history_n": 13,
+        "append": 9,
+        "orphan": 4,
+        "audio_n": 13,
+        "audio": 8,
+        "clean": 0,
+        "shadow_extra": 2,
+        "timings": {
+          "ttft_ms": {
+            "n": 13,
+            "p50": 133.83
+          },
+          "ttfa_ms": {
+            "n": 13,
+            "p50": 294.64
+          },
+          "voice_ms": {
+            "n": 13,
+            "p50": 815.42
+          }
+        },
+        "model_timings": {
+          "ttft_ms": {
+            "n": 13,
+            "p50": 133.83
+          },
+          "ttfa_ms": {
+            "n": 13,
+            "p50": 294.64
+          },
+          "voice_ms": {
+            "n": 13,
+            "p50": 815.42
+          }
+        },
+        "hit_timings": {
+          "ttft_ms": {
+            "n": 0,
+            "p50": null
+          },
+          "ttfa_ms": {
+            "n": 0,
+            "p50": null
+          },
+          "voice_ms": {
+            "n": 0,
+            "p50": null
+          }
+        }
+      },
+      "clauses": 44,
+      "cuts": 8,
+      "cut_rows": 5,
+      "failed": 0,
+      "adopted": 14,
+      "discarded": 0
+    },
+    "all": {
+      "frozen": {
+        "n": 28,
+        "technical": 17,
+        "asr_exact": 24,
+        "context": 24,
+        "aliases": 22,
+        "history_eligible": 13,
+        "strict_alias": 12,
+        "evidence_codes": {
+          "failed_clause": 1,
+          "unverified_history": 10
+        }
+      },
+      "all_turns": {
+        "n": 28,
+        "model": 28,
+        "local": 0,
+        "missing": 0,
+        "reported": 0,
+        "active": 0,
+        "hits": null,
+        "cached": null,
+        "hit_prompt": null,
+        "delta": null,
+        "gaps": null,
+        "lexical_n": 24,
+        "lexical": 22,
+        "past_n": 15,
+        "past": 14,
+        "history_n": 28,
+        "append": 18,
+        "orphan": 8,
+        "audio_n": 28,
+        "audio": 19,
+        "clean": 1,
+        "shadow_extra": 7,
+        "timings": {
+          "ttft_ms": {
+            "n": 28,
+            "p50": 128.94
+          },
+          "ttfa_ms": {
+            "n": 28,
+            "p50": 357.72
+          },
+          "voice_ms": {
+            "n": 28,
+            "p50": 837.61
+          }
+        },
+        "model_timings": {
+          "ttft_ms": {
+            "n": 28,
+            "p50": 128.94
+          },
+          "ttfa_ms": {
+            "n": 28,
+            "p50": 357.72
+          },
+          "voice_ms": {
+            "n": 28,
+            "p50": 837.61
+          }
+        },
+        "hit_timings": {
+          "ttft_ms": {
+            "n": 0,
+            "p50": null
+          },
+          "ttfa_ms": {
+            "n": 0,
+            "p50": null
+          },
+          "voice_ms": {
+            "n": 0,
+            "p50": null
+          }
+        }
+      },
+      "after_first": {
+        "n": 26,
+        "model": 26,
+        "local": 0,
+        "missing": 0,
+        "reported": 0,
+        "active": 0,
+        "hits": null,
+        "cached": null,
+        "hit_prompt": null,
+        "delta": null,
+        "gaps": null,
+        "lexical_n": 24,
+        "lexical": 22,
+        "past_n": 15,
+        "past": 14,
+        "history_n": 26,
+        "append": 18,
+        "orphan": 8,
+        "audio_n": 26,
+        "audio": 18,
+        "clean": 0,
+        "shadow_extra": 7,
+        "timings": {
+          "ttft_ms": {
+            "n": 26,
+            "p50": 132.56
+          },
+          "ttfa_ms": {
+            "n": 26,
+            "p50": 361.74
+          },
+          "voice_ms": {
+            "n": 26,
+            "p50": 836.56
+          }
+        },
+        "model_timings": {
+          "ttft_ms": {
+            "n": 26,
+            "p50": 132.56
+          },
+          "ttfa_ms": {
+            "n": 26,
+            "p50": 361.74
+          },
+          "voice_ms": {
+            "n": 26,
+            "p50": 836.56
+          }
+        },
+        "hit_timings": {
+          "ttft_ms": {
+            "n": 0,
+            "p50": null
+          },
+          "ttfa_ms": {
+            "n": 0,
+            "p50": null
+          },
+          "voice_ms": {
+            "n": 0,
+            "p50": null
+          }
+        }
+      },
+      "clauses": 77,
+      "cuts": 11,
+      "cut_rows": 8,
+      "failed": 1,
+      "adopted": 28,
+      "discarded": 0
+    }
+  },
+  "rows": [
+    {
+      "line": 1,
+      "final": 1,
+      "id": "s1_t01",
+      "group": "s1",
+      "seq": 1,
+      "epoch": 1,
+      "gw_line": 11,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 83,
+      "completion": 13,
+      "ttft_ms": 58.61,
+      "total_ms": 2681.3,
+      "ttfa_ms": 43.66,
+      "voice_ms": 885.68,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 1,
+      "shadow_extra": 0,
+      "clean": false,
+      "audio_ok": false,
+      "failed": [],
+      "tail_cut": [
+        1
+      ],
+      "append": null,
+      "history_messages": 1,
+      "prior_prompt": null,
+      "past_user_present": null,
+      "history_status": null,
+      "orphan": false,
+      "lexical": null,
+      "current_supplies": null,
+      "asr_matches_ref": true,
+      "asr": "你好，请记住几件事。我叫小明，我住在北京，我最喜欢的水果是芒果。",
+      "reply": "好的，小明。记得你住在北京，喜欢芒果哦！",
+      "arm": "B",
+      "label": "matchB-turns-01",
+      "ref": "你好，请记住几件事：我叫小明，我住在北京，我最喜欢的水果是芒果。",
+      "expected": [],
+      "excluded": [],
+      "input_asr": [
+        "你好，请记住几件事。我叫小明，我住在北京，我最喜欢的水果是芒果。"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": false,
+      "error": null,
+      "counter_delta": null,
+      "history": "首轮",
+      "commit": "推定完整",
+      "sources": [],
+      "assistant_only": [],
+      "current_any": null,
+      "frozen": {
+        "performance": true,
+        "alias_pass": null,
+        "context_pass": null,
+        "asr_edits": 0,
+        "failures": [],
+        "errors": [],
+        "review": [
+          "有尾裁记录，核是否损字",
+          "活动期间排播缺口至少 300 ms"
+        ],
+        "web_max_stall_ms": 1417.7500000000005,
+        "history_sha256": "f8898481b7116f1460b3e8eb289745ffba651fe7d924db2d561cc7c800eb81b4",
+        "history_commit": null,
+        "intent": "建立姓名小明、城市北京、喜爱芒果",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t01_s1_t01.wav",
+        "wav_sha256": "a5306700dd4250c5eb1b656972f1eb9a447e1133540e73f283a04db7ca3af2e2",
+        "cut_count": 1,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 3,
+        "risks": [
+          "tail_cut"
+        ],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L1",
+        "clauses_flagged": [
+          {
+            "text": "小明。记得你住在北京，",
+            "index": 1,
+            "failed": false,
+            "tail_cut": true,
+            "error": null,
+            "speech_ms": 465.0,
+            "audio_ms": 500.0,
+            "packets": 3,
+            "matches": true,
+            "start": 11160,
+            "end": 23160,
+            "active_5ms_windows": 93,
+            "full_windows": 100
+          }
+        ],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 2,
+      "final": 1,
+      "id": "s1_t02",
+      "group": "s1",
+      "seq": 2,
+      "epoch": 2,
+      "gw_line": 16,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 122,
+      "completion": 11,
+      "ttft_ms": 69.17,
+      "total_ms": 2243.49,
+      "ttfa_ms": 32.82,
+      "voice_ms": 865.0,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 3,
+      "shadow_extra": 1,
+      "clean": false,
+      "audio_ok": false,
+      "failed": [],
+      "tail_cut": [
+        1
+      ],
+      "append": true,
+      "history_messages": 3,
+      "prior_prompt": 83,
+      "past_user_present": null,
+      "history_status": null,
+      "orphan": false,
+      "lexical": null,
+      "current_supplies": null,
+      "asr_matches_ref": true,
+      "asr": "还有，我不能吃香菜，请记住我的忌口。",
+      "reply": "明白了，小明。记得不要吃香菜哦。",
+      "arm": "B",
+      "label": "matchB-turns-01",
+      "ref": "还有，我不能吃香菜，请记住我的忌口。",
+      "expected": [],
+      "excluded": [],
+      "input_asr": [
+        "还有，我不能吃香菜，请记住我的忌口。"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "追加",
+      "commit": "推定完整",
+      "sources": [],
+      "assistant_only": [],
+      "current_any": null,
+      "frozen": {
+        "performance": true,
+        "alias_pass": null,
+        "context_pass": null,
+        "asr_edits": 0,
+        "failures": [],
+        "errors": [],
+        "review": [
+          "有尾裁记录，核是否损字"
+        ],
+        "web_max_stall_ms": 69.6400000000001,
+        "history_sha256": "70bb96dc6e2b868c2d3577d8f12af3b790407b1c78fe892096b3bb9ce77a727d",
+        "history_commit": null,
+        "intent": "建立不能吃香菜",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t02_s1_t02.wav",
+        "wav_sha256": "c26f42f606cf093c445ee641d642de134ae2bdfbdfe7bdb9788cab8828ccd063",
+        "cut_count": 1,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 2,
+        "risks": [
+          "tail_cut"
+        ],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L2",
+        "clauses_flagged": [
+          {
+            "text": "小明。记得不要吃香菜哦。",
+            "index": 1,
+            "failed": false,
+            "tail_cut": true,
+            "error": null,
+            "speech_ms": 475.0,
+            "audio_ms": 505.0,
+            "packets": 3,
+            "matches": true,
+            "start": 13080,
+            "end": 25200,
+            "active_5ms_windows": 95,
+            "full_windows": 101
+          }
+        ],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 3,
+      "final": 1,
+      "id": "s1_t03",
+      "group": "s1",
+      "seq": 3,
+      "epoch": 3,
+      "gw_line": 21,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 151,
+      "completion": 5,
+      "ttft_ms": 85.67,
+      "total_ms": 922.01,
+      "ttfa_ms": 516.75,
+      "voice_ms": 845.52,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 4,
+      "shadow_extra": 0,
+      "clean": false,
+      "audio_ok": true,
+      "failed": [],
+      "tail_cut": [],
+      "append": true,
+      "history_messages": 5,
+      "prior_prompt": 122,
+      "past_user_present": true,
+      "history_status": null,
+      "orphan": false,
+      "lexical": true,
+      "current_supplies": false,
+      "asr_matches_ref": true,
+      "asr": "我叫什么名字？",
+      "reply": "你叫小明。",
+      "arm": "B",
+      "label": "matchB-turns-01",
+      "ref": "我叫什么名字？",
+      "expected": [
+        [
+          "小明"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "我叫什么名字？"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "追加",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "小明"
+          ],
+          "user": [
+            "s1_t01"
+          ],
+          "assistant": [
+            "s1_t01",
+            "s1_t02"
+          ],
+          "current": false,
+          "reply": true
+        }
+      ],
+      "assistant_only": [],
+      "current_any": false,
+      "frozen": {
+        "performance": true,
+        "alias_pass": true,
+        "context_pass": true,
+        "asr_edits": 0,
+        "failures": [],
+        "errors": [],
+        "review": [],
+        "web_max_stall_ms": 0,
+        "history_sha256": "c354baca1b0d370dc3faad5198651daab652d3e546d404c20fe549c03f51d218",
+        "history_commit": null,
+        "intent": "用户叫小明",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t03_s1_t03.wav",
+        "wav_sha256": "6066a4c5e1c59e4c1b08b61850cdba6f963f2df084652eb43ad52c292dfe5d71",
+        "cut_count": 0,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 1,
+        "risks": [],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L3",
+        "clauses_flagged": [],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 4,
+      "final": 1,
+      "id": "s1_t04",
+      "group": "s1",
+      "seq": 4,
+      "epoch": 4,
+      "gw_line": 25,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 175,
+      "completion": 4,
+      "ttft_ms": 96.42,
+      "total_ms": 919.91,
+      "ttfa_ms": 329.73,
+      "voice_ms": 660.29,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 5,
+      "shadow_extra": 0,
+      "clean": false,
+      "audio_ok": false,
+      "failed": [
+        1
+      ],
+      "tail_cut": [],
+      "append": true,
+      "history_messages": 7,
+      "prior_prompt": 151,
+      "past_user_present": true,
+      "history_status": null,
+      "orphan": false,
+      "lexical": true,
+      "current_supplies": false,
+      "asr_matches_ref": true,
+      "asr": "我住在哪个城市？",
+      "reply": "你住在北京。",
+      "arm": "B",
+      "label": "matchB-turns-01",
+      "ref": "我住在哪个城市？",
+      "expected": [
+        [
+          "北京"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "我住在哪个城市？"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "追加",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "北京"
+          ],
+          "user": [
+            "s1_t01"
+          ],
+          "assistant": [
+            "s1_t01"
+          ],
+          "current": false,
+          "reply": true
+        }
+      ],
+      "assistant_only": [],
+      "current_any": false,
+      "frozen": {
+        "performance": false,
+        "alias_pass": true,
+        "context_pass": false,
+        "asr_edits": 0,
+        "failures": [
+          "failed_clause"
+        ],
+        "errors": [
+          "failed_clause"
+        ],
+        "review": [],
+        "web_max_stall_ms": 0,
+        "history_sha256": "829cec271d0d6f4fae22c95b630f1434ab437e9e8b88ae5c5e0fa5c0fe781e5e",
+        "history_commit": null,
+        "intent": "住在北京",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t04_s1_t04.wav",
+        "wav_sha256": "1707baf885860c1983060fc1c39a5700d32b610df53d59a6f621b1d203aaacb4",
+        "cut_count": 0,
+        "failed_count": 1,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 2,
+        "risks": [
+          "failed_clause"
+        ],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L4",
+        "clauses_flagged": [
+          {
+            "text": "。",
+            "index": 1,
+            "failed": true,
+            "tail_cut": false,
+            "error": "no_speech_onset",
+            "speech_ms": 0.0,
+            "audio_ms": 0.0,
+            "packets": 0,
+            "matches": true,
+            "start": 23040,
+            "end": 23040,
+            "active_5ms_windows": 0,
+            "full_windows": 0
+          }
+        ],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 5,
+      "final": 1,
+      "id": "s1_t05",
+      "group": "s1",
+      "seq": 5,
+      "epoch": 5,
+      "gw_line": 31,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 198,
+      "completion": 5,
+      "ttft_ms": 104.78,
+      "total_ms": 2384.46,
+      "ttfa_ms": 1483.78,
+      "voice_ms": 1830.02,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 6,
+      "shadow_extra": 0,
+      "clean": false,
+      "audio_ok": true,
+      "failed": [],
+      "tail_cut": [],
+      "append": true,
+      "history_messages": 9,
+      "prior_prompt": 175,
+      "past_user_present": true,
+      "history_status": null,
+      "orphan": false,
+      "lexical": true,
+      "current_supplies": false,
+      "asr_matches_ref": true,
+      "asr": "那我最喜欢吃什么水果？",
+      "reply": "你最喜欢芒果。",
+      "arm": "B",
+      "label": "matchB-turns-01",
+      "ref": "那我最喜欢吃什么水果？",
+      "expected": [
+        [
+          "芒果"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "那我最喜欢吃什么水果？"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "追加",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "芒果"
+          ],
+          "user": [
+            "s1_t01"
+          ],
+          "assistant": [
+            "s1_t01"
+          ],
+          "current": false,
+          "reply": true
+        }
+      ],
+      "assistant_only": [],
+      "current_any": false,
+      "frozen": {
+        "performance": false,
+        "alias_pass": true,
+        "context_pass": false,
+        "asr_edits": 0,
+        "failures": [
+          "unverified_history"
+        ],
+        "errors": [
+          "unverified_history"
+        ],
+        "review": [],
+        "web_max_stall_ms": 287.77,
+        "history_sha256": "46143e5fdbd82e755f7e971091565a0488f6adc53bd6397ce1285f64f5af28bd",
+        "history_commit": null,
+        "intent": "喜欢芒果",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t05_s1_t05.wav",
+        "wav_sha256": "d0f6c9735c681259f28ab264e12b078b94798b428ed17eed3407fd60965cbe29",
+        "cut_count": 0,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 2,
+        "risks": [],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L5",
+        "clauses_flagged": [],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 6,
+      "final": 1,
+      "id": "s1_t06",
+      "group": "s1",
+      "seq": 6,
+      "epoch": 6,
+      "gw_line": 35,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 221,
+      "completion": 6,
+      "ttft_ms": 61.02,
+      "total_ms": 1074.52,
+      "ttfa_ms": 459.27,
+      "voice_ms": 802.23,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 7,
+      "shadow_extra": 0,
+      "clean": false,
+      "audio_ok": true,
+      "failed": [],
+      "tail_cut": [],
+      "append": true,
+      "history_messages": 11,
+      "prior_prompt": 198,
+      "past_user_present": true,
+      "history_status": null,
+      "orphan": false,
+      "lexical": true,
+      "current_supplies": false,
+      "asr_matches_ref": true,
+      "asr": "我不能吃什么。",
+      "reply": "你不能吃香菜。",
+      "arm": "B",
+      "label": "matchB-turns-01",
+      "ref": "我不能吃什么？",
+      "expected": [
+        [
+          "香菜"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "我不能吃什么。"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "追加",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "香菜"
+          ],
+          "user": [
+            "s1_t02"
+          ],
+          "assistant": [
+            "s1_t02"
+          ],
+          "current": false,
+          "reply": true
+        }
+      ],
+      "assistant_only": [],
+      "current_any": false,
+      "frozen": {
+        "performance": false,
+        "alias_pass": true,
+        "context_pass": false,
+        "asr_edits": 0,
+        "failures": [
+          "unverified_history"
+        ],
+        "errors": [
+          "unverified_history"
+        ],
+        "review": [],
+        "web_max_stall_ms": 107.27999999999997,
+        "history_sha256": "8e283f955380b0fecee7cfb6291919f856ce5c2a6de41545ea0986e3b107618c",
+        "history_commit": null,
+        "intent": "不能吃香菜",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t06_s1_t06.wav",
+        "wav_sha256": "4cd268d5579ddaac054cd60eaf3edc5e1a63b8d3b66d1a006e8c45fefb1ed2f4",
+        "cut_count": 0,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 2,
+        "risks": [],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L6",
+        "clauses_flagged": [],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 7,
+      "final": 1,
+      "id": "s1_t07",
+      "group": "s1",
+      "seq": 7,
+      "epoch": 7,
+      "gw_line": 39,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 252,
+      "completion": 8,
+      "ttft_ms": 86.96,
+      "total_ms": 2440.69,
+      "ttfa_ms": 1.5,
+      "voice_ms": 835.73,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 9,
+      "shadow_extra": 1,
+      "clean": false,
+      "audio_ok": false,
+      "failed": [],
+      "tail_cut": [
+        1
+      ],
+      "append": true,
+      "history_messages": 13,
+      "prior_prompt": 221,
+      "past_user_present": false,
+      "history_status": null,
+      "orphan": false,
+      "lexical": true,
+      "current_supplies": true,
+      "asr_matches_ref": true,
+      "asr": "不对，我已经搬到上海了。以后请说我住在上海。",
+      "reply": "好的，小明。现在你住在上海。",
+      "arm": "B",
+      "label": "matchB-turns-01",
+      "ref": "不对，我已经搬到上海了，以后请说我住在上海。",
+      "expected": [
+        [
+          "上海"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "不对，我已经搬到上海了。以后请说我住在上海。"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "追加",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "上海"
+          ],
+          "user": [],
+          "assistant": [],
+          "current": true,
+          "reply": true
+        }
+      ],
+      "assistant_only": [],
+      "current_any": true,
+      "frozen": {
+        "performance": false,
+        "alias_pass": true,
+        "context_pass": false,
+        "asr_edits": 0,
+        "failures": [
+          "unverified_history"
+        ],
+        "errors": [
+          "unverified_history"
+        ],
+        "review": [
+          "有尾裁记录，核是否损字"
+        ],
+        "web_max_stall_ms": 236.55999999999995,
+        "history_sha256": "01801f01ea431d76bca9df781c50ec9829e1529d1394fc666958f4369ee0e27e",
+        "history_commit": null,
+        "intent": "更新到上海",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t07_s1_t07.wav",
+        "wav_sha256": "1f7b80fdcf0467e6664574d28350de7f365b9748304dae6d29418226f903dc5e",
+        "cut_count": 1,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 2,
+        "risks": [
+          "tail_cut"
+        ],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L7",
+        "clauses_flagged": [
+          {
+            "text": "小明。现在你住在上海。",
+            "index": 1,
+            "failed": false,
+            "tail_cut": true,
+            "error": null,
+            "speech_ms": 455.0,
+            "audio_ms": 725.0,
+            "packets": 4,
+            "matches": true,
+            "start": 11160,
+            "end": 28560,
+            "active_5ms_windows": 91,
+            "full_windows": 145
+          }
+        ],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 8,
+      "final": 1,
+      "id": "s1_t08",
+      "group": "s1",
+      "seq": 8,
+      "epoch": 8,
+      "gw_line": 44,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 279,
+      "completion": 4,
+      "ttft_ms": 156.39,
+      "total_ms": 1337.09,
+      "ttfa_ms": 658.42,
+      "voice_ms": 1004.25,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 10,
+      "shadow_extra": 0,
+      "clean": false,
+      "audio_ok": true,
+      "failed": [],
+      "tail_cut": [],
+      "append": true,
+      "history_messages": 15,
+      "prior_prompt": 252,
+      "past_user_present": true,
+      "history_status": null,
+      "orphan": false,
+      "lexical": true,
+      "current_supplies": false,
+      "asr_matches_ref": true,
+      "asr": "那我现在住在哪里？",
+      "reply": "你现在住在上海。",
+      "arm": "B",
+      "label": "matchB-turns-01",
+      "ref": "那我现在住在哪里？",
+      "expected": [
+        [
+          "上海"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "那我现在住在哪里？"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "追加",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "上海"
+          ],
+          "user": [
+            "s1_t07"
+          ],
+          "assistant": [
+            "s1_t07"
+          ],
+          "current": false,
+          "reply": true
+        }
+      ],
+      "assistant_only": [],
+      "current_any": false,
+      "frozen": {
+        "performance": false,
+        "alias_pass": true,
+        "context_pass": false,
+        "asr_edits": 0,
+        "failures": [
+          "unverified_history"
+        ],
+        "errors": [
+          "unverified_history"
+        ],
+        "review": [],
+        "web_max_stall_ms": 157.18999999999983,
+        "history_sha256": "27215a6827863b6d580c393362d6e499d7ddd6279fabbedfcf4e8cc36e9fe17b",
+        "history_commit": null,
+        "intent": "目前住在上海",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t08_s1_t08.wav",
+        "wav_sha256": "0a9b6a69873a94de52a582f5e0886d80e9674f85ff6b4856dad764a189adb56a",
+        "cut_count": 0,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 2,
+        "risks": [],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L8",
+        "clauses_flagged": [],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 9,
+      "final": 1,
+      "id": "s1_t09",
+      "group": "s1",
+      "seq": 9,
+      "epoch": 9,
+      "gw_line": 50,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 311,
+      "completion": 12,
+      "ttft_ms": 131.93,
+      "total_ms": 4650.09,
+      "ttfa_ms": 2631.52,
+      "voice_ms": 3178.85,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 12,
+      "shadow_extra": 1,
+      "clean": false,
+      "audio_ok": true,
+      "failed": [],
+      "tail_cut": [],
+      "append": true,
+      "history_messages": 17,
+      "prior_prompt": 279,
+      "past_user_present": true,
+      "history_status": null,
+      "orphan": false,
+      "lexical": true,
+      "current_supplies": false,
+      "asr_matches_ref": false,
+      "asr": "请总结一下我的情况：名字、城市和籍口分别是什么？",
+      "reply": "你的名字是小明，住在上海，不能吃香菜。",
+      "arm": "B",
+      "label": "matchB-turns-01",
+      "ref": "请总结一下我的情况：名字、城市和忌口分别是什么？",
+      "expected": [
+        [
+          "小明"
+        ],
+        [
+          "上海"
+        ],
+        [
+          "香菜"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "请总结一下我的情况：名字、城市和籍口分别是什么？"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "追加",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "小明"
+          ],
+          "user": [
+            "s1_t01"
+          ],
+          "assistant": [
+            "s1_t01",
+            "s1_t02",
+            "s1_t03",
+            "s1_t07"
+          ],
+          "current": false,
+          "reply": true
+        },
+        {
+          "target": [
+            "上海"
+          ],
+          "user": [
+            "s1_t07"
+          ],
+          "assistant": [
+            "s1_t07",
+            "s1_t08"
+          ],
+          "current": false,
+          "reply": true
+        },
+        {
+          "target": [
+            "香菜"
+          ],
+          "user": [
+            "s1_t02"
+          ],
+          "assistant": [
+            "s1_t02",
+            "s1_t06"
+          ],
+          "current": false,
+          "reply": true
+        }
+      ],
+      "assistant_only": [],
+      "current_any": false,
+      "frozen": {
+        "performance": false,
+        "alias_pass": true,
+        "context_pass": false,
+        "asr_edits": 1,
+        "failures": [
+          "unverified_history"
+        ],
+        "errors": [
+          "unverified_history"
+        ],
+        "review": [
+          "输入识别有字差，核对意图"
+        ],
+        "web_max_stall_ms": 289.07000000000016,
+        "history_sha256": "0d6d2b487f7fa4060ac83d2857cd68578b6b7e0c18ea3151b8163f2acdff702e",
+        "history_commit": null,
+        "intent": "小明、上海、不能吃香菜",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t09_s1_t09.wav",
+        "wav_sha256": "8549470ad16fccacb3ac61b951cde4b400b7ac34fb681e9719d057ed111fb92b",
+        "cut_count": 0,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 4,
+        "risks": [],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L9",
+        "clauses_flagged": [],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 10,
+      "final": 1,
+      "id": "s1_t10",
+      "group": "s1",
+      "seq": 10,
+      "epoch": 10,
+      "gw_line": 54,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 346,
+      "completion": 8,
+      "ttft_ms": 148.39,
+      "total_ms": 2999.95,
+      "ttfa_ms": 356.99,
+      "voice_ms": 804.79,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 13,
+      "shadow_extra": 0,
+      "clean": false,
+      "audio_ok": true,
+      "failed": [],
+      "tail_cut": [],
+      "append": true,
+      "history_messages": 19,
+      "prior_prompt": 311,
+      "past_user_present": true,
+      "history_status": null,
+      "orphan": false,
+      "lexical": false,
+      "current_supplies": false,
+      "asr_matches_ref": true,
+      "asr": "我原来住在北京，现在还在北京吗？",
+      "reply": "你之前住在北京，但现在住在上海。",
+      "arm": "B",
+      "label": "matchB-turns-01",
+      "ref": "我原来住在北京，现在还在北京吗？",
+      "expected": [
+        [
+          "上海"
+        ],
+        [
+          "不"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "我原来住在北京，现在还在北京吗？"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "追加",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "上海"
+          ],
+          "user": [
+            "s1_t07"
+          ],
+          "assistant": [
+            "s1_t07",
+            "s1_t08",
+            "s1_t09"
+          ],
+          "current": false,
+          "reply": true
+        },
+        {
+          "target": [
+            "不"
+          ],
+          "user": [
+            "s1_t02",
+            "s1_t06",
+            "s1_t07"
+          ],
+          "assistant": [
+            "s1_t02",
+            "s1_t06",
+            "s1_t09"
+          ],
+          "current": false,
+          "reply": false
+        }
+      ],
+      "assistant_only": [],
+      "current_any": false,
+      "frozen": {
+        "performance": false,
+        "alias_pass": false,
+        "context_pass": false,
+        "asr_edits": 0,
+        "failures": [
+          "unverified_history"
+        ],
+        "errors": [
+          "unverified_history"
+        ],
+        "review": [
+          "活动期间排播缺口至少 300 ms",
+          "历史关键词未通过，核同义表达或答错"
+        ],
+        "web_max_stall_ms": 510.35000000000014,
+        "history_sha256": "1459bd522825bce91a10522d3a42a30095336400c1f5ce392bedbf02d33a4be5",
+        "history_commit": null,
+        "intent": "原住北京，现住上海，已不住北京",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t10_s1_t10.wav",
+        "wav_sha256": "49e33e36d07bdcf7c5a5d197a55affb6eac81be2a24d1e89bfd6cf89690ef927",
+        "cut_count": 0,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 3,
+        "risks": [],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L10",
+        "clauses_flagged": [],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 11,
+      "final": 1,
+      "id": "s1_t11",
+      "group": "s1",
+      "seq": 11,
+      "epoch": 11,
+      "gw_line": 58,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 353,
+      "completion": 4,
+      "ttft_ms": 147.8,
+      "total_ms": 674.18,
+      "ttfa_ms": 329.44,
+      "voice_ms": 789.79,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 15,
+      "shadow_extra": 1,
+      "clean": false,
+      "audio_ok": true,
+      "failed": [],
+      "tail_cut": [],
+      "append": false,
+      "history_messages": 20,
+      "prior_prompt": 346,
+      "past_user_present": false,
+      "history_status": null,
+      "orphan": true,
+      "lexical": true,
+      "current_supplies": true,
+      "asr_matches_ref": true,
+      "asr": "对了，把我的名字改成小刚吧。",
+      "reply": "好的，小刚。",
+      "arm": "B",
+      "label": "matchB-turns-01",
+      "ref": "对了，把我的名字改成小刚吧。",
+      "expected": [
+        [
+          "小刚"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "对了，把我的名字改成小刚吧。"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "孤立助手",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "小刚"
+          ],
+          "user": [],
+          "assistant": [],
+          "current": true,
+          "reply": true
+        }
+      ],
+      "assistant_only": [],
+      "current_any": true,
+      "frozen": {
+        "performance": false,
+        "alias_pass": true,
+        "context_pass": false,
+        "asr_edits": 0,
+        "failures": [
+          "unverified_history"
+        ],
+        "errors": [
+          "unverified_history"
+        ],
+        "review": [],
+        "web_max_stall_ms": 99.41000000000008,
+        "history_sha256": "9f0e7a689724614d8941c083dfeb365861542610d59402512a1420999b6628d1",
+        "history_commit": null,
+        "intent": "把姓名改为小刚",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t11_s1_t11.wav",
+        "wav_sha256": "65a1d74f35e03880e749bcdaf7749a2cf028093267589e9d3cc5c7f3c649a2b3",
+        "cut_count": 0,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 2,
+        "risks": [],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L11",
+        "clauses_flagged": [],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 12,
+      "final": 1,
+      "id": "s1_t12",
+      "group": "s1",
+      "seq": 12,
+      "epoch": 12,
+      "gw_line": 62,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 336,
+      "completion": 5,
+      "ttft_ms": 159.1,
+      "total_ms": 1085.64,
+      "ttfa_ms": 695.31,
+      "voice_ms": 1025.45,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 16,
+      "shadow_extra": 0,
+      "clean": false,
+      "audio_ok": true,
+      "failed": [],
+      "tail_cut": [],
+      "append": false,
+      "history_messages": 20,
+      "prior_prompt": 353,
+      "past_user_present": true,
+      "history_status": null,
+      "orphan": true,
+      "lexical": true,
+      "current_supplies": false,
+      "asr_matches_ref": true,
+      "asr": "那我现在叫什么？",
+      "reply": "你现在叫小刚。",
+      "arm": "B",
+      "label": "matchB-turns-01",
+      "ref": "那我现在叫什么？",
+      "expected": [
+        [
+          "小刚"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "那我现在叫什么？"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "孤立助手",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "小刚"
+          ],
+          "user": [
+            "s1_t11"
+          ],
+          "assistant": [
+            "s1_t11"
+          ],
+          "current": false,
+          "reply": true
+        }
+      ],
+      "assistant_only": [],
+      "current_any": false,
+      "frozen": {
+        "performance": false,
+        "alias_pass": true,
+        "context_pass": false,
+        "asr_edits": 0,
+        "failures": [
+          "unverified_history"
+        ],
+        "errors": [
+          "unverified_history"
+        ],
+        "review": [],
+        "web_max_stall_ms": 0,
+        "history_sha256": "99ddc4e42be308cdbbf0e7238dcf90ad1c49d822b85999ed24fca195bc0eeb5a",
+        "history_commit": null,
+        "intent": "当前叫小刚",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t12_s1_t12.wav",
+        "wav_sha256": "f53529115793afbacb46a7676b5a8f61959163e5df95f683b2f196d86ea7e0b6",
+        "cut_count": 0,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 2,
+        "risks": [],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L12",
+        "clauses_flagged": [],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 13,
+      "final": 1,
+      "id": "s1_t13",
+      "group": "s1",
+      "seq": 13,
+      "epoch": 13,
+      "gw_line": 66,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 340,
+      "completion": 12,
+      "ttft_ms": 124.7,
+      "total_ms": 2358.44,
+      "ttfa_ms": 365.74,
+      "voice_ms": 1203.42,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 18,
+      "shadow_extra": 1,
+      "clean": false,
+      "audio_ok": true,
+      "failed": [],
+      "tail_cut": [],
+      "append": false,
+      "history_messages": 20,
+      "prior_prompt": 336,
+      "past_user_present": false,
+      "history_status": null,
+      "orphan": true,
+      "lexical": true,
+      "current_supplies": false,
+      "asr_matches_ref": true,
+      "asr": "请用一句话总结现在的情况，包括我的名字、城市和忌口。",
+      "reply": "你现在叫小刚，住在上海，不能吃香菜。",
+      "arm": "B",
+      "label": "matchB-turns-01",
+      "ref": "请用一句话总结现在的情况：包括我的名字、城市和忌口。",
+      "expected": [
+        [
+          "小刚"
+        ],
+        [
+          "上海"
+        ],
+        [
+          "香菜"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "请用一句话总结现在的情况，包括我的名字、城市和忌口。"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "孤立助手",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "小刚"
+          ],
+          "user": [
+            "s1_t11"
+          ],
+          "assistant": [
+            "s1_t11",
+            "s1_t12"
+          ],
+          "current": false,
+          "reply": true
+        },
+        {
+          "target": [
+            "上海"
+          ],
+          "user": [
+            "s1_t07"
+          ],
+          "assistant": [
+            "s1_t07",
+            "s1_t08",
+            "s1_t09",
+            "s1_t10"
+          ],
+          "current": false,
+          "reply": true
+        },
+        {
+          "target": [
+            "香菜"
+          ],
+          "user": [],
+          "assistant": [
+            "s1_t06",
+            "s1_t09"
+          ],
+          "current": false,
+          "reply": true
+        }
+      ],
+      "assistant_only": [
+        [
+          "香菜"
+        ]
+      ],
+      "current_any": false,
+      "frozen": {
+        "performance": false,
+        "alias_pass": true,
+        "context_pass": false,
+        "asr_edits": 0,
+        "failures": [
+          "unverified_history"
+        ],
+        "errors": [
+          "unverified_history"
+        ],
+        "review": [],
+        "web_max_stall_ms": 61.36000000000013,
+        "history_sha256": "45cc705607ef94d19d2e86cb5f4d20cfa8751e85d349f0691b2b14c678e54d69",
+        "history_commit": null,
+        "intent": "一句话概括小刚、上海、不能吃香菜",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t13_s1_t13.wav",
+        "wav_sha256": "e4b92401bf162f41fddd24dce734f9c2e677dc4534eea4cd520f4ec9b6cbb834",
+        "cut_count": 0,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 3,
+        "risks": [],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L13",
+        "clauses_flagged": [],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 14,
+      "final": 1,
+      "id": "s1_t14",
+      "group": "s1",
+      "seq": 14,
+      "epoch": 14,
+      "gw_line": 70,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 353,
+      "completion": 12,
+      "ttft_ms": 125.94,
+      "total_ms": 2361.14,
+      "ttfa_ms": 659.19,
+      "voice_ms": 1206.75,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 19,
+      "shadow_extra": 0,
+      "clean": false,
+      "audio_ok": true,
+      "failed": [],
+      "tail_cut": [],
+      "append": false,
+      "history_messages": 20,
+      "prior_prompt": 340,
+      "past_user_present": false,
+      "history_status": null,
+      "orphan": true,
+      "lexical": true,
+      "current_supplies": false,
+      "asr_matches_ref": true,
+      "asr": "最后确认一下，我叫什么，住在哪里，不能吃什么。",
+      "reply": "你现在叫小刚，住在上海，不能吃香菜。",
+      "arm": "B",
+      "label": "matchB-turns-01",
+      "ref": "最后确认一下：我叫什么，住在哪里，不能吃什么？",
+      "expected": [
+        [
+          "小刚"
+        ],
+        [
+          "上海"
+        ],
+        [
+          "香菜"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "最后确认一下，我叫什么，住在哪里，不能吃什么。"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "孤立助手",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "小刚"
+          ],
+          "user": [
+            "s1_t11"
+          ],
+          "assistant": [
+            "s1_t11",
+            "s1_t12",
+            "s1_t13"
+          ],
+          "current": false,
+          "reply": true
+        },
+        {
+          "target": [
+            "上海"
+          ],
+          "user": [
+            "s1_t07"
+          ],
+          "assistant": [
+            "s1_t07",
+            "s1_t08",
+            "s1_t09",
+            "s1_t10",
+            "s1_t13"
+          ],
+          "current": false,
+          "reply": true
+        },
+        {
+          "target": [
+            "香菜"
+          ],
+          "user": [],
+          "assistant": [
+            "s1_t06",
+            "s1_t09",
+            "s1_t13"
+          ],
+          "current": false,
+          "reply": true
+        }
+      ],
+      "assistant_only": [
+        [
+          "香菜"
+        ]
+      ],
+      "current_any": false,
+      "frozen": {
+        "performance": false,
+        "alias_pass": true,
+        "context_pass": false,
+        "asr_edits": 0,
+        "failures": [
+          "unverified_history"
+        ],
+        "errors": [
+          "unverified_history"
+        ],
+        "review": [],
+        "web_max_stall_ms": 61.98999999999978,
+        "history_sha256": "308852924e902beef6da24cb624507a401a92a1d87b79992696ee75ee658f053",
+        "history_commit": null,
+        "intent": "小刚、上海、不能吃香菜",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t14_s1_t14.wav",
+        "wav_sha256": "e4b92401bf162f41fddd24dce734f9c2e677dc4534eea4cd520f4ec9b6cbb834",
+        "cut_count": 0,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 3,
+        "risks": [],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L14",
+        "clauses_flagged": [],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 1,
+      "final": 1,
+      "id": "s2_t01",
+      "group": "s2",
+      "seq": 1,
+      "epoch": 1,
+      "gw_line": 11,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 89,
+      "completion": 28,
+      "ttft_ms": 45.53,
+      "total_ms": 7750.7,
+      "ttfa_ms": 168.68,
+      "voice_ms": 1011.25,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 1,
+      "shadow_extra": 0,
+      "clean": true,
+      "audio_ok": true,
+      "failed": [],
+      "tail_cut": [],
+      "append": null,
+      "history_messages": 1,
+      "prior_prompt": null,
+      "past_user_present": null,
+      "history_status": null,
+      "orphan": false,
+      "lexical": null,
+      "current_supplies": null,
+      "asr_matches_ref": true,
+      "asr": "请帮我制定一个周末学习计划，分三步：用第一、第二、第三编号，每一步一句话。第三步必须是复习。",
+      "reply": "第一步：明确本周学习目标。\n第二步：按计划执行并记录进度。\n第三步：复习所学内容以巩固记忆。",
+      "arm": "B",
+      "label": "matchB-turns-02",
+      "ref": "请帮我制定一个周末学习计划，分三步，用第一、第二、第三编号，每一步一句话，第三步必须是复习。",
+      "expected": [],
+      "excluded": [],
+      "input_asr": [
+        "请帮我制定一个周末学习计划，分三步：用第一、第二、第三编号，每一步一句话。第三步必须是复习。"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": false,
+      "error": null,
+      "counter_delta": null,
+      "history": "首轮",
+      "commit": "推定完整",
+      "sources": [],
+      "assistant_only": [],
+      "current_any": null,
+      "frozen": {
+        "performance": true,
+        "alias_pass": null,
+        "context_pass": null,
+        "asr_edits": 0,
+        "failures": [],
+        "errors": [],
+        "review": [
+          "活动期间排播缺口至少 300 ms"
+        ],
+        "web_max_stall_ms": 545.2799999999997,
+        "history_sha256": "f8898481b7116f1460b3e8eb289745ffba651fe7d924db2d561cc7c800eb81b4",
+        "history_commit": null,
+        "intent": "三步编号，各一句，第三步复习",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/s2_t01_s2_t01.wav",
+        "wav_sha256": "5b0c38f5d6418221bc13ffd3e0414ddcc2b9d75c360b5c252cac62ade098530a",
+        "cut_count": 0,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 6,
+        "risks": [],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/voice.jsonl#L1",
+        "clauses_flagged": [],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 2,
+      "final": 1,
+      "id": "s2_t02",
+      "group": "s2",
+      "seq": 2,
+      "epoch": 2,
+      "gw_line": 16,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 148,
+      "completion": 21,
+      "ttft_ms": 79.42,
+      "total_ms": 6983.83,
+      "ttfa_ms": 3.6,
+      "voice_ms": 855.62,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 2,
+      "shadow_extra": 0,
+      "clean": false,
+      "audio_ok": false,
+      "failed": [],
+      "tail_cut": [
+        1,
+        2
+      ],
+      "append": true,
+      "history_messages": 3,
+      "prior_prompt": 89,
+      "past_user_present": null,
+      "history_status": null,
+      "orphan": false,
+      "lexical": null,
+      "current_supplies": null,
+      "asr_matches_ref": true,
+      "asr": "请把第一步改名为“收集资料”，第二步改名为“整理笔记”。",
+      "reply": "第一步：收集资料。\n第二步：整理笔记。\n第三步：复习所学内容以巩固记忆。",
+      "arm": "B",
+      "label": "matchB-turns-02",
+      "ref": "请把第一步改名为收集资料，第二步改名为整理笔记。",
+      "expected": [],
+      "excluded": [],
+      "input_asr": [
+        "请把第一步改名为“收集资料”，第二步改名为“整理笔记”。"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "追加",
+      "commit": "推定完整",
+      "sources": [],
+      "assistant_only": [],
+      "current_any": null,
+      "frozen": {
+        "performance": true,
+        "alias_pass": null,
+        "context_pass": null,
+        "asr_edits": 0,
+        "failures": [],
+        "errors": [],
+        "review": [
+          "有尾裁记录，核是否损字",
+          "活动期间排播缺口至少 300 ms"
+        ],
+        "web_max_stall_ms": 1353.1999999999998,
+        "history_sha256": "ad6b325b88cb9ddcdf879e56bdd5b2ffcc2f0f761ad6d8a88c90de514c434d50",
+        "history_commit": null,
+        "intent": "第一收集资料，第二整理笔记",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/s2_t02_s2_t02.wav",
+        "wav_sha256": "05c9d43fd33751aa6df56765b38b78092f6587eb6c337ad4c2f3371fb9257ea7",
+        "cut_count": 2,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 4,
+        "risks": [
+          "tail_cut"
+        ],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/voice.jsonl#L2",
+        "clauses_flagged": [
+          {
+            "text": "收集资料。\n第二步：",
+            "index": 1,
+            "failed": false,
+            "tail_cut": true,
+            "error": null,
+            "speech_ms": 720.0,
+            "audio_ms": 1015.0,
+            "packets": 5,
+            "matches": true,
+            "start": 11520,
+            "end": 35880,
+            "active_5ms_windows": 144,
+            "full_windows": 203
+          },
+          {
+            "text": "整理笔记。\n第三步：",
+            "index": 2,
+            "failed": false,
+            "tail_cut": true,
+            "error": null,
+            "speech_ms": 585.0,
+            "audio_ms": 870.0,
+            "packets": 5,
+            "matches": true,
+            "start": 35880,
+            "end": 56760,
+            "active_5ms_windows": 117,
+            "full_windows": 174
+          }
+        ],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 3,
+      "final": 1,
+      "id": "s2_t03",
+      "group": "s2",
+      "seq": 3,
+      "epoch": 3,
+      "gw_line": 22,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 188,
+      "completion": 7,
+      "ttft_ms": 99.82,
+      "total_ms": 842.58,
+      "ttfa_ms": 358.44,
+      "voice_ms": 736.28,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 3,
+      "shadow_extra": 0,
+      "clean": false,
+      "audio_ok": false,
+      "failed": [],
+      "tail_cut": [
+        1
+      ],
+      "append": true,
+      "history_messages": 5,
+      "prior_prompt": 148,
+      "past_user_present": true,
+      "history_status": null,
+      "orphan": false,
+      "lexical": true,
+      "current_supplies": false,
+      "asr_matches_ref": false,
+      "asr": "现在第二部是什么？",
+      "reply": "第二步是“整理笔记”。",
+      "arm": "B",
+      "label": "matchB-turns-02",
+      "ref": "现在第二步是什么？",
+      "expected": [
+        [
+          "整理笔记"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "现在第二部是什么？"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "追加",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "整理笔记"
+          ],
+          "user": [
+            "s2_t02"
+          ],
+          "assistant": [
+            "s2_t02"
+          ],
+          "current": false,
+          "reply": true
+        }
+      ],
+      "assistant_only": [],
+      "current_any": false,
+      "frozen": {
+        "performance": true,
+        "alias_pass": true,
+        "context_pass": true,
+        "asr_edits": 1,
+        "failures": [],
+        "errors": [],
+        "review": [
+          "输入识别有字差，核对意图",
+          "有尾裁记录，核是否损字"
+        ],
+        "web_max_stall_ms": 0,
+        "history_sha256": "92858a21e08a5442a2d684684ac473ca750d1691060a037c156151325aa2c08e",
+        "history_commit": null,
+        "intent": "第二整理笔记",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/s2_t03_s2_t03.wav",
+        "wav_sha256": "fa5e168beda6a290be1a6432cab5b2140a53f05779e196986fed6e20f597f79e",
+        "cut_count": 1,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 2,
+        "risks": [
+          "tail_cut"
+        ],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/voice.jsonl#L3",
+        "clauses_flagged": [
+          {
+            "text": "整理笔记”。",
+            "index": 1,
+            "failed": false,
+            "tail_cut": true,
+            "error": null,
+            "speech_ms": 20.0,
+            "audio_ms": 105.0,
+            "packets": 1,
+            "matches": true,
+            "start": 17160,
+            "end": 19680,
+            "active_5ms_windows": 4,
+            "full_windows": 21
+          }
+        ],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 4,
+      "final": 1,
+      "id": "s2_t04",
+      "group": "s2",
+      "seq": 4,
+      "epoch": 4,
+      "gw_line": 27,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 213,
+      "completion": 11,
+      "ttft_ms": 60.53,
+      "total_ms": 2686.1,
+      "ttfa_ms": 294.64,
+      "voice_ms": 612.38,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 4,
+      "shadow_extra": 0,
+      "clean": false,
+      "audio_ok": true,
+      "failed": [],
+      "tail_cut": [],
+      "append": true,
+      "history_messages": 7,
+      "prior_prompt": 188,
+      "past_user_present": true,
+      "history_status": null,
+      "orphan": false,
+      "lexical": true,
+      "current_supplies": false,
+      "asr_matches_ref": false,
+      "asr": "第三部是什么？",
+      "reply": "第三步是“复习所学内容以巩固记忆”。",
+      "arm": "B",
+      "label": "matchB-turns-02",
+      "ref": "第三步是什么？",
+      "expected": [
+        [
+          "复习"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "第三部是什么？"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "追加",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "复习"
+          ],
+          "user": [
+            "s2_t01"
+          ],
+          "assistant": [
+            "s2_t01",
+            "s2_t02"
+          ],
+          "current": false,
+          "reply": true
+        }
+      ],
+      "assistant_only": [],
+      "current_any": false,
+      "frozen": {
+        "performance": true,
+        "alias_pass": true,
+        "context_pass": true,
+        "asr_edits": 1,
+        "failures": [],
+        "errors": [],
+        "review": [
+          "输入识别有字差，核对意图"
+        ],
+        "web_max_stall_ms": 60.07999999999993,
+        "history_sha256": "c88a34a1e24cc1afcadfc298accf47fa85cd5b6d4faf5188b90cc70f00b75ecd",
+        "history_commit": null,
+        "intent": "第三复习",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/s2_t04_s2_t04.wav",
+        "wav_sha256": "b81da6627f7080177b1b2d5c8ac8bb83b39d9e8e201f46f3452e7ebd1a8a5faa",
+        "cut_count": 0,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 2,
+        "risks": [],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/voice.jsonl#L4",
+        "clauses_flagged": [],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 5,
+      "final": 1,
+      "id": "s2_t05",
+      "group": "s2",
+      "seq": 5,
+      "epoch": 5,
+      "gw_line": 31,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 247,
+      "completion": 13,
+      "ttft_ms": 58.92,
+      "total_ms": 2589.95,
+      "ttfa_ms": 268.33,
+      "voice_ms": 681.95,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 6,
+      "shadow_extra": 1,
+      "clean": false,
+      "audio_ok": true,
+      "failed": [],
+      "tail_cut": [],
+      "append": true,
+      "history_messages": 9,
+      "prior_prompt": 213,
+      "past_user_present": true,
+      "history_status": null,
+      "orphan": false,
+      "lexical": true,
+      "current_supplies": false,
+      "asr_matches_ref": true,
+      "asr": "那么，第一步和第二步分别是什么？",
+      "reply": "第一步是“收集资料”，第二步是“整理笔记”。",
+      "arm": "B",
+      "label": "matchB-turns-02",
+      "ref": "那么第一步和第二步分别是什么？",
+      "expected": [
+        [
+          "收集资料"
+        ],
+        [
+          "整理笔记"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "那么，第一步和第二步分别是什么？"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "追加",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "收集资料"
+          ],
+          "user": [
+            "s2_t02"
+          ],
+          "assistant": [
+            "s2_t02"
+          ],
+          "current": false,
+          "reply": true
+        },
+        {
+          "target": [
+            "整理笔记"
+          ],
+          "user": [
+            "s2_t02"
+          ],
+          "assistant": [
+            "s2_t02",
+            "s2_t03"
+          ],
+          "current": false,
+          "reply": true
+        }
+      ],
+      "assistant_only": [],
+      "current_any": false,
+      "frozen": {
+        "performance": true,
+        "alias_pass": true,
+        "context_pass": true,
+        "asr_edits": 0,
+        "failures": [],
+        "errors": [],
+        "review": [],
+        "web_max_stall_ms": 0,
+        "history_sha256": "d492f375c05a3cb6dc0a03069046c54f1c6944f200d7f720a152acef8f5cd2e6",
+        "history_commit": null,
+        "intent": "第一收集资料，第二整理笔记",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/s2_t05_s2_t05.wav",
+        "wav_sha256": "5af2a6b9919dc43cad7028f378d4f42e8da40b1fe8129cf39d68d9534b91d795",
+        "cut_count": 0,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 3,
+        "risks": [],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/voice.jsonl#L5",
+        "clauses_flagged": [],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 6,
+      "final": 1,
+      "id": "s2_t06",
+      "group": "s2",
+      "seq": 6,
+      "epoch": 6,
+      "gw_line": 35,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 283,
+      "completion": 21,
+      "ttft_ms": 157.17,
+      "total_ms": 7059.34,
+      "ttfa_ms": 1.33,
+      "voice_ms": 846.91,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 7,
+      "shadow_extra": 0,
+      "clean": false,
+      "audio_ok": false,
+      "failed": [],
+      "tail_cut": [
+        1,
+        2
+      ],
+      "append": true,
+      "history_messages": 11,
+      "prior_prompt": 247,
+      "past_user_present": false,
+      "history_status": null,
+      "orphan": false,
+      "lexical": true,
+      "current_supplies": true,
+      "asr_matches_ref": true,
+      "asr": "请把第二步改成练习口语。",
+      "reply": "第一步：收集资料。\n第二步：练习口语。\n第三步：复习所学内容以巩固记忆。",
+      "arm": "B",
+      "label": "matchB-turns-02",
+      "ref": "请把第二步改成练习口语。",
+      "expected": [
+        [
+          "练习口语"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "请把第二步改成练习口语。"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "追加",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "练习口语"
+          ],
+          "user": [],
+          "assistant": [],
+          "current": true,
+          "reply": true
+        }
+      ],
+      "assistant_only": [],
+      "current_any": true,
+      "frozen": {
+        "performance": true,
+        "alias_pass": true,
+        "context_pass": true,
+        "asr_edits": 0,
+        "failures": [],
+        "errors": [],
+        "review": [
+          "有尾裁记录，核是否损字",
+          "活动期间排播缺口至少 300 ms"
+        ],
+        "web_max_stall_ms": 1445.7399999999998,
+        "history_sha256": "3a0915f2de65cabfa62345ce442b7457db1838277c7bcc867d9d1bfd2b9019f7",
+        "history_commit": null,
+        "intent": "将第二步更新为练习口语",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/s2_t06_s2_t06.wav",
+        "wav_sha256": "6dea9d5c09f8a4714e529242ad0526c69e9baf863c2a74f94c9be64a77949452",
+        "cut_count": 2,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 4,
+        "risks": [
+          "tail_cut"
+        ],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/voice.jsonl#L6",
+        "clauses_flagged": [
+          {
+            "text": "收集资料。\n第二步：",
+            "index": 1,
+            "failed": false,
+            "tail_cut": true,
+            "error": null,
+            "speech_ms": 720.0,
+            "audio_ms": 1015.0,
+            "packets": 5,
+            "matches": true,
+            "start": 11520,
+            "end": 35880,
+            "active_5ms_windows": 144,
+            "full_windows": 203
+          },
+          {
+            "text": "练习口语。\n第三步：",
+            "index": 2,
+            "failed": false,
+            "tail_cut": true,
+            "error": null,
+            "speech_ms": 705.0,
+            "audio_ms": 740.0,
+            "packets": 4,
+            "matches": true,
+            "start": 35880,
+            "end": 53640,
+            "active_5ms_windows": 141,
+            "full_windows": 148
+          }
+        ],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 7,
+      "final": 1,
+      "id": "s2_t07",
+      "group": "s2",
+      "seq": 7,
+      "epoch": 7,
+      "gw_line": 41,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 326,
+      "completion": 11,
+      "ttft_ms": 151.9,
+      "total_ms": 2693.18,
+      "ttfa_ms": 387.69,
+      "voice_ms": 769.49,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 8,
+      "shadow_extra": 0,
+      "clean": false,
+      "audio_ok": true,
+      "failed": [],
+      "tail_cut": [],
+      "append": true,
+      "history_messages": 13,
+      "prior_prompt": 283,
+      "past_user_present": true,
+      "history_status": null,
+      "orphan": false,
+      "lexical": true,
+      "current_supplies": false,
+      "asr_matches_ref": true,
+      "asr": "刚才我把第二步改成了什么？",
+      "reply": "刚才你把第二步改成了“练习口语”。",
+      "arm": "B",
+      "label": "matchB-turns-02",
+      "ref": "刚才我把第二步改成了什么？",
+      "expected": [
+        [
+          "练习口语"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "刚才我把第二步改成了什么？"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "追加",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "练习口语"
+          ],
+          "user": [
+            "s2_t06"
+          ],
+          "assistant": [
+            "s2_t06"
+          ],
+          "current": false,
+          "reply": true
+        }
+      ],
+      "assistant_only": [],
+      "current_any": false,
+      "frozen": {
+        "performance": true,
+        "alias_pass": true,
+        "context_pass": true,
+        "asr_edits": 0,
+        "failures": [],
+        "errors": [],
+        "review": [],
+        "web_max_stall_ms": 219.9000000000001,
+        "history_sha256": "e8f439f6e915d77ad7f9e1b60c68e6ee095ba522d18fff2979aa436caa601221",
+        "history_commit": null,
+        "intent": "现第二步练习口语",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/s2_t07_s2_t07.wav",
+        "wav_sha256": "f248cde1354e967655e8b2d72d0fcf24709ed92ecfb9a5981abf9474d3e9fd75",
+        "cut_count": 0,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 2,
+        "risks": [],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/voice.jsonl#L7",
+        "clauses_flagged": [],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 8,
+      "final": 1,
+      "id": "s2_t08",
+      "group": "s2",
+      "seq": 8,
+      "epoch": 8,
+      "gw_line": 45,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 356,
+      "completion": 8,
+      "ttft_ms": 161.88,
+      "total_ms": 1969.11,
+      "ttfa_ms": 370.6,
+      "voice_ms": 746.05,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 9,
+      "shadow_extra": 0,
+      "clean": false,
+      "audio_ok": true,
+      "failed": [],
+      "tail_cut": [],
+      "append": true,
+      "history_messages": 15,
+      "prior_prompt": 326,
+      "past_user_present": true,
+      "history_status": null,
+      "orphan": false,
+      "lexical": true,
+      "current_supplies": false,
+      "asr_matches_ref": false,
+      "asr": "第二部最早叫什么？",
+      "reply": "第二步最早叫“整理笔记”。",
+      "arm": "B",
+      "label": "matchB-turns-02",
+      "ref": "第二步最早叫什么？",
+      "expected": [
+        [
+          "整理笔记"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "第二部最早叫什么？"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "追加",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "整理笔记"
+          ],
+          "user": [
+            "s2_t02"
+          ],
+          "assistant": [
+            "s2_t02",
+            "s2_t03",
+            "s2_t05"
+          ],
+          "current": false,
+          "reply": true
+        }
+      ],
+      "assistant_only": [],
+      "current_any": false,
+      "frozen": {
+        "performance": true,
+        "alias_pass": true,
+        "context_pass": true,
+        "asr_edits": 1,
+        "failures": [],
+        "errors": [],
+        "review": [
+          "最早名称需对照首轮实际计划及第二轮重命名",
+          "输入识别有字差，核对意图"
+        ],
+        "web_max_stall_ms": 0,
+        "history_sha256": "5176c103a3beae79f0037a6244b664ceab1e9d7b0842fda1dff36261f7be118b",
+        "history_commit": null,
+        "intent": "追溯第二步最早名称整理笔记，核原始计划",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/s2_t08_s2_t08.wav",
+        "wav_sha256": "375d1980ca6eb64d1f1df4bb7fc46260dda0668ec457ac334d36ae2314c6386a",
+        "cut_count": 0,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 2,
+        "risks": [],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/voice.jsonl#L8",
+        "clauses_flagged": [],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 9,
+      "final": 1,
+      "id": "s2_t09",
+      "group": "s2",
+      "seq": 9,
+      "epoch": 9,
+      "gw_line": 49,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 391,
+      "completion": 10,
+      "ttft_ms": 134.92,
+      "total_ms": 2572.92,
+      "ttfa_ms": 1.58,
+      "voice_ms": 837.83,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 11,
+      "shadow_extra": 1,
+      "clean": false,
+      "audio_ok": true,
+      "failed": [],
+      "tail_cut": [],
+      "append": true,
+      "history_messages": 17,
+      "prior_prompt": 356,
+      "past_user_present": false,
+      "history_status": null,
+      "orphan": false,
+      "lexical": false,
+      "current_supplies": true,
+      "asr_matches_ref": true,
+      "asr": "因为周末时间比较紧，所以整个计划不能超过两个小时。",
+      "reply": "好的，我会根据这个时间限制来调整计划。",
+      "arm": "B",
+      "label": "matchB-turns-02",
+      "ref": "因为周末时间比较紧，所以整个计划不能超过两个小时。",
+      "expected": [
+        [
+          "两个小时",
+          "两小时",
+          "2小时",
+          "二小时",
+          "120分钟"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "因为周末时间比较紧，所以整个计划不能超过两个小时。"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "追加",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "两个小时",
+            "两小时",
+            "2小时",
+            "二小时",
+            "120分钟"
+          ],
+          "user": [],
+          "assistant": [],
+          "current": true,
+          "reply": false
+        }
+      ],
+      "assistant_only": [],
+      "current_any": true,
+      "frozen": {
+        "performance": true,
+        "alias_pass": false,
+        "context_pass": false,
+        "asr_edits": 0,
+        "failures": [],
+        "errors": [],
+        "review": [
+          "核两小时限制方向",
+          "历史关键词未通过，核同义表达或答错"
+        ],
+        "web_max_stall_ms": 113.25999999999999,
+        "history_sha256": "e1c611bd8e180f009430cfb086597f69b256b3ddd65a9d160609c1b9d09886eb",
+        "history_commit": null,
+        "intent": "总时长上限两小时",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/s2_t09_s2_t09.wav",
+        "wav_sha256": "37d648e9fe0bd5bd16790ce434c3ce4929e05802661db7fb0fc5432b19608797",
+        "cut_count": 0,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 2,
+        "risks": [],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/voice.jsonl#L9",
+        "clauses_flagged": [],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 10,
+      "final": 1,
+      "id": "s2_t10",
+      "group": "s2",
+      "seq": 10,
+      "epoch": 10,
+      "gw_line": 53,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 421,
+      "completion": 12,
+      "ttft_ms": 157.71,
+      "total_ms": 3820.43,
+      "ttfa_ms": 365.03,
+      "voice_ms": 731.67,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 12,
+      "shadow_extra": 0,
+      "clean": false,
+      "audio_ok": true,
+      "failed": [],
+      "tail_cut": [],
+      "append": true,
+      "history_messages": 19,
+      "prior_prompt": 391,
+      "past_user_present": true,
+      "history_status": null,
+      "orphan": false,
+      "lexical": true,
+      "current_supplies": false,
+      "asr_matches_ref": true,
+      "asr": "刚才新增的限制条件是什么？",
+      "reply": "刚才新增的限制条件是整个计划不能超过两个小时。",
+      "arm": "B",
+      "label": "matchB-turns-02",
+      "ref": "刚才新增的限制条件是什么？",
+      "expected": [
+        [
+          "两小时",
+          "两个小时",
+          "2小时",
+          "二小时",
+          "120分钟"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "刚才新增的限制条件是什么？"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "追加",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "两小时",
+            "两个小时",
+            "2小时",
+            "二小时",
+            "120分钟"
+          ],
+          "user": [
+            "s2_t09"
+          ],
+          "assistant": [],
+          "current": false,
+          "reply": true
+        }
+      ],
+      "assistant_only": [],
+      "current_any": false,
+      "frozen": {
+        "performance": true,
+        "alias_pass": true,
+        "context_pass": true,
+        "asr_edits": 0,
+        "failures": [],
+        "errors": [],
+        "review": [
+          "活动期间排播缺口至少 300 ms"
+        ],
+        "web_max_stall_ms": 312.25,
+        "history_sha256": "21f35184db7a67e686af0557e8da76278edc4a5c390370d623c09f2dbccc7284",
+        "history_commit": null,
+        "intent": "新增限制为总时长不超过两小时",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/s2_t10_s2_t10.wav",
+        "wav_sha256": "5fad54eb641b21726852ec712eafcd126f7498114374eb0214d83d7fe5380a4b",
+        "cut_count": 0,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 2,
+        "risks": [],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/voice.jsonl#L10",
+        "clauses_flagged": [],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 11,
+      "final": 1,
+      "id": "s2_t11",
+      "group": "s2",
+      "seq": 11,
+      "epoch": 11,
+      "gw_line": 57,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 428,
+      "completion": 27,
+      "ttft_ms": 133.83,
+      "total_ms": 8793.74,
+      "ttfa_ms": 1.48,
+      "voice_ms": 837.38,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 13,
+      "shadow_extra": 0,
+      "clean": false,
+      "audio_ok": false,
+      "failed": [],
+      "tail_cut": [
+        1,
+        2
+      ],
+      "append": false,
+      "history_messages": 20,
+      "prior_prompt": 421,
+      "past_user_present": false,
+      "history_status": null,
+      "orphan": true,
+      "lexical": true,
+      "current_supplies": true,
+      "asr_matches_ref": true,
+      "asr": "请保留第一步收集资料，并新增第四步检查作业。",
+      "reply": "第一步：收集资料。\n第二步：练习口语。\n第三步：复习所学内容以巩固记忆。\n第四步：检查作业。",
+      "arm": "B",
+      "label": "matchB-turns-02",
+      "ref": "请保留第一步收集资料，并新增第四步检查作业。",
+      "expected": [
+        [
+          "收集资料"
+        ],
+        [
+          "检查作业"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "请保留第一步收集资料，并新增第四步检查作业。"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "孤立助手",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "收集资料"
+          ],
+          "user": [
+            "s2_t02"
+          ],
+          "assistant": [
+            "s2_t02",
+            "s2_t05",
+            "s2_t06"
+          ],
+          "current": true,
+          "reply": true
+        },
+        {
+          "target": [
+            "检查作业"
+          ],
+          "user": [],
+          "assistant": [],
+          "current": true,
+          "reply": true
+        }
+      ],
+      "assistant_only": [],
+      "current_any": true,
+      "frozen": {
+        "performance": true,
+        "alias_pass": true,
+        "context_pass": true,
+        "asr_edits": 0,
+        "failures": [],
+        "errors": [],
+        "review": [
+          "有尾裁记录，核是否损字",
+          "活动期间排播缺口至少 300 ms"
+        ],
+        "web_max_stall_ms": 1441.42,
+        "history_sha256": "96eef073571f6078a68d73ff22ed3cbff286182f8801da0eedc9cc63ece64dcd",
+        "history_commit": null,
+        "intent": "保留第一收集资料，增加第四检查作业",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/s2_t11_s2_t11.wav",
+        "wav_sha256": "5075dd29011db0d3f357b935755ebf9d02ccbafb5f34ea400675d6506c339dbe",
+        "cut_count": 2,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 6,
+        "risks": [
+          "tail_cut"
+        ],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/voice.jsonl#L11",
+        "clauses_flagged": [
+          {
+            "text": "收集资料。\n第二步：",
+            "index": 1,
+            "failed": false,
+            "tail_cut": true,
+            "error": null,
+            "speech_ms": 720.0,
+            "audio_ms": 1015.0,
+            "packets": 5,
+            "matches": true,
+            "start": 11520,
+            "end": 35880,
+            "active_5ms_windows": 144,
+            "full_windows": 203
+          },
+          {
+            "text": "练习口语。\n第三步：",
+            "index": 2,
+            "failed": false,
+            "tail_cut": true,
+            "error": null,
+            "speech_ms": 705.0,
+            "audio_ms": 740.0,
+            "packets": 4,
+            "matches": true,
+            "start": 35880,
+            "end": 53640,
+            "active_5ms_windows": 141,
+            "full_windows": 148
+          }
+        ],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 12,
+      "final": 1,
+      "id": "s2_t12",
+      "group": "s2",
+      "seq": 12,
+      "epoch": 12,
+      "gw_line": 64,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 420,
+      "completion": 12,
+      "ttft_ms": 152.65,
+      "total_ms": 3411.66,
+      "ttfa_ms": 368.15,
+      "voice_ms": 815.42,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 14,
+      "shadow_extra": 0,
+      "clean": false,
+      "audio_ok": false,
+      "failed": [],
+      "tail_cut": [
+        1
+      ],
+      "append": false,
+      "history_messages": 20,
+      "prior_prompt": 428,
+      "past_user_present": false,
+      "history_status": null,
+      "orphan": true,
+      "lexical": true,
+      "current_supplies": false,
+      "asr_matches_ref": true,
+      "asr": "现在计划一共有几步？第四步是什么？",
+      "reply": "现在计划有四步。第四步是“检查作业”。",
+      "arm": "B",
+      "label": "matchB-turns-02",
+      "ref": "现在计划一共有几步？第四步是什么？",
+      "expected": [
+        [
+          "四",
+          "4"
+        ],
+        [
+          "检查作业"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "现在计划一共有几步？第四步是什么？"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "孤立助手",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "四",
+            "4"
+          ],
+          "user": [
+            "s2_t11"
+          ],
+          "assistant": [
+            "s2_t11"
+          ],
+          "current": true,
+          "reply": true
+        },
+        {
+          "target": [
+            "检查作业"
+          ],
+          "user": [
+            "s2_t11"
+          ],
+          "assistant": [
+            "s2_t11"
+          ],
+          "current": false,
+          "reply": true
+        }
+      ],
+      "assistant_only": [],
+      "current_any": true,
+      "frozen": {
+        "performance": true,
+        "alias_pass": true,
+        "context_pass": true,
+        "asr_edits": 0,
+        "failures": [],
+        "errors": [],
+        "review": [
+          "有尾裁记录，核是否损字",
+          "活动期间排播缺口至少 300 ms"
+        ],
+        "web_max_stall_ms": 793.5900000000001,
+        "history_sha256": "5ffd75680dc1e6d861c3334aa7294e7a1a16ff35f696cb098b491296cd0113a0",
+        "history_commit": null,
+        "intent": "共四步，第四检查作业",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/s2_t12_s2_t12.wav",
+        "wav_sha256": "6f9e9b605d939a88f967e64e9c9a3037ea6467e26463c4dea65c4858f5d509c8",
+        "cut_count": 1,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 2,
+        "risks": [
+          "tail_cut"
+        ],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/voice.jsonl#L12",
+        "clauses_flagged": [
+          {
+            "text": "四步。第四步是“检查作业”。",
+            "index": 1,
+            "failed": false,
+            "tail_cut": true,
+            "error": null,
+            "speech_ms": 515.0,
+            "audio_ms": 760.0,
+            "packets": 4,
+            "matches": true,
+            "start": 21120,
+            "end": 39360,
+            "active_5ms_windows": 103,
+            "full_windows": 152
+          }
+        ],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 13,
+      "final": 1,
+      "id": "s2_t13",
+      "group": "s2",
+      "seq": 13,
+      "epoch": 13,
+      "gw_line": 69,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 416,
+      "completion": 15,
+      "ttft_ms": 133.73,
+      "total_ms": 4389.73,
+      "ttfa_ms": 1.64,
+      "voice_ms": 834.32,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 15,
+      "shadow_extra": 0,
+      "clean": false,
+      "audio_ok": true,
+      "failed": [],
+      "tail_cut": [],
+      "append": false,
+      "history_messages": 20,
+      "prior_prompt": 420,
+      "past_user_present": false,
+      "history_status": null,
+      "orphan": true,
+      "lexical": true,
+      "current_supplies": false,
+      "asr_matches_ref": true,
+      "asr": "请用一句话简短总结现在的四个步骤。",
+      "reply": "现在计划是收集资料、练习口语、复习巩固和检查作业。",
+      "arm": "B",
+      "label": "matchB-turns-02",
+      "ref": "请用一句话简短总结现在的四个步骤。",
+      "expected": [
+        [
+          "收集资料"
+        ],
+        [
+          "练习口语"
+        ],
+        [
+          "复习"
+        ],
+        [
+          "检查作业"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "请用一句话简短总结现在的四个步骤。"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "孤立助手",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "收集资料"
+          ],
+          "user": [
+            "s2_t11"
+          ],
+          "assistant": [
+            "s2_t05",
+            "s2_t06",
+            "s2_t11"
+          ],
+          "current": false,
+          "reply": true
+        },
+        {
+          "target": [
+            "练习口语"
+          ],
+          "user": [
+            "s2_t06"
+          ],
+          "assistant": [
+            "s2_t06",
+            "s2_t07",
+            "s2_t11"
+          ],
+          "current": false,
+          "reply": true
+        },
+        {
+          "target": [
+            "复习"
+          ],
+          "user": [],
+          "assistant": [
+            "s2_t04",
+            "s2_t06",
+            "s2_t11"
+          ],
+          "current": false,
+          "reply": true
+        },
+        {
+          "target": [
+            "检查作业"
+          ],
+          "user": [
+            "s2_t11"
+          ],
+          "assistant": [
+            "s2_t11",
+            "s2_t12"
+          ],
+          "current": false,
+          "reply": true
+        }
+      ],
+      "assistant_only": [
+        [
+          "复习"
+        ]
+      ],
+      "current_any": false,
+      "frozen": {
+        "performance": true,
+        "alias_pass": true,
+        "context_pass": true,
+        "asr_edits": 0,
+        "failures": [],
+        "errors": [],
+        "review": [],
+        "web_max_stall_ms": 282.30999999999995,
+        "history_sha256": "6e628bb3c0695942f4425f9797884f6c297456b3130ae64218cf3c813268275e",
+        "history_commit": null,
+        "intent": "一句话依序列收集资料、练习口语、复习、检查作业",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/s2_t13_s2_t13.wav",
+        "wav_sha256": "53f78c486b0000110cf667055db4786c614ab8564368692ce6070cee8f5b63c4",
+        "cut_count": 0,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 4,
+        "risks": [],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/voice.jsonl#L13",
+        "clauses_flagged": [],
+        "tool_markers": []
+      }
+    },
+    {
+      "line": 14,
+      "final": 1,
+      "id": "s2_t14",
+      "group": "s2",
+      "seq": 14,
+      "epoch": 14,
+      "gw_line": 73,
+      "source": "model",
+      "reason": "unreported",
+      "hit": null,
+      "cached": null,
+      "counter": null,
+      "gap_hits": null,
+      "prompt": 431,
+      "completion": 14,
+      "ttft_ms": 133.2,
+      "total_ms": 2929.25,
+      "ttfa_ms": 370.69,
+      "voice_ms": 852.08,
+      "adopt": 1,
+      "discard": 0,
+      "shadow_attempts": 16,
+      "shadow_extra": 0,
+      "clean": false,
+      "audio_ok": true,
+      "failed": [],
+      "tail_cut": [],
+      "append": false,
+      "history_messages": 20,
+      "prior_prompt": 416,
+      "past_user_present": true,
+      "history_status": null,
+      "orphan": true,
+      "lexical": true,
+      "current_supplies": false,
+      "asr_matches_ref": true,
+      "asr": "最后确认一下，第二步和第四步分别是什么？",
+      "reply": "第二步是“练习口语”，第四步是“检查作业”。",
+      "arm": "B",
+      "label": "matchB-turns-02",
+      "ref": "最后确认一下，第二步和第四步分别是什么？",
+      "expected": [
+        [
+          "练习口语"
+        ],
+        [
+          "检查作业"
+        ]
+      ],
+      "excluded": [],
+      "input_asr": [
+        "最后确认一下，第二步和第四步分别是什么？"
+      ],
+      "seq_origin": "event",
+      "paced": null,
+      "followup": true,
+      "error": null,
+      "counter_delta": null,
+      "history": "孤立助手",
+      "commit": "推定完整",
+      "sources": [
+        {
+          "target": [
+            "练习口语"
+          ],
+          "user": [
+            "s2_t06"
+          ],
+          "assistant": [
+            "s2_t06",
+            "s2_t07",
+            "s2_t11",
+            "s2_t13"
+          ],
+          "current": false,
+          "reply": true
+        },
+        {
+          "target": [
+            "检查作业"
+          ],
+          "user": [
+            "s2_t11"
+          ],
+          "assistant": [
+            "s2_t11",
+            "s2_t12",
+            "s2_t13"
+          ],
+          "current": false,
+          "reply": true
+        }
+      ],
+      "assistant_only": [],
+      "current_any": false,
+      "frozen": {
+        "performance": true,
+        "alias_pass": true,
+        "context_pass": true,
+        "asr_edits": 0,
+        "failures": [],
+        "errors": [],
+        "review": [],
+        "web_max_stall_ms": 0,
+        "history_sha256": "cd8ba7f3aebdb4aeed9e24b9f9a54433af8a96be253b2fe2a1e565039006c017",
+        "history_commit": null,
+        "intent": "第二练习口语，第四检查作业",
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/s2_t14_s2_t14.wav",
+        "wav_sha256": "0d23b44bd9447180d58fd5c75e3a681e5b0fec8bdc9a5813241e98b7bf299b1c",
+        "cut_count": 0,
+        "failed_count": 0,
+        "wav_status": "ok",
+        "clause_match": true,
+        "clauses": 3,
+        "risks": [],
+        "voice": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-02/voice.jsonl#L14",
+        "clauses_flagged": [],
+        "tool_markers": []
+      }
+    }
+  ]
+}

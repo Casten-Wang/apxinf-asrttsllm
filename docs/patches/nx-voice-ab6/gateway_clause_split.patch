@@ -1,0 +1,114 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -1934,6 +1934,7 @@
+         finally:
+             if counted and callable(dec):
+                 dec()
++
+     def _trim_history(self, budget_chars: int = 1500) -> None:
+         """Bound the conversation window by both message count and characters.
+ 
+--- a/gateway/clause_splitter.py
++++ b/gateway/clause_splitter.py
+@@ -1,9 +1,19 @@
+ from __future__ import annotations
+ 
++import os
+ import re
+ from typing import List
+ 
+ 
++class Clause(str):
++    """Clause text carrying TTS metadata (still a plain JSON-safe str)."""
++
++    def __new__(cls, value: str, needs_continuation: bool = False) -> "Clause":
++        obj = str.__new__(cls, value)
++        obj.needs_continuation = bool(needs_continuation)
++        return obj
++
++
+ class AdaptiveClauseSplitter:
+     """Split streaming LLM tokens into speakable TTS clauses.
+ 
+@@ -50,6 +60,14 @@
+         self._abs = 0
+         self.buf = ""
+         self.first_emitted = False
++        # Optional: allow subsequent clauses to split at SOFT_PUNCT once the
++        # clause reaches this many chars (0 = disabled, legacy behavior).
++        try:
++            self.next_soft_min_chars = int(
++                os.environ.get("CLAUSE_NEXT_SOFT_MIN_CHARS", "0") or "0"
++            )
++        except ValueError:
++            self.next_soft_min_chars = 0
+ 
+     def feed(self, delta: str) -> List[str]:
+         if not delta:
+@@ -62,22 +80,27 @@
+         while True:
+             min_c = self.next_min_chars if self.first_emitted else self.first_min_chars
+             max_c = self.next_max_chars if self.first_emitted else self.first_max_chars
+-            if len(self.buf) < min_c:
++            soft_min = self.next_soft_min_chars if self.first_emitted else 0
++            eff_min = min(min_c, soft_min) if soft_min > 0 else min_c
++            if len(self.buf) < eff_min:
+                 break
+ 
+             split_idx = -1
+             for idx, ch in enumerate(self.buf):
+-                if idx + 1 < min_c:
+-                    continue
+-                if ch in self.STRONG_PUNCT:
+-                    split_idx = idx + 1
++                pos = idx + 1
++                if ch in self.STRONG_PUNCT and pos >= min_c:
++                    split_idx = pos
+                     break
+-                if not self.first_emitted and ch in self.SOFT_PUNCT:
+-                    split_idx = idx + 1
+-                    break
+-                if idx + 1 >= max_c and ch in self.SOFT_PUNCT:
+-                    split_idx = idx + 1
+-                    break
++                if ch in self.SOFT_PUNCT:
++                    if not self.first_emitted and pos >= min_c:
++                        split_idx = pos
++                        break
++                    if self.first_emitted and soft_min > 0 and pos >= soft_min:
++                        split_idx = pos
++                        break
++                    if pos >= max_c:
++                        split_idx = pos
++                        break
+ 
+             hard_c = max_c
+             if split_idx == -1 and self.punct_only and len(self.buf) >= max_c:
+@@ -108,11 +131,16 @@
+             if split_idx == -1:
+                 break
+ 
+-            chunk = self._clean(self.buf[:split_idx])
++            raw_chunk = self.buf[:split_idx]
++            chunk = self._clean(raw_chunk)
+             self.buf = self.buf[split_idx:]
+             self.boundaries = [b - split_idx for b in self.boundaries if b > split_idx]
+             if chunk:
+-                out.append(chunk)
++                tail = raw_chunk.rstrip()
++                while tail and tail[-1] in "\u201d\u2019\u300d\u300f\uff09)\u3011]\u300b":
++                    tail = tail[:-1]
++                ends_punct = tail[-1:] in (self.STRONG_PUNCT | self.SOFT_PUNCT | {".", "\u2026"})
++                out.append(Clause(chunk, needs_continuation=not ends_punct))
+                 self.first_emitted = True
+ 
+         return out
+@@ -120,7 +148,7 @@
+     def flush(self) -> str:
+         chunk = self._clean(self.buf)
+         self.buf = ""
+-        return chunk
++        return Clause(chunk, needs_continuation=False)
+ 
+     @staticmethod
+     def _clean(text: str) -> str:

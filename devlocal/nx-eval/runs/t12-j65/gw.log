@@ -1,0 +1,60 @@
+INFO:     Started server process [468970]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18400 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53842 - "WebSocket /ws/voice" [accepted]
+INFO:     connection open
+[gw] EDGE_TTS_PREBUFFER_MS=150.0
+[gw] LLM_STOP_HOLD_CLAUSE=1
+[gw] turn_end lag=39.8ms trigger=text_question(sil=24) speech=3.58s
+[gw] asr spec=True wait=3.3ms used=True
+[gw] llm_start at=3.4ms
+[gw] ttfa=460.7 | asr_wait=3.3 asr_ms=268.0 llm_ttft=60.1 first_clause_ready=159.8 tts_first=139.7 | clause='今天天气晴朗' spec_adopt=1 spec_lead_ms=9.2 spec_waste_ms=0.0
+[gw] turn_end lag=10.0ms trigger=text_request(sil=40) speech=3.09s
+[gw] asr spec=True wait=0.5ms used=True
+[gw] llm_start at=0.7ms
+[gw] ttfa=192.2 | asr_wait=0.5 asr_ms=286.2 llm_ttft=39.6 first_clause_ready=0.0 tts_first=149.5 | clause='推荐《小王子' spec_adopt=1 spec_lead_ms=297.6 spec_waste_ms=0.0
+[gw] turn_end lag=5.4ms trigger=text_question(sil=19) speech=1.44s
+[gw] asr spec=True wait=0.5ms used=True
+[gw] local_reply at=0.7ms
+[gw] ttfa=180.6 | asr_wait=0.5 asr_ms=251.6 llm_ttft=local first_clause_ready=1.5 tts_first=179.0 | clause='等于二。'
+[gw] turn_end lag=9.1ms trigger=text_question(sil=18) speech=2.38s
+[gw] asr spec=True wait=1.7ms used=True
+[gw] llm_start at=1.8ms
+[gw] ttfa=494.4 | asr_wait=1.7 asr_ms=239.1 llm_ttft=98.1 first_clause_ready=187.6 tts_first=143.4 | clause='杭州有很多好' spec_adopt=1 spec_lead_ms=8.2 spec_waste_ms=0.0
+[gw] turn_end lag=6.2ms trigger=text_question(sil=19) speech=1.49s
+[gw] asr spec=True wait=2.4ms used=True
+[gw] llm_start at=2.5ms
+[gw] ttfa=469.2 | asr_wait=2.4 asr_ms=257.5 llm_ttft=68.4 first_clause_ready=166.0 tts_first=302.7 | clause='保持规律作息' spec_adopt=1 spec_lead_ms=5.4 spec_waste_ms=0.0
+[gw] turn_end lag=7.5ms trigger=text_question(sil=20) speech=1.87s
+[gw] asr spec=True wait=1.9ms used=True
+[gw] llm_start at=2.0ms
+[gw] ttfa=484.5 | asr_wait=1.9 asr_ms=277.6 llm_ttft=68.4 first_clause_ready=181.1 tts_first=142.8 | clause='为什么小鸟飞' spec_adopt=1 spec_lead_ms=6.6 spec_waste_ms=0.0
+[gw] turn_end lag=9.8ms trigger=text_neutral(sil=46) speech=3.30s
+[gw] asr spec=True wait=0.6ms used=True
+[gw] llm_start at=0.7ms
+[gw] ttfa=64.9 | asr_wait=0.6 asr_ms=237.3 llm_ttft=45.8 first_clause_ready=0.0 tts_first=143.9 | clause='我是MiniCPM' spec_adopt=1 spec_lead_ms=457.0 spec_waste_ms=0.0
+[gw] turn_end lag=10.9ms trigger=text_question(sil=19) speech=3.14s
+[gw] asr spec=True wait=1.9ms used=True
+[gw] llm_start at=2.0ms
+[gw] ttfa=400.5 | asr_wait=1.9 asr_ms=239.1 llm_ttft=161.6 first_clause_ready=257.2 tts_first=142.8 | clause='夏天吃西瓜' spec_adopt=1 spec_lead_ms=9.9 spec_waste_ms=0.0
+[gw] turn_end lag=10.2ms trigger=text_question(sil=19) speech=2.70s
+[gw] asr spec=True wait=1.8ms used=True
+[gw] llm_start at=1.9ms
+[gw] ttfa=492.8 | asr_wait=1.8 asr_ms=240.4 llm_ttft=59.3 first_clause_ready=188.9 tts_first=143.4 | clause='多听多说，' spec_adopt=1 spec_lead_ms=9.3 spec_waste_ms=0.0
+[gw] turn_end lag=8.4ms trigger=text_question(sil=19) speech=2.35s
+[gw] asr spec=True wait=1.8ms used=True
+[gw] llm_start at=1.9ms
+[gw] ttfa=305.1 | asr_wait=1.8 asr_ms=249.7 llm_ttft=60.6 first_clause_ready=157.6 tts_first=146.9 | clause='可以看书、' spec_adopt=1 spec_lead_ms=7.5 spec_waste_ms=0.0
+[gw] turn_end lag=11.0ms trigger=text_question(sil=33) speech=3.30s
+[gw] asr spec=True wait=1.9ms used=True
+[gw] llm_start at=2.0ms
+[gw] ttfa=462.2 | asr_wait=1.9 asr_ms=243.7 llm_ttft=44.9 first_clause_ready=158.4 tts_first=303.2 | clause='您刚才问' spec_adopt=1 spec_lead_ms=10.1 spec_waste_ms=0.0
+[gw] turn_end lag=5.4ms trigger=text_neutral(sil=46) speech=2.46s
+[gw] asr spec=True wait=0.5ms used=True
+[gw] llm_start at=0.6ms
+[gw] ttfa=78.7 | asr_wait=0.5 asr_ms=162.5 llm_ttft=130.9 first_clause_ready=0.0 tts_first=142.9 | clause='不客气，' spec_adopt=1 spec_lead_ms=420.8 spec_waste_ms=0.0
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [468970]

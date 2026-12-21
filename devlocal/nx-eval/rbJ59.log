@@ -1,0 +1,53 @@
+===== [START] 2026-12-21T02:48:28Z (epoch 1797821308) =====
+  uptime:  10:48:28 up 3 days, 23:54,  0 users,  load average: 0.45, 0.48, 0.40
+  loadavg: 0.45 0.48 0.40 1/379 442584
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2743        9978          94        2921       12434
+    交换：       7821         368        7453
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=59437 tj_temp_mC=61593 cpu_temp_mC=61593
+  tegrastats: 12-21-2026 10:48:29 RAM 2842/15644MB (lfb 270x4MB) SWAP 368/7822MB (cached 1MB) CPU [3%@729,0%@729,1%@729,0%@729,0%@729,0%@729,0%@729,1%@729] GR3D_FREQ 0% cv0@56.812C cpu@61.031C soc2@55.062C soc0@57.875C cv1@57.687C gpu@59.156C tj@61.406C soc1@57.093C cv2@53.593C VDD_IN 5548mW/5701mW VDD_CPU_GPU_CV 770mW/924mW VDD_SOC 1541mW/1541mW
+asr before MiB 12431
+asr ready 6.45 MiB 11582
+RUN readback/readback.py --voice runs/joint59-turns
+voice:runs/joint59-turns s1_t01_s1_t01 ok 0.0625
+voice:runs/joint59-turns s1_t02_s1_t02 ok 0.07692307692307693
+voice:runs/joint59-turns s1_t03_s1_t03 ok 0.0
+voice:runs/joint59-turns s1_t04_s1_t04 ok 0.0
+voice:runs/joint59-turns s1_t05_s1_t05 ok 0.0
+voice:runs/joint59-turns s1_t06_s1_t06 ok 0.0
+voice:runs/joint59-turns s1_t07_s1_t07 ok 0.0
+voice:runs/joint59-turns s1_t08_s1_t08 ok 0.0
+voice:runs/joint59-turns s1_t09_s1_t09 ok 0.0
+voice:runs/joint59-turns s1_t10_s1_t10 ok 0.0
+voice:runs/joint59-turns s1_t11_s1_t11 ok 0.25
+voice:runs/joint59-turns s1_t12_s1_t12 ok 0.0
+voice:runs/joint59-turns s1_t13_s1_t13 ok 0.0
+voice:runs/joint59-turns s1_t14_s1_t14 ok 0.0
+voice:runs/joint59-turns s2_t01_s2_t01 ok 0.0
+voice:runs/joint59-turns s2_t02_s2_t02 ok 0.0
+voice:runs/joint59-turns s2_t03_s2_t03 ok 0.0
+voice:runs/joint59-turns s2_t04_s2_t04 ok 0.0
+voice:runs/joint59-turns s2_t05_s2_t05 ok 0.0
+voice:runs/joint59-turns s2_t06_s2_t06 ok 0.0
+voice:runs/joint59-turns s2_t07_s2_t07 ok 0.0
+voice:runs/joint59-turns s2_t08_s2_t08 ok 0.1
+voice:runs/joint59-turns s2_t09_s2_t09 ok 0.0
+voice:runs/joint59-turns s2_t10_s2_t10 ok 0.09090909090909091
+voice:runs/joint59-turns s2_t11_s2_t11 ok 0.0
+voice:runs/joint59-turns s2_t12_s2_t12 ok 0.0
+voice:runs/joint59-turns s2_t13_s2_t13 ok 0.0
+voice:runs/joint59-turns s2_t14_s2_t14 ok 0.0
+min MiB 10165 reaped ['asr', 'probe']
+===== [END] 2026-12-21T02:48:45Z (epoch 1797821325) =====
+  uptime:  10:48:45 up 3 days, 23:54,  0 users,  load average: 0.50, 0.49, 0.40
+  loadavg: 0.50 0.49 0.40 2/378 442639
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2738        9634          94        3270       12440
+    交换：       7821         368        7453
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=62312 tj_temp_mC=64187 cpu_temp_mC=64187
+  tegrastats: 12-21-2026 10:48:46 RAM 2836/15644MB (lfb 271x4MB) SWAP 368/7822MB (cached 1MB) CPU [1%@729,1%@729,0%@729,5%@729,0%@729,0%@729,1%@729,2%@729] GR3D_FREQ 0% cv0@58.218C cpu@62.75C soc2@56.875C soc0@59.593C cv1@59.25C gpu@61.312C tj@62.75C soc1@58.281C cv2@55.156C VDD_IN 6926mW/7844mW VDD_CPU_GPU_CV 1077mW/1538mW VDD_SOC 2308mW/2614mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261221T024828Z_442575.log 2026-12-21T02:48:46Z =====

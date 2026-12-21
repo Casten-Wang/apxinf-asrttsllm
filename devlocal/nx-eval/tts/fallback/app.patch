@@ -1,0 +1,352 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -1826,6 +1826,11 @@
+                         os.environ.get("TTS_ROBUST_STREAM", "0") == "1"
+                     )
+                     spec_clause_meta: Dict[str, Any] = {}
++                    if (spec_robust_mode and clause_idx == 0 and self.tts_stream_addr
++                            and os.getenv("TTS_ONSET_FALLBACK_V1") == "1"):
++                        spec_clause_meta["_onset_current"] = lambda: (
++                            self._spec_alive(spec) and not spec.overflow and spec.first_pcm_ts is None
++                            and self.epoch == getattr(spec, "onset_epoch", spec.epoch))
+                     if self.tts_stream_addr:
+                         sr = self.tts_stream_sr
+                         pcm_gen = self._tts_stream_clause(
+@@ -1929,6 +1934,8 @@
+                             "attempts": int(spec_clause_meta.get("attempts") or 0),
+                             "tail_cut": bool(spec_clause_meta.get("tail_cut")),
+                         }
++                        if spec_clause_meta.get("onset_retry_v1"):
++                            spec_clause_extra["onset_retry_v1"] = True
+                         if spec_clause_extra["tail_cut"] and spec_clause_meta.get("error"):
+                             spec_clause_extra["error"] = spec_clause_meta["error"]
+                         if spec_failed:
+@@ -2036,6 +2043,7 @@
+             metrics["llm_usage"] = spec.llm_usage
+         # Synchronous handoff: no await between state flip and buffer snapshot.
+         spec.state = SPEC_S3_ADOPTED
++        spec.onset_epoch = epoch
+         spec.adopted_ts = time.perf_counter()
+         spec.live = True
+         spec.adopt_event.set()
+@@ -3154,6 +3162,32 @@
+         candidates = self._tts_robust_candidates(clause)
+         if meta is None:
+             meta = {}
++        current = meta.pop("_onset_current", None)
++        fallback = (completion and clause_idx == 0 and callable(current)
++                    and os.getenv("TTS_ONSET_FALLBACK_V1") == "1"
++                    and os.getenv("TTS_STOP_SILENCE") == "1"
++                    and sr == 24000 and threshold == 0.010 and abort_ms == 900.0)
++        wait_io = asyncio.wait_for
++        if fallback:
++            # On Python 3.9 wait_for may swallow cancellation if a socket
++            # operation completes at the same time. Q1NS can be coalesced
++            # with ANY triggering receive, not just the final marker read.
++            async def guarded_io(operation, timeout):
++                reader = asyncio.ensure_future(operation)
++                try:
++                    done, _ = await asyncio.wait({reader}, timeout=timeout)
++                    if not done:
++                        raise asyncio.TimeoutError()
++                    return reader.result()
++                finally:
++                    if not reader.done():
++                        reader.cancel()
++                        await asyncio.gather(reader, return_exceptions=True)
++                    elif not reader.cancelled():
++                        reader.exception()
++            wait_io = guarded_io
++        native_attempt = 0
++        meta.pop("onset_retry_v1", None)
+         meta["failed"] = True
+         meta["tail_cut"] = False
+         meta["attempts"] = 0
+@@ -3167,7 +3201,8 @@
+             counted = True
+         try:
+             for attempt, tts_text in enumerate(candidates):
+-                meta["attempts"] = attempt + 1
++                meta["attempts"] = attempt + 1 + native_attempt
++                offer = fallback and attempt == 0 and current()
+                 sock = None
+                 emitted = False
+                 tail_aborted = False
+@@ -3179,10 +3214,14 @@
+                         sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+                     except OSError:
+                         pass
+-                    await asyncio.wait_for(
++                    await wait_io(
+                         loop.sock_connect(sock, (host, port)), timeout=30.0
+                     )
+                     request = {"text": tts_text}
++                    if offer and current():
++                        request["onset_offer_v1"] = True
++                    else:
++                        offer = False
+                     if completion:
+                         request["completion_v1"] = True
+                     # Opt in only for this exact 24 kHz robust stream contract.
+@@ -3190,14 +3229,14 @@
+                     if os.environ.get("TTS_STOP_SILENCE") == "1" and sr == 24000:
+                         request["stop_silence_v1"] = [threshold, abort_ms, stall_ms]
+                     req = (json.dumps(request, ensure_ascii=False) + "\n").encode("utf-8")
+-                    await asyncio.wait_for(loop.sock_sendall(sock, req), timeout=30.0)
++                    await wait_io(loop.sock_sendall(sock, req), timeout=30.0)
+                     sent_ts = time.perf_counter()
+                     if self._trace:
+                         self._trc(
+                             "tts_connected",
+                             setup_ms=round((sent_ts - t_gen) * 1000.0, 2),
+                             chars=len(tts_text),
+-                            attempt=attempt,
++                            attempt=attempt + native_attempt,
+                         )
+                     chunk_idx = 0
+                     buf = bytearray()
+@@ -3210,7 +3249,7 @@
+                     trimming = True
+                     while True:
+                         while len(buf) < 4:
+-                            chunk = await asyncio.wait_for(
++                            chunk = await wait_io(
+                                 loop.sock_recv(sock, 65536), timeout=60.0
+                             )
+                             if not chunk:
+@@ -3227,7 +3266,7 @@
+                                 # A legacy zero cannot confirm EOS. A v1 worker
+                                 # sends zero and status in the same sendall.
+                                 while len(buf) < 4:
+-                                    chunk = await asyncio.wait_for(
++                                    chunk = await wait_io(
+                                         loop.sock_recv(sock, 4 - len(buf)), timeout=2.0
+                                     )
+                                     if not chunk:
+@@ -3245,7 +3284,7 @@
+                             failed_error = "invalid_frame_length"
+                             break
+                         while len(buf) < n:
+-                            chunk = await asyncio.wait_for(
++                            chunk = await wait_io(
+                                 loop.sock_recv(sock, max(65536, n - len(buf))),
+                                 timeout=60.0,
+                             )
+@@ -3266,7 +3305,7 @@
+                                 n=chunk_idx,
+                                 bytes=len(body),
+                                 ms=round((time.perf_counter() - sent_ts) * 1000.0, 2),
+-                                attempt=attempt,
++                                attempt=attempt + native_attempt,
+                             )
+                         rem.extend(body)
+                         nwin = len(rem) // win_bytes
+@@ -3325,7 +3364,38 @@
+                         if tail_aborted:
+                             break
+                         if trimming and lead_ms >= abort_ms:
+-                            break
++                            if (not offer or emitted or native_attempt or rem or not current()
++                                    or np.any(rms > threshold)):
++                                break
++
++                            async def read_offer():
++                                while len(buf) < 4:
++                                    extra = await loop.sock_recv(sock, 4 - len(buf))
++                                    if not extra:
++                                        break
++                                    buf.extend(extra)
++                                return buf == b"Q1NS"
++
++                            if not await wait_io(read_offer(), timeout=0.30):
++                                break
++                            # A discard/reset may have raced the marker. Check after
++                            # the last await, then write one byte nonblocking in this
++                            # event-loop turn. No acknowledgement on cancellation.
++                            task = asyncio.current_task()
++                            if not current() or getattr(task, "cancelling", lambda: 0)():
++                                return
++                            if sock.send(b"R") != 1:
++                                break
++                            native_attempt = 1
++                            meta["onset_retry_v1"] = True
++                            meta["attempts"] += 1
++                            offer = False
++                            pending_win.clear()
++                            buf.clear()
++                            lead_ms = 0.0
++                            if self._trace:
++                                self._trc("tts_onset_retry", idx=clause_idx, attempt=1)
++                            continue
+                     if not trimming and emitted and not tail_aborted:
+                         if held_sil:
+                             yield bytes(held_sil)
+@@ -3339,7 +3409,7 @@
+                     failed_error = ("transport_" + type(exc).__name__) if completion else repr(exc)
+                     if self._trace:
+                         self._trc(
+-                            "tts_attempt_error", attempt=attempt, error=repr(exc)
++                            "tts_attempt_error", attempt=attempt + native_attempt, error=repr(exc)
+                         )
+                 finally:
+                     if sock is not None:
+@@ -3367,12 +3437,14 @@
+                             "[gw-tts] tail-cut clause=%d attempt=%d/%d text=%r"
+                             % (
+                                 clause_idx,
+-                                attempt + 1,
+-                                len(candidates),
++                                attempt + 1 + native_attempt,
++                                len(candidates) + native_attempt,
+                                 tts_text,
+                             ),
+                             flush=True,
+                         )
++                    return
++                if fallback and not current():
+                     return
+                 if attempt < len(candidates) - 1:
+                     print(
+@@ -3380,8 +3452,8 @@
+                         "(no speech onset)"
+                         % (
+                             clause_idx,
+-                            attempt + 1,
+-                            len(candidates),
++                            attempt + 1 + native_attempt,
++                            len(candidates) + native_attempt,
+                             tts_text,
+                         ),
+                         flush=True,
+@@ -3392,7 +3464,7 @@
+                 meta["tts_text"] = tts_text
+                 print(
+                     "[gw-tts] FAILED clause=%d attempts=%d text=%r (%s)"
+-                    % (clause_idx, len(candidates), tts_text, meta["error"]),
++                    % (clause_idx, len(candidates) + native_attempt, tts_text, meta["error"]),
+                     flush=True,
+                 )
+                 return
+@@ -3685,6 +3757,10 @@
+                     self._set_state_nowait("speaking")
+                 robust_mode = os.environ.get("TTS_ROBUST_STREAM", "0") == "1"
+                 clause_meta: Dict[str, Any] = {}
++                if (robust_mode and clause_idx == 0 and self.tts_stream_addr
++                        and os.getenv("TTS_ONSET_FALLBACK_V1") == "1"):
++                    clause_meta["_onset_current"] = lambda: (
++                        not stop_consumer and self.epoch == epoch and metrics["ttfa_ms"] is None)
+                 if self._trace:
+                     self._trc(
+                         "tts_clause_start",
+@@ -3875,6 +3951,8 @@
+                     clause_payload["failed"] = failed
+                     clause_payload["speech_ms"] = round(speech_ms, 1)
+                     clause_payload["attempts"] = int(clause_meta.get("attempts") or 0)
++                    if clause_meta.get("onset_retry_v1"):
++                        clause_payload["onset_retry_v1"] = True
+                     clause_payload["tail_cut"] = bool(clause_meta.get("tail_cut"))
+                     if failed:
+                         clause_payload["error"] = (
+--- a/workers/qwen3_tts_server.py
++++ b/workers/qwen3_tts_server.py
+@@ -8,6 +8,11 @@
+ Only when TTS_COMPLETION_V1=1 and the client requests completion_v1=true,
+ the final zero has a four-byte trailer: Q1OK (EOS), Q1NO (no EOS), Q1ER
+ (error) or Q1ST (silence stop). No extra round trip or PCM format change.
++
++If both peers opt in to onset_offer_v1, after the triggering quiet packet
++only, the worker may send Q1NS instead of a length. A one-byte R permits a
++single native retry on THIS connection, with the same text. No other client
++can redeem it. The ordinary completion trailer terminates the final stream.
+ 
+ Frames are written from the synthesis thread itself, so audio leaves the box
+ while the talker is still generating: the first frame is the earliest audio a
+@@ -83,6 +88,7 @@
+         self.abort_ms = abort_ms
+         self.stall_ms = stall_ms
+         self.voiced = False
++        self.offer = self.confirmed_quiet = False
+         self.quiet_ms = 0
+         self.rem = np.empty(0, dtype="<i2")
+ 
+@@ -94,13 +100,18 @@
+         if not end:
+             return
+         arr = pcm[:end].astype(np.float32).reshape(-1, 120) * (1.0 / 32768.0)
+-        for level in np.sqrt(np.mean(arr * arr, axis=1)):
++        levels = np.sqrt(np.mean(arr * arr, axis=1))
++        for level in levels:
+             if float(level) > self.threshold:
+                 self.voiced = True
+                 self.quiet_ms = 0
+             else:
+                 self.quiet_ms += 5
+                 if self.quiet_ms >= (self.stall_ms if self.voiced else self.abort_ms):
++                    # The cutoff can occur mid-packet. A later active window
++                    # in this packet or an unevaluated remainder vetoes retry.
++                    self.confirmed_quiet = (self.offer and not self.voiced and not self.rem.size
++                                            and bool(np.all(levels <= self.threshold)))
+                     raise GatewayCut("stall" if self.voiced else "no-onset")
+ 
+ 
+@@ -126,6 +137,10 @@
+         limit = SilenceLimit(*options)
+     completion = (os.environ.get("TTS_COMPLETION_V1") == "1"
+                   and request.get("completion_v1") is True)
++    if (completion and limit is not None and limit.threshold == 0.010 and limit.abort_ms == 900
++            and request.get("onset_offer_v1") is True and os.getenv("TTS_ONSET_FALLBACK_V1") == "1"
++            and os.getenv("APXINF_TTS_ZH_ONSET") != "1"):
++        limit.offer = True
+     return request["text"].strip(), limit, completion
+ 
+ 
+@@ -176,6 +191,19 @@
+         return b"Q1ER" if completion else b""
+     try:
+         status = synthesize(runner, conn, writer, text, limit)
++        if (status == b"Q1ST" and limit is not None and limit.confirmed_quiet
++                and getattr(runner, "supports_onset_retry_v1", False) is True):
++            conn.sendall(b"Q1NS")
++            saved_timeout = conn.gettimeout()
++            try:
++                conn.settimeout(0.5)
++                if conn.recv(1) != b"R":
++                    return b"Q1ST"
++            finally:
++                conn.settimeout(saved_timeout)
++            fresh = SilenceLimit(limit.threshold, limit.abort_ms, limit.stall_ms)
++            print("[q3tts] onset_retry_v1 same_text=1", flush=True)
++            status = synthesize(runner, conn, writer, text, fresh, onset_retry_v1=True)
+     except Exception as error:
+         if not completion:
+             raise
+@@ -184,7 +212,7 @@
+     return status if completion else b""
+ 
+ 
+-def synthesize(runner, conn, writer, text, limit) -> bytes:
++def synthesize(runner, conn, writer, text, limit, *, onset_retry_v1=False) -> bytes:
+     stamps = []
+     t0 = time.perf_counter()
+ 
+@@ -205,7 +233,10 @@
+ 
+     budget = budget_seconds(text)
+     try:
+-        audio = runner.speak_stream(text, sink, max_seconds=budget)
++        if onset_retry_v1:
++            audio = runner.speak_stream(text, sink, max_seconds=budget, onset_retry_v1=True)
++        else:
++            audio = runner.speak_stream(text, sink, max_seconds=budget)
+     except GatewayCut as exc:
+         elapsed = (time.perf_counter() - t0) * 1000
+         print(f"[q3tts] gateway stop={exc} chunks={len(stamps)} total={elapsed:.1f}ms", flush=True)
+@@ -232,6 +263,8 @@
+ 
+ 
+ def main() -> None:
++    if os.getenv("TTS_ONSET_FALLBACK_V1") == "1" and os.getenv("APXINF_TTS_ZH_ONSET") == "1":
++        raise ValueError("request fallback conflicts with global onset ablation")
+     writer = PcmWriter() if os.environ.get("QWEN3_TTS_REUSE_PCM") == "1" else None
+     runner = load()
+     srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)

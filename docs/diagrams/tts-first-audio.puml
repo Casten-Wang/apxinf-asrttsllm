@@ -1,0 +1,120 @@
+@startuml qwen3-tts-first-audio
+' 首包（end_of_speech → 首音）时序：现状
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "PingFang SC"
+skinparam shadowing false
+skinparam sequence {
+  ArrowColor #4A5568
+  ActorBorderColor #4A5568
+  LifeLineBorderColor #9AA4B2
+  ParticipantBorderColor #6C8EBF
+  ParticipantBackgroundColor #DAE8FC
+}
+
+title Qwen3-TTS 首包时序 —— 优化前（TTFA 1978 ms）
+
+actor 用户 as U
+participant "网关\n分句 / 流式" as GW #FFE6CC
+participant "tts_worker" as W #FFE6CC
+participant "Qwen3TtsTts\n模型进程" as M
+participant "Code2Wav\n(codec)" as C #F8CECC
+
+U -> GW : 语音结束 end_of_speech
+activate GW
+GW -> GW : LLM 流式输出 → 分句\n（前级 / 传输 / WS ≈400 ms）
+
+GW -> W : synthesize(句1)
+activate W
+W -> M : synthesize(句1)
+activate M
+
+M -> M : frontend ≈7 ms\n文本 → ids → embedding
+M -> M : prefill ≈27 ms\n写 KV，取末层 hidden
+
+loop 每帧 36 ms，攒够 8 帧才往下走
+  M -> M : decode_step(talker) → c0
+  M -> M : predictor_step(cp) → c1..c15
+end
+
+M -> C : codes [16, 8]
+activate C
+C -> C : prepare ≈1000 ms\n规划显存 / 上传权重 / 建计划
+note right
+  **首包瓶颈**
+  每句、每个请求都重付一次
+  占首包 57%
+end note
+C -> C : 卷积 ≈400 ms\nRVQ 反量化 → 上采样 ×1920 → 24 kHz
+C --> M : PCM 640 ms
+deactivate C
+
+M --> W : 音频块
+deactivate M
+W --> GW : 音频块
+deactivate W
+GW --> U : **首音** TTFA = 1978 ms
+deactivate GW
+
+note over U, C
+  一次 turn 切 3 句 → codec 付 3 次 ≈1000 ms
+  稳态 RTF 1.56，合成慢于播放
+end note
+@enduml
+
+@startuml qwen3-tts-first-audio-optimized
+' 首包时序：优化后
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "PingFang SC"
+skinparam shadowing false
+skinparam sequence {
+  ArrowColor #4A5568
+  LifeLineBorderColor #9AA4B2
+  ParticipantBorderColor #6C8EBF
+  ParticipantBackgroundColor #DAE8FC
+}
+
+title Qwen3-TTS 首包时序 —— 优化后（TTFA 786 ms）
+
+actor 用户 as U
+participant "网关\n分句 / 流式" as GW #FFE6CC
+participant "tts_worker" as W #FFE6CC
+participant "Qwen3TtsTts\n模型进程" as M
+participant "Code2Wav\n(codec)" as C #D5E8D4
+
+U -> GW : 语音结束 end_of_speech
+activate GW
+GW -> GW : 分句（端点判定改小模型，500 → 120 ms）
+
+GW -> W : synthesize(句1)
+activate W
+W -> M : synthesize(句1)
+activate M
+
+M -> M : frontend + prefill
+loop 每帧 36 ms
+  M -> M : decode_step + predictor_step
+end
+
+M -> C : codes [16, 1]（1 帧即送）
+activate C
+alt 该 frames 首次出现
+  C -> C : prepare_and_capture ≈1400 ms\n录制 kernel 序列 + workspace
+  note right: 只付一次，进程内永久复用
+else 已捕获
+  C -> C : rewrite_indices（原地覆盖）\n+ replay ≈100 ms
+end
+C --> M : PCM 80 ms
+deactivate C
+
+M --> W : 音频块（逐帧）
+deactivate M
+W --> GW : 音频块
+deactivate W
+GW --> U : **首音** TTFA = 786 ms
+deactivate GW
+
+note over U, C
+  1742 − 900（graph 复用）− 200（逐帧）− 86（fp16）= 550 ms
+  句1 之后各帧只 replay，不再有 1 s 入场费
+end note
+@enduml

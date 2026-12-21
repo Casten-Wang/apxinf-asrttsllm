@@ -1,0 +1,31 @@
+===== [START] 2026-12-18T16:57:11Z (epoch 1797613031) =====
+  uptime:  00:57:11 up 1 day, 14:03,  0 users,  load average: 0.23, 0.33, 0.33
+  loadavg: 0.23 0.33 0.33 1/431 247488
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2781       10306          58        2556       12509
+    交换：       7821         362        7459
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=70562 tj_temp_mC=72750 cpu_temp_mC=72750
+  tegrastats: 12-19-2026 00:57:12 RAM 2898/15644MB (lfb 240x4MB) SWAP 362/7822MB (cached 1MB) CPU [19%@729,3%@729,0%@729,2%@729,3%@729,0%@729,0%@729,3%@729] GR3D_FREQ 0% cv0@67.5C cpu@71.75C soc2@65.843C soc0@68.531C cv1@68.406C gpu@69.875C tj@71.75C soc1@67.375C cv2@64.093C VDD_IN 6164mW/6470mW VDD_CPU_GPU_CV 1232mW/1463mW VDD_SOC 1695mW/1694mW
+tts before MiB 12500
+tts ready 18.47 MiB 9458
+RUN tts/tts_probe.py --rounds 1 --out runs/native02TC3/results.json --pcm-dir runs/native02TC3/pcm
+short 0 {'first_ms': 115.2452, 'active_packet_ms': 115.2452, 'lead_ms': 0.0, 'total_ms': 1350.2392, 'rtf': 0.7338, 'max_gap_ms': 191.2492, 'stall_ms': 1.0711, 'trim_stall_ms': 1.0711}
+med 0 {'first_ms': 118.2443, 'active_packet_ms': 440.6256, 'lead_ms': 460.0, 'total_ms': 3467.6889, 'rtf': 0.774, 'max_gap_ms': 192.9598, 'stall_ms': 1.1571, 'trim_stall_ms': 0.0}
+long 0 {'first_ms': 118.5444, 'active_packet_ms': 118.5444, 'lead_ms': 110.0, 'total_ms': 5865.4072, 'rtf': 0.7884, 'max_gap_ms': 192.3431, 'stall_ms': 0.6964, 'trim_stall_ms': 80.6964}
+xlong 0 {'first_ms': 165.8184, 'active_packet_ms': 165.8184, 'lead_ms': 110.0, 'total_ms': 10817.9012, 'rtf': 0.7954, 'max_gap_ms': 193.0965, 'stall_ms': 1.6518, 'trim_stall_ms': 81.6518}
+command 0 {'first_ms': 118.1517, 'active_packet_ms': 118.1517, 'lead_ms': 30.0, 'total_ms': 1498.7524, 'rtf': 0.7494, 'max_gap_ms': 191.8816, 'stall_ms': 0.8258, 'trim_stall_ms': 0.8258}
+{"delta_vs_ref": null, "issues": []}
+min MiB 8771 reaped ['tts', 'probe']
+===== [END] 2026-12-18T16:57:55Z (epoch 1797613075) =====
+  uptime:  00:57:55 up 1 day, 14:03,  0 users,  load average: 0.31, 0.34, 0.34
+  loadavg: 0.31 0.34 0.34 2/433 247670
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2778        8282          58        4583       12528
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=73000 tj_temp_mC=74625 cpu_temp_mC=74625
+  tegrastats: 12-19-2026 00:57:56 RAM 2891/15644MB (lfb 162x4MB) SWAP 362/7822MB (cached 1MB) CPU [0%@729,0%@729,1%@729,2%@729,0%@729,1%@729,0%@729,1%@729] GR3D_FREQ 0% cv0@68.875C cpu@73.031C soc2@67.156C soc0@69.937C cv1@69.531C gpu@71.375C tj@73.031C soc1@68.562C cv2@65.218C VDD_IN 7696mW/8614mW VDD_CPU_GPU_CV 1385mW/1999mW VDD_SOC 2770mW/2922mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T161507Z_242800.log 2026-12-18T16:57:56Z =====

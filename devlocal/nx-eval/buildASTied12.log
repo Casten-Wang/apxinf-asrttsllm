@@ -1,0 +1,604 @@
+===== [START] 2026-12-18T14:26:46Z (epoch 1797604006) =====
+  uptime:  22:26:46 up 1 day, 11:32,  0 users,  load average: 0.18, 0.21, 0.34
+  loadavg: 0.18 0.21 0.34 3/395 226053
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2745       10669          42        2228       12478
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=74125 tj_temp_mC=76125 cpu_temp_mC=76406
+  tegrastats: 12-18-2026 22:26:47 RAM 2859/15644MB (lfb 338x4MB) SWAP 361/7822MB (cached 1MB) CPU [7%@1984,1%@1984,0%@1984,0%@1984,1%@883,0%@883,58%@883,1%@883] GR3D_FREQ 0% cv0@71.656C cpu@75.656C soc2@69.625C soc0@72.187C cv1@72.312C gpu@73.5C tj@75.656C soc1@71.375C cv2@67.812C VDD_IN 6780mW/6933mW VDD_CPU_GPU_CV 1849mW/1926mW VDD_SOC 1694mW/1771mW
+RUN build.py asr/tied/resume12.sh
+/home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_tied/apxinf-unified/Cargo.lock: 成功
+/home/wwxq/apxopt/results/nx_eval_953de4/asr/tied/build.sh: 成功
+/home/wwxq/apxopt/results/nx_eval_953de4/asr/tied/deps12/sha256: 成功
+block-buffer-0.10.4.crate: 成功
+cpufeatures-0.2.17.crate: 成功
+crypto-common-0.1.7.crate: 成功
+digest-0.10.7.crate: 成功
+generic-array-0.14.7.crate: 成功
+sha2-0.10.9.crate: 成功
+typenum-1.20.1.crate: 成功
+version_check-0.9.5.crate: 成功
+block-buffer-0.10.4.crate: 成功
+cpufeatures-0.2.17.crate: 成功
+crypto-common-0.1.7.crate: 成功
+digest-0.10.7.crate: 成功
+generic-array-0.14.7.crate: 成功
+sha2-0.10.9.crate: 成功
+typenum-1.20.1.crate: 成功
+version_check-0.9.5.crate: 成功
+d2248dfc2081a18c7182cfaf3b61564840a021eeb803767f66a81eb3d6ca6bd6  /home/wwxq/apxopt/results/nx_eval_953de4/asr/tied/resume12.sh
+../lm_single.patch: 成功
+tied.patch: 成功
+source.sha256: 成功
+patched.sha256: 成功
+Cargo.lock: 成功
+Cargo.toml: 成功
+crates/apxinf-cuda-new/Cargo.toml: 成功
+crates/apxinf-cuda-new/native/adapters/gather/launch.cu: 成功
+crates/apxinf-cuda-new/native/adapters/gemm/gemv.cpp: 成功
+crates/apxinf-cuda-new/native/adapters/qk_norm_rope.cu: 成功
+crates/apxinf-cuda-new/native/include/apxinf_cuda/gather_types.h: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gather.cuh: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gather_embedding.cu: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gather_embedding.h: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gemv.cu: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gemv.h: 成功
+crates/apxinf-cuda-new/src/buffer.rs: 成功
+crates/apxinf-cuda-new/src/ffi/abi/gemm.rs: 成功
+crates/apxinf-cuda-new/src/ops/gather/embedding.rs: 成功
+crates/apxinf-cuda-new/src/ops/gather/mod.rs: 成功
+crates/apxinf-cuda-new/src/ops/gemm/contracts.rs: 成功
+crates/apxinf-cuda-new/src/ops/gemm/gemv.rs: 成功
+crates/apxinf-cuda-new/src/ops/gemm/mod.rs: 成功
+crates/apxinf-cuda-new/src/ops/mod.rs: 成功
+crates/apxinf-cuda-new/src/stream.rs: 成功
+crates/apxinf-loader/src/safetensors.rs: 成功
+crates/apxinf-model/Cargo.toml: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/config.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/load.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/mod.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/decode_step.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/decoder.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/encoder.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/frontend.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/mod.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model_runner/decode.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model_runner/mod.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/tests.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/weights.rs: 成功
+/home/wwxq/apxopt/results/nx_eval_953de4/asr/tied/build.sh: 成功
+/home/wwxq/apxopt/results/nx_eval_953de4/asr/tied/tied.patch: 成功
+/home/wwxq/apxopt/results/nx_eval_953de4/asr/tied/source.sha256: 成功
+/home/wwxq/apxopt/results/nx_eval_953de4/asr/tied/patched.sha256: 成功
+/home/wwxq/apxopt/results/nx_eval_953de4/asr/tied/../lm_single.patch: 成功
+Cargo.lock: 成功
+Cargo.toml: 成功
+crates/apxinf-cuda-new/Cargo.toml: 成功
+crates/apxinf-cuda-new/native/adapters/gather/launch.cu: 成功
+crates/apxinf-cuda-new/native/adapters/gemm/gemv.cpp: 成功
+crates/apxinf-cuda-new/native/adapters/qk_norm_rope.cu: 成功
+crates/apxinf-cuda-new/native/include/apxinf_cuda/gather_types.h: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gather.cuh: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gather_embedding.cu: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gather_embedding.h: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gemv.cu: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gemv.h: 成功
+crates/apxinf-cuda-new/src/buffer.rs: 成功
+crates/apxinf-cuda-new/src/ffi/abi/gemm.rs: 成功
+crates/apxinf-cuda-new/src/ops/gather/embedding.rs: 成功
+crates/apxinf-cuda-new/src/ops/gather/mod.rs: 成功
+crates/apxinf-cuda-new/src/ops/gemm/contracts.rs: 成功
+crates/apxinf-cuda-new/src/ops/gemm/gemv.rs: 成功
+crates/apxinf-cuda-new/src/ops/gemm/mod.rs: 成功
+crates/apxinf-cuda-new/src/ops/mod.rs: 成功
+crates/apxinf-cuda-new/src/stream.rs: 成功
+crates/apxinf-loader/src/safetensors.rs: 成功
+crates/apxinf-model/Cargo.toml: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/config.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/load.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/mod.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/decode_step.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/decoder.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/encoder.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/frontend.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/mod.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model_runner/decode.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model_runner/mod.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/tests.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/tied.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/weights.rs: 成功
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.26
+   Compiling quote v1.0.47
+   Compiling libc v0.2.189
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.12
+   Compiling cc v1.4.6
+   Compiling syn v2.0.119
+   Compiling syn v3.0.6
+   Compiling autocfg v1.5.1
+   Compiling target-lexicon v0.12.16
+   Compiling cfg-if v1.0.5
+   Compiling zmij v1.0.23
+   Compiling zerocopy v0.8.57
+   Compiling zerocopy-derive v0.8.57
+   Compiling pyo3-build-config v0.22.6
+   Compiling once_cell v1.21.4
+   Compiling serde_core v1.0.229
+   Compiling pkg-config v0.3.32
+   Compiling memchr v2.8.3
+   Compiling crossbeam-utils v0.8.21
+   Compiling num-traits v0.2.19
+   Compiling serde v1.0.229
+   Compiling thiserror v1.0.69
+   Compiling strsim v0.11.1
+   Compiling ident_case v1.0.1
+   Compiling fnv v1.0.7
+   Compiling darling_core v0.20.11
+   Compiling thiserror-impl v1.0.69
+   Compiling bytemuck_derive v1.12.1
+   Compiling serde_derive v1.0.229
+   Compiling version_check v0.9.5
+   Compiling equivalent v1.0.2
+   Compiling hashbrown v0.17.1
+   Compiling indexmap v2.14.2
+   Compiling generic-array v0.14.7
+   Compiling bytemuck v1.25.2
+   Compiling darling_macro v0.20.11
+   Compiling crossbeam-epoch v0.9.18
+   Compiling rayon-core v1.13.0
+   Compiling either v1.15.0
+   Compiling anyhow v1.0.104
+   Compiling darling v0.20.11
+   Compiling crossbeam-deque v0.8.6
+   Compiling half v2.7.1
+   Compiling onig_sys v69.9.1
+   Compiling getrandom v0.2.17
+   Compiling cmake v0.1.58
+   Compiling paste v1.0.15
+   Compiling serde_json v1.0.151
+   Compiling typenum v1.20.1
+   Compiling portable-atomic v1.15.0
+   Compiling itertools v0.12.1
+   Compiling sentencepiece-sys v0.14.0
+   Compiling rand_core v0.6.4
+   Compiling apxinf-core v0.1.0 (/home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_tied/apxinf-unified/crates/apxinf-core)
+   Compiling derive_builder_core v0.20.2
+   Compiling ppv-lite86 v0.2.21
+   Compiling aho-corasick v1.1.4
+   Compiling pyo3-ffi v0.22.6
+   Compiling pyo3-macros-backend v0.22.6
+   Compiling esaxx-rs v0.1.10
+   Compiling regex-syntax v0.8.10
+   Compiling thiserror v2.0.20
+   Compiling minimal-lexical v0.2.1
+   Compiling itoa v1.0.18
+   Compiling unicode-width v0.2.2
+   Compiling regex-automata v0.4.14
+   Compiling console v0.15.11
+   Compiling nom v7.1.3
+   Compiling rand_chacha v0.3.1
+   Compiling prost-derive v0.14.4
+   Compiling derive_builder_macro v0.20.2
+   Compiling rayon v1.11.0
+   Compiling itertools v0.11.0
+   Compiling matrixmultiply v0.3.11
+   Compiling memoffset v0.9.1
+   Compiling monostate-impl v0.1.18
+   Compiling thiserror-impl v2.0.20
+   Compiling macro_rules_attribute-proc_macro v0.2.2
+   Compiling bytes v1.12.1
+   Compiling heck v0.5.0
+   Compiling base64 v0.13.1
+   Compiling number_prefix v0.4.0
+   Compiling bitflags v2.11.0
+   Compiling smallvec v1.15.1
+   Compiling unicode-segmentation v1.12.0
+   Compiling memo-map v0.3.3
+   Compiling minijinja v2.24.0
+   Compiling spm_precompiled v0.1.4
+   Compiling unicode-normalization-alignments v0.1.12
+   Compiling onig v6.5.1
+   Compiling indicatif v0.17.11
+   Compiling prost v0.14.4
+   Compiling macro_rules_attribute v0.2.2
+   Compiling monostate v0.1.18
+   Compiling rayon-cond v0.3.0
+   Compiling derive_builder v0.20.2
+   Compiling rand v0.8.5
+   Compiling apxinf-cuda-new v0.1.0 (/home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_tied/apxinf-unified/crates/apxinf-cuda-new)
+   Compiling regex v1.12.3
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling pyo3 v0.22.6
+   Compiling num-derive v0.4.2
+   Compiling unicode_categories v0.1.1
+   Compiling apxinf-cpu v0.1.0 (/home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_tied/apxinf-unified/crates/apxinf-cpu)
+   Compiling lazy_static v1.5.0
+   Compiling rawpointer v0.2.1
+   Compiling log v0.4.29
+   Compiling tokenizers v0.20.4
+   Compiling digest v0.10.7
+   Compiling sentencepiece v0.14.0
+   Compiling pyo3-macros v0.22.6
+   Compiling minijinja-contrib v2.24.0
+   Compiling num-complex v0.4.6
+   Compiling num-integer v0.1.47
+   Compiling memmap2 v0.9.11
+   Compiling cpufeatures v0.2.17
+   Compiling indoc v2.0.7
+   Compiling byteorder v1.5.0
+   Compiling unindent v0.2.4
+   Compiling apxinf-loader v0.1.0 (/home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_tied/apxinf-unified/crates/apxinf-loader)
+   Compiling sha2 v0.10.9
+   Compiling ndarray v0.16.1
+   Compiling apxinf-tokenizer v0.1.0 (/home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_tied/apxinf-unified/crates/apxinf-tokenizer)
+warning: field `max_seq_len` is never read
+ --> crates/apxinf-cpu/src/kv_cache.rs:9:5
+  |
+5 | pub struct CpuKVCache {
+  |            ---------- field in this struct
+...
+9 |     max_seq_len: usize,
+  |     ^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `apxinf-cpu` (lib) generated 1 warning
+   Compiling rustc-hash v1.1.0
+   Compiling numpy v0.22.1
+warning: apxinf-cuda-new@0.1.0: conv1d cuDNN provider: enabled (/usr/include)
+warning: apxinf-cuda-new@0.1.0: GEMM targets selected explicitly
+warning: apxinf-cuda-new@0.1.0: GEMM targets: sm_87 (CUTLASS sm_87)
+warning: unused import: `rope::apply_precomputed`
+  --> crates/apxinf-cuda-new/src/ops/rope/mod.rs:28:16
+   |
+28 | pub(crate) use rope::apply_precomputed;
+   |                ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: enum `Semantic` is never used
+ --> crates/apxinf-cuda-new/src/ops/relative_attention/contracts.rs:9:17
+  |
+9 | pub(crate) enum Semantic {
+  |                 ^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated items `ALL` and `doc_id` are never used
+  --> crates/apxinf-cuda-new/src/ops/relative_attention/contracts.rs:14:22
+   |
+13 | impl Semantic {
+   | ------------- associated items in this implementation
+14 |     pub(crate) const ALL: [Self; 1] = [Self::RelativeAttention];
+   |                      ^^^
+15 |
+16 |     pub(crate) fn doc_id(self) -> &'static str {
+   |                   ^^^^^^
+
+warning: variant `Precomputed` is never constructed
+  --> crates/apxinf-cuda-new/src/ops/rope/rope.rs:15:5
+   |
+13 | pub(super) enum ApplyRotation<'a> {
+   |                 ------------- variant in this enum
+14 |     PositionOffset(usize),
+15 |     Precomputed {
+   |     ^^^^^^^^^^^
+
+warning: function `apply_precomputed` is never used
+   --> crates/apxinf-cuda-new/src/ops/rope/rope.rs:369:15
+    |
+369 | pub(crate) fn apply_precomputed(
+    |               ^^^^^^^^^^^^^^^^^
+
+   Compiling apxinf-model v0.1.0 (/home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_tied/apxinf-unified/crates/apxinf-model)
+warning: variable does not need to be mutable
+   --> crates/apxinf-model/src/cuda_gpt_sovits/ops.rs:578:9
+    |
+578 |     let mut out = alloc(ctx, &[rows, cols])?;
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> crates/apxinf-model/src/cuda_gpt_sovits/ops.rs:607:9
+    |
+607 |     let mut out = alloc(ctx, &[rows, cols])?;
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> crates/apxinf-model/src/cuda_qwen3_asr/model/encoder.rs:619:9
+    |
+619 |     let mut in1 = gelu1.reshape(Shape::new(vec![conv_chunks, conv1_h, conv1_w, CONV_CH]))?;
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> crates/apxinf-model/src/cuda_qwen3_asr/model/encoder.rs:636:9
+    |
+636 |     let mut in2 = gelu2.reshape(Shape::new(vec![conv_chunks, conv2_h, conv2_w, CONV_CH]))?;
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> crates/apxinf-model/src/cuda_qwen3_asr/model/encoder.rs:656:9
+    |
+656 |     let mut flat = gelu3.reshape(Shape::new(vec![flat_rows, CONV_OUT_IN]))?;
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> crates/apxinf-model/src/qwen3_tts/code2wav.rs:1198:17
+     |
+1198 |             let mut pointwise = alloc(ctx, &[rows, out_channels])?;
+     |                 ----^^^^^^^^^
+     |                 |
+     |                 help: remove this `mut`
+
+warning: unused variable: `k_heads`
+   --> crates/apxinf-model/src/qwen3_tts/code_predictor.rs:302:23
+    |
+302 |         let (q_heads, k_heads) = if switches.qk_norm_rope && switches.qk_rope_pair {
+    |                       ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_k_heads`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> crates/apxinf-model/src/qwen3_tts/decoder.rs:711:13
+    |
+711 |         let mut attn_out = view_rows(&ws.attn_out, 0, tokens, TXT_HEADS * TXT_HEAD_DIM)?;
+    |             ----^^^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: type `DitScratch` is more private than the item `cuda_cosmos_policy::model::blocks::bf16::Bf16Blocks::encode_observation`
+    --> crates/apxinf-model/src/cuda_cosmos_policy/model/blocks/bf16.rs:2159:5
+     |
+2159 | /     pub fn encode_observation(
+2160 | |         &mut self,
+2161 | |         gemm: &GemmPolicy,
+2162 | |         attention: &AttentionPolicy,
+...    |
+2165 | |         condition_bf16: &Tensor,
+2166 | |     ) -> Result<()> {
+     | |___________________^ method `cuda_cosmos_policy::model::blocks::bf16::Bf16Blocks::encode_observation` is reachable at visibility `pub(in crate::cuda_cosmos_policy::model)`
+     |
+note: but type `DitScratch` is only usable at visibility `pub(in crate::cuda_cosmos_policy::model::blocks::bf16)`
+    --> crates/apxinf-model/src/cuda_cosmos_policy/model/blocks/bf16.rs:1401:5
+     |
+1401 |     pub(in crate::cuda_cosmos_policy::model::blocks::bf16) struct DitScratch {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     = note: `#[warn(private_interfaces)]` on by default
+
+warning: type `DitScratch` is more private than the item `cuda_cosmos_policy::model::blocks::bf16::Bf16Blocks::denoise_step`
+    --> crates/apxinf-model/src/cuda_cosmos_policy/model/blocks/bf16.rs:2246:5
+     |
+2246 | /     pub fn denoise_step(
+2247 | |         &self,
+2248 | |         index: usize,
+2249 | |         gemm: &GemmPolicy,
+...    |
+2252 | |         condition: &Tensor,
+2253 | |     ) -> Result<()> {
+     | |___________________^ method `cuda_cosmos_policy::model::blocks::bf16::Bf16Blocks::denoise_step` is reachable at visibility `pub(in crate::cuda_cosmos_policy::model)`
+     |
+note: but type `DitScratch` is only usable at visibility `pub(in crate::cuda_cosmos_policy::model::blocks::bf16)`
+    --> crates/apxinf-model/src/cuda_cosmos_policy/model/blocks/bf16.rs:1401:5
+     |
+1401 |     pub(in crate::cuda_cosmos_policy::model::blocks::bf16) struct DitScratch {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: field `steps` is never read
+  --> crates/apxinf-model/src/cuda_cosmos_policy/model/mod.rs:51:5
+   |
+49 | pub(super) struct CosmosPolicyModel {
+   |                   ----------------- field in this struct
+50 |     blocks: Bf16Blocks,
+51 |     steps: usize,
+   |     ^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `last_row` is never used
+ --> crates/apxinf-model/src/cuda_minicpm5/backend.rs:6:15
+  |
+6 | pub(crate) fn last_row(tensor: &Tensor) -> Result<Tensor> {
+  |               ^^^^^^^^
+
+warning: associated function `llama_like` is never used
+  --> crates/apxinf-model/src/cuda_minicpm5/decode_graph.rs:47:12
+   |
+46 | impl DecodeGraphConfig {
+   | ---------------------- associated function in this implementation
+47 |     pub fn llama_like(
+   |            ^^^^^^^^^^
+
+warning: fields `q_norm_weight` and `k_norm_weight` are never read
+   --> crates/apxinf-model/src/cuda_minicpm5/decode_graph.rs:103:9
+    |
+ 89 | pub struct DecodeLayerWeights<'a> {
+    |            ------------------ fields in this struct
+...
+103 |     pub q_norm_weight: Option<&'a Tensor>,
+    |         ^^^^^^^^^^^^^
+104 |     pub k_norm_weight: Option<&'a Tensor>,
+    |         ^^^^^^^^^^^^^
+
+warning: fields `gelu1`, `gelu2`, and `gelu3` are never read
+   --> crates/apxinf-model/src/cuda_qwen3_asr/model/encoder.rs:341:5
+    |
+331 | pub(crate) struct EncodeWorkspace {
+    |                   --------------- fields in this struct
+...
+341 |     gelu1: Tensor,
+    |     ^^^^^
+...
+345 |     gelu2: Tensor,
+    |     ^^^^^
+...
+350 |     gelu3: Tensor,
+    |     ^^^^^
+
+warning: method `run` is never used
+  --> crates/apxinf-model/src/cuda_qwen3_asr/model/frontend.rs:99:12
+   |
+46 | impl Frontend {
+   | ------------- method in this implementation
+...
+99 |     pub fn run(&self, ctx: &Context, waveform: &Tensor, valid_frames: usize) -> Result<Tensor> {
+   |            ^^^
+
+warning: function `forward_text` is never used
+   --> crates/apxinf-model/src/d3/model.rs:186:15
+    |
+186 | pub(crate) fn forward_text(
+    |               ^^^^^^^^^^^^
+
+warning: associated function `from_map` is never used
+  --> crates/apxinf-model/src/gr00t/backbone/vision_weights.rs:59:12
+   |
+58 | impl Qwen3VLVisionWeights {
+   | ------------------------- associated function in this implementation
+59 |     pub fn from_map(cfg: &Qwen3VLConfig, mut tensors: HashMap<String, Tensor>) -> Result<Self> {
+   |            ^^^^^^^^
+
+warning: field `backend` is never read
+  --> crates/apxinf-model/src/pi05/model/calibration.rs:13:5
+   |
+12 | pub struct Pi05CalibrationObserver {
+   |            ----------------------- field in this struct
+13 |     backend: Arc<Context>,
+   |     ^^^^^^^
+
+warning: method `run` is never used
+  --> crates/apxinf-model/src/qwen3_asr/frontend.rs:92:12
+   |
+39 | impl Frontend {
+   | ------------- method in this implementation
+...
+92 |     pub fn run(&self, ctx: &Context, waveform: &Tensor, valid_frames: usize) -> Result<Tensor> {
+   |            ^^^
+
+warning: method `set_vision_contract` is never used
+  --> crates/apxinf-model/src/qwen38/llm.rs:56:19
+   |
+55 | impl Qwen38 {
+   | ----------- method in this implementation
+56 |     pub(crate) fn set_vision_contract(&mut self, contract: crate::vision_preprocess::VisionContract) {
+   |                   ^^^^^^^^^^^^^^^^^^^
+
+warning: method `next_token_host` is never used
+  --> crates/apxinf-model/src/qwen38/model.rs:57:19
+   |
+52 | impl Scratch {
+   | ------------ method in this implementation
+...
+57 |     pub(crate) fn next_token_host(&self) -> i32 {
+   |                   ^^^^^^^^^^^^^^^
+
+warning: function `decode_step` is never used
+   --> crates/apxinf-model/src/qwen38/model.rs:531:15
+    |
+531 | pub(crate) fn decode_step(
+    |               ^^^^^^^^^^^
+
+warning: function `set_position` is never used
+   --> crates/apxinf-model/src/qwen38/model_runner.rs:396:15
+    |
+396 | pub(crate) fn set_position(scratch: &Scratch, pos: usize) {
+    |               ^^^^^^^^^^^^
+
+warning: function `checkpoint` is never used
+  --> crates/apxinf-model/src/qwen38/weights.rs:16:15
+   |
+16 | pub(crate) fn checkpoint(path: &Path) -> HashMap<String, Tensor> {
+   |               ^^^^^^^^^^
+
+warning: method `denoise_step` is never used
+    --> crates/apxinf-model/src/smolvla/model.rs:1045:8
+     |
+ 410 | impl SmolVlaModel {
+     | ----------------- method in this implementation
+...
+1045 |     fn denoise_step(&self, state: &Tensor, time: f32, prefix: &PrefixStates) -> Result<Tensor> {
+     |        ^^^^^^^^^^^^
+
+warning: field `hidden` is never read
+    --> crates/apxinf-model/src/smolvla/model.rs:1296:5
+     |
+1291 | pub struct PrefixStates {
+     |            ------------ field in this struct
+...
+1296 |     hidden: Tensor,
+     |     ^^^^^^
+
+warning: `apxinf-cuda-new` (lib) generated 5 warnings (run `cargo fix --lib -p apxinf-cuda-new` to apply 1 suggestion)
+warning: `apxinf-model` (lib) generated 27 warnings (run `cargo fix --lib -p apxinf-model` to apply 8 suggestions)
+   Compiling apxinf-py v0.1.0 (/home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_tied/apxinf-unified/crates/apxinf-py)
+    Finished `release` profile [optimized] target(s) in 23m 44s
+/home/wwxq/apxopt/results/nx_eval_953de4/asr/tied/build.sh: 成功
+/home/wwxq/apxopt/results/nx_eval_953de4/asr/tied/tied.patch: 成功
+/home/wwxq/apxopt/results/nx_eval_953de4/asr/tied/source.sha256: 成功
+/home/wwxq/apxopt/results/nx_eval_953de4/asr/tied/patched.sha256: 成功
+/home/wwxq/apxopt/results/nx_eval_953de4/asr/tied/../lm_single.patch: 成功
+Cargo.lock: 成功
+Cargo.toml: 成功
+crates/apxinf-cuda-new/Cargo.toml: 成功
+crates/apxinf-cuda-new/native/adapters/gather/launch.cu: 成功
+crates/apxinf-cuda-new/native/adapters/gemm/gemv.cpp: 成功
+crates/apxinf-cuda-new/native/adapters/qk_norm_rope.cu: 成功
+crates/apxinf-cuda-new/native/include/apxinf_cuda/gather_types.h: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gather.cuh: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gather_embedding.cu: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gather_embedding.h: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gemv.cu: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gemv.h: 成功
+crates/apxinf-cuda-new/src/buffer.rs: 成功
+crates/apxinf-cuda-new/src/ffi/abi/gemm.rs: 成功
+crates/apxinf-cuda-new/src/ops/gather/embedding.rs: 成功
+crates/apxinf-cuda-new/src/ops/gather/mod.rs: 成功
+crates/apxinf-cuda-new/src/ops/gemm/contracts.rs: 成功
+crates/apxinf-cuda-new/src/ops/gemm/gemv.rs: 成功
+crates/apxinf-cuda-new/src/ops/gemm/mod.rs: 成功
+crates/apxinf-cuda-new/src/ops/mod.rs: 成功
+crates/apxinf-cuda-new/src/stream.rs: 成功
+crates/apxinf-loader/src/safetensors.rs: 成功
+crates/apxinf-model/Cargo.toml: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/config.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/load.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/mod.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/decode_step.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/decoder.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/encoder.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/frontend.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/mod.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model_runner/decode.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model_runner/mod.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/tests.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/tied.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/weights.rs: 成功
+e7fa78aca4968667ffb363ffc313f6badeef8fe5b340854b05ace58eb8899a1e  /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_tied/lib/apxinf_py.so
+ASR_SO_DIR=/home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_tied/lib
+Select APXINF_ASR_TIED_EMBED=0 or 1 at process startup. Keep packing fixed (off or lm_single).
+min MiB 5277 reaped ['probe']
+===== [END] 2026-12-18T14:50:32Z (epoch 1797605432) =====
+  uptime:  22:50:32 up 1 day, 11:56,  0 users,  load average: 1.95, 1.82, 1.67
+  loadavg: 1.95 1.82 1.67 1/410 233046
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643         896       12653          42        2093       14420
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=60750 tj_temp_mC=63031 cpu_temp_mC=63031
+  tegrastats: 12-18-2026 22:50:34 RAM 1050/15644MB (lfb 171x4MB) SWAP 361/7822MB (cached 1MB) CPU [1%@729,0%@729,2%@729,0%@729,0%@729,0%@729,0%@729,1%@729] GR3D_FREQ 0% cv0@57.687C cpu@62.25C soc2@56.093C soc0@58.906C cv1@58.625C gpu@60.312C tj@62.25C soc1@57.843C cv2@54.562C VDD_IN 5548mW/5702mW VDD_CPU_GPU_CV 770mW/924mW VDD_SOC 1541mW/1541mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T135817Z_222947.log 2026-12-18T14:50:34Z =====

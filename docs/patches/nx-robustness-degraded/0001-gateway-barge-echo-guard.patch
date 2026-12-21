@@ -1,0 +1,396 @@
+--- a/gateway/session_orchestrator.py	2026-12-18 11:59:34
++++ b/gateway/session_orchestrator.py	2026-12-18 15:16:57
+@@ -233,6 +233,64 @@
+ 
+         # Tuning parameters (16ms per 256-sample frame @ 16kHz)
+         self.vad_onset_frames = int(os.environ.get("VAD_ONSET_FRAMES", "4"))       # ~64 ms
++        # Env-gated server-side echo guard (default OFF): suppress mic frames
++        # that correlate with recently transmitted assistant PCM while the
++        # assistant is thinking/speaking.  Prevents an acoustic loopback /
++        # leakback path from triggering a speech barge-in against the
++        # assistant's own voice.  Correlation is scale-invariant so attenuated
++        # echo (-12/-20 dB) is still detected.
++        #
++        # v4 detector: same v3 full+half+position-lock correlation, but the
++        # assistant reference ring is materialized on a virtual real-time
++        # playout timeline instead of being appended at TTS send time.  TTS
++        # streams faster than real time (observed lead up to ~0.9 s on a single
++        # reply), so appending at send time pushed the actually-heard echo out
++        # of the 900 ms search window and caused long uncorrelated gaps.  The
++        # ring now mirrors sequential client playback (start = send + 20 ms or
++        # previous playout end, silence inserted on underrun), so echo stays
++        # aligned within the search window regardless of TTS lead.
++        # Requires BARGE_IN_ECHO_GUARD=1; all tuning knobs are env-gated with
++        # safe defaults and default-OFF behavior is unchanged.
++        self._echo_guard = os.environ.get("BARGE_IN_ECHO_GUARD", "0") == "1"
++        self._echo_corr_min = float(
++            os.environ.get("BARGE_IN_ECHO_CORR_MIN", "0.95") or "0.95"
++        )
++        self._echo_half_min = float(
++            os.environ.get("BARGE_IN_ECHO_HALF_MIN", "0.98") or "0.98"
++        )
++        self._echo_weak_min = float(
++            os.environ.get("BARGE_IN_ECHO_WEAK_MIN", "0.40") or "0.40"
++        )
++        self._echo_half_weak_min = float(
++            os.environ.get("BARGE_IN_ECHO_HALF_WEAK_MIN", "0.55") or "0.55"
++        )
++        self._echo_ring_ms = max(300, int(float(os.environ.get("BARGE_IN_ECHO_RING_MS", "2500") or "2500")))
++        self._echo_search_ms = max(64, int(float(os.environ.get("BARGE_IN_ECHO_SEARCH_MS", "900") or "900")))
++        self._echo_win_ms = max(16, int(float(os.environ.get("BARGE_IN_ECHO_WIN_MS", "32") or "32")))
++        self._echo_min_consec = max(1, int(float(os.environ.get("BARGE_IN_ECHO_MIN_CONSEC", "2") or "2")))
++        self._echo_lag_tol = max(1, int(float(os.environ.get("BARGE_IN_ECHO_LAG_TOL", "192") or "192")))
++        self._echo_weak_tol = max(1, int(float(os.environ.get("BARGE_IN_ECHO_WEAK_TOL", "384") or "384")))
++        self._echo_bridge_frames = max(0, int(float(os.environ.get("BARGE_IN_ECHO_BRIDGE_FRAMES", "4") or "4")))
++        self._echo_tail_s = max(0.0, float(os.environ.get("BARGE_IN_ECHO_TAIL_S", "0.6") or "0.6"))
++        self._echo_debug = os.environ.get("BARGE_IN_ECHO_DEBUG", "0") == "1"
++        self._echo_ring = np.zeros(0, dtype=np.float32)
++        self._echo_last_ts = 0.0
++        self._echo_max_lag_s = self._echo_ring_ms / 1000.0 + 0.5
++        self._echo_win = self._echo_win_ms * 16
++        self._echo_half = max(64, self._echo_win // 2)
++        if self._echo_half * 2 > self._echo_win:
++            self._echo_win = self._echo_half * 2
++        self._echo_mic = np.zeros(0, dtype=np.float32)
++        self._echo_streak = 0
++        self._echo_miss = 0
++        self._echo_lock = False
++        self._echo_last_pos = -1
++        self._echo_total = 0
++        self._echo_cache = None
++        self._echo_playout = os.environ.get("BARGE_IN_ECHO_PLAYOUT", "1") == "1"
++        self._echo_play_end = 0.0
++        self._echo_pending = []
++        self._echo_mat_t = None
+         self.vad_hangover_frames = int(os.environ.get("VAD_HANGOVER_FRAMES", "18"))  # ~288 ms
+         self.max_wait_frames = int(os.environ.get("VAD_MAX_WAIT_FRAMES", "62"))    # ~1000 ms
+         # Qwen3-ASR accepts at most 30 s per request. Finalize before that so a
+@@ -441,7 +499,302 @@
+             await self._await_tasks(bg, timeout=0.2)
+         self._bg_tasks.clear()
+         await self._client.aclose()
++
++    def _echo_reset_track(self) -> None:
++        self._echo_streak = 0
++        self._echo_miss = 0
++        self._echo_lock = False
++        self._echo_last_pos = -1
++
++    def _echo_append_audio(self, pcm_bytes: bytes, sr: int) -> None:
++        if not self._echo_guard or not pcm_bytes or sr <= 0:
++            return
++        try:
++            arr = np.frombuffer(pcm_bytes, dtype="<i2").astype(np.float32) / 32768.0
++            if sr != 16000 and len(arr) > 1:
++                n_out = int(round(len(arr) * 16000.0 / float(sr)))
++                if n_out <= 0:
++                    return
++                x = np.arange(n_out, dtype=np.float32) * (float(sr) / 16000.0)
++                arr = np.interp(
++                    x, np.arange(len(arr), dtype=np.float32), arr
++                ).astype(np.float32)
++            if len(arr) == 0:
++                return
++            now = time.perf_counter()
++            if self._echo_playout:
++                if self._echo_mat_t is None:
++                    self._echo_mat_t = now
++                dur = len(arr) / 16000.0
++                if self._echo_play_end <= now + 0.02:
++                    start = now + 0.02
++                else:
++                    start = self._echo_play_end
++                end = start + dur
++                self._echo_play_end = end
++                self._echo_pending.append([start, end, arr])
++                self._echo_last_ts = now
++                self._echo_cache = None
++                return
++            ring = np.concatenate([self._echo_ring, arr])
++            self._echo_total += len(arr)
++            max_len = int(self._echo_ring_ms * 16)
++            if len(ring) > max_len:
++                ring = ring[-max_len:]
++            self._echo_ring = ring.astype(np.float32, copy=False)
++            self._echo_last_ts = now
++            self._echo_cache = None
++        except Exception:
++            return
+ 
++    def _echo_materialize(self, now: float, frame_len: int) -> None:
++        if not self._echo_playout:
++            return
++        if self._echo_mat_t is None:
++            self._echo_mat_t = now
++            return
++        target = max(self._echo_mat_t + frame_len / 16000.0, now)
++        if target - self._echo_mat_t > self._echo_ring_ms / 1000.0 + 1.0:
++            self._echo_ring = np.zeros(0, dtype=np.float32)
++            self._echo_total = 0
++            self._echo_cache = None
++            self._echo_pending = [seg for seg in self._echo_pending if seg[1] > target]
++            self._echo_reset_track()
++            self._echo_mat_t = target
++            return
++        n_new = int(round((target - self._echo_mat_t) * 16000.0))
++        if n_new <= 0:
++            return
++        buf = np.zeros(n_new, dtype=np.float32)
++        keep = []
++        for seg in self._echo_pending:
++            s, e, arr = seg
++            if e <= self._echo_mat_t:
++                continue
++            keep.append(seg)
++            ov_s = max(s, self._echo_mat_t)
++            ov_e = min(e, target)
++            if ov_e <= ov_s:
++                continue
++            i0 = int(round((ov_s - s) * 16000.0))
++            i1 = int(round((ov_e - s) * 16000.0))
++            i0 = max(0, min(len(arr), i0))
++            i1 = max(0, min(len(arr), i1))
++            j0 = int(round((ov_s - self._echo_mat_t) * 16000.0))
++            j0 = max(0, min(n_new, j0))
++            m = min(i1 - i0, n_new - j0)
++            if m > 0:
++                buf[j0 : j0 + m] = arr[i0 : i0 + m]
++        self._echo_pending = keep
++        self._echo_mat_t = target
++        ring = np.concatenate([self._echo_ring, buf])
++        self._echo_total += n_new
++        max_len = int(self._echo_ring_ms * 16)
++        if len(ring) > max_len:
++            ring = ring[-max_len:]
++        self._echo_ring = ring.astype(np.float32, copy=False)
++        self._echo_cache = None
++
++    def _echo_local_corr(
++        self,
++        r: np.ndarray,
++        w_half: np.ndarray,
++        ring_base: int,
++        h: np.ndarray,
++        abs_lo: int,
++        abs_hi: int,
++    ) -> Tuple[float, int]:
++        half = len(h)
++        a0 = max(0, int(abs_lo - ring_base))
++        a1 = min(len(r) - half, int(abs_hi - ring_base))
++        if a1 < a0:
++            return (0.0, -1)
++        hn = float(np.sqrt(np.dot(h, h)))
++        if hn < 1e-3:
++            return (0.0, -1)
++        seg = r[a0 : a1 + half]
++        dots = np.correlate(seg, h, "valid")
++        vals = dots / (w_half[a0 : a1 + 1] * hn + 1e-6)
++        j = int(np.argmax(vals))
++        return (float(vals[j]), int(ring_base + a0 + j))
++
++    def _is_assistant_echo(self, frame_s16: np.ndarray) -> bool:
++        if not self._echo_guard:
++            return False
++        try:
++            f = frame_s16.astype(np.float32)
++            frame_len = len(f)
++            now = time.perf_counter()
++            play_active = (
++                self._echo_play_end > 0.0
++                and now <= self._echo_play_end + max(self._echo_tail_s, 0.3)
++            )
++            recent_send = (
++                self._echo_tail_s > 0.0
++                and self._echo_last_ts > 0.0
++                and (now - self._echo_last_ts) <= self._echo_tail_s
++            )
++            active = self.state in ("thinking", "speaking") or play_active or recent_send
++            max_lag = max(
++                self._echo_max_lag_s,
++                (self._echo_play_end - self._echo_last_ts) + 1.0,
++            )
++            if active:
++                self._echo_materialize(now, frame_len)
++            if len(self._echo_mic) == 0:
++                mic = f.copy()
++            else:
++                mic = np.concatenate([self._echo_mic, f])
++            if len(mic) > self._echo_win:
++                mic = mic[-self._echo_win :]
++            self._echo_mic = mic
++            if len(self._echo_ring) < self._echo_win or len(mic) < self._echo_win:
++                self._echo_reset_track()
++                return False
++            if not active or (self._echo_last_ts > 0.0 and (now - self._echo_last_ts) > max_lag):
++                self._echo_reset_track()
++                return False
++            mnorm = float(np.sqrt(np.dot(mic, mic)))
++            if mnorm < 1e-3:
++                self._echo_reset_track()
++                return False
++            max_search = max(self._echo_win, self._echo_search_ms * 16)
++            r = self._echo_ring[-max_search:] if len(self._echo_ring) > max_search else self._echo_ring
++            if len(r) < self._echo_win:
++                self._echo_reset_track()
++                return False
++            ring_base = int(self._echo_total - len(r))
++            win = self._echo_win
++            half = self._echo_half
++            cache = self._echo_cache
++            if cache is None or cache[0] != len(r) or cache[1] != self._echo_total:
++                nfft = 1
++                while nfft < len(r) + win:
++                    nfft <<= 1
++                fr = np.fft.rfft(r, nfft)
++                e = np.concatenate([[0.0], np.cumsum(r.astype(np.float64) ** 2)])
++                wf = np.sqrt(np.maximum(e[win:] - e[:-win], 1e-12))
++                wh = np.sqrt(np.maximum(e[half:] - e[:-half], 1e-12))
++                cache = (len(r), self._echo_total, nfft, fr, wf, wh)
++                self._echo_cache = cache
++            _, _, nfft, fr, wf, wh = cache
++            n_valid = len(r) - win + 1
++            fm = np.fft.rfft(mic, nfft)
++            corr = np.fft.irfft(fr * np.conj(fm), nfft)[:n_valid]
++            cc = corr / (wf * mnorm + 1e-6)
++            k = int(np.argmax(cc))
++            cfull = float(cc[k])
++            pos_full = int(ring_base + k)
++            pred_start = (
++                self._echo_last_pos + frame_len if self._echo_last_pos >= 0 else -1
++            )
++            pred_h1 = pred_start
++            pred_h2 = (
++                self._echo_last_pos + frame_len + half
++                if self._echo_last_pos >= 0
++                else -1
++            )
++            strong_full = False
++            if cfull >= self._echo_corr_min and (
++                pred_start < 0 or abs(pos_full - pred_start) <= self._echo_lag_tol
++            ):
++                strong_full = True
++            h1c = 0.0
++            h2c = 0.0
++            a1 = -1
++            a2 = -1
++            if pred_start >= 0:
++                h1 = mic[:half]
++                h2 = mic[half:]
++                h1c, a1 = self._echo_local_corr(
++                    r, wh, ring_base, h1,
++                    pred_h1 - self._echo_weak_tol, pred_h1 + self._echo_weak_tol,
++                )
++                h2c, a2 = self._echo_local_corr(
++                    r, wh, ring_base, h2,
++                    pred_h2 - self._echo_weak_tol, pred_h2 + self._echo_weak_tol,
++                )
++            strong_half = False
++            if (
++                not strong_full
++                and h1c >= self._echo_half_min
++                and h2c >= self._echo_half_min
++                and a1 >= 0
++                and a2 >= 0
++                and abs(a1 - pred_h1) <= self._echo_lag_tol
++                and abs(a2 - pred_h2) <= self._echo_lag_tol
++                and abs((a2 - a1) - half) <= max(self._echo_lag_tol, half)
++            ):
++                strong_half = True
++            strong = strong_full or strong_half
++            if strong_full:
++                new_pos = pos_full
++            elif strong_half:
++                new_pos = a1
++            else:
++                new_pos = -1
++            weak_hit = False
++            weak_mode = ""
++            if (
++                not strong
++                and self._echo_lock
++                and pred_start >= 0
++                and self._echo_miss < self._echo_bridge_frames
++            ):
++                if cfull >= self._echo_weak_min and abs(pos_full - pred_start) <= self._echo_weak_tol:
++                    weak_hit = True
++                    weak_mode = "f"
++                    new_pos = pos_full
++                elif a2 >= 0 and h2c >= self._echo_half_weak_min and abs(a2 - pred_h2) <= self._echo_weak_tol:
++                    weak_hit = True
++                    weak_mode = "h2"
++                    new_pos = a2 - half
++                elif a1 >= 0 and h1c >= self._echo_half_weak_min and abs(a1 - pred_h1) <= self._echo_weak_tol:
++                    weak_hit = True
++                    weak_mode = "h1"
++                    new_pos = a1
++            mode = "reset"
++            if strong:
++                if pred_start >= 0 and new_pos >= 0 and abs(new_pos - pred_start) <= self._echo_lag_tol:
++                    self._echo_streak += 1
++                else:
++                    self._echo_streak = 1
++                self._echo_last_pos = new_pos
++                self._echo_miss = 0
++                self._echo_lock = True
++                mode = "strongF" if strong_full else "strongH"
++                if strong_full and strong_half:
++                    mode = "strongFH"
++            elif weak_hit:
++                self._echo_miss += 1
++                if new_pos >= 0:
++                    self._echo_last_pos = new_pos
++                mode = "weak_" + weak_mode
++            else:
++                self._echo_reset_track()
++            suppressed = (strong and self._echo_streak >= self._echo_min_consec) or weak_hit
++            if self._echo_debug:
++                print(
++                    "[gw-echo] corr=%.3f h1=%.3f h2=%.3f threshold=%.2f pos=%d pred=%d consec=%d miss=%d mode=%s suppressed=%d"
++                    % (
++                        cfull,
++                        h1c,
++                        h2c,
++                        self._echo_corr_min,
++                        pos_full,
++                        pred_start,
++                        self._echo_streak,
++                        self._echo_miss,
++                        mode,
++                        int(suppressed),
++                    ),
++                    flush=True,
++                )
++            return bool(suppressed)
++        except Exception:
++            self._echo_reset_track()
++            return False
++
+     def _trc(self, stage: str, **fields: Any) -> None:
+         if not self._trace:
+             return
+@@ -462,6 +815,8 @@
+         task.add_done_callback(self._bg_tasks.discard)
+ 
+     async def send_audio(self, pcm_bytes: bytes, sample_rate: int, epoch: int, clause_idx: int) -> None:
++        if self._echo_guard:
++            self._echo_append_audio(pcm_bytes, sample_rate)
+         async with self._ws_lock:
+             try:
+                 # 8-byte header: [epoch: u32][sample_rate: u32] + s16le PCM
+@@ -1490,6 +1845,16 @@
+         self._pcm_tail = samples[offset:].copy()
+ 
+     async def _process_frame(self, frame_s16: np.ndarray) -> None:
++        if self._is_assistant_echo(frame_s16):
++            if not self._in_speech:
++                # Drop echo frames that slipped into barge-detection speech
++                # accumulation so they cannot complete an onset or leak into
++                # the next user utterance buffer.
++                self._speech_frames = 0
++                self._speech_buf.clear()
++            if self._trace:
++                self._trc("barge_echo_suppressed")
++            return
+         prob, is_speech = self.td.process_vad_frame(frame_s16)
+ 
+         if is_speech:

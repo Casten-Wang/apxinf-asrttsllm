@@ -1,0 +1,40 @@
+/home/wwxq/apxopt/results/nx_eval_953de4/apps/Round2/workers/asr_worker.py:190: DeprecationWarning: 
+        on_event is deprecated, use lifespan dependencies instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Dependencies](https://fastapi.tiangolo.com/advanced/lifespan/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [470651]
+INFO:     Waiting for application startup.
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[apxinf-asr] Qwen3AsrEngine loaded & warmed in 7.18s
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18401 (Press CTRL+C to quit)
+INFO:     127.0.0.1:34242 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34258 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54708 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59536 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35786 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53306 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50592 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55994 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56002 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56004 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45114 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45114 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45122 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53476 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53482 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34550 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54628 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54642 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54652 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60466 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60466 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60468 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60480 - "POST /transcribe HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [470651]

@@ -1,0 +1,130 @@
+===== [START] 2026-12-18T22:00:26Z (epoch 1797631226) =====
+  uptime:  06:00:26 up 1 day, 19:06,  0 users,  load average: 0.32, 0.45, 0.44
+  loadavg: 0.32 0.45 0.44 3/379 280905
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2727        9642          64        3273       12574
+    交换：       7821         363        7458
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=306000000 gpu_temp_mC=70218 tj_temp_mC=71906 cpu_temp_mC=71906
+  tegrastats: 12-19-2026 06:00:27 RAM 2819/15644MB (lfb 226x4MB) SWAP 363/7822MB (cached 1MB) CPU [0%@729,0%@729,0%@729,0%@729,3%@729,2%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@66.906C cpu@71.062C soc2@65.25C soc0@68C cv1@67.75C gpu@69.312C tj@71.281C soc1@66.718C cv2@63.5C VDD_IN 5858mW/6088mW VDD_CPU_GPU_CV 925mW/1002mW VDD_SOC 1695mW/1772mW
+asr before MiB 12567
+asr ready 5.42 MiB 11595
+RUN readback/readback.py --voice runs/cycle32-turns --voice runs/cycle32-common --voice runs/cycle32-hard --voice runs/cycle32-controls
+voice:runs/cycle32-turns s1_t01_s1_t01 ok 0.0625
+voice:runs/cycle32-turns s1_t02_s1_t02 ok 0.07692307692307693
+voice:runs/cycle32-turns s1_t03_s1_t03 ok 0.0
+voice:runs/cycle32-turns s1_t04_s1_t04 ok 0.0
+voice:runs/cycle32-turns s1_t05_s1_t05 ok 0.0
+voice:runs/cycle32-turns s1_t06_s1_t06 ok 0.0
+voice:runs/cycle32-turns s1_t07_s1_t07 ok 0.0
+voice:runs/cycle32-turns s1_t08_s1_t08 ok 0.0
+voice:runs/cycle32-turns s1_t09_s1_t09 ok 0.0
+voice:runs/cycle32-turns s1_t10_s1_t10 ok 0.0
+voice:runs/cycle32-turns s1_t11_s1_t11 ok 0.25
+voice:runs/cycle32-turns s1_t12_s1_t12 ok 0.0
+voice:runs/cycle32-turns s1_t13_s1_t13 ok 0.0
+voice:runs/cycle32-turns s1_t14_s1_t14 ok 0.0
+voice:runs/cycle32-turns s2_t01_s2_t01 ok 0.0
+voice:runs/cycle32-turns s2_t02_s2_t02 ok 0.0
+voice:runs/cycle32-turns s2_t03_s2_t03 ok 0.0
+voice:runs/cycle32-turns s2_t04_s2_t04 ok 0.0
+voice:runs/cycle32-turns s2_t05_s2_t05 ok 0.0
+voice:runs/cycle32-turns s2_t06_s2_t06 ok 0.10714285714285714
+voice:runs/cycle32-turns s2_t07_s2_t07 ok 0.0
+voice:runs/cycle32-turns s2_t08_s2_t08 ok 0.1
+voice:runs/cycle32-turns s2_t09_s2_t09 ok 0.0
+voice:runs/cycle32-turns s2_t10_s2_t10 ok 0.13636363636363635
+voice:runs/cycle32-turns s2_t11_s2_t11 ok 0.0
+voice:runs/cycle32-turns s2_t12_s2_t12 ok 0.0
+voice:runs/cycle32-turns s2_t13_s2_t13 ok 0.0
+voice:runs/cycle32-turns s2_t14_s2_t14 ok 0.0
+voice:runs/cycle32-common w00_weather_w00_weather ok 0.0
+voice:runs/cycle32-common w01_greet_w01_greet ok 0.0
+voice:runs/cycle32-common w02_sky_w02_sky ok 0.0
+voice:runs/cycle32-common w03_fruits_w03_fruits ok 0.0
+voice:runs/cycle32-common w04_story_w04_story ok 0.0
+voice:runs/cycle32-common w05_cpu_gpu_w05_cpu_gpu ok 0.004878048780487805
+voice:runs/cycle32-common w06_long_input_w06_long_input ok 0.058823529411764705
+voice:runs/cycle32-common q_e08_q_e08 ok 0.0
+voice:runs/cycle32-common q_f02_q_f02 ok 0.044444444444444446
+voice:runs/cycle32-common q_f09_q_f09 ok 0.010101010101010102
+voice:runs/cycle32-common q_y03_q_y03 ok 0.0
+voice:runs/cycle32-common w_10s_w_10s ok 0.0
+voice:runs/cycle32-common w_1s_w_1s ok 0.0
+voice:runs/cycle32-common w_1s_boundary_w_1s_boundary ok 0.0
+voice:runs/cycle32-common w_2s_w_2s ok 0.0
+voice:runs/cycle32-common w_30s_w_30s ok 0.0
+voice:runs/cycle32-common n01_short_statement_n01_short_statement ok 0.0
+voice:runs/cycle32-common n02_short_command_n02_short_command ok 0.0
+voice:runs/cycle32-common n03_math_question_n03_math_question ok 0.0
+voice:runs/cycle32-common n04_q_pause350_n04_q_pause350 ok 0.0759493670886076
+voice:runs/cycle32-common n05_s_pause600_n05_s_pause600 ok 0.0
+voice:runs/cycle32-common n06_open_pause1000_n06_open_pause1000 ok 0.0
+voice:runs/cycle32-common n07_open_trailing_n07_open_trailing ok 0.0
+voice:runs/cycle32-common p01_qf09_pause660_p01_qf09_pause660 ok 0.010101010101010102
+voice:runs/cycle32-common p04_long_pause600_p04_long_pause600 ok 0.058823529411764705
+voice:runs/cycle32-hard noise_white_s10_w00_noise_white_s10_w00 ok 0.0
+voice:runs/cycle32-hard noise_babble_s00_w03_fruits_noise_babble_s00_w03_fruits ok 0.05194805194805195
+voice:runs/cycle32-hard noise_tv_s05_w00_noise_tv_s05_w00 ok 0.0
+voice:runs/cycle32-hard noise_music_s00_n01_short_statement_noise_music_s00_n01_short_statement ok 0.0
+voice:runs/cycle32-hard reverb_rt80_w00_weather_reverb_rt80_w00_weather ok 0.0
+voice:runs/cycle32-hard echo_delay80ms_09db_w03_fruits_echo_delay80ms_09db_w03_fruits ok 0.0
+voice:runs/cycle32-hard gain_m30db_w03_fruits_gain_m30db_w03_fruits ok 0.0
+voice:runs/cycle32-hard clip_hard20db_w00_weather_clip_hard20db_w00_weather ok 0.0
+voice:runs/cycle32-hard band_telephone_q_f09_band_telephone_q_f09 ok 0.010101010101010102
+voice:runs/cycle32-hard drop_w03_fruits_150ms_drop_w03_fruits_150ms ok 0.0
+voice:runs/cycle32-hard gap_900ms_at450ms_w00_weather_gap_900ms_at450ms_w00_weather ok ['interruption_or_mixed_epochs']
+voice:runs/cycle32-hard hum_60hz_m18db_q_f09_hum_60hz_m18db_q_f09 ok 0.010101010101010102
+voice:runs/cycle32-hard SSB07460029_clean_SSB07460029_clean ok 0.017857142857142856
+voice:runs/cycle32-hard SSB07460029_lp800_SSB07460029_lp800 ok 0.0
+voice:runs/cycle32-hard SSB07460029_noise0_SSB07460029_noise0 no_output ['source_error', 'ambiguous_or_missing_reply']
+voice:runs/cycle32-hard SSB07460029_mixed_SSB07460029_mixed ok 0.0
+voice:runs/cycle32-hard SSB07490091_clean_SSB07490091_clean ok 0.017543859649122806
+voice:runs/cycle32-hard SSB07490091_lp800_SSB07490091_lp800 ok 0.0
+voice:runs/cycle32-hard SSB07490091_noise0_SSB07490091_noise0 ok 0.014084507042253521
+voice:runs/cycle32-hard SSB07490091_mixed_SSB07490091_mixed ok 0.0
+voice:runs/cycle32-hard SSB04070406_clean_SSB04070406_clean ok 0.0
+voice:runs/cycle32-hard SSB04070406_lp800_SSB04070406_lp800 ok 0.0
+voice:runs/cycle32-hard SSB04070406_noise0_SSB04070406_noise0 ok 0.0
+voice:runs/cycle32-hard SSB04070406_mixed_SSB04070406_mixed ok 0.0
+voice:runs/cycle32-hard SSB01390365_clean_SSB01390365_clean ok 0.0
+voice:runs/cycle32-hard SSB01390365_lp800_SSB01390365_lp800 ok 0.0
+voice:runs/cycle32-hard SSB01390365_noise0_SSB01390365_noise0 ok 0.0
+voice:runs/cycle32-hard SSB01390365_mixed_SSB01390365_mixed ok 0.0
+voice:runs/cycle32-hard SSB05390268_clean_SSB05390268_clean ok 0.0
+voice:runs/cycle32-hard SSB05390268_lp800_SSB05390268_lp800 ok 0.0
+voice:runs/cycle32-hard SSB05390268_noise0_SSB05390268_noise0 ok 0.0
+voice:runs/cycle32-hard SSB05390268_mixed_SSB05390268_mixed ok 0.041666666666666664
+voice:runs/cycle32-hard SSB01970030_clean_SSB01970030_clean ok 0.0
+voice:runs/cycle32-hard SSB01970030_lp800_SSB01970030_lp800 ok 0.0
+voice:runs/cycle32-hard SSB01970030_noise0_SSB01970030_noise0 ok 0.0
+voice:runs/cycle32-hard SSB01970030_mixed_SSB01970030_mixed ok 0.0
+voice:runs/cycle32-hard SSB04340422_clean_SSB04340422_clean ok 0.0
+voice:runs/cycle32-hard SSB04340422_lp800_SSB04340422_lp800 ok 0.0
+voice:runs/cycle32-hard SSB04340422_noise0_SSB04340422_noise0 ok 0.0
+voice:runs/cycle32-hard SSB04340422_mixed_SSB04340422_mixed ok 0.0
+voice:runs/cycle32-hard SSB03750348_clean_SSB03750348_clean ok 0.0
+voice:runs/cycle32-hard SSB03750348_lp800_SSB03750348_lp800 ok 0.0
+voice:runs/cycle32-hard SSB03750348_noise0_SSB03750348_noise0 ok 0.0
+voice:runs/cycle32-hard SSB03750348_mixed_SSB03750348_mixed ok 0.0
+voice:runs/cycle32-controls eos-w00_weather_w00_weather ok 0.0
+voice:runs/cycle32-controls eos-w03_fruits_w03_fruits ok 0.0
+voice:runs/cycle32-controls eos-n02_short_command_n02_short_command ok 0.0
+voice:runs/cycle32-controls eos-n04_q_pause350_n04_q_pause350 ok 0.0759493670886076
+voice:runs/cycle32-controls eos-n05_s_pause600_n05_s_pause600 ok 0.0
+voice:runs/cycle32-controls eos-n06_open_pause1000_n06_open_pause1000 ok 0.0
+voice:runs/cycle32-controls eos-n07_open_trailing_n07_open_trailing ok 0.0
+voice:runs/cycle32-controls eos-p01_qf09_pause660_p01_qf09_pause660 ok 0.010101010101010102
+min MiB 10304 reaped ['asr', 'probe']
+===== [END] 2026-12-18T22:01:35Z (epoch 1797631295) =====
+  uptime:  06:01:35 up 1 day, 19:07,  0 users,  load average: 0.34, 0.45, 0.44
+  loadavg: 0.34 0.45 0.44 3/375 281034
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2731        9597          64        3315       12570
+    交换：       7821         363        7458
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=72625 tj_temp_mC=74812 cpu_temp_mC=74812
+  tegrastats: 12-19-2026 06:01:36 RAM 2821/15644MB (lfb 228x4MB) SWAP 363/7822MB (cached 1MB) CPU [0%@729,1%@729,0%@729,0%@729,0%@729,1%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@69.218C cpu@73.25C soc2@67.343C soc0@70C cv1@69.843C gpu@71.468C tj@73.25C soc1@68.843C cv2@65.468C VDD_IN 7545mW/8309mW VDD_CPU_GPU_CV 1231mW/1692mW VDD_SOC 2770mW/2923mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T215814Z_280582.log 2026-12-18T22:01:36Z =====

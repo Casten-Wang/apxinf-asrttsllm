@@ -1,0 +1,698 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -4,6 +4,7 @@
+ import base64
+ import json
+ import os
++import re
+ import socket
+ import struct
+ import time
+@@ -71,6 +72,22 @@
+         self._client = httpx.AsyncClient(timeout=httpx.Timeout(60.0, connect=5.0))
+         self._ws_lock = asyncio.Lock()
+ 
++        # Opt-in system A/B/tracing switches (all default OFF: behavior unchanged).
++        self._trace = os.environ.get("GW_TRACE", "0") == "1"
++        self._asr_raw = os.environ.get("ASR_RAW_PCM", "0") == "1"
++        self._dynamic_finalize = os.environ.get("VAD_DYNAMIC_FINALIZE", "0") == "1"
++        self._dynamic_guard_frames = max(
++            1, int(os.environ.get("VAD_DYNAMIC_GUARD_FRAMES", "8"))
++        )
++        self._clause_before_delta = os.environ.get("GW_CLAUSE_BEFORE_DELTA", "0") == "1"
++        self._llm_stop_only_first = os.environ.get("LLM_STOP_ONLY_FIRST", "0") == "1"
++        self._gw_llm_temperature = float(os.environ.get("GW_LLM_TEMPERATURE", "0.7"))
++        self._gw_llm_top_k = int(os.environ.get("GW_LLM_TOP_K", "20"))
++        self._gw_llm_top_p = float(os.environ.get("GW_LLM_TOP_P", "0.8"))
++        self._gw_llm_repetition_penalty = float(
++            os.environ.get("GW_LLM_REPETITION_PENALTY", "1.05")
++        )
++
+         # Tuning parameters (16ms per 256-sample frame @ 16kHz)
+         self.vad_onset_frames = int(os.environ.get("VAD_ONSET_FRAMES", "4"))       # ~64 ms
+         self.vad_hangover_frames = int(os.environ.get("VAD_HANGOVER_FRAMES", "18"))  # ~288 ms
+@@ -117,6 +134,12 @@
+         self._bg_tasks.clear()
+         await self._client.aclose()
+ 
++    def _trc(self, stage: str, **fields: Any) -> None:
++        if not self._trace:
++            return
++        body = " ".join(f"{key}={value}" for key, value in fields.items())
++        print(f"[gw-trace] {stage} {body}".rstrip(), flush=True)
++
+     async def send_json(self, payload: Dict[str, Any]) -> None:
+         async with self._ws_lock:
+             try:
+@@ -134,7 +157,7 @@
+         async with self._ws_lock:
+             try:
+                 # 8-byte header: [epoch: u32][sample_rate: u32] + s16le PCM
+-                header = np.array([epoch, sample_rate], dtype=np.uint32).tobytes()
++                header = struct.pack("<II", int(epoch), int(sample_rate))
+                 await self.ws.send_bytes(header + pcm_bytes)
+             except Exception:
+                 pass
+@@ -200,6 +223,8 @@
+                 pid = int(fh.read().strip())
+             os.kill(pid, signal.SIGSTOP)
+             self._llm_paused = True
++            if self._trace:
++                self._trc("llm_sigstop", pid=pid)
+             # Watchdog: never leave the LLM stopped if the clause dies early.
+             self._llm_watchdog = asyncio.get_running_loop().call_later(
+                 2.0, self._resume_llm
+@@ -219,6 +244,8 @@
+             with open(self.llm_stop_path) as fh:
+                 pid = int(fh.read().strip())
+             os.kill(pid, signal.SIGCONT)
++            if self._trace:
++                self._trc("llm_sigcont", pid=pid)
+         except Exception:
+             pass
+ 
+@@ -232,17 +259,49 @@
+         self._endpoint_complete = None
+         self._endpoint_p = 0.0
+ 
++    async def _post_asr(self, audio_s16: np.ndarray) -> Dict[str, Any]:
++        """Submit ASR audio; optional raw PCM body with legacy JSON fallback."""
++        if self._asr_raw:
++            try:
++                t0 = time.perf_counter()
++                resp = await self._client.post(
++                    f"{self.asr_url}/transcribe_pcm",
++                    params={"sample_rate": 16000, "format": "s16le"},
++                    content=audio_s16.tobytes(),
++                    headers={"Content-Type": "application/octet-stream"},
++                )
++                if resp.status_code == 200:
++                    if self._trace:
++                        self._trc(
++                            "asr_raw",
++                            wall_ms=round((time.perf_counter() - t0) * 1000.0, 2),
++                        )
++                    return resp.json()
++                if resp.status_code != 404:
++                    resp.raise_for_status()
++            except Exception as exc:
++                if self._trace:
++                    self._trc("asr_raw_fallback", error=type(exc).__name__)
++        b64_pcm = base64.b64encode(audio_s16.tobytes()).decode("ascii")
++        resp = await self._client.post(
++            f"{self.asr_url}/transcribe",
++            json={"pcm_s16le_b64": b64_pcm, "sample_rate": 16000},
++        )
++        resp.raise_for_status()
++        return resp.json()
++
+     async def _spec_asr(self, audio_s16: np.ndarray) -> Optional[Dict[str, Any]]:
+         try:
+-            b64_pcm = base64.b64encode(audio_s16.tobytes()).decode("ascii")
+             t0 = time.perf_counter()
+-            resp = await self._client.post(
+-                f"{self.asr_url}/transcribe",
+-                json={"pcm_s16le_b64": b64_pcm, "sample_rate": 16000},
+-            )
+-            resp.raise_for_status()
+-            data = resp.json()
+-            data["spec_asr_wall_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
++            data = await self._post_asr(audio_s16)
++            wall_ms = round((time.perf_counter() - t0) * 1000.0, 2)
++            data["spec_asr_wall_ms"] = wall_ms
++            if self._trace:
++                self._trc(
++                    "spec_asr_done",
++                    wall_ms=wall_ms,
++                    chars=len(data.get("text") or ""),
++                )
+             return data
+         except asyncio.CancelledError:
+             raise
+@@ -268,6 +327,12 @@
+         if len(audio_s16) < 3200:
+             return
+         if self._spec_task is None:
++            if self._trace:
++                self._trc(
++                    "spec_launch",
++                    samples=len(audio_s16),
++                    silence_frames=self._silence_frames,
++                )
+             self._spec_task = asyncio.create_task(self._spec_asr(audio_s16))
+         if self.early_turn and self._endpoint_task is None:
+             self._endpoint_task = asyncio.create_task(
+@@ -335,6 +400,23 @@
+                     self._launch_spec()
+ 
+                 if (
++                    self._dynamic_finalize
++                    and not self.early_turn
++                    and self._spec_task is not None
++                    and self._spec_task.done()
++                    and self._silence_frames >= self._dynamic_guard_frames
++                ):
++                    if (
++                        not self._spec_task.cancelled()
++                        and self._spec_task.exception() is None
++                        and self._spec_task.result() is not None
++                    ):
++                        await self._finalize_user_turn(
++                            trigger=f"spec_ready(guard={self._silence_frames})"
++                        )
++                        return
++
++                if (
+                     self.early_turn
+                     and self._endpoint_complete
+                     and self._endpoint_p >= self.early_turn_p
+@@ -363,6 +445,7 @@
+             self._reset_vad_buffers()
+             return
+         audio_s16 = np.concatenate(self._speech_buf)
++        silence_at_finalize = self._silence_frames
+         spec_task, self._spec_task = self._spec_task, None
+         self._drop_spec()
+         self._reset_vad_buffers()
+@@ -376,6 +459,17 @@
+         my_epoch = self.epoch
+         await self._cancel_active("new_turn")
+         t_turn_end = time.perf_counter()
++        if self._trace:
++            self._trc(
++                "turn_end",
++                trigger=trigger,
++                speech_s=round(len(audio_s16) / 16000.0, 3),
++                silence_frames=silence_at_finalize,
++                lag_ms=round((t_turn_end - self._last_chunk_ts) * 1000.0, 1)
++                if self._last_chunk_ts
++                else -1.0,
++                spec_pending=spec_task is not None,
++            )
+         if self._last_chunk_ts:
+             print(
+                 "[gw] turn_end lag=%.1fms trigger=%s speech=%.2fs"
+@@ -415,18 +509,21 @@
+                 flush=True,
+             )
+             if asr_data is None:
+-                b64_pcm = base64.b64encode(audio_s16.tobytes()).decode("ascii")
+-                resp = await self._client.post(
+-                    f"{self.asr_url}/transcribe",
+-                    json={"pcm_s16le_b64": b64_pcm, "sample_rate": 16000},
+-                )
+-                resp.raise_for_status()
+-                asr_data = resp.json()
++                asr_data = await self._post_asr(audio_s16)
+             if epoch != self.epoch:
+                 return
+ 
+             user_text = (asr_data.get("text") or "").strip()
+             asr_ms = float(asr_data.get("asr_ms", 0.0))
++            if self._trace:
++                self._trc(
++                    "asr_ready",
++                    asr_wait_ms=round(asr_wait_ms, 2),
++                    asr_ms=round(asr_ms, 2),
++                    used_spec=spec_task is not None,
++                    spec_wall_ms=asr_data.get("spec_asr_wall_ms"),
++                    chars=len(user_text),
++                )
+             print(
+                 "[gw] llm_start at=%.1fms"
+                 % ((time.perf_counter() - t_turn_end) * 1000.0,),
+@@ -463,58 +560,297 @@
+                 await self._set_state("idle")
+             except Exception:
+                 pass
++
++    @staticmethod
++    def _tts_sanitize_text(text: str) -> str:
++        """Clean LLM markdown/newlines for TTS without touching UI text."""
++        t = str(text)
++        if not t:
++            return t
++        t = t.replace("\ufffd", "，")
++        # Newlines between two speakable chars become a short comma pause;
++        # leftover newlines next to punctuation/edges are dropped.
++        t = re.sub(
++            r"(?<=[^\s，,、；;：:。！？!?])[ \t]*[\r\n]+[ \t]*(?=[^\s，,、；;：:。！？!?])",
++            "，",
++            t,
++        )
++        t = re.sub(r"[\r\n]+", "", t)
++        t = re.sub(r"[*_`#>]+", "", t)
++        t = re.sub(r"^\s*(?:[-*•·]|\d+\s*[\.、)）])\s*", "", t)
++        t = re.sub(r"[ \t]+", " ", t).strip()
++        t = re.sub(r"^[，,、；;：:\s]+", "", t)
++        return t
+ 
++    def _tts_clause_base(self, clause: str) -> str:
++        raw = str(clause)
++        text = raw
++        if os.environ.get("TTS_TEXT_SAFE", "0") == "1":
++            text = self._tts_sanitize_text(raw) or raw.strip()
++        if (
++            os.environ.get("CLAUSE_CONT_PUNCT", "0") == "1"
++            and getattr(clause, "needs_continuation", False)
++        ):
++            if text and text[-1] not in "，,、；;：:。！？!?.":
++                return text + "，"
++            if not text:
++                return "，"
++        return text
++
++    def _tts_terminal_safe(self, text: str) -> str:
++        suffix = os.environ.get("TTS_TERMINAL_SUFFIX", "。")
++        return text + suffix if text else text
++
++    def _tts_clause_text(self, clause: str) -> str:
++        """TTS-facing text for one clause (UI/subtitle text stays unchanged).
++
++        CLAUSE_CONT_PUNCT=1 appends a comma to hard-cut continuation clauses
++        so prosody does not fall at the cut. TTS_TEXT_SAFE=1 cleans markdown,
++        list markers and newlines and appends one terminal full stop:
++        Qwen3-TTS on NX deterministically misses EOS for some clauses (e.g. a
++        lone trailing comma/period), streaming near-silence until the runaway
++        guard; the extra stop makes EOS reliable.
++        """
++        text = self._tts_clause_base(clause)
++        if os.environ.get("TTS_TEXT_SAFE", "0") == "1":
++            text = self._tts_terminal_safe(text)
++        return text
++
++    def _tts_clause_candidates(self, clause: str) -> List[str]:
++        primary = self._tts_clause_text(clause)
++        if os.environ.get("TTS_RETRY_SILENT", "0") != "1":
++            return [primary]
++        base = self._tts_clause_base(clause)
++        soft = "，,、；;：:"
++        if base and base[-1] in soft:
++            stripped = base.rstrip(soft)
++            extras = [base + "！"]
++            if stripped:
++                extras.append(stripped + "。")
++            extras += [base + "。，。", base + "。。"]
++        elif base.endswith(("。", "！", "？", "!", "?", ".")):
++            # "!" first: on NX the .。 variant most often loses EOS silently;
++            # the exc-bang tail is the most reliable single retry across both
++            # stream configs (probe7: 6/6 on the known failures).
++            extras = [base + "！", base + "，。", base + "。，。", base + "。"]
++        else:
++            extras = [base + "。", base + "，。", base + "。，。", base + "！"]
++        out = [primary]
++        for cand in extras:
++            if cand and cand not in out:
++                out.append(cand)
++        return out
++
++    @staticmethod
++    def _tts_first_active_offset(
++        data: bytes, sr: int, threshold: float = 0.010, win_ms: float = 10.0
++    ) -> Optional[int]:
++        """Byte offset of the first 10 ms window whose RMS exceeds threshold."""
++        win = max(1, int(sr * win_ms / 1000.0))
++        n_win = (len(data) // 2) // win
++        if n_win <= 0:
++            return None
++        arr = np.frombuffer(data[: n_win * win * 2], dtype=np.int16).astype(np.float32)
++        arr = arr.reshape(n_win, win) * (1.0 / 32768.0)
++        rms = np.sqrt(np.mean(arr * arr, axis=1))
++        hits = np.where(rms > threshold)[0]
++        if len(hits) == 0:
++            return None
++        return int(hits[0]) * win * 2
++
+     async def _tts_stream_clause(self, clause: str, epoch: int, clause_idx: int):
+         """Yield PCM chunks for one clause as the TTS thread produces them.
+ 
+         Uses non-blocking sockets directly on the event loop instead of a
+-        worker thread + queue hop per chunk: every frame the TTS server writes
+-        is handed straight to the websocket without a call_soon_threadsafe
+-        round-trip. Closing the generator (barge-in / epoch change) closes the
+-        socket so the TTS server sees the broken pipe and stops synthesis.
++        worker thread + queue hop per chunk. Closing the generator (barge-in /
++        epoch change) closes the socket so the TTS server stops synthesis.
++
++        Env-gated guards (all default OFF = legacy behavior):
++        - TTS_TRIM_LEAD=1: drop the TTS model's per-clause leading silence
++          (observed 0-560 ms) keeping TTS_TRIM_PREROLL_MS before speech onset.
++        - TTS_RETRY_SILENT=1: if no speech onset appears within
++          TTS_RETRY_ABORT_MS (EOS missed -> near-silence), close the request
++          early and retry the same clause with an alternate punctuation
++          variant; UI/clause text is unchanged.  If speech starts and then
++          turns into a long digital-silence tail (>= TTS_TAIL_ABORT_MS,
++          default 600 ms; normal clauses end with <=120 ms), close early too;
++          non-final candidates retry the next variant, the final candidate
++          just drops the dead tail.
+         """
+         loop = asyncio.get_running_loop()
++        t_gen = time.perf_counter()
+         host, port = self._tts_stream_host, self._tts_stream_port
+-        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+-        sock.setblocking(False)
+-        try:
+-            sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+-        except OSError:
+-            pass
+-        try:
+-            await asyncio.wait_for(loop.sock_connect(sock, (host, port)), timeout=30.0)
+-            req = (json.dumps({"text": clause}, ensure_ascii=False) + "\n").encode("utf-8")
+-            await asyncio.wait_for(loop.sock_sendall(sock, req), timeout=30.0)
+-            buf = bytearray()
+-            while True:
+-                while len(buf) < 4:
+-                    chunk = await asyncio.wait_for(loop.sock_recv(sock, 65536), timeout=60.0)
+-                    if not chunk:
+-                        return
+-                    buf.extend(chunk)
+-                n = struct.unpack_from("<I", buf, 0)[0]
+-                del buf[:4]
+-                if n == 0:
+-                    return
+-                while len(buf) < n:
+-                    chunk = await asyncio.wait_for(
+-                        loop.sock_recv(sock, max(65536, n - len(buf))), timeout=60.0
+-                    )
+-                    if not chunk:
+-                        return
+-                    buf.extend(chunk)
+-                body = bytes(buf[:n])
+-                del buf[:n]
+-                yield body
++        sr = int(getattr(self, "tts_stream_sr", 24000) or 24000)
++        retry_silent = os.environ.get("TTS_RETRY_SILENT", "0") == "1"
++        trim_lead = os.environ.get("TTS_TRIM_LEAD", "0") == "1" or retry_silent
++        threshold = float(os.environ.get("TTS_TRIM_THRESHOLD", "0.010"))
++        preroll_bytes = int(float(os.environ.get("TTS_TRIM_PREROLL_MS", "30")) * sr / 1000.0) * 2
++        max_lead_ms = float(os.environ.get("TTS_TRIM_LEAD_MAX_MS", "800"))
++        abort_ms = float(os.environ.get("TTS_RETRY_ABORT_MS", "900"))
++        tail_abort_ms = float(
++            os.environ.get("TTS_TAIL_ABORT_MS", "600" if retry_silent else "0")
++        )
++        candidates = self._tts_clause_candidates(clause)
++        inc = getattr(self, "_tts_inc", None)
++        dec = getattr(self, "_tts_dec", None)
++        counted = False
++        if callable(inc):
++            inc()
++            counted = True
++        try:
++            for attempt, tts_text in enumerate(candidates):
++                last_attempt = attempt == len(candidates) - 1
++                sock = None
++                emitted = False
++                pending = bytearray()
++                trimming = trim_lead
++                try:
++                    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
++                    sock.setblocking(False)
++                    try:
++                        sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
++                    except OSError:
++                        pass
++                    await asyncio.wait_for(loop.sock_connect(sock, (host, port)), timeout=30.0)
++                    req = (json.dumps({"text": tts_text}, ensure_ascii=False) + "\n").encode("utf-8")
++                    await asyncio.wait_for(loop.sock_sendall(sock, req), timeout=30.0)
++                    sent_ts = time.perf_counter()
++                    if self._trace:
++                        self._trc(
++                            "tts_connected",
++                            setup_ms=round((sent_ts - t_gen) * 1000.0, 2),
++                            chars=len(tts_text),
++                            attempt=attempt,
++                        )
++                    chunk_idx = 0
++                    buf = bytearray()
++                    tail_sil_ms = 0.0
++                    tail_aborted = False
++                    while True:
++                        while len(buf) < 4:
++                            chunk = await asyncio.wait_for(loop.sock_recv(sock, 65536), timeout=60.0)
++                            if not chunk:
++                                break
++                            buf.extend(chunk)
++                        if len(buf) < 4:
++                            break
++                        n = struct.unpack_from("<I", buf, 0)[0]
++                        del buf[:4]
++                        if n == 0:
++                            break
++                        while len(buf) < n:
++                            chunk = await asyncio.wait_for(
++                                loop.sock_recv(sock, max(65536, n - len(buf))), timeout=60.0
++                            )
++                            if not chunk:
++                                break
++                            buf.extend(chunk)
++                        if len(buf) < n:
++                            break
++                        body = bytes(buf[:n])
++                        del buf[:n]
++                        chunk_idx += 1
++                        if self._trace:
++                            self._trc(
++                                "tts_chunk",
++                                idx=clause_idx,
++                                n=chunk_idx,
++                                bytes=len(body),
++                                ms=round((time.perf_counter() - sent_ts) * 1000.0, 2),
++                                attempt=attempt,
++                            )
++                        if not trimming:
++                            if tail_abort_ms > 0.0:
++                                active = (
++                                    self._tts_first_active_offset(
++                                        body, sr, threshold, win_ms=5.0
++                                    )
++                                    is not None
++                                )
++                                if active:
++                                    tail_sil_ms = 0.0
++                                else:
++                                    tail_sil_ms += len(body) / 2.0 / sr * 1000.0
++                                    if tail_sil_ms >= tail_abort_ms:
++                                        tail_aborted = True
++                                        break
++                            emitted = True
++                            yield body
++                            continue
++                        pending.extend(body)
++                        active_off = self._tts_first_active_offset(pending, sr, threshold)
++                        if active_off is not None:
++                            start = max(0, active_off - preroll_bytes)
++                            if start % 2:
++                                start -= 1
++                            out = bytes(pending[start:])
++                            pending.clear()
++                            trimming = False
++                            if out:
++                                emitted = True
++                                yield out
++                        else:
++                            dur_ms = len(pending) / 2.0 / sr * 1000.0
++                            if retry_silent and not last_attempt:
++                                if dur_ms >= abort_ms:
++                                    break
++                            elif dur_ms >= max_lead_ms:
++                                out = bytes(pending)
++                                pending.clear()
++                                trimming = False
++                                if out:
++                                    emitted = True
++                                    yield out
++                except asyncio.CancelledError:
++                    raise
++                except Exception as exc:
++                    if self._trace:
++                        self._trc("tts_attempt_error", attempt=attempt, error=repr(exc))
++                finally:
++                    if sock is not None:
++                        try:
++                            sock.shutdown(socket.SHUT_RDWR)
++                        except OSError:
++                            pass
++                        try:
++                            sock.close()
++                        except OSError:
++                            pass
++                if emitted and not (tail_aborted and not last_attempt):
++                    if tail_aborted:
++                        print(
++                            "[gw-tts] tail-cut clause=%d attempt=%d/%d text=%r"
++                            % (clause_idx, attempt + 1, len(candidates), tts_text),
++                            flush=True,
++                        )
++                    return
++                if not last_attempt:
++                    if tail_aborted:
++                        print(
++                            "[gw-tts] retry clause=%d attempt=%d/%d text=%r "
++                            "(speech then >%d ms silence)"
++                            % (
++                                clause_idx,
++                                attempt + 1,
++                                len(candidates),
++                                tts_text,
++                                int(tail_abort_ms),
++                            ),
++                            flush=True,
++                        )
++                    else:
++                        print(
++                            "[gw-tts] retry clause=%d attempt=%d/%d text=%r (no speech onset)"
++                            % (clause_idx, attempt + 1, len(candidates), tts_text),
++                            flush=True,
++                        )
++                    continue
++                if pending and not emitted:
++                    yield bytes(pending)
++                return
+         finally:
+-            try:
+-                sock.shutdown(socket.SHUT_RDWR)
+-            except OSError:
+-                pass
+-            try:
+-                sock.close()
+-            except OSError:
+-                pass
++            if counted and callable(dec):
++                dec()
+ 
+     def _trim_history(self, budget_chars: int = 1500) -> None:
+         """Bound the conversation window by both message count and characters.
+@@ -583,12 +919,23 @@
+                     # Off the critical path: don't wait for the state WS frame
+                     # before opening the TTS stream / sending the request.
+                     self._set_state_nowait("speaking")
++                if self._trace:
++                    self._trc(
++                        "tts_clause_start",
++                        idx=clause_idx,
++                        abs_ms=round((time.perf_counter() - t_turn_end) * 1000.0, 2),
++                        chars=len(clause),
++                    )
+                 t_tts0 = time.perf_counter()
+-                held = self._pause_llm()
++                held = (
++                    self._pause_llm()
++                    if (not self._llm_stop_only_first or clause_idx == 0)
++                    else False
++                )
+                 try:
+                     if self.tts_stream_addr:
+                         sr = self.tts_stream_sr
+-                        audio_bytes = b""
++                        audio_parts: List[bytes] = []
+                         first_ms = None
+                         pcm_gen = self._tts_stream_clause(clause, epoch, clause_idx)
+                         try:
+@@ -606,7 +953,17 @@
+                                         metrics["ttfa_ms"] = round(
+                                             (time.perf_counter() - t_turn_end) * 1000.0, 2
+                                         )
+-                                audio_bytes += pcm
++                                    if self._trace:
++                                        self._trc(
++                                            "tts_first_pcm",
++                                            idx=clause_idx,
++                                            first_ms=round(first_ms, 2),
++                                            bytes=len(pcm),
++                                            abs_ms=round(
++                                                (time.perf_counter() - t_turn_end) * 1000.0, 2
++                                            ),
++                                        )
++                                audio_parts.append(pcm)
+                                 # Audio first, metrics/log second: the client
+                                 # gets the first PCM without waiting for a JSON
+                                 # serialization/WS frame ahead of it.
+@@ -633,13 +990,23 @@
+                             # break/cancel; close explicitly so the worker socket
+                             # is shut down immediately on barge-in.
+                             await pcm_gen.aclose()
++                        audio_bytes = b"".join(audio_parts)
+                         tts_ms = (time.perf_counter() - t_tts0) * 1000.0
++                        if self._trace:
++                            self._trc(
++                                "tts_clause_end",
++                                idx=clause_idx,
++                                wall_ms=round(tts_ms, 2),
++                                bytes=len(audio_bytes),
++                                audio_ms=round(len(audio_bytes) / 2.0 / sr * 1000.0, 1),
++                                first_ms=round(first_ms, 2) if first_ms is not None else None,
++                            )
+                         if first_ms is None:
+                             raise RuntimeError("tts stream produced no audio")
+                     else:
+                         tts_resp = await self._client.post(
+                             f"{self.tts_url}/synthesize",
+-                            json={"text": clause, "text_lang": "zh", "format": "pcm"},
++                            json={"text": self._tts_clause_text(clause), "text_lang": "zh", "format": "pcm"},
+                         )
+                         tts_resp.raise_for_status()
+                         if epoch != self.epoch:
+@@ -678,13 +1045,22 @@
+             payload = {
+                 "messages": self.history,
+                 "max_tokens": 256,
+-                "temperature": 0.7,
+-                "top_k": 20,
+-                "top_p": 0.8,
+-                "repetition_penalty": 1.05,
++                "temperature": self._gw_llm_temperature,
++                "top_k": self._gw_llm_top_k,
++                "top_p": self._gw_llm_top_p,
++                "repetition_penalty": self._gw_llm_repetition_penalty,
+                 "enable_thinking": False,
+                 "stream": True,
+             }
++            if self._trace:
++                self._trc(
++                    "llm_req",
++                    abs_ms=round((time.perf_counter() - t_turn_end) * 1000.0, 2),
++                    messages=len(self.history),
++                    temperature=self._gw_llm_temperature,
++                )
++            llm_trace_idx = 0
++            llm_prev_ts = time.perf_counter()
+             async with self._client.stream(
+                 "POST", f"{self.llm_url}/v1/chat/completions", json=payload
+             ) as resp:
+@@ -707,11 +1083,31 @@
+                             if metrics["llm_ttft_ms"] is None and "ttft_ms" in data:
+                                 metrics["llm_ttft_ms"] = round(float(data["ttft_ms"]), 2)
+                             assistant_chunks.append(delta)
+-                            await self.send_json(
+-                                {"type": "llm_delta", "epoch": epoch, "delta": delta}
+-                            )
+-                            for c in splitter.feed(delta):
+-                                await clause_q.put(c)
++                            new_clauses = splitter.feed(delta)
++                            now_d = time.perf_counter()
++                            if self._trace:
++                                llm_trace_idx += 1
++                                self._trc(
++                                    "llm_delta",
++                                    i=llm_trace_idx,
++                                    abs_ms=round((now_d - t_turn_end) * 1000.0, 1),
++                                    gap_ms=round((now_d - llm_prev_ts) * 1000.0, 1),
++                                    chars=len(delta),
++                                    clauses=len(new_clauses),
++                                )
++                                llm_prev_ts = now_d
++                            if self._clause_before_delta:
++                                for c in new_clauses:
++                                    await clause_q.put(c)
++                                await self.send_json(
++                                    {"type": "llm_delta", "epoch": epoch, "delta": delta}
++                                )
++                            else:
++                                await self.send_json(
++                                    {"type": "llm_delta", "epoch": epoch, "delta": delta}
++                                )
++                                for c in new_clauses:
++                                    await clause_q.put(c)
+                     if "usage" in data:
+                         metrics["llm_usage"] = data["usage"]
+ 

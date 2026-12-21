@@ -1,0 +1,51 @@
+--- a/workers/asr_worker.py
++++ b/workers/asr_worker.py
+@@ -10,7 +10,7 @@
+ 
+ import numpy as np
+ import soundfile as sf
+-from fastapi import FastAPI, HTTPException
++from fastapi import FastAPI, HTTPException, Request
+ from pydantic import BaseModel
+ 
+ 
+@@ -230,6 +230,39 @@
+         raise HTTPException(status_code=400, detail=str(exc))
+ 
+ 
++@app.post("/transcribe_pcm")
++# Raw-body variant of /transcribe: binary mono PCM in the request body skips
++# JSON + base64 + pydantic parsing (~2-4 ms for 1-5 s clips). The legacy
++# /transcribe JSON protocol stays unchanged for compatibility.
++async def transcribe_pcm(
++    request: Request,
++    sample_rate: int = 16000,
++    format: str = "f32le",
++) -> Dict[str, Any]:
++    if ENGINE is None:
++        raise HTTPException(status_code=503, detail="engine not ready")
++    raw = await request.body()
++    fmt = format.lower()
++    if fmt == "f32le":
++        audio = np.frombuffer(raw, dtype="<f4")
++    elif fmt == "s16le":
++        audio = np.frombuffer(raw, dtype="<i2").astype(np.float32) * (1.0 / 32768.0)
++    else:
++        raise HTTPException(status_code=400, detail="format must be f32le or s16le")
++    if audio.size < 1600:
++        return {
++            "text": "",
++            "valid_tokens": 0,
++            "stopped_reason": "too_short",
++            "asr_ms": 0.0,
++            "engine": ENGINE.name,
++        }
++    try:
++        return ENGINE.transcribe(audio, sample_rate=sample_rate)
++    except ValueError as exc:
++        raise HTTPException(status_code=400, detail=str(exc))
++
++
+ if __name__ == "__main__":
+     import uvicorn
+ 

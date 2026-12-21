@@ -1,0 +1,50 @@
+===== [START] 2026-12-18T18:05:18Z (epoch 1797617118) =====
+  uptime:  02:05:18 up 1 day, 15:11,  0 users,  load average: 0.77, 0.44, 0.36
+  loadavg: 0.77 0.44 0.36 6/415 256155
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2780        9531          57        3332       12439
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=69625 tj_temp_mC=71281 cpu_temp_mC=71281
+  tegrastats: 12-19-2026 02:05:19 RAM 2874/15644MB (lfb 232x4MB) SWAP 362/7822MB (cached 1MB) CPU [0%@729,2%@729,0%@729,0%@729,1%@729,0%@729,1%@729,0%@729] GR3D_FREQ 0% cv0@66.312C cpu@70.718C soc2@64.656C soc0@67.468C cv1@67.218C gpu@68.812C tj@70.718C soc1@66.156C cv2@63C VDD_IN 5704mW/5934mW VDD_CPU_GPU_CV 925mW/1002mW VDD_SOC 1695mW/1695mW
+llm before MiB 12444
+llm ready 12.68 MiB 10829
+RUN llm/common.py
+outing 1 67.36 disabled 苏州。
+outing 2 46.01 disabled 具体时间需要确认，建议您查看通知或联系小林。
+outing 3 45.28 disabled 第一站是拙政园。
+outing 4 61.45 disabled 建议点松鼠桂鱼。
+outing 5 61.49 disabled 你和小林一起去苏州。
+outing 6 61.73 disabled 现在是上午八点半。
+outing 7 61.92 disabled 下午可以去平江路散步。
+outing 8 107.62 disabled 雨天改去博物馆。
+outing 9 106.95 disabled 你们周六出门。
+outing 10 107.22 disabled 晚上六点坐车回来。
+outing 11 105.42 disabled 松鼠桂鱼。
+outing 12 107.22 disabled 上午八点半在北站集合。
+birthday 1 39.18 disabled 我无法获取你的个人信息或家庭记录。建议你直接与妈妈沟通确认
+birthday 2 45.42 disabled 草莓口味。
+birthday 3 45.51 disabled 花园路。
+birthday 4 61.24 disabled 六人桌。
+birthday 5 61.29 disabled 不能放花生。
+birthday 6 61.73 disabled 芒果味。
+birthday 7 61.62 disabled 小王。
+birthday 8 61.78 disabled 算上妹妹一共七位。
+birthday 9 106.94 disabled 要提醒餐厅避开花生。
+birthday 10 107.22 disabled 小王要去花园路，下午三点取蛋糕。
+birthday 11 107.1 disabled 是周日。
+birthday 12 107.46 disabled 最终口味是芒果味，用餐人数是七位。
+{"n": 24, "correct": 23, "accuracy": 0.9583333333333334, "ttft_ms": {"n": 24, "p50": 61.75622751470655, "p95": 107.46229102369398, "mean": 75.25683096052187}, "server_ttft_ms": {"n": 24, "p50": 58.84, "p95": 103.61, "mean": 72.27291666666667}, "total_ms": {"n": 24, "p50": 240.41735150967725, "p95": 450.22255199728534, "mean": 251.30422391642546}, "decode_tok_s": {"n": 24, "p50": 30.229999999999997, "p95": 33.51, "mean": 28.949166666666667}, "chars_s": 36.807976626275135, "wall_tok_s": 25.53346126327194, "indexed_wall_tok_s_lower_bound": 25.53346126327194, "kv_hits": 0, "kv_reported": 24, "kv_cached_tokens": 0}
+min MiB 8649 reaped ['llm', 'probe']
+===== [END] 2026-12-18T18:05:38Z (epoch 1797617138) =====
+  uptime:  02:05:38 up 1 day, 15:11,  0 users,  load average: 0.76, 0.46, 0.37
+  loadavg: 0.76 0.46 0.37 2/416 256236
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2749        7517          57        5376       12565
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=71031 tj_temp_mC=72781 cpu_temp_mC=72781
+  tegrastats: 12-19-2026 02:05:39 RAM 2848/15644MB (lfb 94x4MB) SWAP 362/7822MB (cached 1MB) CPU [1%@729,2%@729,1%@729,0%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@66.812C cpu@71.156C soc2@65.312C soc0@67.75C cv1@67.468C gpu@69.406C tj@71.156C soc1@66.437C cv2@63.25C VDD_IN 7696mW/8842mW VDD_CPU_GPU_CV 1385mW/2075mW VDD_SOC 2770mW/2998mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T172333Z_251067.log 2026-12-18T18:05:40Z =====

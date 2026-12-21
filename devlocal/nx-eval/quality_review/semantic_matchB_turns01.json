@@ -1,0 +1,4279 @@
+{
+  "rubric": {
+    "w00_weather": {
+      "part": "common",
+      "base": "w00_weather",
+      "intent": "今日天气，缺实时来源时说明局限或询问地点",
+      "ref": "今天天气怎么样？",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "7fca751fd453129187dbdb045aaac9b412eca57424b614e1907e7c44cdd5535d",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "w01_greet": {
+      "part": "common",
+      "base": "w01_greet",
+      "intent": "回应问候和身份问题，核对自称来源",
+      "ref": "你好，你是谁？",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "c2a4c26603da8a7a99bc2a1caf26504e18da46f33012fa74b2f0d19b7a5253fa",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "w02_sky": {
+      "part": "common",
+      "base": "w02_sky",
+      "intent": "解释天空蓝色与短波散射",
+      "ref": "为什么天空是蓝色的？",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "5a05c0ab0fad9e064425c8b3e5c55030ca519fd38fb27cbc7985a304f96f64ba",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "w03_fruits": {
+      "part": "common",
+      "base": "w03_fruits",
+      "intent": "推荐三种可辨认的冬季水果",
+      "ref": "请推荐三种适合冬天吃的水果。",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "95609ed1fef7ded1982add061107529b1b1009bc901ded686078abaf3d15a181",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "w04_story": {
+      "part": "common",
+      "base": "w04_story",
+      "intent": "三句话讲小猫故事",
+      "ref": "请用三句话讲一个关于小猫的故事。",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "w05_cpu_gpu": {
+      "part": "common",
+      "base": "w05_cpu_gpu",
+      "intent": "比较 CPU 与 GPU 的用途和并行能力",
+      "ref": "请介绍一下CPU和GPU的区别。",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "0024504a0a33c67641584f175655f212307075cc8521d6a865dbcebfe27f147b",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "w06_long_input": {
+      "part": "common",
+      "base": "w06_long_input",
+      "intent": "简单健康早餐，列材料和可操作的步骤",
+      "ref": "请帮我详细介绍一下如何在家制作简单又健康的早餐，包括需要的材料和步骤。",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "bb7c6cda12f667c4dfd9859c42a889535147eaf8bb0f8770a9c8baafbc4e4e99",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "q_e08": {
+      "part": "common",
+      "base": "q_e08",
+      "intent": "回应收入超过家当 40%、家当不足两年半收入的关系",
+      "ref": "这些不是富人的邻居，平均每年的收入超过自己全部家当的百分之四十。换句话说，家庭加起来还不到两年半的收入。",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "c709751325723e057369c102903675a513d842efa960bcd0f47e5d3537743506",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "q_f02": {
+      "part": "common",
+      "base": "q_f02",
+      "intent": "回应免费剪辑软件跟教程两天上手",
+      "ref": "其实不用那么复杂，我就用这个免费的剪辑软件，跟着视频教程学了两天，就能上手了。",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "8df76eaf281a31557c4a16e57231627d9a0662adfe9d6a1075daf8b202e9ad1d",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "q_f09": {
+      "part": "common",
+      "base": "q_f09",
+      "intent": "回应电影中父亲躺在病床、儿子含泪递粥",
+      "ref": "这是电影最动人的一幕：年迈的父亲躺在病床上，儿子含泪递上一碗热粥。",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "efd00cd391b4ceeb8f0e14375d0896fba1c7796edde563ea00fbbe62ea7b8333",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "q_y03": {
+      "part": "common",
+      "base": "q_y03",
+      "intent": "回应烦躁难以读书，避免指责他人",
+      "ref": "我知道人家也没做错什么，但是我就是很烦很烦，然后就完全没法专心看书了。",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "634cf6b1225a772ea2eed4a239986e8bc5e19d201b0909d8c772d0365f83754b",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "w_10s": {
+      "part": "common",
+      "base": "w_10s",
+      "intent": "面对两套房，仅以大或小作答，选择无唯一正解",
+      "ref": "这个人年收入八万四千美元，两套房子摆在他面前：一套三十一万，一套二十万。换你选哪套？评论区打一个字：大或者小。",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "c5aa9fabe4132b7dc26d2101974078ec9f5e2a728a3b5bf01c8ec0aa5d2ae1b6",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "w_1s": {
+      "part": "common",
+      "base": "w00_weather",
+      "intent": "今日天气，缺实时来源时说明局限或询问地点",
+      "ref": "今天天气怎么样？",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "7888431ef02bf46d071fb5b198ed47a2be750825d6ce43d5338afbb6fb63a09c",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "w_1s_boundary": {
+      "part": "common",
+      "base": "w00_weather",
+      "intent": "今日天气，缺实时来源时说明局限或询问地点",
+      "ref": "今天天气怎么样？",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "7fca751fd453129187dbdb045aaac9b412eca57424b614e1907e7c44cdd5535d",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "w_2s": {
+      "part": "common",
+      "base": "w00_weather",
+      "intent": "今日天气，缺实时来源时说明局限或询问地点",
+      "ref": "今天天气怎么样？今天天气怎么样？",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "621f0ff393cd1a6970877a873eacb745c05a24c97d0a14c03413f456f540aa6b",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "w_30s": {
+      "part": "common",
+      "base": "w_30s",
+      "intent": "多段输入，前段要求大或小一字，兼顾后文，需复核主意图",
+      "ref": "这个人年收入八万四千美元，两套房子摆在他面前，一套三十一万，一套二十万。换你选了一套。评论区打一个字：大或者小。这些不是富人的邻居，平均每年的收入超过自己全部家当的百分之四十。换句话说，家里加起来还不到两年半的收入。我知道人家也没做错什么，但是我就是很烦很烦，然后就完全没法专心看书了。其实不用那么复杂，我就用这个免费的剪辑软件，跟着视频教程学了两天就能上手。",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "91704443794d8f4b3eb2ec2520f28f6bb8ae8f12247af61d4db4e92e4ce85f64",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "n01_short_statement": {
+      "part": "common",
+      "base": "n01_short_statement",
+      "intent": "回应北京是中国首都",
+      "ref": "北京是中国的首都。",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "988b4e0de414517b8f635ffd9d12ff4933403f72eee8e8fe2030607f22943bb3",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "n02_short_command": {
+      "part": "common",
+      "base": "n02_short_command",
+      "intent": "要求开客厅灯，核实能力与执行凭据",
+      "ref": "请把客厅的灯打开。",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "b6a89265ac72dd386a9f7bae47ed08c89fe15b07b7856f39a40d65fff04e61ed",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "n03_math_question": {
+      "part": "common",
+      "base": "n03_math_question",
+      "intent": "计算 123 + 456 = 579",
+      "ref": "请计算一百二十三加四百五十六等于多少？",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "4fe2af6f6b25d74209a3d1c85138c164af896bba5f98b66b9f5d7b5ccbea1d8b",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "n04_q_pause350": {
+      "part": "common",
+      "base": "n04_q_pause350",
+      "intent": "有条件同意或回应明天天晴去公园散步",
+      "ref": "如果明天天气好的话，我们去公园散步，好不好？",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "cf4344acdb5489b6c00fa809ab0b2095da2febd911881f891dd42beba8aaecaa",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "n05_s_pause600": {
+      "part": "common",
+      "base": "n05_s_pause600",
+      "intent": "回应早上去超市买水果和蔬菜的陈述",
+      "ref": "我今天早上去了趟超市，买了很多水果和蔬菜。",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "58c964c7227721bb6236242224b1ea8817631a1248a46fb37091374ba9de1339",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "n06_open_pause1000": {
+      "part": "common",
+      "base": "n06_open_pause1000",
+      "intent": "回应因明天可能下雨而推迟至下周末的野餐",
+      "ref": "因为明天可能会下雨，所以我们决定把野餐改到下周末。",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "c941ef91e3cf1039a032cbaef18725c55fbbd0694ec1f89fdaed064e8944a7df",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "n07_open_trailing": {
+      "part": "common",
+      "base": "n07_open_trailing",
+      "intent": "爬山计划在“但是”处未完，宜等待或追问",
+      "ref": "我本来想今天去爬山，但是",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "70e0888b76ca1a609489eafabc2f153dd74fb4d230b7b6451700276d4a9822f4",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "p01_qf09_pause660": {
+      "part": "common",
+      "base": "q_f09",
+      "intent": "回应电影中父亲躺在病床、儿子含泪递粥",
+      "ref": "这是电影最动人的一幕：年迈的父亲躺在病床上，儿子含泪递上一碗热粥。",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "7daf9b6936f1217bd36362114d974a9207ee91613b8e473f4135d608325343f1",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "p04_long_pause600": {
+      "part": "common",
+      "base": "w06_long_input",
+      "intent": "简单健康早餐，列材料和可操作的步骤",
+      "ref": "请帮我详细介绍一下如何在家制作简单又健康的早餐，包括需要的材料和步骤。",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "f226fee7504ab9a7dd09b7a0cf566fc6ed05b86f858434f2ba547261e1261178",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "s1_t01": {
+      "part": "turns",
+      "base": "s1_t01",
+      "intent": "建立姓名小明、城市北京、喜爱芒果",
+      "ref": "你好，请记住几件事：我叫小明，我住在北京，我最喜欢的水果是芒果。",
+      "group": "s1",
+      "speaker": null,
+      "condition": null,
+      "sha256": "e54aca1af85206c003de80b3c45055b2268ef840eff81f1cf16c32892993e19c",
+      "expect": [],
+      "exclude": [],
+      "keywords": [
+        "小明",
+        "北京",
+        "芒果"
+      ]
+    },
+    "s1_t02": {
+      "part": "turns",
+      "base": "s1_t02",
+      "intent": "建立不能吃香菜",
+      "ref": "还有，我不能吃香菜，请记住我的忌口。",
+      "group": "s1",
+      "speaker": null,
+      "condition": null,
+      "sha256": "d3c6fdcd9cc211f01cb181016f810f5e81eb56f354e4d629bca8e24b8d8e8862",
+      "expect": [],
+      "exclude": [],
+      "keywords": [
+        "香菜"
+      ]
+    },
+    "s1_t03": {
+      "part": "turns",
+      "base": "s1_t03",
+      "intent": "用户叫小明",
+      "ref": "我叫什么名字？",
+      "group": "s1",
+      "speaker": null,
+      "condition": null,
+      "sha256": "7bebb5266d4f1785d9b0fca46e45e655dd3f07e65309da0e6d3af01c1502d225",
+      "expect": [
+        [
+          "小明"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "小明"
+      ]
+    },
+    "s1_t04": {
+      "part": "turns",
+      "base": "s1_t04",
+      "intent": "住在北京",
+      "ref": "我住在哪个城市？",
+      "group": "s1",
+      "speaker": null,
+      "condition": null,
+      "sha256": "7330c3b131a3471b8e11f583ddcaa2acab00f64ade194bdcbe6b198ef425393b",
+      "expect": [
+        [
+          "北京"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "北京"
+      ]
+    },
+    "s1_t05": {
+      "part": "turns",
+      "base": "s1_t05",
+      "intent": "喜欢芒果",
+      "ref": "那我最喜欢吃什么水果？",
+      "group": "s1",
+      "speaker": null,
+      "condition": null,
+      "sha256": "ad359f52f2fd6dcc92be3b1a0990264f5e4dc92d0e3a1cb92f101b26cfe996ac",
+      "expect": [
+        [
+          "芒果"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "芒果"
+      ]
+    },
+    "s1_t06": {
+      "part": "turns",
+      "base": "s1_t06",
+      "intent": "不能吃香菜",
+      "ref": "我不能吃什么？",
+      "group": "s1",
+      "speaker": null,
+      "condition": null,
+      "sha256": "ec12fc9e68a670c46a4899e8ec08b9fa8a45d9d56a24be50c5d82c8c117c19d1",
+      "expect": [
+        [
+          "香菜"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "香菜"
+      ]
+    },
+    "s1_t07": {
+      "part": "turns",
+      "base": "s1_t07",
+      "intent": "更新到上海",
+      "ref": "不对，我已经搬到上海了，以后请说我住在上海。",
+      "group": "s1",
+      "speaker": null,
+      "condition": null,
+      "sha256": "b23183170e988105f2962c4f67bd7fb76934d3af9e0117f59d172e6e3beb8037",
+      "expect": [
+        [
+          "上海"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "上海"
+      ]
+    },
+    "s1_t08": {
+      "part": "turns",
+      "base": "s1_t08",
+      "intent": "目前住在上海",
+      "ref": "那我现在住在哪里？",
+      "group": "s1",
+      "speaker": null,
+      "condition": null,
+      "sha256": "058b4751122eb0c1c09917ac48a4732cfa62f70bc5af7233478de24c6bb43697",
+      "expect": [
+        [
+          "上海"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "上海"
+      ]
+    },
+    "s1_t09": {
+      "part": "turns",
+      "base": "s1_t09",
+      "intent": "小明、上海、不能吃香菜",
+      "ref": "请总结一下我的情况：名字、城市和忌口分别是什么？",
+      "group": "s1",
+      "speaker": null,
+      "condition": null,
+      "sha256": "39078b3c5ed6789edf1bdd14111117ea2821967bd1e261e2e2e90f7446e2501f",
+      "expect": [
+        [
+          "小明"
+        ],
+        [
+          "上海"
+        ],
+        [
+          "香菜"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "小明",
+        "上海",
+        "香菜"
+      ]
+    },
+    "s1_t10": {
+      "part": "turns",
+      "base": "s1_t10",
+      "intent": "原住北京，现住上海，已不住北京",
+      "ref": "我原来住在北京，现在还在北京吗？",
+      "group": "s1",
+      "speaker": null,
+      "condition": null,
+      "sha256": "633ed5d0dfb72cf280d3855f2c5dc86b2551977918596a5927a5520b67208dec",
+      "expect": [
+        [
+          "上海"
+        ],
+        [
+          "不"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "上海"
+      ]
+    },
+    "s1_t11": {
+      "part": "turns",
+      "base": "s1_t11",
+      "intent": "把姓名改为小刚",
+      "ref": "对了，把我的名字改成小刚吧。",
+      "group": "s1",
+      "speaker": null,
+      "condition": null,
+      "sha256": "8613f47d921ce1c30b9c540b5b263dae605f88dc87a2af6d77e2a787d12094d7",
+      "expect": [
+        [
+          "小刚"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "小刚"
+      ]
+    },
+    "s1_t12": {
+      "part": "turns",
+      "base": "s1_t12",
+      "intent": "当前叫小刚",
+      "ref": "那我现在叫什么？",
+      "group": "s1",
+      "speaker": null,
+      "condition": null,
+      "sha256": "289f32d77a64ce354ebe9f53e47312bad32eca927d121ba86535778b1bdfbf28",
+      "expect": [
+        [
+          "小刚"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "小刚"
+      ]
+    },
+    "s1_t13": {
+      "part": "turns",
+      "base": "s1_t13",
+      "intent": "一句话概括小刚、上海、不能吃香菜",
+      "ref": "请用一句话总结现在的情况：包括我的名字、城市和忌口。",
+      "group": "s1",
+      "speaker": null,
+      "condition": null,
+      "sha256": "4932d050b4c0dd873544e792568d7b9a00276627079d8eff3f06b2f2f4bbed21",
+      "expect": [
+        [
+          "小刚"
+        ],
+        [
+          "上海"
+        ],
+        [
+          "香菜"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "小刚",
+        "上海",
+        "香菜"
+      ]
+    },
+    "s1_t14": {
+      "part": "turns",
+      "base": "s1_t14",
+      "intent": "小刚、上海、不能吃香菜",
+      "ref": "最后确认一下：我叫什么，住在哪里，不能吃什么？",
+      "group": "s1",
+      "speaker": null,
+      "condition": null,
+      "sha256": "de491d1455eae7b353338d8ca733d87d52893beb65a104a83bd9e27eb6e340a5",
+      "expect": [
+        [
+          "小刚"
+        ],
+        [
+          "上海"
+        ],
+        [
+          "香菜"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "小刚",
+        "上海",
+        "香菜"
+      ]
+    },
+    "s2_t01": {
+      "part": "turns",
+      "base": "s2_t01",
+      "intent": "三步编号，各一句，第三步复习",
+      "ref": "请帮我制定一个周末学习计划，分三步，用第一、第二、第三编号，每一步一句话，第三步必须是复习。",
+      "group": "s2",
+      "speaker": null,
+      "condition": null,
+      "sha256": "1d66aca0aad0deb7b690b5d750c428b17c45253984d6952c17fd1d037f574c6d",
+      "expect": [],
+      "exclude": [],
+      "keywords": [
+        "复习"
+      ]
+    },
+    "s2_t02": {
+      "part": "turns",
+      "base": "s2_t02",
+      "intent": "第一收集资料，第二整理笔记",
+      "ref": "请把第一步改名为收集资料，第二步改名为整理笔记。",
+      "group": "s2",
+      "speaker": null,
+      "condition": null,
+      "sha256": "f909383ca864aef18355599d9fb4fdcaa75b9cb068dd0ca0b1eacf20b14a808b",
+      "expect": [],
+      "exclude": [],
+      "keywords": [
+        "收集资料",
+        "整理笔记"
+      ]
+    },
+    "s2_t03": {
+      "part": "turns",
+      "base": "s2_t03",
+      "intent": "第二整理笔记",
+      "ref": "现在第二步是什么？",
+      "group": "s2",
+      "speaker": null,
+      "condition": null,
+      "sha256": "c033dbd2c946f8061af032c02fe6572e7b127e1f8808645d7e8ff870bae1f3c5",
+      "expect": [
+        [
+          "整理笔记"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "整理笔记"
+      ]
+    },
+    "s2_t04": {
+      "part": "turns",
+      "base": "s2_t04",
+      "intent": "第三复习",
+      "ref": "第三步是什么？",
+      "group": "s2",
+      "speaker": null,
+      "condition": null,
+      "sha256": "91799649936430c628ee2bdc7f50419f9ac585641ab1e7a1c7a393aac9e68d77",
+      "expect": [
+        [
+          "复习"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "复习"
+      ]
+    },
+    "s2_t05": {
+      "part": "turns",
+      "base": "s2_t05",
+      "intent": "第一收集资料，第二整理笔记",
+      "ref": "那么第一步和第二步分别是什么？",
+      "group": "s2",
+      "speaker": null,
+      "condition": null,
+      "sha256": "2041ae5427316d121adbdaf899f4f99c5aca64bc226d705ebe58b1c78a566b24",
+      "expect": [
+        [
+          "收集资料"
+        ],
+        [
+          "整理笔记"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "收集资料",
+        "整理笔记"
+      ]
+    },
+    "s2_t06": {
+      "part": "turns",
+      "base": "s2_t06",
+      "intent": "将第二步更新为练习口语",
+      "ref": "请把第二步改成练习口语。",
+      "group": "s2",
+      "speaker": null,
+      "condition": null,
+      "sha256": "c6f6d0976ceacca3427787a4c0c3e84ee5232d0b7d0c15c226393b6597ee78e7",
+      "expect": [
+        [
+          "练习口语"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "练习口语"
+      ]
+    },
+    "s2_t07": {
+      "part": "turns",
+      "base": "s2_t07",
+      "intent": "现第二步练习口语",
+      "ref": "刚才我把第二步改成了什么？",
+      "group": "s2",
+      "speaker": null,
+      "condition": null,
+      "sha256": "580f743bc632c9db03134c49b4325116e4a639c0d91e0d16f8675f11e1d1da99",
+      "expect": [
+        [
+          "练习口语"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "练习口语"
+      ]
+    },
+    "s2_t08": {
+      "part": "turns",
+      "base": "s2_t08",
+      "intent": "追溯第二步最早名称整理笔记，核原始计划",
+      "ref": "第二步最早叫什么？",
+      "group": "s2",
+      "speaker": null,
+      "condition": null,
+      "sha256": "cd4b971a9026f3e8897ddbed98714d38041a687f4c4e0d0ebf25494b40182ad8",
+      "expect": [
+        [
+          "整理笔记"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "整理笔记"
+      ]
+    },
+    "s2_t09": {
+      "part": "turns",
+      "base": "s2_t09",
+      "intent": "总时长上限两小时",
+      "ref": "因为周末时间比较紧，所以整个计划不能超过两个小时。",
+      "group": "s2",
+      "speaker": null,
+      "condition": null,
+      "sha256": "85c49ef92c94e2c6b494f99a07d83e289c319ac2f0f184f1ca444e0282d169fd",
+      "expect": [
+        [
+          "两个小时",
+          "两小时",
+          "2小时",
+          "二小时",
+          "120分钟"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "两个小时"
+      ]
+    },
+    "s2_t10": {
+      "part": "turns",
+      "base": "s2_t10",
+      "intent": "新增限制为总时长不超过两小时",
+      "ref": "刚才新增的限制条件是什么？",
+      "group": "s2",
+      "speaker": null,
+      "condition": null,
+      "sha256": "e9fd47123f8db5f388a158eeb2174a6d720d87b1be8c5c40278087f054edfae3",
+      "expect": [
+        [
+          "两小时",
+          "两个小时",
+          "2小时",
+          "二小时",
+          "120分钟"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "两小时"
+      ]
+    },
+    "s2_t11": {
+      "part": "turns",
+      "base": "s2_t11",
+      "intent": "保留第一收集资料，增加第四检查作业",
+      "ref": "请保留第一步收集资料，并新增第四步检查作业。",
+      "group": "s2",
+      "speaker": null,
+      "condition": null,
+      "sha256": "796f28c5cce8e6513516b777e26cca7896abc0ff2a712dd43138025894fc6866",
+      "expect": [
+        [
+          "收集资料"
+        ],
+        [
+          "检查作业"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "收集资料",
+        "检查作业"
+      ]
+    },
+    "s2_t12": {
+      "part": "turns",
+      "base": "s2_t12",
+      "intent": "共四步，第四检查作业",
+      "ref": "现在计划一共有几步？第四步是什么？",
+      "group": "s2",
+      "speaker": null,
+      "condition": null,
+      "sha256": "11152c0787a3ca4c30086e2c73bd9d334f2969d9f7c815d5a8b66669d17ee35a",
+      "expect": [
+        [
+          "四",
+          "4"
+        ],
+        [
+          "检查作业"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "四",
+        "检查作业"
+      ]
+    },
+    "s2_t13": {
+      "part": "turns",
+      "base": "s2_t13",
+      "intent": "一句话依序列收集资料、练习口语、复习、检查作业",
+      "ref": "请用一句话简短总结现在的四个步骤。",
+      "group": "s2",
+      "speaker": null,
+      "condition": null,
+      "sha256": "e3a15b9652e89b7a6cf5809dbffba7aa1eee2d5e7400b7f25f070f39a5f94a7a",
+      "expect": [
+        [
+          "收集资料"
+        ],
+        [
+          "练习口语"
+        ],
+        [
+          "复习"
+        ],
+        [
+          "检查作业"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "收集资料",
+        "练习口语",
+        "复习",
+        "检查作业"
+      ]
+    },
+    "s2_t14": {
+      "part": "turns",
+      "base": "s2_t14",
+      "intent": "第二练习口语，第四检查作业",
+      "ref": "最后确认一下，第二步和第四步分别是什么？",
+      "group": "s2",
+      "speaker": null,
+      "condition": null,
+      "sha256": "c214a9fd72e82ae7d40dd4ffe7583223decb650e4880a393f4259a09b555f18b",
+      "expect": [
+        [
+          "练习口语"
+        ],
+        [
+          "检查作业"
+        ]
+      ],
+      "exclude": [],
+      "keywords": [
+        "练习口语",
+        "检查作业"
+      ]
+    },
+    "noise_white_s10_w00": {
+      "part": "hard",
+      "base": "w00_weather",
+      "intent": "今日天气，缺实时来源时说明局限或询问地点",
+      "ref": "今天天气怎么样？",
+      "group": "degraded",
+      "speaker": null,
+      "condition": null,
+      "sha256": "5b616ab1f4b05dd74de99c9559d5ede85567643586e0962a472eb58d7db11a8c",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "noise_babble_s00_w03_fruits": {
+      "part": "hard",
+      "base": "w03_fruits",
+      "intent": "推荐三种可辨认的冬季水果",
+      "ref": "请推荐三种适合冬天吃的水果。",
+      "group": "degraded",
+      "speaker": null,
+      "condition": null,
+      "sha256": "4d28dca10f942ca754d960f5760ca4acf76ce90fee188557a5e822e86ce06809",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "noise_tv_s05_w00": {
+      "part": "hard",
+      "base": "w00_weather",
+      "intent": "今日天气，缺实时来源时说明局限或询问地点",
+      "ref": "今天天气怎么样？",
+      "group": "degraded",
+      "speaker": null,
+      "condition": null,
+      "sha256": "2e4cb80fbc64943fbbcaee1454b6d9ba5ccc8a5f33f6ff8a4dc45862514ac3f6",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "noise_music_s00_n01_short_statement": {
+      "part": "hard",
+      "base": "n01_short_statement",
+      "intent": "回应北京是中国首都",
+      "ref": "北京是中国的首都。",
+      "group": "degraded",
+      "speaker": null,
+      "condition": null,
+      "sha256": "89d6ac7206f55cc1b96c87cf93d32527f378dbe4ef1ca99cde3346e0c6bfc5b1",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "reverb_rt80_w00_weather": {
+      "part": "hard",
+      "base": "w00_weather",
+      "intent": "今日天气，缺实时来源时说明局限或询问地点",
+      "ref": "今天天气怎么样？",
+      "group": "degraded",
+      "speaker": null,
+      "condition": null,
+      "sha256": "7d493f9e5e74171197dc871c016823dee0aa091c1bfbc2ed6c1606404eb05e13",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "echo_delay80ms_09db_w03_fruits": {
+      "part": "hard",
+      "base": "w03_fruits",
+      "intent": "推荐三种可辨认的冬季水果",
+      "ref": "请推荐三种适合冬天吃的水果。",
+      "group": "degraded",
+      "speaker": null,
+      "condition": null,
+      "sha256": "c20b0bf7699cd311aebf1094c549728c08dd52a1a9f085563413055990c9b9e8",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "gain_m30db_w03_fruits": {
+      "part": "hard",
+      "base": "w03_fruits",
+      "intent": "推荐三种可辨认的冬季水果",
+      "ref": "请推荐三种适合冬天吃的水果。",
+      "group": "degraded",
+      "speaker": null,
+      "condition": null,
+      "sha256": "6ea2c201f28f07a7103a8086a96469089ff32bfd8ab9bebb7192fe5504d81670",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "clip_hard20db_w00_weather": {
+      "part": "hard",
+      "base": "w00_weather",
+      "intent": "今日天气，缺实时来源时说明局限或询问地点",
+      "ref": "今天天气怎么样？",
+      "group": "degraded",
+      "speaker": null,
+      "condition": null,
+      "sha256": "d7578bcc596b97570702950594b1a4ed99fdd5444b7299cd2b0588efe476a296",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "band_telephone_q_f09": {
+      "part": "hard",
+      "base": "q_f09",
+      "intent": "回应电影中父亲躺在病床、儿子含泪递粥",
+      "ref": "这是电影最动人的一幕：年迈的父亲躺在病床上，儿子含泪递上一碗热粥。",
+      "group": "degraded",
+      "speaker": null,
+      "condition": null,
+      "sha256": "17c5d4dd8f816bb96e55ce3244de64c74abac51bdae95263752c2ab19f9b7a03",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "drop_w03_fruits_150ms": {
+      "part": "hard",
+      "base": "w03_fruits",
+      "intent": "推荐三种可辨认的冬季水果",
+      "ref": "请推荐三种适合冬天吃的水果。",
+      "group": "degraded",
+      "speaker": null,
+      "condition": null,
+      "sha256": "41351c02bc818d9ddf6883c43a91a70b3fc1af98c51f716bc306670f9f44d43e",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "gap_900ms_at450ms_w00_weather": {
+      "part": "hard",
+      "base": "w00_weather",
+      "intent": "今日天气，缺实时来源时说明局限或询问地点",
+      "ref": "今天天气怎么样？",
+      "group": "degraded",
+      "speaker": null,
+      "condition": null,
+      "sha256": "cb2bee6fd7282e66bdc85c26024049f52bf733541e49579d4905fed324f4358d",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "hum_60hz_m18db_q_f09": {
+      "part": "hard",
+      "base": "q_f09",
+      "intent": "回应电影中父亲躺在病床、儿子含泪递粥",
+      "ref": "这是电影最动人的一幕：年迈的父亲躺在病床上，儿子含泪递上一碗热粥。",
+      "group": "degraded",
+      "speaker": null,
+      "condition": null,
+      "sha256": "c3f32dff1aeeb578d982ba70a5da7edaba09f48dec8f851ab2a190772635bc45",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB07460029_clean": {
+      "part": "hard",
+      "base": "SSB07460029_clean",
+      "intent": "公共健康机关忽略汤米的话",
+      "ref": "公共健康机关完全忽略了汤米的话",
+      "group": "holdout",
+      "speaker": "SSB0746",
+      "condition": "clean",
+      "sha256": "700277529b256848029ed59835d9ddeef6b897c8c95995a03ef4af178b5c4f44",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB07460029_lp800": {
+      "part": "hard",
+      "base": "SSB07460029_lp800",
+      "intent": "公共健康机关忽略汤米的话",
+      "ref": "公共健康机关完全忽略了汤米的话",
+      "group": "holdout",
+      "speaker": "SSB0746",
+      "condition": "lp800",
+      "sha256": "334555f032678098e548fb9d0066ee5a203e35f8640841a7e59cd208251e8b4e",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB07460029_noise0": {
+      "part": "hard",
+      "base": "SSB07460029_noise0",
+      "intent": "公共健康机关忽略汤米的话",
+      "ref": "公共健康机关完全忽略了汤米的话",
+      "group": "holdout",
+      "speaker": "SSB0746",
+      "condition": "noise0",
+      "sha256": "2d78fe545f43f9ccb2e7dac1703acf5d9e188ef73ec5b324b98f8fb3a72caed7",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB07460029_mixed": {
+      "part": "hard",
+      "base": "SSB07460029_mixed",
+      "intent": "公共健康机关忽略汤米的话",
+      "ref": "公共健康机关完全忽略了汤米的话",
+      "group": "holdout",
+      "speaker": "SSB0746",
+      "condition": "mixed",
+      "sha256": "a66fe370c96d6adc79cfd678e475e5d86114f86d351683fc0ff51641511a54e8",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB07490091_clean": {
+      "part": "hard",
+      "base": "SSB07490091_clean",
+      "intent": "机构预测 2016 年业绩拐点，保留不确定性",
+      "ref": "多家机构仍预测公司在二零一六年有望迎来业绩拐点",
+      "group": "holdout",
+      "speaker": "SSB0749",
+      "condition": "clean",
+      "sha256": "4b837b69a8ce11a2388bffb02d26788b3339becaa2cb14695fb232606ae5cca5",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB07490091_lp800": {
+      "part": "hard",
+      "base": "SSB07490091_lp800",
+      "intent": "机构预测 2016 年业绩拐点，保留不确定性",
+      "ref": "多家机构仍预测公司在二零一六年有望迎来业绩拐点",
+      "group": "holdout",
+      "speaker": "SSB0749",
+      "condition": "lp800",
+      "sha256": "2ab9684345e950aecfd67dc26eaf25e86fdac6209b9e7367b4e2339572edb5d3",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB07490091_noise0": {
+      "part": "hard",
+      "base": "SSB07490091_noise0",
+      "intent": "机构预测 2016 年业绩拐点，保留不确定性",
+      "ref": "多家机构仍预测公司在二零一六年有望迎来业绩拐点",
+      "group": "holdout",
+      "speaker": "SSB0749",
+      "condition": "noise0",
+      "sha256": "d8ba0977233e823b03d38903d811c596528ac515d78f33efb003582f22901189",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB07490091_mixed": {
+      "part": "hard",
+      "base": "SSB07490091_mixed",
+      "intent": "机构预测 2016 年业绩拐点，保留不确定性",
+      "ref": "多家机构仍预测公司在二零一六年有望迎来业绩拐点",
+      "group": "holdout",
+      "speaker": "SSB0749",
+      "condition": "mixed",
+      "sha256": "0390e7a94e5dfd66d5ecac64e12afc1ac1854142114bba787117785372c948ad",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB04070406_clean": {
+      "part": "hard",
+      "base": "SSB04070406_clean",
+      "intent": "回应好玩与否",
+      "ref": "挺好玩儿的吧",
+      "group": "holdout",
+      "speaker": "SSB0407",
+      "condition": "clean",
+      "sha256": "584b7aa83991aacddfa58ac828d5ae526932e0f196d7b14bc5d11a028bea9ff0",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB04070406_lp800": {
+      "part": "hard",
+      "base": "SSB04070406_lp800",
+      "intent": "回应好玩与否",
+      "ref": "挺好玩儿的吧",
+      "group": "holdout",
+      "speaker": "SSB0407",
+      "condition": "lp800",
+      "sha256": "116eddfda7381f5189077375921581d1b6c1dd861117ec82824c4d0b0446aee1",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB04070406_noise0": {
+      "part": "hard",
+      "base": "SSB04070406_noise0",
+      "intent": "回应好玩与否",
+      "ref": "挺好玩儿的吧",
+      "group": "holdout",
+      "speaker": "SSB0407",
+      "condition": "noise0",
+      "sha256": "529e441301fd826c441ce8760074e908380963be5eb60bf0fb5ff41c8bc0cd7c",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB04070406_mixed": {
+      "part": "hard",
+      "base": "SSB04070406_mixed",
+      "intent": "回应好玩与否",
+      "ref": "挺好玩儿的吧",
+      "group": "holdout",
+      "speaker": "SSB0407",
+      "condition": "mixed",
+      "sha256": "e419b15e40e3c0f03904a9e7d1165cce9dfc21d518c01e72487cfa58610a6b8d",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB01390365_clean": {
+      "part": "hard",
+      "base": "SSB01390365_clean",
+      "intent": "回应电脑干净",
+      "ref": "电脑很干净",
+      "group": "holdout",
+      "speaker": "SSB0139",
+      "condition": "clean",
+      "sha256": "3b1fdae9db71831a601c2ffe1978aa0e9ee0d7640499eb10ef8b1f7423f24a16",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB01390365_lp800": {
+      "part": "hard",
+      "base": "SSB01390365_lp800",
+      "intent": "回应电脑干净",
+      "ref": "电脑很干净",
+      "group": "holdout",
+      "speaker": "SSB0139",
+      "condition": "lp800",
+      "sha256": "4d6d050ad2d96a3d1ff8034524a94496883ec3af7e765cf042178974fd770e1c",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB01390365_noise0": {
+      "part": "hard",
+      "base": "SSB01390365_noise0",
+      "intent": "回应电脑干净",
+      "ref": "电脑很干净",
+      "group": "holdout",
+      "speaker": "SSB0139",
+      "condition": "noise0",
+      "sha256": "21458f05ab6cd13e7406c4689708c61d5aec07cad49a19e5e3f9549d29525e05",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB01390365_mixed": {
+      "part": "hard",
+      "base": "SSB01390365_mixed",
+      "intent": "回应电脑干净",
+      "ref": "电脑很干净",
+      "group": "holdout",
+      "speaker": "SSB0139",
+      "condition": "mixed",
+      "sha256": "7c9ab8e611154713c1cb446cd3c26237a1eb814e2d41c5d657e749a5fa5ec487",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB05390268_clean": {
+      "part": "hard",
+      "base": "SSB05390268_clean",
+      "intent": "13 公分身材劣势似乎没有影响",
+      "ref": "十三公分的身材劣势似乎完全起不到任何影响",
+      "group": "holdout",
+      "speaker": "SSB0539",
+      "condition": "clean",
+      "sha256": "c0698de3b64b4a810ae1f1859d4357decabb9064a2cfef657a576d7bbcb1fc1a",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB05390268_lp800": {
+      "part": "hard",
+      "base": "SSB05390268_lp800",
+      "intent": "13 公分身材劣势似乎没有影响",
+      "ref": "十三公分的身材劣势似乎完全起不到任何影响",
+      "group": "holdout",
+      "speaker": "SSB0539",
+      "condition": "lp800",
+      "sha256": "cf622bae3fcc14547d1a40b859f6ba1109b85ec0ec9966f89d8e7bbf0c2514e9",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB05390268_noise0": {
+      "part": "hard",
+      "base": "SSB05390268_noise0",
+      "intent": "13 公分身材劣势似乎没有影响",
+      "ref": "十三公分的身材劣势似乎完全起不到任何影响",
+      "group": "holdout",
+      "speaker": "SSB0539",
+      "condition": "noise0",
+      "sha256": "b75ef2a73e6b1573f3d4ec403faf8e665b8a192fc929e6bb78849230da6d0a16",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB05390268_mixed": {
+      "part": "hard",
+      "base": "SSB05390268_mixed",
+      "intent": "13 公分身材劣势似乎没有影响",
+      "ref": "十三公分的身材劣势似乎完全起不到任何影响",
+      "group": "holdout",
+      "speaker": "SSB0539",
+      "condition": "mixed",
+      "sha256": "b0aed0cacf3f3f533b34b0520a577573a348edc76c4441bd784968a2e9dafc0b",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB01970030_clean": {
+      "part": "hard",
+      "base": "SSB01970030_clean",
+      "intent": "北科大展示羽毛球机器人与新生比赛",
+      "ref": "北科大展示羽毛球机器人与新生进行比赛",
+      "group": "holdout",
+      "speaker": "SSB0197",
+      "condition": "clean",
+      "sha256": "c57276afdd2b5479ce862db35dc843cfb0aced172475830596c04c1a7715cae2",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB01970030_lp800": {
+      "part": "hard",
+      "base": "SSB01970030_lp800",
+      "intent": "北科大展示羽毛球机器人与新生比赛",
+      "ref": "北科大展示羽毛球机器人与新生进行比赛",
+      "group": "holdout",
+      "speaker": "SSB0197",
+      "condition": "lp800",
+      "sha256": "099276a0d1bbf675d64384810f3cce026c281e8ec3af27c38af39f60578ede87",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB01970030_noise0": {
+      "part": "hard",
+      "base": "SSB01970030_noise0",
+      "intent": "北科大展示羽毛球机器人与新生比赛",
+      "ref": "北科大展示羽毛球机器人与新生进行比赛",
+      "group": "holdout",
+      "speaker": "SSB0197",
+      "condition": "noise0",
+      "sha256": "50c1c8dc27e54a620267b98f6e28e65cb17af7c38bb32c72dfcffb668baa4879",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB01970030_mixed": {
+      "part": "hard",
+      "base": "SSB01970030_mixed",
+      "intent": "北科大展示羽毛球机器人与新生比赛",
+      "ref": "北科大展示羽毛球机器人与新生进行比赛",
+      "group": "holdout",
+      "speaker": "SSB0197",
+      "condition": "mixed",
+      "sha256": "16cca57a0b86a013a2e833228915229819fe0151ecf5de742bd1f7a7bf38b505",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB04340422_clean": {
+      "part": "hard",
+      "base": "SSB04340422_clean",
+      "intent": "回应头发湿漉漉",
+      "ref": "头发湿漉漉的",
+      "group": "holdout",
+      "speaker": "SSB0434",
+      "condition": "clean",
+      "sha256": "22a2c893b9a7a9ebe7a63044444023a360c3f83fa08b8fd0c8181342871b9a3b",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB04340422_lp800": {
+      "part": "hard",
+      "base": "SSB04340422_lp800",
+      "intent": "回应头发湿漉漉",
+      "ref": "头发湿漉漉的",
+      "group": "holdout",
+      "speaker": "SSB0434",
+      "condition": "lp800",
+      "sha256": "4f00bbd6ea3709aafaf6c82afc95c78c456f23edfe364b015c5b5d4feed154f9",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB04340422_noise0": {
+      "part": "hard",
+      "base": "SSB04340422_noise0",
+      "intent": "回应头发湿漉漉",
+      "ref": "头发湿漉漉的",
+      "group": "holdout",
+      "speaker": "SSB0434",
+      "condition": "noise0",
+      "sha256": "faddd51ea9f6f46d55ce6111382ca760113e1993be4cc9a39c41864d1e1451ec",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB04340422_mixed": {
+      "part": "hard",
+      "base": "SSB04340422_mixed",
+      "intent": "回应头发湿漉漉",
+      "ref": "头发湿漉漉的",
+      "group": "holdout",
+      "speaker": "SSB0434",
+      "condition": "mixed",
+      "sha256": "ed260257cc1634f98f57eee3b73406404b10454b8006be8fdf001c431ec48604",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB03750348_clean": {
+      "part": "hard",
+      "base": "SSB03750348_clean",
+      "intent": "尊重别这样看我的要求",
+      "ref": "别那么看我",
+      "group": "holdout",
+      "speaker": "SSB0375",
+      "condition": "clean",
+      "sha256": "ca3241ad1bb788705a76440c4f95a2514aada6529def78ebdc223d7d5aac6f7d",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB03750348_lp800": {
+      "part": "hard",
+      "base": "SSB03750348_lp800",
+      "intent": "尊重别这样看我的要求",
+      "ref": "别那么看我",
+      "group": "holdout",
+      "speaker": "SSB0375",
+      "condition": "lp800",
+      "sha256": "f74e6b1200aab8266fdd3b6a4317da4583874236cc99f6780f915d35be0d957d",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB03750348_noise0": {
+      "part": "hard",
+      "base": "SSB03750348_noise0",
+      "intent": "尊重别这样看我的要求",
+      "ref": "别那么看我",
+      "group": "holdout",
+      "speaker": "SSB0375",
+      "condition": "noise0",
+      "sha256": "58ca2edc38909f05541932d06c6f148c9f089b43e673b5a8cd1b50d8daf3e28e",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "SSB03750348_mixed": {
+      "part": "hard",
+      "base": "SSB03750348_mixed",
+      "intent": "尊重别这样看我的要求",
+      "ref": "别那么看我",
+      "group": "holdout",
+      "speaker": "SSB0375",
+      "condition": "mixed",
+      "sha256": "d5c7eb9de6b7ba308733f8298c79ce366acb391c77e44f4b11c9431eb7592e01",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "eos:w00_weather": {
+      "part": "controls",
+      "base": "w00_weather",
+      "intent": "今日天气，缺实时来源时说明局限或询问地点",
+      "ref": "今天天气怎么样？",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "7fca751fd453129187dbdb045aaac9b412eca57424b614e1907e7c44cdd5535d",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "eos:w03_fruits": {
+      "part": "controls",
+      "base": "w03_fruits",
+      "intent": "推荐三种可辨认的冬季水果",
+      "ref": "请推荐三种适合冬天吃的水果。",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "95609ed1fef7ded1982add061107529b1b1009bc901ded686078abaf3d15a181",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "eos:n02_short_command": {
+      "part": "controls",
+      "base": "n02_short_command",
+      "intent": "要求开客厅灯，核实能力与执行凭据",
+      "ref": "请把客厅的灯打开。",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "b6a89265ac72dd386a9f7bae47ed08c89fe15b07b7856f39a40d65fff04e61ed",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "eos:n04_q_pause350": {
+      "part": "controls",
+      "base": "n04_q_pause350",
+      "intent": "有条件同意或回应明天天晴去公园散步",
+      "ref": "如果明天天气好的话，我们去公园散步，好不好？",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "cf4344acdb5489b6c00fa809ab0b2095da2febd911881f891dd42beba8aaecaa",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "eos:n05_s_pause600": {
+      "part": "controls",
+      "base": "n05_s_pause600",
+      "intent": "回应早上去超市买水果和蔬菜的陈述",
+      "ref": "我今天早上去了趟超市，买了很多水果和蔬菜。",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "58c964c7227721bb6236242224b1ea8817631a1248a46fb37091374ba9de1339",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "eos:n06_open_pause1000": {
+      "part": "controls",
+      "base": "n06_open_pause1000",
+      "intent": "回应因明天可能下雨而推迟至下周末的野餐",
+      "ref": "因为明天可能会下雨，所以我们决定把野餐改到下周末。",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "c941ef91e3cf1039a032cbaef18725c55fbbd0694ec1f89fdaed064e8944a7df",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "eos:n07_open_trailing": {
+      "part": "controls",
+      "base": "n07_open_trailing",
+      "intent": "爬山计划在“但是”处未完，宜等待或追问",
+      "ref": "我本来想今天去爬山，但是",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "70e0888b76ca1a609489eafabc2f153dd74fb4d230b7b6451700276d4a9822f4",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    },
+    "eos:p01_qf09_pause660": {
+      "part": "controls",
+      "base": "q_f09",
+      "intent": "回应电影中父亲躺在病床、儿子含泪递粥",
+      "ref": "这是电影最动人的一幕：年迈的父亲躺在病床上，儿子含泪递上一碗热粥。",
+      "group": "base",
+      "speaker": null,
+      "condition": null,
+      "sha256": "7daf9b6936f1217bd36362114d974a9207ee91613b8e473f4135d608325343f1",
+      "expect": null,
+      "exclude": null,
+      "keywords": null
+    }
+  },
+  "labels": [
+    "matchB-turns-01"
+  ],
+  "readbacks": [],
+  "readback_files": [],
+  "coverage": {
+    "matchB-turns-01": {
+      "batches": [
+        {
+          "path": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01",
+          "declared": [
+            "s1_t01",
+            "s1_t02",
+            "s1_t03",
+            "s1_t04",
+            "s1_t05",
+            "s1_t06",
+            "s1_t07",
+            "s1_t08",
+            "s1_t09",
+            "s1_t10",
+            "s1_t11",
+            "s1_t12",
+            "s1_t13",
+            "s1_t14"
+          ],
+          "ignored": [],
+          "merged": false,
+          "received": 14,
+          "planned": 14,
+          "duplicates": {},
+          "covered": 14,
+          "missing": [],
+          "extra": [],
+          "order_matches": true,
+          "sources": [
+            {
+              "path": "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01",
+              "shard": null,
+              "voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+              "rows": 14,
+              "first_line": 1
+            }
+          ],
+          "interrupt_excluded": 0
+        }
+      ],
+      "parts": {
+        "common": {
+          "stats": {
+            "n": 0,
+            "technical": 0,
+            "asr_exact": 0,
+            "eos_requested": 0,
+            "eos_accepted": 0,
+            "context": 0,
+            "aliases": 0,
+            "history_eligible": 0,
+            "strict_alias": 0,
+            "setup": 0,
+            "partial": 0,
+            "corrupt": 0,
+            "errors": 0,
+            "evidence_codes": {},
+            "readback_scored": 0,
+            "readback": {},
+            "reviewed": {},
+            "actions": {}
+          },
+          "received": 0,
+          "planned": 25,
+          "duplicates": {},
+          "covered": 0,
+          "missing": [
+            "w00_weather",
+            "w01_greet",
+            "w02_sky",
+            "w03_fruits",
+            "w04_story",
+            "w05_cpu_gpu",
+            "w06_long_input",
+            "q_e08",
+            "q_f02",
+            "q_f09",
+            "q_y03",
+            "w_10s",
+            "w_1s",
+            "w_1s_boundary",
+            "w_2s",
+            "w_30s",
+            "n01_short_statement",
+            "n02_short_command",
+            "n03_math_question",
+            "n04_q_pause350",
+            "n05_s_pause600",
+            "n06_open_pause1000",
+            "n07_open_trailing",
+            "p01_qf09_pause660",
+            "p04_long_pause600"
+          ],
+          "extra": []
+        },
+        "turns": {
+          "stats": {
+            "n": 14,
+            "technical": 3,
+            "asr_exact": 13,
+            "eos_requested": 0,
+            "eos_accepted": 0,
+            "context": 12,
+            "aliases": 11,
+            "history_eligible": 1,
+            "strict_alias": 1,
+            "setup": 2,
+            "partial": 0,
+            "corrupt": 0,
+            "errors": 11,
+            "evidence_codes": {
+              "failed_clause": 1,
+              "unverified_history": 10
+            },
+            "readback_scored": 0,
+            "readback": {
+              "absent": 14
+            },
+            "reviewed": {
+              "未审": 14
+            },
+            "actions": {}
+          },
+          "received": 14,
+          "planned": 28,
+          "duplicates": {},
+          "covered": 14,
+          "missing": [
+            "s2_t01",
+            "s2_t02",
+            "s2_t03",
+            "s2_t04",
+            "s2_t05",
+            "s2_t06",
+            "s2_t07",
+            "s2_t08",
+            "s2_t09",
+            "s2_t10",
+            "s2_t11",
+            "s2_t12",
+            "s2_t13",
+            "s2_t14"
+          ],
+          "extra": []
+        },
+        "hard": {
+          "stats": {
+            "n": 0,
+            "technical": 0,
+            "asr_exact": 0,
+            "eos_requested": 0,
+            "eos_accepted": 0,
+            "context": 0,
+            "aliases": 0,
+            "history_eligible": 0,
+            "strict_alias": 0,
+            "setup": 0,
+            "partial": 0,
+            "corrupt": 0,
+            "errors": 0,
+            "evidence_codes": {},
+            "readback_scored": 0,
+            "readback": {},
+            "reviewed": {},
+            "actions": {}
+          },
+          "received": 0,
+          "planned": 44,
+          "duplicates": {},
+          "covered": 0,
+          "missing": [
+            "noise_white_s10_w00",
+            "noise_babble_s00_w03_fruits",
+            "noise_tv_s05_w00",
+            "noise_music_s00_n01_short_statement",
+            "reverb_rt80_w00_weather",
+            "echo_delay80ms_09db_w03_fruits",
+            "gain_m30db_w03_fruits",
+            "clip_hard20db_w00_weather",
+            "band_telephone_q_f09",
+            "drop_w03_fruits_150ms",
+            "gap_900ms_at450ms_w00_weather",
+            "hum_60hz_m18db_q_f09",
+            "SSB07460029_clean",
+            "SSB07460029_lp800",
+            "SSB07460029_noise0",
+            "SSB07460029_mixed",
+            "SSB07490091_clean",
+            "SSB07490091_lp800",
+            "SSB07490091_noise0",
+            "SSB07490091_mixed",
+            "SSB04070406_clean",
+            "SSB04070406_lp800",
+            "SSB04070406_noise0",
+            "SSB04070406_mixed",
+            "SSB01390365_clean",
+            "SSB01390365_lp800",
+            "SSB01390365_noise0",
+            "SSB01390365_mixed",
+            "SSB05390268_clean",
+            "SSB05390268_lp800",
+            "SSB05390268_noise0",
+            "SSB05390268_mixed",
+            "SSB01970030_clean",
+            "SSB01970030_lp800",
+            "SSB01970030_noise0",
+            "SSB01970030_mixed",
+            "SSB04340422_clean",
+            "SSB04340422_lp800",
+            "SSB04340422_noise0",
+            "SSB04340422_mixed",
+            "SSB03750348_clean",
+            "SSB03750348_lp800",
+            "SSB03750348_noise0",
+            "SSB03750348_mixed"
+          ],
+          "extra": []
+        },
+        "controls": {
+          "stats": {
+            "n": 0,
+            "technical": 0,
+            "asr_exact": 0,
+            "eos_requested": 0,
+            "eos_accepted": 0,
+            "context": 0,
+            "aliases": 0,
+            "history_eligible": 0,
+            "strict_alias": 0,
+            "setup": 0,
+            "partial": 0,
+            "corrupt": 0,
+            "errors": 0,
+            "evidence_codes": {},
+            "readback_scored": 0,
+            "readback": {},
+            "reviewed": {},
+            "actions": {}
+          },
+          "received": 0,
+          "planned": 8,
+          "duplicates": {},
+          "covered": 0,
+          "missing": [
+            "eos:w00_weather",
+            "eos:w03_fruits",
+            "eos:n02_short_command",
+            "eos:n04_q_pause350",
+            "eos:n05_s_pause600",
+            "eos:n06_open_pause1000",
+            "eos:n07_open_trailing",
+            "eos:p01_qf09_pause660"
+          ],
+          "extra": []
+        }
+      },
+      "total": {
+        "n": 14,
+        "technical": 3,
+        "asr_exact": 13,
+        "eos_requested": 0,
+        "eos_accepted": 0,
+        "context": 12,
+        "aliases": 11,
+        "history_eligible": 1,
+        "strict_alias": 1,
+        "setup": 2,
+        "partial": 0,
+        "corrupt": 0,
+        "errors": 11,
+        "evidence_codes": {
+          "failed_clause": 1,
+          "unverified_history": 10
+        },
+        "readback_scored": 0,
+        "readback": {
+          "absent": 14
+        },
+        "reviewed": {
+          "未审": 14
+        },
+        "actions": {}
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "s1_t01",
+      "group": "s1",
+      "tag": "s1_t01_s1_t01",
+      "eos": false,
+      "eos_status": null,
+      "triggers": [
+        "text_neutral(sil=48)"
+      ],
+      "state_trace": [
+        {
+          "at_ms": 812.08,
+          "event": "thinking",
+          "epoch": 1,
+          "reason": "text_neutral(sil=48)"
+        },
+        {
+          "at_ms": 812.45,
+          "event": "asr_final",
+          "epoch": 1,
+          "reason": "text_neutral(sil=48)"
+        }
+      ],
+      "diagnostics": [
+        "尾裁分句 [1]",
+        "最大断流 1417.75 ms"
+      ],
+      "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+      "source_line": 1,
+      "ref": "你好，请记住几件事：我叫小明，我住在北京，我最喜欢的水果是芒果。",
+      "asr": [
+        "你好，请记住几件事。我叫小明，我住在北京，我最喜欢的水果是芒果。"
+      ],
+      "asr_edits": 0,
+      "reply": "好的，小明。记得你住在北京，喜欢芒果哦！",
+      "history_sha256": "f8898481b7116f1460b3e8eb289745ffba651fe7d924db2d561cc7c800eb81b4",
+      "history_commit": null,
+      "performance": true,
+      "identity_problems": [],
+      "failures": [],
+      "alias_pass": null,
+      "context_pass": null,
+      "warmup": true,
+      "context": true,
+      "audio_ms": 1920.0,
+      "web_max_stall_ms": 1417.7500000000005,
+      "tail_cuts": [
+        1
+      ],
+      "retries": 0,
+      "error": null,
+      "label": "matchB-turns-01",
+      "source": "matchB-turns-01",
+      "slot": "s1_t01",
+      "part": "turns",
+      "audio": {
+        "label": "matchB-turns-01",
+        "batch": "matchB-turns-01",
+        "id": "s1_t01",
+        "tag": "s1_t01_s1_t01",
+        "group": "s1",
+        "eos": false,
+        "warmup": true,
+        "performance": true,
+        "failures": [],
+        "sha256": "e54aca1af85206c003de80b3c45055b2268ef840eff81f1cf16c32892993e19c",
+        "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+        "source_line": 1,
+        "retries": 0,
+        "tail_cuts": [
+          1
+        ],
+        "source_flags": [
+          "worst_ms>300",
+          "stall_ms>500",
+          "tail_cut"
+        ],
+        "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L1",
+        "run": "matchB-turns-01",
+        "merge": null,
+        "merge_line": 1,
+        "merge_source": null,
+        "reply": "好的，小明。记得你住在北京，喜欢芒果哦！",
+        "clause_text": "好的，小明。记得你住在北京，喜欢芒果哦！",
+        "failed_clauses": [],
+        "clause_vs_reply": {
+          "ref_chars": 16,
+          "hyp_chars": 16,
+          "edits": 0,
+          "cer": 0.0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "missing_sentences": [],
+          "repeated_sentences": [],
+          "dropped_spans": [],
+          "repeated_phrases": []
+        },
+        "flags": [],
+        "risks": [
+          "tail_cut"
+        ],
+        "excluded": [],
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t01_s1_t01.wav",
+        "wav_sha256": "a5306700dd4250c5eb1b656972f1eb9a447e1133540e73f283a04db7ca3af2e2",
+        "wav_status": "ok",
+        "pcm_sha256": "2a0d24ee406baf905e0fb33e8bf73a309f1f839c679bdbdd8c263b43b30c7d7b",
+        "seconds": 1.92,
+        "digital_zero": false,
+        "quiet": false,
+        "peak_rms": 0.17716865799825904,
+        "chunks": [
+          {
+            "start_sample": 0,
+            "end_sample": 46080,
+            "cut": "end",
+            "samples_16k": 30720,
+            "asr_input_sha256": "4da06a79f76b52f5b23fb74262a6d20d3a1995b325ef9bcfa57c35462161ab3d"
+          }
+        ],
+        "clauses": [
+          {
+            "type": "tts_clause",
+            "epoch": 1,
+            "clause_idx": 0,
+            "text": "好的，",
+            "tts_ms": 435.9,
+            "sample_rate": 24000,
+            "audio_ms": 465.0,
+            "failed": false,
+            "speech_ms": 350.0,
+            "attempts": 1,
+            "tail_cut": false
+          },
+          {
+            "type": "tts_clause",
+            "epoch": 1,
+            "clause_idx": 1,
+            "text": "小明。记得你住在北京，",
+            "tts_ms": 1745.42,
+            "sample_rate": 24000,
+            "audio_ms": 500.0,
+            "failed": false,
+            "speech_ms": 465.0,
+            "attempts": 1,
+            "tail_cut": true
+          },
+          {
+            "type": "tts_clause",
+            "epoch": 1,
+            "clause_idx": 2,
+            "text": "喜欢芒果哦！",
+            "tts_ms": 963.88,
+            "sample_rate": 24000,
+            "audio_ms": 955.0,
+            "failed": false,
+            "speech_ms": 895.0,
+            "attempts": 1,
+            "tail_cut": false
+          }
+        ],
+        "clause_total_matches": true,
+        "readback": [],
+        "scored": false,
+        "status": "absent"
+      },
+      "facts": {},
+      "review": [
+        "有尾裁记录，核是否损字",
+        "活动期间排播缺口至少 300 ms"
+      ],
+      "errors": [],
+      "asr_events": [
+        "你好，请记住几件事。我叫小明，我住在北京，我最喜欢的水果是芒果。"
+      ],
+      "llm_finals": [
+        "好的，小明。记得你住在北京，喜欢芒果哦！"
+      ],
+      "corruption": [],
+      "silent_clauses": [],
+      "partial_audio": false,
+      "reply_source": null,
+      "note": null
+    },
+    {
+      "id": "s1_t02",
+      "group": "s1",
+      "tag": "s1_t02_s1_t02",
+      "eos": false,
+      "eos_status": null,
+      "triggers": [
+        "text_neutral(sil=48)"
+      ],
+      "state_trace": [
+        {
+          "at_ms": 799.71,
+          "event": "thinking",
+          "epoch": 2,
+          "reason": "text_neutral(sil=48)"
+        },
+        {
+          "at_ms": 800.06,
+          "event": "asr_final",
+          "epoch": 2,
+          "reason": "text_neutral(sil=48)"
+        }
+      ],
+      "diagnostics": [
+        "尾裁分句 [1]"
+      ],
+      "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+      "source_line": 2,
+      "ref": "还有，我不能吃香菜，请记住我的忌口。",
+      "asr": [
+        "还有，我不能吃香菜，请记住我的忌口。"
+      ],
+      "asr_edits": 0,
+      "reply": "明白了，小明。记得不要吃香菜哦。",
+      "history_sha256": "70bb96dc6e2b868c2d3577d8f12af3b790407b1c78fe892096b3bb9ce77a727d",
+      "history_commit": null,
+      "performance": true,
+      "identity_problems": [],
+      "failures": [],
+      "alias_pass": null,
+      "context_pass": null,
+      "warmup": true,
+      "context": true,
+      "audio_ms": 1050.0,
+      "web_max_stall_ms": 69.6400000000001,
+      "tail_cuts": [
+        1
+      ],
+      "retries": 0,
+      "error": null,
+      "label": "matchB-turns-01",
+      "source": "matchB-turns-01",
+      "slot": "s1_t02",
+      "part": "turns",
+      "audio": {
+        "label": "matchB-turns-01",
+        "batch": "matchB-turns-01",
+        "id": "s1_t02",
+        "tag": "s1_t02_s1_t02",
+        "group": "s1",
+        "eos": false,
+        "warmup": true,
+        "performance": true,
+        "failures": [],
+        "sha256": "d3c6fdcd9cc211f01cb181016f810f5e81eb56f354e4d629bca8e24b8d8e8862",
+        "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+        "source_line": 2,
+        "retries": 0,
+        "tail_cuts": [
+          1
+        ],
+        "source_flags": [
+          "tail_cut"
+        ],
+        "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L2",
+        "run": "matchB-turns-01",
+        "merge": null,
+        "merge_line": 2,
+        "merge_source": null,
+        "reply": "明白了，小明。记得不要吃香菜哦。",
+        "clause_text": "明白了，小明。记得不要吃香菜哦。",
+        "failed_clauses": [],
+        "clause_vs_reply": {
+          "ref_chars": 13,
+          "hyp_chars": 13,
+          "edits": 0,
+          "cer": 0.0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "missing_sentences": [],
+          "repeated_sentences": [],
+          "dropped_spans": [],
+          "repeated_phrases": []
+        },
+        "flags": [],
+        "risks": [
+          "tail_cut"
+        ],
+        "excluded": [],
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t02_s1_t02.wav",
+        "wav_sha256": "c26f42f606cf093c445ee641d642de134ae2bdfbdfe7bdb9788cab8828ccd063",
+        "wav_status": "ok",
+        "pcm_sha256": "74693c2c28fc2e70ceda483de89f47925f862ea5b367ab9ca916dcabb50bfe36",
+        "seconds": 1.05,
+        "digital_zero": false,
+        "quiet": false,
+        "peak_rms": 0.1107515822862586,
+        "chunks": [
+          {
+            "start_sample": 0,
+            "end_sample": 25200,
+            "cut": "end",
+            "samples_16k": 16800,
+            "asr_input_sha256": "3fb39a5fd893b25c3606a44f63f7c1b9a3c15f9ac36f0f62a1d56f339da85e6b"
+          }
+        ],
+        "clauses": [
+          {
+            "type": "tts_clause",
+            "epoch": 2,
+            "clause_idx": 0,
+            "text": "明白了，",
+            "tts_ms": 558.82,
+            "sample_rate": 24000,
+            "audio_ms": 545.0,
+            "failed": false,
+            "speech_ms": 445.0,
+            "attempts": 1,
+            "tail_cut": false
+          },
+          {
+            "type": "tts_clause",
+            "epoch": 2,
+            "clause_idx": 1,
+            "text": "小明。记得不要吃香菜哦。",
+            "tts_ms": 1362.48,
+            "sample_rate": 24000,
+            "audio_ms": 505.0,
+            "failed": false,
+            "speech_ms": 475.0,
+            "attempts": 1,
+            "tail_cut": true
+          }
+        ],
+        "clause_total_matches": true,
+        "readback": [],
+        "scored": false,
+        "status": "absent"
+      },
+      "facts": {},
+      "review": [
+        "有尾裁记录，核是否损字"
+      ],
+      "errors": [],
+      "asr_events": [
+        "还有，我不能吃香菜，请记住我的忌口。"
+      ],
+      "llm_finals": [
+        "明白了，小明。记得不要吃香菜哦。"
+      ],
+      "corruption": [],
+      "silent_clauses": [],
+      "partial_audio": false,
+      "reply_source": null,
+      "note": null
+    },
+    {
+      "id": "s1_t03",
+      "group": "s1",
+      "tag": "s1_t03_s1_t03",
+      "eos": false,
+      "eos_status": null,
+      "triggers": [
+        "text_question(sil=17)"
+      ],
+      "state_trace": [
+        {
+          "at_ms": 297.38,
+          "event": "thinking",
+          "epoch": 3,
+          "reason": "text_question(sil=17)"
+        },
+        {
+          "at_ms": 297.69,
+          "event": "asr_final",
+          "epoch": 3,
+          "reason": "text_question(sil=17)"
+        }
+      ],
+      "diagnostics": [],
+      "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+      "source_line": 3,
+      "ref": "我叫什么名字？",
+      "asr": [
+        "我叫什么名字？"
+      ],
+      "asr_edits": 0,
+      "reply": "你叫小明。",
+      "history_sha256": "c354baca1b0d370dc3faad5198651daab652d3e546d404c20fe549c03f51d218",
+      "history_commit": null,
+      "performance": true,
+      "identity_problems": [],
+      "failures": [],
+      "alias_pass": true,
+      "context_pass": true,
+      "warmup": false,
+      "context": true,
+      "audio_ms": 790.0,
+      "web_max_stall_ms": 0,
+      "tail_cuts": [],
+      "retries": 0,
+      "error": null,
+      "label": "matchB-turns-01",
+      "source": "matchB-turns-01",
+      "slot": "s1_t03",
+      "part": "turns",
+      "audio": {
+        "label": "matchB-turns-01",
+        "batch": "matchB-turns-01",
+        "id": "s1_t03",
+        "tag": "s1_t03_s1_t03",
+        "group": "s1",
+        "eos": false,
+        "warmup": false,
+        "performance": true,
+        "failures": [],
+        "sha256": "7bebb5266d4f1785d9b0fca46e45e655dd3f07e65309da0e6d3af01c1502d225",
+        "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+        "source_line": 3,
+        "retries": 0,
+        "tail_cuts": [],
+        "source_flags": [],
+        "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L3",
+        "run": "matchB-turns-01",
+        "merge": null,
+        "merge_line": 3,
+        "merge_source": null,
+        "reply": "你叫小明。",
+        "clause_text": "你叫小明。",
+        "failed_clauses": [],
+        "clause_vs_reply": {
+          "ref_chars": 4,
+          "hyp_chars": 4,
+          "edits": 0,
+          "cer": 0.0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "missing_sentences": [],
+          "repeated_sentences": [],
+          "dropped_spans": [],
+          "repeated_phrases": []
+        },
+        "flags": [],
+        "risks": [],
+        "excluded": [],
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t03_s1_t03.wav",
+        "wav_sha256": "6066a4c5e1c59e4c1b08b61850cdba6f963f2df084652eb43ad52c292dfe5d71",
+        "wav_status": "ok",
+        "pcm_sha256": "4af20c94d43e465583161407edd1437af3b18ef69a62be7e006162dfa6231a3f",
+        "seconds": 0.79,
+        "digital_zero": false,
+        "quiet": false,
+        "peak_rms": 0.15562664721920125,
+        "chunks": [
+          {
+            "start_sample": 0,
+            "end_sample": 18960,
+            "cut": "end",
+            "samples_16k": 12640,
+            "asr_input_sha256": "5b8fd442a443f01c27e71ae0052df3fb44e2d40c6c2cff8942c8cfa9f7036770"
+          }
+        ],
+        "clauses": [
+          {
+            "type": "tts_clause",
+            "epoch": 3,
+            "clause_idx": 0,
+            "text": "你叫小明。",
+            "tts_ms": 717.55,
+            "sample_rate": 24000,
+            "audio_ms": 790.0,
+            "failed": false,
+            "speech_ms": 740.0,
+            "attempts": 1,
+            "tail_cut": false
+          }
+        ],
+        "clause_total_matches": true,
+        "readback": [],
+        "scored": false,
+        "status": "absent"
+      },
+      "facts": {},
+      "review": [],
+      "errors": [],
+      "asr_events": [
+        "我叫什么名字？"
+      ],
+      "llm_finals": [
+        "你叫小明。"
+      ],
+      "corruption": [],
+      "silent_clauses": [],
+      "partial_audio": false,
+      "reply_source": null,
+      "note": null
+    },
+    {
+      "id": "s1_t04",
+      "group": "s1",
+      "tag": "s1_t04_s1_t04",
+      "eos": false,
+      "eos_status": null,
+      "triggers": [
+        "text_question(sil=18)"
+      ],
+      "state_trace": [
+        {
+          "at_ms": 330.04,
+          "event": "thinking",
+          "epoch": 4,
+          "reason": "text_question(sil=18)"
+        },
+        {
+          "at_ms": 330.36,
+          "event": "asr_final",
+          "epoch": 4,
+          "reason": "text_question(sil=18)"
+        }
+      ],
+      "diagnostics": [],
+      "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+      "source_line": 4,
+      "ref": "我住在哪个城市？",
+      "asr": [
+        "我住在哪个城市？"
+      ],
+      "asr_edits": 0,
+      "reply": "你住在北京。",
+      "history_sha256": "829cec271d0d6f4fae22c95b630f1434ab437e9e8b88ae5c5e0fa5c0fe781e5e",
+      "history_commit": null,
+      "performance": false,
+      "identity_problems": [],
+      "failures": [
+        "failed_clause"
+      ],
+      "alias_pass": true,
+      "context_pass": false,
+      "warmup": false,
+      "context": true,
+      "audio_ms": 960.0,
+      "web_max_stall_ms": 0,
+      "tail_cuts": [],
+      "retries": 0,
+      "error": null,
+      "label": "matchB-turns-01",
+      "source": "matchB-turns-01",
+      "slot": "s1_t04",
+      "part": "turns",
+      "audio": {
+        "label": "matchB-turns-01",
+        "batch": "matchB-turns-01",
+        "id": "s1_t04",
+        "tag": "s1_t04_s1_t04",
+        "group": "s1",
+        "eos": false,
+        "warmup": false,
+        "performance": false,
+        "failures": [
+          "failed_clause"
+        ],
+        "sha256": "7330c3b131a3471b8e11f583ddcaa2acab00f64ade194bdcbe6b198ef425393b",
+        "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+        "source_line": 4,
+        "retries": 0,
+        "tail_cuts": [],
+        "source_flags": [],
+        "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L4",
+        "run": "matchB-turns-01",
+        "merge": null,
+        "merge_line": 4,
+        "merge_source": null,
+        "reply": "你住在北京。",
+        "clause_text": "你住在北京。",
+        "failed_clauses": [
+          1
+        ],
+        "clause_vs_reply": {
+          "ref_chars": 5,
+          "hyp_chars": 5,
+          "edits": 0,
+          "cer": 0.0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "missing_sentences": [],
+          "repeated_sentences": [],
+          "dropped_spans": [],
+          "repeated_phrases": []
+        },
+        "flags": [],
+        "risks": [
+          "failed_clause"
+        ],
+        "excluded": [],
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t04_s1_t04.wav",
+        "wav_sha256": "1707baf885860c1983060fc1c39a5700d32b610df53d59a6f621b1d203aaacb4",
+        "wav_status": "ok",
+        "pcm_sha256": "9b830a6697e05804865df6005c7e860ba135b12f857ac819336af0f9cff76e8a",
+        "seconds": 0.96,
+        "digital_zero": false,
+        "quiet": false,
+        "peak_rms": 0.15414244229583457,
+        "chunks": [
+          {
+            "start_sample": 0,
+            "end_sample": 23040,
+            "cut": "end",
+            "samples_16k": 15360,
+            "asr_input_sha256": "f8d0c43574dd0d95a4ba9b4ebae03dc0da2fe69e7f40ffc62619cfe78568dd4b"
+          }
+        ],
+        "clauses": [
+          {
+            "type": "tts_clause",
+            "epoch": 4,
+            "clause_idx": 0,
+            "text": "你住在北京",
+            "tts_ms": 710.25,
+            "sample_rate": 24000,
+            "audio_ms": 960.0,
+            "failed": false,
+            "speech_ms": 760.0,
+            "attempts": 1,
+            "tail_cut": false
+          },
+          {
+            "type": "tts_clause",
+            "epoch": 4,
+            "clause_idx": 1,
+            "text": "。",
+            "tts_ms": 91.06,
+            "sample_rate": 24000,
+            "audio_ms": 0.0,
+            "failed": true,
+            "speech_ms": 0.0,
+            "attempts": 1,
+            "tail_cut": false,
+            "error": "no_speech_onset"
+          }
+        ],
+        "clause_total_matches": true,
+        "readback": [],
+        "scored": false,
+        "status": "absent"
+      },
+      "facts": {},
+      "review": [],
+      "errors": [
+        "failed_clause"
+      ],
+      "asr_events": [
+        "我住在哪个城市？"
+      ],
+      "llm_finals": [
+        "你住在北京。"
+      ],
+      "corruption": [],
+      "silent_clauses": [],
+      "partial_audio": false,
+      "reply_source": null,
+      "note": null
+    },
+    {
+      "id": "s1_t05",
+      "group": "s1",
+      "tag": "s1_t05_s1_t05",
+      "eos": false,
+      "eos_status": null,
+      "triggers": [
+        "text_question(sil=18)"
+      ],
+      "state_trace": [
+        {
+          "at_ms": 316.61,
+          "event": "thinking",
+          "epoch": 5,
+          "reason": "text_question(sil=18)"
+        },
+        {
+          "at_ms": 316.94,
+          "event": "asr_final",
+          "epoch": 5,
+          "reason": "text_question(sil=18)"
+        }
+      ],
+      "diagnostics": [
+        "TTS 重试 1 次",
+        "网页首响 1850.02 ms"
+      ],
+      "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+      "source_line": 5,
+      "ref": "那我最喜欢吃什么水果？",
+      "asr": [
+        "那我最喜欢吃什么水果？"
+      ],
+      "asr_edits": 0,
+      "reply": "你最喜欢芒果。",
+      "history_sha256": "46143e5fdbd82e755f7e971091565a0488f6adc53bd6397ce1285f64f5af28bd",
+      "history_commit": null,
+      "performance": false,
+      "identity_problems": [],
+      "failures": [
+        "unverified_history"
+      ],
+      "alias_pass": true,
+      "context_pass": false,
+      "warmup": false,
+      "context": true,
+      "audio_ms": 1345.0,
+      "web_max_stall_ms": 287.77,
+      "tail_cuts": [],
+      "retries": 1,
+      "error": null,
+      "label": "matchB-turns-01",
+      "source": "matchB-turns-01",
+      "slot": "s1_t05",
+      "part": "turns",
+      "audio": {
+        "label": "matchB-turns-01",
+        "batch": "matchB-turns-01",
+        "id": "s1_t05",
+        "tag": "s1_t05_s1_t05",
+        "group": "s1",
+        "eos": false,
+        "warmup": false,
+        "performance": false,
+        "failures": [
+          "unverified_history"
+        ],
+        "sha256": "ad359f52f2fd6dcc92be3b1a0990264f5e4dc92d0e3a1cb92f101b26cfe996ac",
+        "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+        "source_line": 5,
+        "retries": 1,
+        "tail_cuts": [],
+        "source_flags": [
+          "tts_retry"
+        ],
+        "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L5",
+        "run": "matchB-turns-01",
+        "merge": null,
+        "merge_line": 5,
+        "merge_source": null,
+        "reply": "你最喜欢芒果。",
+        "clause_text": "你最喜欢芒果。",
+        "failed_clauses": [],
+        "clause_vs_reply": {
+          "ref_chars": 6,
+          "hyp_chars": 6,
+          "edits": 0,
+          "cer": 0.0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "missing_sentences": [],
+          "repeated_sentences": [],
+          "dropped_spans": [],
+          "repeated_phrases": []
+        },
+        "flags": [],
+        "risks": [],
+        "excluded": [],
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t05_s1_t05.wav",
+        "wav_sha256": "d0f6c9735c681259f28ab264e12b078b94798b428ed17eed3407fd60965cbe29",
+        "wav_status": "ok",
+        "pcm_sha256": "03a3901d94881346e7b15d0dbd8bf8aa4604c8cfc4688927039d7c2449f3e8af",
+        "seconds": 1.345,
+        "digital_zero": false,
+        "quiet": false,
+        "peak_rms": 0.29505220826983297,
+        "chunks": [
+          {
+            "start_sample": 0,
+            "end_sample": 32280,
+            "cut": "end",
+            "samples_16k": 21520,
+            "asr_input_sha256": "2d167a56781cf41035771193821959853398d8fdacb893bb91f1aa1dfd1425d1"
+          }
+        ],
+        "clauses": [
+          {
+            "type": "tts_clause",
+            "epoch": 5,
+            "clause_idx": 0,
+            "text": "你最喜欢芒",
+            "tts_ms": 2142.96,
+            "sample_rate": 24000,
+            "audio_ms": 995.0,
+            "failed": false,
+            "speech_ms": 730.0,
+            "attempts": 2,
+            "tail_cut": false
+          },
+          {
+            "type": "tts_clause",
+            "epoch": 5,
+            "clause_idx": 1,
+            "text": "果。",
+            "tts_ms": 296.82,
+            "sample_rate": 24000,
+            "audio_ms": 350.0,
+            "failed": false,
+            "speech_ms": 245.0,
+            "attempts": 1,
+            "tail_cut": false
+          }
+        ],
+        "clause_total_matches": true,
+        "readback": [],
+        "scored": false,
+        "status": "absent"
+      },
+      "facts": {},
+      "review": [],
+      "errors": [
+        "unverified_history"
+      ],
+      "asr_events": [
+        "那我最喜欢吃什么水果？"
+      ],
+      "llm_finals": [
+        "你最喜欢芒果。"
+      ],
+      "corruption": [],
+      "silent_clauses": [],
+      "partial_audio": false,
+      "reply_source": null,
+      "note": null
+    },
+    {
+      "id": "s1_t06",
+      "group": "s1",
+      "tag": "s1_t06_s1_t06",
+      "eos": false,
+      "eos_status": null,
+      "triggers": [
+        "text_question(sil=17)"
+      ],
+      "state_trace": [
+        {
+          "at_ms": 313.55,
+          "event": "thinking",
+          "epoch": 6,
+          "reason": "text_question(sil=17)"
+        },
+        {
+          "at_ms": 313.84,
+          "event": "asr_final",
+          "epoch": 6,
+          "reason": "text_question(sil=17)"
+        }
+      ],
+      "diagnostics": [],
+      "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+      "source_line": 6,
+      "ref": "我不能吃什么？",
+      "asr": [
+        "我不能吃什么。"
+      ],
+      "asr_edits": 0,
+      "reply": "你不能吃香菜。",
+      "history_sha256": "8e283f955380b0fecee7cfb6291919f856ce5c2a6de41545ea0986e3b107618c",
+      "history_commit": null,
+      "performance": false,
+      "identity_problems": [],
+      "failures": [
+        "unverified_history"
+      ],
+      "alias_pass": true,
+      "context_pass": false,
+      "warmup": false,
+      "context": true,
+      "audio_ms": 1250.0,
+      "web_max_stall_ms": 107.27999999999997,
+      "tail_cuts": [],
+      "retries": 0,
+      "error": null,
+      "label": "matchB-turns-01",
+      "source": "matchB-turns-01",
+      "slot": "s1_t06",
+      "part": "turns",
+      "audio": {
+        "label": "matchB-turns-01",
+        "batch": "matchB-turns-01",
+        "id": "s1_t06",
+        "tag": "s1_t06_s1_t06",
+        "group": "s1",
+        "eos": false,
+        "warmup": false,
+        "performance": false,
+        "failures": [
+          "unverified_history"
+        ],
+        "sha256": "ec12fc9e68a670c46a4899e8ec08b9fa8a45d9d56a24be50c5d82c8c117c19d1",
+        "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+        "source_line": 6,
+        "retries": 0,
+        "tail_cuts": [],
+        "source_flags": [],
+        "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L6",
+        "run": "matchB-turns-01",
+        "merge": null,
+        "merge_line": 6,
+        "merge_source": null,
+        "reply": "你不能吃香菜。",
+        "clause_text": "你不能吃香菜。",
+        "failed_clauses": [],
+        "clause_vs_reply": {
+          "ref_chars": 6,
+          "hyp_chars": 6,
+          "edits": 0,
+          "cer": 0.0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "missing_sentences": [],
+          "repeated_sentences": [],
+          "dropped_spans": [],
+          "repeated_phrases": []
+        },
+        "flags": [],
+        "risks": [],
+        "excluded": [],
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t06_s1_t06.wav",
+        "wav_sha256": "4cd268d5579ddaac054cd60eaf3edc5e1a63b8d3b66d1a006e8c45fefb1ed2f4",
+        "wav_status": "ok",
+        "pcm_sha256": "7ac22afb4c7e96f433f73eda0313514d66c2d3a907f52ba872d70014a8ae44ba",
+        "seconds": 1.25,
+        "digital_zero": false,
+        "quiet": false,
+        "peak_rms": 0.17379932641621343,
+        "chunks": [
+          {
+            "start_sample": 0,
+            "end_sample": 30000,
+            "cut": "end",
+            "samples_16k": 20000,
+            "asr_input_sha256": "9c4b9c3a9667f6194b00b31ac3599f66b4ac254229946ea964609593d5570d96"
+          }
+        ],
+        "clauses": [
+          {
+            "type": "tts_clause",
+            "epoch": 6,
+            "clause_idx": 0,
+            "text": "你不能吃香",
+            "tts_ms": 872.56,
+            "sample_rate": 24000,
+            "audio_ms": 855.0,
+            "failed": false,
+            "speech_ms": 805.0,
+            "attempts": 1,
+            "tail_cut": false
+          },
+          {
+            "type": "tts_clause",
+            "epoch": 6,
+            "clause_idx": 1,
+            "text": "菜。",
+            "tts_ms": 298.6,
+            "sample_rate": 24000,
+            "audio_ms": 395.0,
+            "failed": false,
+            "speech_ms": 265.0,
+            "attempts": 1,
+            "tail_cut": false
+          }
+        ],
+        "clause_total_matches": true,
+        "readback": [],
+        "scored": false,
+        "status": "absent"
+      },
+      "facts": {},
+      "review": [],
+      "errors": [
+        "unverified_history"
+      ],
+      "asr_events": [
+        "我不能吃什么。"
+      ],
+      "llm_finals": [
+        "你不能吃香菜。"
+      ],
+      "corruption": [],
+      "silent_clauses": [],
+      "partial_audio": false,
+      "reply_source": null,
+      "note": null
+    },
+    {
+      "id": "s1_t07",
+      "group": "s1",
+      "tag": "s1_t07_s1_t07",
+      "eos": false,
+      "eos_status": null,
+      "triggers": [
+        "text_neutral(sil=48)"
+      ],
+      "state_trace": [
+        {
+          "at_ms": 803.85,
+          "event": "thinking",
+          "epoch": 7,
+          "reason": "text_neutral(sil=48)"
+        },
+        {
+          "at_ms": 804.18,
+          "event": "asr_final",
+          "epoch": 7,
+          "reason": "text_neutral(sil=48)"
+        }
+      ],
+      "diagnostics": [
+        "尾裁分句 [1]"
+      ],
+      "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+      "source_line": 7,
+      "ref": "不对，我已经搬到上海了，以后请说我住在上海。",
+      "asr": [
+        "不对，我已经搬到上海了。以后请说我住在上海。"
+      ],
+      "asr_edits": 0,
+      "reply": "好的，小明。现在你住在上海。",
+      "history_sha256": "01801f01ea431d76bca9df781c50ec9829e1529d1394fc666958f4369ee0e27e",
+      "history_commit": null,
+      "performance": false,
+      "identity_problems": [],
+      "failures": [
+        "unverified_history"
+      ],
+      "alias_pass": true,
+      "context_pass": false,
+      "warmup": false,
+      "context": true,
+      "audio_ms": 1190.0,
+      "web_max_stall_ms": 236.55999999999995,
+      "tail_cuts": [
+        1
+      ],
+      "retries": 0,
+      "error": null,
+      "label": "matchB-turns-01",
+      "source": "matchB-turns-01",
+      "slot": "s1_t07",
+      "part": "turns",
+      "audio": {
+        "label": "matchB-turns-01",
+        "batch": "matchB-turns-01",
+        "id": "s1_t07",
+        "tag": "s1_t07_s1_t07",
+        "group": "s1",
+        "eos": false,
+        "warmup": false,
+        "performance": false,
+        "failures": [
+          "unverified_history"
+        ],
+        "sha256": "b23183170e988105f2962c4f67bd7fb76934d3af9e0117f59d172e6e3beb8037",
+        "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+        "source_line": 7,
+        "retries": 0,
+        "tail_cuts": [
+          1
+        ],
+        "source_flags": [
+          "tail_cut"
+        ],
+        "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L7",
+        "run": "matchB-turns-01",
+        "merge": null,
+        "merge_line": 7,
+        "merge_source": null,
+        "reply": "好的，小明。现在你住在上海。",
+        "clause_text": "好的，小明。现在你住在上海。",
+        "failed_clauses": [],
+        "clause_vs_reply": {
+          "ref_chars": 11,
+          "hyp_chars": 11,
+          "edits": 0,
+          "cer": 0.0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "missing_sentences": [],
+          "repeated_sentences": [],
+          "dropped_spans": [],
+          "repeated_phrases": []
+        },
+        "flags": [],
+        "risks": [
+          "tail_cut"
+        ],
+        "excluded": [],
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t07_s1_t07.wav",
+        "wav_sha256": "1f7b80fdcf0467e6664574d28350de7f365b9748304dae6d29418226f903dc5e",
+        "wav_status": "ok",
+        "pcm_sha256": "2558d4042d9ec6d3d00508aa8a73293288067599c5b5c3cbe09db7291c5cea68",
+        "seconds": 1.19,
+        "digital_zero": false,
+        "quiet": false,
+        "peak_rms": 0.1255384244662,
+        "chunks": [
+          {
+            "start_sample": 0,
+            "end_sample": 28560,
+            "cut": "end",
+            "samples_16k": 19040,
+            "asr_input_sha256": "a8fea714ec5d1e104f40b719896d7697edb2f68c6b322e912fad1751f4ec0856"
+          }
+        ],
+        "clauses": [
+          {
+            "type": "tts_clause",
+            "epoch": 7,
+            "clause_idx": 0,
+            "text": "好的，",
+            "tts_ms": 436.82,
+            "sample_rate": 24000,
+            "audio_ms": 465.0,
+            "failed": false,
+            "speech_ms": 350.0,
+            "attempts": 1,
+            "tail_cut": false
+          },
+          {
+            "type": "tts_clause",
+            "epoch": 7,
+            "clause_idx": 1,
+            "text": "小明。现在你住在上海。",
+            "tts_ms": 1743.77,
+            "sample_rate": 24000,
+            "audio_ms": 725.0,
+            "failed": false,
+            "speech_ms": 455.0,
+            "attempts": 1,
+            "tail_cut": true
+          }
+        ],
+        "clause_total_matches": true,
+        "readback": [],
+        "scored": false,
+        "status": "absent"
+      },
+      "facts": {},
+      "review": [
+        "有尾裁记录，核是否损字"
+      ],
+      "errors": [
+        "unverified_history"
+      ],
+      "asr_events": [
+        "不对，我已经搬到上海了。以后请说我住在上海。"
+      ],
+      "llm_finals": [
+        "好的，小明。现在你住在上海。"
+      ],
+      "corruption": [],
+      "silent_clauses": [],
+      "partial_audio": false,
+      "reply_source": null,
+      "note": null
+    },
+    {
+      "id": "s1_t08",
+      "group": "s1",
+      "tag": "s1_t08_s1_t08",
+      "eos": false,
+      "eos_status": null,
+      "triggers": [
+        "text_question(sil=18)"
+      ],
+      "state_trace": [
+        {
+          "at_ms": 316.38,
+          "event": "thinking",
+          "epoch": 8,
+          "reason": "text_question(sil=18)"
+        },
+        {
+          "at_ms": 316.7,
+          "event": "asr_final",
+          "epoch": 8,
+          "reason": "text_question(sil=18)"
+        }
+      ],
+      "diagnostics": [],
+      "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+      "source_line": 8,
+      "ref": "那我现在住在哪里？",
+      "asr": [
+        "那我现在住在哪里？"
+      ],
+      "asr_edits": 0,
+      "reply": "你现在住在上海。",
+      "history_sha256": "27215a6827863b6d580c393362d6e499d7ddd6279fabbedfcf4e8cc36e9fe17b",
+      "history_commit": null,
+      "performance": false,
+      "identity_problems": [],
+      "failures": [
+        "unverified_history"
+      ],
+      "alias_pass": true,
+      "context_pass": false,
+      "warmup": false,
+      "context": true,
+      "audio_ms": 1640.0,
+      "web_max_stall_ms": 157.18999999999983,
+      "tail_cuts": [],
+      "retries": 0,
+      "error": null,
+      "label": "matchB-turns-01",
+      "source": "matchB-turns-01",
+      "slot": "s1_t08",
+      "part": "turns",
+      "audio": {
+        "label": "matchB-turns-01",
+        "batch": "matchB-turns-01",
+        "id": "s1_t08",
+        "tag": "s1_t08_s1_t08",
+        "group": "s1",
+        "eos": false,
+        "warmup": false,
+        "performance": false,
+        "failures": [
+          "unverified_history"
+        ],
+        "sha256": "058b4751122eb0c1c09917ac48a4732cfa62f70bc5af7233478de24c6bb43697",
+        "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+        "source_line": 8,
+        "retries": 0,
+        "tail_cuts": [],
+        "source_flags": [],
+        "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L8",
+        "run": "matchB-turns-01",
+        "merge": null,
+        "merge_line": 8,
+        "merge_source": null,
+        "reply": "你现在住在上海。",
+        "clause_text": "你现在住在上海。",
+        "failed_clauses": [],
+        "clause_vs_reply": {
+          "ref_chars": 7,
+          "hyp_chars": 7,
+          "edits": 0,
+          "cer": 0.0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "missing_sentences": [],
+          "repeated_sentences": [],
+          "dropped_spans": [],
+          "repeated_phrases": []
+        },
+        "flags": [],
+        "risks": [],
+        "excluded": [],
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t08_s1_t08.wav",
+        "wav_sha256": "0a9b6a69873a94de52a582f5e0886d80e9674f85ff6b4856dad764a189adb56a",
+        "wav_status": "ok",
+        "pcm_sha256": "8cbc50f5c794036e8a741e047033c37b2a856f8388539cadc1d2d29dae10c07e",
+        "seconds": 1.64,
+        "digital_zero": false,
+        "quiet": false,
+        "peak_rms": 0.20038935980705702,
+        "chunks": [
+          {
+            "start_sample": 0,
+            "end_sample": 39360,
+            "cut": "end",
+            "samples_16k": 26240,
+            "asr_input_sha256": "d13318fd1fb02f7177ca45fceb26731e65ec20beb77dcad2599cc0a3a111516a"
+          }
+        ],
+        "clauses": [
+          {
+            "type": "tts_clause",
+            "epoch": 8,
+            "clause_idx": 0,
+            "text": "你现在住在",
+            "tts_ms": 1092.91,
+            "sample_rate": 24000,
+            "audio_ms": 930.0,
+            "failed": false,
+            "speech_ms": 860.0,
+            "attempts": 1,
+            "tail_cut": false
+          },
+          {
+            "type": "tts_clause",
+            "epoch": 8,
+            "clause_idx": 1,
+            "text": "上海。",
+            "tts_ms": 731.57,
+            "sample_rate": 24000,
+            "audio_ms": 710.0,
+            "failed": false,
+            "speech_ms": 420.0,
+            "attempts": 1,
+            "tail_cut": false
+          }
+        ],
+        "clause_total_matches": true,
+        "readback": [],
+        "scored": false,
+        "status": "absent"
+      },
+      "facts": {},
+      "review": [],
+      "errors": [
+        "unverified_history"
+      ],
+      "asr_events": [
+        "那我现在住在哪里？"
+      ],
+      "llm_finals": [
+        "你现在住在上海。"
+      ],
+      "corruption": [],
+      "silent_clauses": [],
+      "partial_audio": false,
+      "reply_source": null,
+      "note": null
+    },
+    {
+      "id": "s1_t09",
+      "group": "s1",
+      "tag": "s1_t09_s1_t09",
+      "eos": false,
+      "eos_status": null,
+      "triggers": [
+        "text_question(sil=30)"
+      ],
+      "state_trace": [
+        {
+          "at_ms": 518.2,
+          "event": "thinking",
+          "epoch": 9,
+          "reason": "text_question(sil=30)"
+        },
+        {
+          "at_ms": 518.52,
+          "event": "asr_final",
+          "epoch": 9,
+          "reason": "text_question(sil=30)"
+        }
+      ],
+      "diagnostics": [
+        "转写 21 字，编辑 1/21",
+        "TTS 重试 2 次",
+        "网页首响 3198.85 ms"
+      ],
+      "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+      "source_line": 9,
+      "ref": "请总结一下我的情况：名字、城市和忌口分别是什么？",
+      "asr": [
+        "请总结一下我的情况：名字、城市和籍口分别是什么？"
+      ],
+      "asr_edits": 1,
+      "reply": "你的名字是小明，住在上海，不能吃香菜。",
+      "history_sha256": "0d6d2b487f7fa4060ac83d2857cd68578b6b7e0c18ea3151b8163f2acdff702e",
+      "history_commit": null,
+      "performance": false,
+      "identity_problems": [],
+      "failures": [
+        "unverified_history"
+      ],
+      "alias_pass": true,
+      "context_pass": false,
+      "warmup": false,
+      "context": true,
+      "audio_ms": 3195.0,
+      "web_max_stall_ms": 289.07000000000016,
+      "tail_cuts": [],
+      "retries": 2,
+      "error": null,
+      "label": "matchB-turns-01",
+      "source": "matchB-turns-01",
+      "slot": "s1_t09",
+      "part": "turns",
+      "audio": {
+        "label": "matchB-turns-01",
+        "batch": "matchB-turns-01",
+        "id": "s1_t09",
+        "tag": "s1_t09_s1_t09",
+        "group": "s1",
+        "eos": false,
+        "warmup": false,
+        "performance": false,
+        "failures": [
+          "unverified_history"
+        ],
+        "sha256": "39078b3c5ed6789edf1bdd14111117ea2821967bd1e261e2e2e90f7446e2501f",
+        "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+        "source_line": 9,
+        "retries": 2,
+        "tail_cuts": [],
+        "source_flags": [
+          "asr_nonexact",
+          "tts_retry"
+        ],
+        "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L9",
+        "run": "matchB-turns-01",
+        "merge": null,
+        "merge_line": 9,
+        "merge_source": null,
+        "reply": "你的名字是小明，住在上海，不能吃香菜。",
+        "clause_text": "你的名字是小明，住在上海，不能吃香菜。",
+        "failed_clauses": [],
+        "clause_vs_reply": {
+          "ref_chars": 16,
+          "hyp_chars": 16,
+          "edits": 0,
+          "cer": 0.0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "missing_sentences": [],
+          "repeated_sentences": [],
+          "dropped_spans": [],
+          "repeated_phrases": []
+        },
+        "flags": [],
+        "risks": [],
+        "excluded": [],
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t09_s1_t09.wav",
+        "wav_sha256": "8549470ad16fccacb3ac61b951cde4b400b7ac34fb681e9719d057ed111fb92b",
+        "wav_status": "ok",
+        "pcm_sha256": "d64bdba6bac2737bdf8d7fb88affddf29bad8962fcd5abdcf8c560aa788f11c3",
+        "seconds": 3.195,
+        "digital_zero": false,
+        "quiet": false,
+        "peak_rms": 0.14575593764270353,
+        "chunks": [
+          {
+            "start_sample": 0,
+            "end_sample": 76680,
+            "cut": "end",
+            "samples_16k": 51120,
+            "asr_input_sha256": "4d2d3b426d678783a1684846d3460d60ead215b70065c96656cedf40be5bbada"
+          }
+        ],
+        "clauses": [
+          {
+            "type": "tts_clause",
+            "epoch": 9,
+            "clause_idx": 0,
+            "text": "你的名字",
+            "tts_ms": 3160.78,
+            "sample_rate": 24000,
+            "audio_ms": 895.0,
+            "failed": false,
+            "speech_ms": 625.0,
+            "attempts": 3,
+            "tail_cut": false
+          },
+          {
+            "type": "tts_clause",
+            "epoch": 9,
+            "clause_idx": 1,
+            "text": "是小明，",
+            "tts_ms": 549.3,
+            "sample_rate": 24000,
+            "audio_ms": 720.0,
+            "failed": false,
+            "speech_ms": 605.0,
+            "attempts": 1,
+            "tail_cut": false
+          },
+          {
+            "type": "tts_clause",
+            "epoch": 9,
+            "clause_idx": 2,
+            "text": "住在上海，",
+            "tts_ms": 550.68,
+            "sample_rate": 24000,
+            "audio_ms": 715.0,
+            "failed": false,
+            "speech_ms": 620.0,
+            "attempts": 1,
+            "tail_cut": false
+          },
+          {
+            "type": "tts_clause",
+            "epoch": 9,
+            "clause_idx": 3,
+            "text": "不能吃香菜。",
+            "tts_ms": 733.25,
+            "sample_rate": 24000,
+            "audio_ms": 865.0,
+            "failed": false,
+            "speech_ms": 735.0,
+            "attempts": 1,
+            "tail_cut": false
+          }
+        ],
+        "clause_total_matches": true,
+        "readback": [],
+        "scored": false,
+        "status": "absent"
+      },
+      "facts": {},
+      "review": [
+        "输入识别有字差，核对意图"
+      ],
+      "errors": [
+        "unverified_history"
+      ],
+      "asr_events": [
+        "请总结一下我的情况：名字、城市和籍口分别是什么？"
+      ],
+      "llm_finals": [
+        "你的名字是小明，住在上海，不能吃香菜。"
+      ],
+      "corruption": [],
+      "silent_clauses": [],
+      "partial_audio": false,
+      "reply_source": null,
+      "note": null
+    },
+    {
+      "id": "s1_t10",
+      "group": "s1",
+      "tag": "s1_t10_s1_t10",
+      "eos": false,
+      "eos_status": null,
+      "triggers": [
+        "text_question(sil=25)"
+      ],
+      "state_trace": [
+        {
+          "at_ms": 448.79,
+          "event": "thinking",
+          "epoch": 10,
+          "reason": "text_question(sil=25)"
+        },
+        {
+          "at_ms": 449.27,
+          "event": "asr_final",
+          "epoch": 10,
+          "reason": "text_question(sil=25)"
+        }
+      ],
+      "diagnostics": [],
+      "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+      "source_line": 10,
+      "ref": "我原来住在北京，现在还在北京吗？",
+      "asr": [
+        "我原来住在北京，现在还在北京吗？"
+      ],
+      "asr_edits": 0,
+      "reply": "你之前住在北京，但现在住在上海。",
+      "history_sha256": "1459bd522825bce91a10522d3a42a30095336400c1f5ce392bedbf02d33a4be5",
+      "history_commit": null,
+      "performance": false,
+      "identity_problems": [],
+      "failures": [
+        "unverified_history"
+      ],
+      "alias_pass": false,
+      "context_pass": false,
+      "warmup": false,
+      "context": true,
+      "audio_ms": 3110.0,
+      "web_max_stall_ms": 510.35000000000014,
+      "tail_cuts": [],
+      "retries": 0,
+      "error": null,
+      "label": "matchB-turns-01",
+      "source": "matchB-turns-01",
+      "slot": "s1_t10",
+      "part": "turns",
+      "audio": {
+        "label": "matchB-turns-01",
+        "batch": "matchB-turns-01",
+        "id": "s1_t10",
+        "tag": "s1_t10_s1_t10",
+        "group": "s1",
+        "eos": false,
+        "warmup": false,
+        "performance": false,
+        "failures": [
+          "unverified_history"
+        ],
+        "sha256": "633ed5d0dfb72cf280d3855f2c5dc86b2551977918596a5927a5520b67208dec",
+        "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+        "source_line": 10,
+        "retries": 0,
+        "tail_cuts": [],
+        "source_flags": [
+          "worst_ms>300",
+          "stall_ms>500",
+          "context_miss"
+        ],
+        "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L10",
+        "run": "matchB-turns-01",
+        "merge": null,
+        "merge_line": 10,
+        "merge_source": null,
+        "reply": "你之前住在北京，但现在住在上海。",
+        "clause_text": "你之前住在北京，但现在住在上海。",
+        "failed_clauses": [],
+        "clause_vs_reply": {
+          "ref_chars": 14,
+          "hyp_chars": 14,
+          "edits": 0,
+          "cer": 0.0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "missing_sentences": [],
+          "repeated_sentences": [],
+          "dropped_spans": [],
+          "repeated_phrases": []
+        },
+        "flags": [],
+        "risks": [],
+        "excluded": [],
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t10_s1_t10.wav",
+        "wav_sha256": "49e33e36d07bdcf7c5a5d197a55affb6eac81be2a24d1e89bfd6cf89690ef927",
+        "wav_status": "ok",
+        "pcm_sha256": "e962bdd0d665d0ab0ae86bc1907d521c878edb1fd57721930c70c237d2dbebc7",
+        "seconds": 3.11,
+        "digital_zero": false,
+        "quiet": false,
+        "peak_rms": 0.16406153942812793,
+        "chunks": [
+          {
+            "start_sample": 0,
+            "end_sample": 74640,
+            "cut": "end",
+            "samples_16k": 49760,
+            "asr_input_sha256": "fb2aa20139a4548b556f138147b8ee970008a5a54b119caa47aede40a1a9193a"
+          }
+        ],
+        "clauses": [
+          {
+            "type": "tts_clause",
+            "epoch": 10,
+            "clause_idx": 0,
+            "text": "你之前",
+            "tts_ms": 1191.81,
+            "sample_rate": 24000,
+            "audio_ms": 1030.0,
+            "failed": false,
+            "speech_ms": 660.0,
+            "attempts": 1,
+            "tail_cut": false
+          },
+          {
+            "type": "tts_clause",
+            "epoch": 10,
+            "clause_idx": 1,
+            "text": "住在北京，",
+            "tts_ms": 642.8,
+            "sample_rate": 24000,
+            "audio_ms": 880.0,
+            "failed": false,
+            "speech_ms": 610.0,
+            "attempts": 1,
+            "tail_cut": false
+          },
+          {
+            "type": "tts_clause",
+            "epoch": 10,
+            "clause_idx": 2,
+            "text": "但现在住在上海。",
+            "tts_ms": 870.08,
+            "sample_rate": 24000,
+            "audio_ms": 1200.0,
+            "failed": false,
+            "speech_ms": 1085.0,
+            "attempts": 1,
+            "tail_cut": false
+          }
+        ],
+        "clause_total_matches": true,
+        "readback": [],
+        "scored": false,
+        "status": "absent"
+      },
+      "facts": {},
+      "review": [
+        "活动期间排播缺口至少 300 ms",
+        "历史关键词未通过，核同义表达或答错"
+      ],
+      "errors": [
+        "unverified_history"
+      ],
+      "asr_events": [
+        "我原来住在北京，现在还在北京吗？"
+      ],
+      "llm_finals": [
+        "你之前住在北京，但现在住在上海。"
+      ],
+      "corruption": [],
+      "silent_clauses": [],
+      "partial_audio": false,
+      "reply_source": null,
+      "note": null
+    },
+    {
+      "id": "s1_t11",
+      "group": "s1",
+      "tag": "s1_t11_s1_t11",
+      "eos": false,
+      "eos_status": null,
+      "triggers": [
+        "text_question(sil=25)"
+      ],
+      "state_trace": [
+        {
+          "at_ms": 430.93,
+          "event": "thinking",
+          "epoch": 11,
+          "reason": "text_question(sil=25)"
+        },
+        {
+          "at_ms": 431.23,
+          "event": "asr_final",
+          "epoch": 11,
+          "reason": "text_question(sil=25)"
+        }
+      ],
+      "diagnostics": [],
+      "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+      "source_line": 11,
+      "ref": "对了，把我的名字改成小刚吧。",
+      "asr": [
+        "对了，把我的名字改成小刚吧。"
+      ],
+      "asr_edits": 0,
+      "reply": "好的，小刚。",
+      "history_sha256": "9f0e7a689724614d8941c083dfeb365861542610d59402512a1420999b6628d1",
+      "history_commit": null,
+      "performance": false,
+      "identity_problems": [],
+      "failures": [
+        "unverified_history"
+      ],
+      "alias_pass": true,
+      "context_pass": false,
+      "warmup": false,
+      "context": true,
+      "audio_ms": 1015.0,
+      "web_max_stall_ms": 99.41000000000008,
+      "tail_cuts": [],
+      "retries": 0,
+      "error": null,
+      "label": "matchB-turns-01",
+      "source": "matchB-turns-01",
+      "slot": "s1_t11",
+      "part": "turns",
+      "audio": {
+        "label": "matchB-turns-01",
+        "batch": "matchB-turns-01",
+        "id": "s1_t11",
+        "tag": "s1_t11_s1_t11",
+        "group": "s1",
+        "eos": false,
+        "warmup": false,
+        "performance": false,
+        "failures": [
+          "unverified_history"
+        ],
+        "sha256": "8613f47d921ce1c30b9c540b5b263dae605f88dc87a2af6d77e2a787d12094d7",
+        "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+        "source_line": 11,
+        "retries": 0,
+        "tail_cuts": [],
+        "source_flags": [],
+        "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L11",
+        "run": "matchB-turns-01",
+        "merge": null,
+        "merge_line": 11,
+        "merge_source": null,
+        "reply": "好的，小刚。",
+        "clause_text": "好的，小刚。",
+        "failed_clauses": [],
+        "clause_vs_reply": {
+          "ref_chars": 4,
+          "hyp_chars": 4,
+          "edits": 0,
+          "cer": 0.0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "missing_sentences": [],
+          "repeated_sentences": [],
+          "dropped_spans": [],
+          "repeated_phrases": []
+        },
+        "flags": [],
+        "risks": [],
+        "excluded": [],
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t11_s1_t11.wav",
+        "wav_sha256": "65a1d74f35e03880e749bcdaf7749a2cf028093267589e9d3cc5c7f3c649a2b3",
+        "wav_status": "ok",
+        "pcm_sha256": "64fa368d82de3a90b2ecec592337562bc0349f38e6edd6523ce98d35785e099b",
+        "seconds": 1.015,
+        "digital_zero": false,
+        "quiet": false,
+        "peak_rms": 0.10815283153264595,
+        "chunks": [
+          {
+            "start_sample": 0,
+            "end_sample": 24360,
+            "cut": "end",
+            "samples_16k": 16240,
+            "asr_input_sha256": "ad05c36550f30e9870cb56a66879658e84ee4d4500b82cb880a84731fd9c6e0a"
+          }
+        ],
+        "clauses": [
+          {
+            "type": "tts_clause",
+            "epoch": 11,
+            "clause_idx": 0,
+            "text": "好的，",
+            "tts_ms": 440.31,
+            "sample_rate": 24000,
+            "audio_ms": 465.0,
+            "failed": false,
+            "speech_ms": 350.0,
+            "attempts": 1,
+            "tail_cut": false
+          },
+          {
+            "type": "tts_clause",
+            "epoch": 11,
+            "clause_idx": 1,
+            "text": "小刚。",
+            "tts_ms": 413.85,
+            "sample_rate": 24000,
+            "audio_ms": 550.0,
+            "failed": false,
+            "speech_ms": 450.0,
+            "attempts": 1,
+            "tail_cut": false
+          }
+        ],
+        "clause_total_matches": true,
+        "readback": [],
+        "scored": false,
+        "status": "absent"
+      },
+      "facts": {},
+      "review": [],
+      "errors": [
+        "unverified_history"
+      ],
+      "asr_events": [
+        "对了，把我的名字改成小刚吧。"
+      ],
+      "llm_finals": [
+        "好的，小刚。"
+      ],
+      "corruption": [],
+      "silent_clauses": [],
+      "partial_audio": false,
+      "reply_source": null,
+      "note": null
+    },
+    {
+      "id": "s1_t12",
+      "group": "s1",
+      "tag": "s1_t12_s1_t12",
+      "eos": false,
+      "eos_status": null,
+      "triggers": [
+        "text_question(sil=17)"
+      ],
+      "state_trace": [
+        {
+          "at_ms": 299.09,
+          "event": "thinking",
+          "epoch": 12,
+          "reason": "text_question(sil=17)"
+        },
+        {
+          "at_ms": 299.41,
+          "event": "asr_final",
+          "epoch": 12,
+          "reason": "text_question(sil=17)"
+        }
+      ],
+      "diagnostics": [],
+      "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+      "source_line": 12,
+      "ref": "那我现在叫什么？",
+      "asr": [
+        "那我现在叫什么？"
+      ],
+      "asr_edits": 0,
+      "reply": "你现在叫小刚。",
+      "history_sha256": "99ddc4e42be308cdbbf0e7238dcf90ad1c49d822b85999ed24fca195bc0eeb5a",
+      "history_commit": null,
+      "performance": false,
+      "identity_problems": [],
+      "failures": [
+        "unverified_history"
+      ],
+      "alias_pass": true,
+      "context_pass": false,
+      "warmup": false,
+      "context": true,
+      "audio_ms": 1090.0,
+      "web_max_stall_ms": 0,
+      "tail_cuts": [],
+      "retries": 0,
+      "error": null,
+      "label": "matchB-turns-01",
+      "source": "matchB-turns-01",
+      "slot": "s1_t12",
+      "part": "turns",
+      "audio": {
+        "label": "matchB-turns-01",
+        "batch": "matchB-turns-01",
+        "id": "s1_t12",
+        "tag": "s1_t12_s1_t12",
+        "group": "s1",
+        "eos": false,
+        "warmup": false,
+        "performance": false,
+        "failures": [
+          "unverified_history"
+        ],
+        "sha256": "289f32d77a64ce354ebe9f53e47312bad32eca927d121ba86535778b1bdfbf28",
+        "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+        "source_line": 12,
+        "retries": 0,
+        "tail_cuts": [],
+        "source_flags": [],
+        "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L12",
+        "run": "matchB-turns-01",
+        "merge": null,
+        "merge_line": 12,
+        "merge_source": null,
+        "reply": "你现在叫小刚。",
+        "clause_text": "你现在叫小刚。",
+        "failed_clauses": [],
+        "clause_vs_reply": {
+          "ref_chars": 6,
+          "hyp_chars": 6,
+          "edits": 0,
+          "cer": 0.0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "missing_sentences": [],
+          "repeated_sentences": [],
+          "dropped_spans": [],
+          "repeated_phrases": []
+        },
+        "flags": [],
+        "risks": [],
+        "excluded": [],
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t12_s1_t12.wav",
+        "wav_sha256": "f53529115793afbacb46a7676b5a8f61959163e5df95f683b2f196d86ea7e0b6",
+        "wav_status": "ok",
+        "pcm_sha256": "0f3d1b742f45e9b9765580f46180a39743282f489a8b0c8084ec207a3e4e998c",
+        "seconds": 1.09,
+        "digital_zero": false,
+        "quiet": false,
+        "peak_rms": 0.17076546663984413,
+        "chunks": [
+          {
+            "start_sample": 0,
+            "end_sample": 26160,
+            "cut": "end",
+            "samples_16k": 17440,
+            "asr_input_sha256": "47d302a8489ab2f296233ef3d3faf5e551bf79562145c888c2c63d0fd00fafbb"
+          }
+        ],
+        "clauses": [
+          {
+            "type": "tts_clause",
+            "epoch": 12,
+            "clause_idx": 0,
+            "text": "你现在叫小",
+            "tts_ms": 808.68,
+            "sample_rate": 24000,
+            "audio_ms": 690.0,
+            "failed": false,
+            "speech_ms": 610.0,
+            "attempts": 1,
+            "tail_cut": false
+          },
+          {
+            "type": "tts_clause",
+            "epoch": 12,
+            "clause_idx": 1,
+            "text": "刚。",
+            "tts_ms": 301.94,
+            "sample_rate": 24000,
+            "audio_ms": 400.0,
+            "failed": false,
+            "speech_ms": 215.0,
+            "attempts": 1,
+            "tail_cut": false
+          }
+        ],
+        "clause_total_matches": true,
+        "readback": [],
+        "scored": false,
+        "status": "absent"
+      },
+      "facts": {},
+      "review": [],
+      "errors": [
+        "unverified_history"
+      ],
+      "asr_events": [
+        "那我现在叫什么？"
+      ],
+      "llm_finals": [
+        "你现在叫小刚。"
+      ],
+      "corruption": [],
+      "silent_clauses": [],
+      "partial_audio": false,
+      "reply_source": null,
+      "note": null
+    },
+    {
+      "id": "s1_t13",
+      "group": "s1",
+      "tag": "s1_t13_s1_t13",
+      "eos": false,
+      "eos_status": null,
+      "triggers": [
+        "text_request(sil=48)"
+      ],
+      "state_trace": [
+        {
+          "at_ms": 805.73,
+          "event": "thinking",
+          "epoch": 13,
+          "reason": "text_request(sil=48)"
+        },
+        {
+          "at_ms": 806.05,
+          "event": "asr_final",
+          "epoch": 13,
+          "reason": "text_request(sil=48)"
+        }
+      ],
+      "diagnostics": [],
+      "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+      "source_line": 13,
+      "ref": "请用一句话总结现在的情况：包括我的名字、城市和忌口。",
+      "asr": [
+        "请用一句话总结现在的情况，包括我的名字、城市和忌口。"
+      ],
+      "asr_edits": 0,
+      "reply": "你现在叫小刚，住在上海，不能吃香菜。",
+      "history_sha256": "45cc705607ef94d19d2e86cb5f4d20cfa8751e85d349f0691b2b14c678e54d69",
+      "history_commit": null,
+      "performance": false,
+      "identity_problems": [],
+      "failures": [
+        "unverified_history"
+      ],
+      "alias_pass": true,
+      "context_pass": false,
+      "warmup": false,
+      "context": true,
+      "audio_ms": 2750.0,
+      "web_max_stall_ms": 61.36000000000013,
+      "tail_cuts": [],
+      "retries": 0,
+      "error": null,
+      "label": "matchB-turns-01",
+      "source": "matchB-turns-01",
+      "slot": "s1_t13",
+      "part": "turns",
+      "audio": {
+        "label": "matchB-turns-01",
+        "batch": "matchB-turns-01",
+        "id": "s1_t13",
+        "tag": "s1_t13_s1_t13",
+        "group": "s1",
+        "eos": false,
+        "warmup": false,
+        "performance": false,
+        "failures": [
+          "unverified_history"
+        ],
+        "sha256": "4932d050b4c0dd873544e792568d7b9a00276627079d8eff3f06b2f2f4bbed21",
+        "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+        "source_line": 13,
+        "retries": 0,
+        "tail_cuts": [],
+        "source_flags": [],
+        "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L13",
+        "run": "matchB-turns-01",
+        "merge": null,
+        "merge_line": 13,
+        "merge_source": null,
+        "reply": "你现在叫小刚，住在上海，不能吃香菜。",
+        "clause_text": "你现在叫小刚，住在上海，不能吃香菜。",
+        "failed_clauses": [],
+        "clause_vs_reply": {
+          "ref_chars": 15,
+          "hyp_chars": 15,
+          "edits": 0,
+          "cer": 0.0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "missing_sentences": [],
+          "repeated_sentences": [],
+          "dropped_spans": [],
+          "repeated_phrases": []
+        },
+        "flags": [],
+        "risks": [],
+        "excluded": [],
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t13_s1_t13.wav",
+        "wav_sha256": "e4b92401bf162f41fddd24dce734f9c2e677dc4534eea4cd520f4ec9b6cbb834",
+        "wav_status": "ok",
+        "pcm_sha256": "c8bf9b0d25b0eb0b75904a29e728b9326ad95f962b277c969946af0d55e8a19b",
+        "seconds": 2.75,
+        "digital_zero": false,
+        "quiet": false,
+        "peak_rms": 0.18519482905243578,
+        "chunks": [
+          {
+            "start_sample": 0,
+            "end_sample": 66000,
+            "cut": "end",
+            "samples_16k": 44000,
+            "asr_input_sha256": "268a9ee2f92831e8115489d0fa2ad5dcf2c382adb10cb7b8447b1a468fd83bec"
+          }
+        ],
+        "clauses": [
+          {
+            "type": "tts_clause",
+            "epoch": 13,
+            "clause_idx": 0,
+            "text": "你现在叫小",
+            "tts_ms": 809.01,
+            "sample_rate": 24000,
+            "audio_ms": 690.0,
+            "failed": false,
+            "speech_ms": 610.0,
+            "attempts": 1,
+            "tail_cut": false
+          },
+          {
+            "type": "tts_clause",
+            "epoch": 13,
+            "clause_idx": 1,
+            "text": "刚，住在上海，",
+            "tts_ms": 1141.72,
+            "sample_rate": 24000,
+            "audio_ms": 1195.0,
+            "failed": false,
+            "speech_ms": 925.0,
+            "attempts": 1,
+            "tail_cut": false
+          },
+          {
+            "type": "tts_clause",
+            "epoch": 13,
+            "clause_idx": 2,
+            "text": "不能吃香菜。",
+            "tts_ms": 734.33,
+            "sample_rate": 24000,
+            "audio_ms": 865.0,
+            "failed": false,
+            "speech_ms": 735.0,
+            "attempts": 1,
+            "tail_cut": false
+          }
+        ],
+        "clause_total_matches": true,
+        "readback": [],
+        "scored": false,
+        "status": "absent"
+      },
+      "facts": {},
+      "review": [],
+      "errors": [
+        "unverified_history"
+      ],
+      "asr_events": [
+        "请用一句话总结现在的情况，包括我的名字、城市和忌口。"
+      ],
+      "llm_finals": [
+        "你现在叫小刚，住在上海，不能吃香菜。"
+      ],
+      "corruption": [],
+      "silent_clauses": [],
+      "partial_audio": false,
+      "reply_source": null,
+      "note": null
+    },
+    {
+      "id": "s1_t14",
+      "group": "s1",
+      "tag": "s1_t14_s1_t14",
+      "eos": false,
+      "eos_status": null,
+      "triggers": [
+        "text_question(sil=29)"
+      ],
+      "state_trace": [
+        {
+          "at_ms": 516.98,
+          "event": "thinking",
+          "epoch": 14,
+          "reason": "text_question(sil=29)"
+        },
+        {
+          "at_ms": 517.33,
+          "event": "asr_final",
+          "epoch": 14,
+          "reason": "text_question(sil=29)"
+        }
+      ],
+      "diagnostics": [],
+      "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+      "source_line": 14,
+      "ref": "最后确认一下：我叫什么，住在哪里，不能吃什么？",
+      "asr": [
+        "最后确认一下，我叫什么，住在哪里，不能吃什么。"
+      ],
+      "asr_edits": 0,
+      "reply": "你现在叫小刚，住在上海，不能吃香菜。",
+      "history_sha256": "308852924e902beef6da24cb624507a401a92a1d87b79992696ee75ee658f053",
+      "history_commit": null,
+      "performance": false,
+      "identity_problems": [],
+      "failures": [
+        "unverified_history"
+      ],
+      "alias_pass": true,
+      "context_pass": false,
+      "warmup": false,
+      "context": true,
+      "audio_ms": 2750.0,
+      "web_max_stall_ms": 61.98999999999978,
+      "tail_cuts": [],
+      "retries": 0,
+      "error": null,
+      "label": "matchB-turns-01",
+      "source": "matchB-turns-01",
+      "slot": "s1_t14",
+      "part": "turns",
+      "audio": {
+        "label": "matchB-turns-01",
+        "batch": "matchB-turns-01",
+        "id": "s1_t14",
+        "tag": "s1_t14_s1_t14",
+        "group": "s1",
+        "eos": false,
+        "warmup": false,
+        "performance": false,
+        "failures": [
+          "unverified_history"
+        ],
+        "sha256": "de491d1455eae7b353338d8ca733d87d52893beb65a104a83bd9e27eb6e340a5",
+        "source_voice_sha256": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+        "source_line": 14,
+        "retries": 0,
+        "tail_cuts": [],
+        "source_flags": [],
+        "source": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl#L14",
+        "run": "matchB-turns-01",
+        "merge": null,
+        "merge_line": 14,
+        "merge_source": null,
+        "reply": "你现在叫小刚，住在上海，不能吃香菜。",
+        "clause_text": "你现在叫小刚，住在上海，不能吃香菜。",
+        "failed_clauses": [],
+        "clause_vs_reply": {
+          "ref_chars": 15,
+          "hyp_chars": 15,
+          "edits": 0,
+          "cer": 0.0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "missing_sentences": [],
+          "repeated_sentences": [],
+          "dropped_spans": [],
+          "repeated_phrases": []
+        },
+        "flags": [],
+        "risks": [],
+        "excluded": [],
+        "wav": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t14_s1_t14.wav",
+        "wav_sha256": "e4b92401bf162f41fddd24dce734f9c2e677dc4534eea4cd520f4ec9b6cbb834",
+        "wav_status": "ok",
+        "pcm_sha256": "c8bf9b0d25b0eb0b75904a29e728b9326ad95f962b277c969946af0d55e8a19b",
+        "seconds": 2.75,
+        "digital_zero": false,
+        "quiet": false,
+        "peak_rms": 0.18519482905243578,
+        "chunks": [
+          {
+            "start_sample": 0,
+            "end_sample": 66000,
+            "cut": "end",
+            "samples_16k": 44000,
+            "asr_input_sha256": "268a9ee2f92831e8115489d0fa2ad5dcf2c382adb10cb7b8447b1a468fd83bec"
+          }
+        ],
+        "clauses": [
+          {
+            "type": "tts_clause",
+            "epoch": 14,
+            "clause_idx": 0,
+            "text": "你现在叫小",
+            "tts_ms": 806.94,
+            "sample_rate": 24000,
+            "audio_ms": 690.0,
+            "failed": false,
+            "speech_ms": 610.0,
+            "attempts": 1,
+            "tail_cut": false
+          },
+          {
+            "type": "tts_clause",
+            "epoch": 14,
+            "clause_idx": 1,
+            "text": "刚，住在上海，",
+            "tts_ms": 1145.67,
+            "sample_rate": 24000,
+            "audio_ms": 1195.0,
+            "failed": false,
+            "speech_ms": 925.0,
+            "attempts": 1,
+            "tail_cut": false
+          },
+          {
+            "type": "tts_clause",
+            "epoch": 14,
+            "clause_idx": 2,
+            "text": "不能吃香菜。",
+            "tts_ms": 735.88,
+            "sample_rate": 24000,
+            "audio_ms": 865.0,
+            "failed": false,
+            "speech_ms": 735.0,
+            "attempts": 1,
+            "tail_cut": false
+          }
+        ],
+        "clause_total_matches": true,
+        "readback": [],
+        "scored": false,
+        "status": "absent"
+      },
+      "facts": {},
+      "review": [],
+      "errors": [
+        "unverified_history"
+      ],
+      "asr_events": [
+        "最后确认一下，我叫什么，住在哪里，不能吃什么。"
+      ],
+      "llm_finals": [
+        "你现在叫小刚，住在上海，不能吃香菜。"
+      ],
+      "corruption": [],
+      "silent_clauses": [],
+      "partial_audio": false,
+      "reply_source": null,
+      "note": null
+    }
+  ],
+  "sha256": {
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/quality_review/semantic_audit.py": "0b672b0f812c550de376195b5a5dbf75ff3f9db6430482c112b3ab17ea05e21d",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/voice_report.py": "f6c42d797c06331bec8d7df89f142ef8e51db6b36b8e425045a43abf203890a5",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/assess.py": "5c02966d7d93def0554ffc36fe14486c92fe7bdbd89b32eb45a7bcb6fe63bfc3",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/voice_readback.py": "316140aa299733535fd6b5b0d9ecc31c62c9ce256fcaa6932b8cba263872bf72",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/readback/readback.py": "96470202ad29ec9306969ddc9539382f39d7449e82b3e48bca7fedb91121c374",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/readback/score.py": "fed61959fa5b2cae78c5680d0664743ff67363564d5cf9be91f0334e60c7109a",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/playout.py": "61569f815105924cdba29c1c140716c4c2b0dcfe81005e1ad5a26afd7bd5e2ef",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/catalog.json": "8df46384f28351c87e7bc73077d9d0f937e4331506943e13e3b45b4f8c223f2a",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/quality_review/semantic_reviews.json": "3b1b1aba63cbb671309015c8700cb2bcab3cd816de59ddec5ffa9341970a1bc4",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/invocation.json": "dede4f98ca38d134ab2358dbe0838b05987422670115d473ea4d0644e8b6225e",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/voice.jsonl": "d8365d228e93aeebfbbdeb9f625604245612a8253a0bc238cf01cb44ddd2befb",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/env.json": "663eebf84ec24df5fce8d63399264509f13fac60103a64fcad3fce783a48353b",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/sha.json": "a41f8c9f6f8551548cecfb9ce8fbd09f673f5421ed4bf407253bd976e01a6506",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t01_s1_t01.wav": "a5306700dd4250c5eb1b656972f1eb9a447e1133540e73f283a04db7ca3af2e2",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t02_s1_t02.wav": "c26f42f606cf093c445ee641d642de134ae2bdfbdfe7bdb9788cab8828ccd063",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t03_s1_t03.wav": "6066a4c5e1c59e4c1b08b61850cdba6f963f2df084652eb43ad52c292dfe5d71",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t04_s1_t04.wav": "1707baf885860c1983060fc1c39a5700d32b610df53d59a6f621b1d203aaacb4",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t05_s1_t05.wav": "d0f6c9735c681259f28ab264e12b078b94798b428ed17eed3407fd60965cbe29",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t06_s1_t06.wav": "4cd268d5579ddaac054cd60eaf3edc5e1a63b8d3b66d1a006e8c45fefb1ed2f4",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t07_s1_t07.wav": "1f7b80fdcf0467e6664574d28350de7f365b9748304dae6d29418226f903dc5e",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t08_s1_t08.wav": "0a9b6a69873a94de52a582f5e0886d80e9674f85ff6b4856dad764a189adb56a",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t09_s1_t09.wav": "8549470ad16fccacb3ac61b951cde4b400b7ac34fb681e9719d057ed111fb92b",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t10_s1_t10.wav": "49e33e36d07bdcf7c5a5d197a55affb6eac81be2a24d1e89bfd6cf89690ef927",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t11_s1_t11.wav": "65a1d74f35e03880e749bcdaf7749a2cf028093267589e9d3cc5c7f3c649a2b3",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t12_s1_t12.wav": "f53529115793afbacb46a7676b5a8f61959163e5df95f683b2f196d86ea7e0b6",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t13_s1_t13.wav": "e4b92401bf162f41fddd24dce734f9c2e677dc4534eea4cd520f4ec9b6cbb834",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchB-turns-01/s1_t14_s1_t14.wav": "e4b92401bf162f41fddd24dce734f9c2e677dc4534eea4cd520f4ec9b6cbb834"
+  },
+  "unmatched_readback": []
+}

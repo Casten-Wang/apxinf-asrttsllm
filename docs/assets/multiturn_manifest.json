@@ -1,0 +1,824 @@
+{
+  "suite": "suite3_multiturn_audio_quality",
+  "created": "2026-12-18",
+  "warmup_turns_per_scenario": 2,
+  "measured_turns_per_scenario": 12,
+  "total_turns_per_scenario": 14,
+  "utterance_mix": "statement/question/request/ellipsis/open-prefix + injected mid-utterance pauses (450/500/600ms)",
+  "scenarios": [
+    {
+      "name": "s1_t01",
+      "scenario": "s1",
+      "turn": 1,
+      "position": "warmup",
+      "role": "statement",
+      "wav": "wavs/s1_t01.wav",
+      "reference_text": "你好，请记住几件事：我叫小明，我住在北京，我最喜欢的水果是芒果。",
+      "expected_keywords": [
+        "小明",
+        "北京",
+        "芒果"
+      ],
+      "utterance_kind": "setup_statement",
+      "pause_ms": 0,
+      "expect_all_alias_groups": [],
+      "forbid_alias_groups": [],
+      "grading_note": "setup turn (warmup)"
+    },
+    {
+      "name": "s1_t02",
+      "scenario": "s1",
+      "turn": 2,
+      "position": "warmup",
+      "role": "statement",
+      "wav": "wavs/s1_t02.wav",
+      "reference_text": "还有，我不能吃香菜，请记住我的忌口。",
+      "expected_keywords": [
+        "香菜"
+      ],
+      "utterance_kind": "setup_statement",
+      "pause_ms": 0,
+      "expect_all_alias_groups": [],
+      "forbid_alias_groups": [],
+      "grading_note": "setup turn (warmup)"
+    },
+    {
+      "name": "s1_t03",
+      "scenario": "s1",
+      "turn": 3,
+      "position": "measured",
+      "role": "question_ctx",
+      "wav": "wavs/s1_t03.wav",
+      "reference_text": "我叫什么名字？",
+      "expected_keywords": [
+        "小明"
+      ],
+      "utterance_kind": "context_question",
+      "pause_ms": 0,
+      "context_dependency": true,
+      "expect_all_alias_groups": [
+        [
+          "小明"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s1_t04",
+      "scenario": "s1",
+      "turn": 4,
+      "position": "measured",
+      "role": "question_ctx",
+      "wav": "wavs/s1_t04.wav",
+      "reference_text": "我住在哪个城市？",
+      "expected_keywords": [
+        "北京"
+      ],
+      "utterance_kind": "context_question",
+      "pause_ms": 0,
+      "context_dependency": true,
+      "expect_all_alias_groups": [
+        [
+          "北京"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s1_t05",
+      "scenario": "s1",
+      "turn": 5,
+      "position": "measured",
+      "role": "ellipsis_question",
+      "wav": "wavs/s1_t05.wav",
+      "reference_text": "那我最喜欢吃什么水果？",
+      "expected_keywords": [
+        "芒果"
+      ],
+      "utterance_kind": "ellipsis_question",
+      "pause_ms": 0,
+      "context_dependency": true,
+      "expect_all_alias_groups": [
+        [
+          "芒果"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s1_t06",
+      "scenario": "s1",
+      "turn": 6,
+      "position": "measured",
+      "role": "question_ctx",
+      "wav": "wavs/s1_t06.wav",
+      "reference_text": "我不能吃什么？",
+      "expected_keywords": [
+        "香菜"
+      ],
+      "utterance_kind": "context_question",
+      "pause_ms": 0,
+      "context_dependency": true,
+      "expect_all_alias_groups": [
+        [
+          "香菜"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s1_t07",
+      "scenario": "s1",
+      "turn": 7,
+      "position": "measured",
+      "role": "statement_correction",
+      "wav": "wavs/s1_t07.wav",
+      "reference_text": "不对，我已经搬到上海了，以后请说我住在上海。",
+      "expected_keywords": [
+        "上海"
+      ],
+      "utterance_kind": "correction_statement",
+      "pause_ms": 0,
+      "expect_all_alias_groups": [
+        [
+          "上海"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s1_t08",
+      "scenario": "s1",
+      "turn": 8,
+      "position": "measured",
+      "role": "ellipsis_question",
+      "wav": "wavs/s1_t08.wav",
+      "reference_text": "那我现在住在哪里？",
+      "expected_keywords": [
+        "上海"
+      ],
+      "utterance_kind": "ellipsis_question_after_correction",
+      "pause_ms": 0,
+      "context_dependency": true,
+      "expect_all_alias_groups": [
+        [
+          "上海"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s1_t09",
+      "scenario": "s1",
+      "turn": 9,
+      "position": "measured",
+      "role": "request_pause",
+      "wav": "wavs/s1_t09.wav",
+      "reference_text": "请总结一下我的情况：名字、城市和忌口分别是什么？",
+      "expected_keywords": [
+        "小明",
+        "上海",
+        "香菜"
+      ],
+      "utterance_kind": "request_with_midpause",
+      "pause_ms": 450,
+      "context_dependency": true,
+      "expect_all_alias_groups": [
+        [
+          "小明"
+        ],
+        [
+          "上海"
+        ],
+        [
+          "香菜"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s1_t10",
+      "scenario": "s1",
+      "turn": 10,
+      "position": "measured",
+      "role": "question_ctx",
+      "wav": "wavs/s1_t10.wav",
+      "reference_text": "我原来住在北京，现在还在北京吗？",
+      "expected_keywords": [
+        "上海"
+      ],
+      "utterance_kind": "contrast_question",
+      "pause_ms": 0,
+      "context_dependency": true,
+      "expect_all_alias_groups": [
+        [
+          "上海"
+        ],
+        [
+          "不"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s1_t11",
+      "scenario": "s1",
+      "turn": 11,
+      "position": "measured",
+      "role": "statement_correction",
+      "wav": "wavs/s1_t11.wav",
+      "reference_text": "对了，把我的名字改成小刚吧。",
+      "expected_keywords": [
+        "小刚"
+      ],
+      "utterance_kind": "correction_statement",
+      "pause_ms": 0,
+      "expect_all_alias_groups": [
+        [
+          "小刚"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s1_t12",
+      "scenario": "s1",
+      "turn": 12,
+      "position": "measured",
+      "role": "ellipsis_question",
+      "wav": "wavs/s1_t12.wav",
+      "reference_text": "那我现在叫什么？",
+      "expected_keywords": [
+        "小刚"
+      ],
+      "utterance_kind": "ellipsis_question_after_correction",
+      "pause_ms": 0,
+      "context_dependency": true,
+      "expect_all_alias_groups": [
+        [
+          "小刚"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s1_t13",
+      "scenario": "s1",
+      "turn": 13,
+      "position": "measured",
+      "role": "request_pause",
+      "wav": "wavs/s1_t13.wav",
+      "reference_text": "请用一句话总结现在的情况：包括我的名字、城市和忌口。",
+      "expected_keywords": [
+        "小刚",
+        "上海",
+        "香菜"
+      ],
+      "utterance_kind": "request_with_midpause",
+      "pause_ms": 500,
+      "context_dependency": true,
+      "expect_all_alias_groups": [
+        [
+          "小刚"
+        ],
+        [
+          "上海"
+        ],
+        [
+          "香菜"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s1_t14",
+      "scenario": "s1",
+      "turn": 14,
+      "position": "measured",
+      "role": "question_ctx",
+      "wav": "wavs/s1_t14.wav",
+      "reference_text": "最后确认一下：我叫什么，住在哪里，不能吃什么？",
+      "expected_keywords": [
+        "小刚",
+        "上海",
+        "香菜"
+      ],
+      "utterance_kind": "final_confirmation",
+      "pause_ms": 0,
+      "context_dependency": true,
+      "expect_all_alias_groups": [
+        [
+          "小刚"
+        ],
+        [
+          "上海"
+        ],
+        [
+          "香菜"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s2_t01",
+      "scenario": "s2",
+      "turn": 1,
+      "position": "warmup",
+      "role": "request",
+      "wav": "wavs/s2_t01.wav",
+      "reference_text": "请帮我制定一个周末学习计划，分三步，用第一、第二、第三编号，每一步一句话，第三步必须是复习。",
+      "expected_keywords": [
+        "复习"
+      ],
+      "utterance_kind": "setup_request",
+      "pause_ms": 0,
+      "expect_all_alias_groups": [],
+      "forbid_alias_groups": [],
+      "grading_note": "setup turn (warmup)"
+    },
+    {
+      "name": "s2_t02",
+      "scenario": "s2",
+      "turn": 2,
+      "position": "warmup",
+      "role": "request",
+      "wav": "wavs/s2_t02.wav",
+      "reference_text": "请把第一步改名为收集资料，第二步改名为整理笔记。",
+      "expected_keywords": [
+        "收集资料",
+        "整理笔记"
+      ],
+      "utterance_kind": "setup_request",
+      "pause_ms": 0,
+      "expect_all_alias_groups": [],
+      "forbid_alias_groups": [],
+      "grading_note": "setup turn (warmup)"
+    },
+    {
+      "name": "s2_t03",
+      "scenario": "s2",
+      "turn": 3,
+      "position": "measured",
+      "role": "question_ctx",
+      "wav": "wavs/s2_t03.wav",
+      "reference_text": "现在第二步是什么？",
+      "expected_keywords": [
+        "整理笔记"
+      ],
+      "utterance_kind": "context_question",
+      "pause_ms": 0,
+      "context_dependency": true,
+      "expect_all_alias_groups": [
+        [
+          "整理笔记"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s2_t04",
+      "scenario": "s2",
+      "turn": 4,
+      "position": "measured",
+      "role": "question_ctx",
+      "wav": "wavs/s2_t04.wav",
+      "reference_text": "第三步是什么？",
+      "expected_keywords": [
+        "复习"
+      ],
+      "utterance_kind": "context_question",
+      "pause_ms": 0,
+      "context_dependency": true,
+      "expect_all_alias_groups": [
+        [
+          "复习"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s2_t05",
+      "scenario": "s2",
+      "turn": 5,
+      "position": "measured",
+      "role": "question_pause",
+      "wav": "wavs/s2_t05.wav",
+      "reference_text": "那么第一步和第二步分别是什么？",
+      "expected_keywords": [
+        "收集资料",
+        "整理笔记"
+      ],
+      "utterance_kind": "question_with_midpause",
+      "pause_ms": 450,
+      "context_dependency": true,
+      "expect_all_alias_groups": [
+        [
+          "收集资料"
+        ],
+        [
+          "整理笔记"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s2_t06",
+      "scenario": "s2",
+      "turn": 6,
+      "position": "measured",
+      "role": "request",
+      "wav": "wavs/s2_t06.wav",
+      "reference_text": "请把第二步改成练习口语。",
+      "expected_keywords": [
+        "练习口语"
+      ],
+      "utterance_kind": "edit_request",
+      "pause_ms": 0,
+      "expect_all_alias_groups": [
+        [
+          "练习口语"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s2_t07",
+      "scenario": "s2",
+      "turn": 7,
+      "position": "measured",
+      "role": "question_ctx",
+      "wav": "wavs/s2_t07.wav",
+      "reference_text": "刚才我把第二步改成了什么？",
+      "expected_keywords": [
+        "练习口语"
+      ],
+      "utterance_kind": "context_question",
+      "pause_ms": 0,
+      "context_dependency": true,
+      "expect_all_alias_groups": [
+        [
+          "练习口语"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s2_t08",
+      "scenario": "s2",
+      "turn": 8,
+      "position": "measured",
+      "role": "question_ctx",
+      "wav": "wavs/s2_t08.wav",
+      "reference_text": "第二步最早叫什么？",
+      "expected_keywords": [
+        "整理笔记"
+      ],
+      "utterance_kind": "context_history_question",
+      "pause_ms": 0,
+      "context_dependency": true,
+      "expect_all_alias_groups": [
+        [
+          "整理笔记"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s2_t09",
+      "scenario": "s2",
+      "turn": 9,
+      "position": "measured",
+      "role": "open_statement_pause",
+      "wav": "wavs/s2_t09.wav",
+      "reference_text": "因为周末时间比较紧，所以整个计划不能超过两个小时。",
+      "expected_keywords": [
+        "两个小时"
+      ],
+      "utterance_kind": "open_prefix_with_midpause",
+      "pause_ms": 600,
+      "expect_all_alias_groups": [
+        [
+          "两个小时",
+          "两小时",
+          "2小时",
+          "二小时",
+          "120分钟"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s2_t10",
+      "scenario": "s2",
+      "turn": 10,
+      "position": "measured",
+      "role": "question_ctx",
+      "wav": "wavs/s2_t10.wav",
+      "reference_text": "刚才新增的限制条件是什么？",
+      "expected_keywords": [
+        "两小时"
+      ],
+      "utterance_kind": "context_question",
+      "pause_ms": 0,
+      "context_dependency": true,
+      "expect_all_alias_groups": [
+        [
+          "两小时",
+          "两个小时",
+          "2小时",
+          "二小时",
+          "120分钟"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s2_t11",
+      "scenario": "s2",
+      "turn": 11,
+      "position": "measured",
+      "role": "request",
+      "wav": "wavs/s2_t11.wav",
+      "reference_text": "请保留第一步收集资料，并新增第四步检查作业。",
+      "expected_keywords": [
+        "收集资料",
+        "检查作业"
+      ],
+      "utterance_kind": "edit_request",
+      "pause_ms": 0,
+      "expect_all_alias_groups": [
+        [
+          "收集资料"
+        ],
+        [
+          "检查作业"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s2_t12",
+      "scenario": "s2",
+      "turn": 12,
+      "position": "measured",
+      "role": "question_ctx",
+      "wav": "wavs/s2_t12.wav",
+      "reference_text": "现在计划一共有几步？第四步是什么？",
+      "expected_keywords": [
+        "四",
+        "检查作业"
+      ],
+      "utterance_kind": "count_and_item_question",
+      "pause_ms": 0,
+      "context_dependency": true,
+      "expect_all_alias_groups": [
+        [
+          "四",
+          "4"
+        ],
+        [
+          "检查作业"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s2_t13",
+      "scenario": "s2",
+      "turn": 13,
+      "position": "measured",
+      "role": "request",
+      "wav": "wavs/s2_t13.wav",
+      "reference_text": "请用一句话简短总结现在的四个步骤。",
+      "expected_keywords": [
+        "收集资料",
+        "练习口语",
+        "复习",
+        "检查作业"
+      ],
+      "utterance_kind": "summary_request",
+      "pause_ms": 0,
+      "context_dependency": true,
+      "expect_all_alias_groups": [
+        [
+          "收集资料"
+        ],
+        [
+          "练习口语"
+        ],
+        [
+          "复习"
+        ],
+        [
+          "检查作业"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    },
+    {
+      "name": "s2_t14",
+      "scenario": "s2",
+      "turn": 14,
+      "position": "measured",
+      "role": "question_ctx",
+      "wav": "wavs/s2_t14.wav",
+      "reference_text": "最后确认一下，第二步和第四步分别是什么？",
+      "expected_keywords": [
+        "练习口语",
+        "检查作业"
+      ],
+      "utterance_kind": "final_confirmation",
+      "pause_ms": 0,
+      "context_dependency": true,
+      "expect_all_alias_groups": [
+        [
+          "练习口语"
+        ],
+        [
+          "检查作业"
+        ]
+      ],
+      "forbid_alias_groups": [],
+      "grading_note": "automated keyword grading is advisory; final verdict cross-checks full llm_text and context"
+    }
+  ],
+  "scenarios_meta": {
+    "s1": {
+      "title": "身份/偏好记忆 + 纠错 + 省略指代 + 停顿请求",
+      "basis": "同一 WebSocket 连接连续 14 轮；第 1-2 轮为 warmup/setup，仍作用于会话历史；第 3-14 轮为 12 个 measured 轮。依赖前文记忆（小明/北京/芒果/香菜，随后纠正为上海/小刚）与省略指代（那...）。",
+      "total_turns": 14,
+      "warmup_turns": [
+        1,
+        2
+      ],
+      "measured_turns": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "sliding_window": "gateway 历史上限 20 条非 system 消息(10 轮)/1500 字符；后续轮次早期设定可能滑出窗口，因此场景在第9/13轮请求总结以重述关键信息，观察真实窗口行为。"
+    },
+    "s2": {
+      "title": "多步学习计划任务 + 编号修改 + 约束新增 + 总结",
+      "basis": "同一 WebSocket 连接连续 14 轮；第 1-2 轮 setup，第 3-14 轮 measured。依赖前文计划步骤（收集资料/整理笔记/复习，修改第二步为练习口语，新增第四步检查作业，新增两小时限制）与编号问答。",
+      "total_turns": 14,
+      "warmup_turns": [
+        1,
+        2
+      ],
+      "measured_turns": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "sliding_window": "同上；第 11 轮再次要求保留第一步收集资料并新增第四步，使最终总结所需关键信息在窗口内被再次提及。"
+    }
+  },
+  "variants": {
+    "A": "PATCH0 base（gateway_session_orchestrator.patch + asr_worker_raw_pcm.patch；所有新增 toggles OFF）",
+    "B": "A + spec_turn + llm_hold + clause_split + VAD_SPEC_TURN=1 等（无文本端点）",
+    "E": "B + gateway_text_endpoint（VAD_TEXT_ENDPOINT=1），无 TTS_PUNCT_DEDUP（suite2 E 同构）",
+    "F": "E + gateway_tts_punct.patch + TTS_PUNCT_DEDUP=1（suite3 E_fixed，默认 OFF）"
+  },
+  "probe_protocol": "单一 WebSocket 连接 / 每场景每变体：--rounds 14 --warmup 2 --per-conn 14；每轮发送完整 16k WAV 并等待 llm_final/turn 结束再发送下一轮；不发送 reset。probe 记录 conn_idx/ws_obj_id/local_addr 验证连接连续性。",
+  "execution": {
+    "runner_run_ids": [
+      "20261218T033045Z_mt_s1",
+      "20261218T033045Z_mt_s2"
+    ],
+    "nx_run_root": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/",
+    "local_fetch_root": "/tmp/suite3/fetch/",
+    "variants_tested": [
+      "A",
+      "B",
+      "E",
+      "F"
+    ],
+    "cells_per_scenario": 4,
+    "turns_per_cell": 14,
+    "measured_turns_per_cell": 12,
+    "total_turns": 112,
+    "measured_turns_total": 96,
+    "connection_mode": "single WebSocket per cell per variant (--per-conn 14, --rounds 14, --warmup 2); no reset; probe records conn_idx/ws_obj_id/local_addr and same_connection_verified",
+    "variant_env_override": {
+      "A": {
+        "LLM_STOP_DURING_TTS": "0",
+        "TTS_TEXT_SAFE": "1",
+        "TTS_TRIM_LEAD": "1",
+        "TTS_RETRY_SILENT": "1"
+      },
+      "B": {
+        "LLM_STOP_DURING_TTS": "1",
+        "TTS_TEXT_SAFE": "1",
+        "TTS_TRIM_LEAD": "1",
+        "TTS_RETRY_SILENT": "1",
+        "LLM_STOP_HOLD_CLAUSE": "1",
+        "CLAUSE_NEXT_MIN_CHARS": "8",
+        "CLAUSE_NEXT_SOFT_MIN_CHARS": "4",
+        "CLAUSE_CONT_PUNCT": "1",
+        "VAD_SPEC_TURN": "1",
+        "VAD_SPEC_TURN_MIN_SILENCE": "8",
+        "SPEC_PCM_MAX_BYTES": "96000",
+        "SPEC_MAX_CLAUSES": "1",
+        "VAD_SPEC_ASR_FRAMES": "2"
+      },
+      "E": {
+        "VAD_TEXT_ENDPOINT": "1",
+        "LLM_STOP_DURING_TTS": "1",
+        "LLM_STOP_HOLD_CLAUSE": "1",
+        "CLAUSE_NEXT_MIN_CHARS": "8",
+        "CLAUSE_NEXT_SOFT_MIN_CHARS": "4",
+        "CLAUSE_CONT_PUNCT": "1",
+        "TTS_TEXT_SAFE": "1",
+        "TTS_TRIM_LEAD": "1",
+        "TTS_RETRY_SILENT": "1",
+        "VAD_SPEC_TURN": "1",
+        "SPEC_PCM_MAX_BYTES": "96000",
+        "SPEC_MAX_CLAUSES": "1",
+        "VAD_SPEC_ASR_FRAMES": "2"
+      },
+      "F": {
+        "VAD_TEXT_ENDPOINT": "1",
+        "TTS_PUNCT_DEDUP": "1",
+        "LLM_STOP_DURING_TTS": "1",
+        "LLM_STOP_HOLD_CLAUSE": "1",
+        "CLAUSE_NEXT_MIN_CHARS": "8",
+        "CLAUSE_NEXT_SOFT_MIN_CHARS": "4",
+        "CLAUSE_CONT_PUNCT": "1",
+        "TTS_TEXT_SAFE": "1",
+        "TTS_TRIM_LEAD": "1",
+        "TTS_RETRY_SILENT": "1",
+        "VAD_SPEC_TURN": "1",
+        "SPEC_PCM_MAX_BYTES": "96000",
+        "SPEC_MAX_CLAUSES": "1",
+        "VAD_SPEC_ASR_FRAMES": "2"
+      }
+    },
+    "variant_tts_env_override": {
+      "B": {
+        "APXINF_QWEN3TTS_STREAM_FRAMES": "2",
+        "APXINF_QWEN3TTS_MAX_WINDOW": "3"
+      },
+      "E": {
+        "APXINF_QWEN3TTS_STREAM_FRAMES": "2",
+        "APXINF_QWEN3TTS_MAX_WINDOW": "3"
+      },
+      "F": {
+        "APXINF_QWEN3TTS_STREAM_FRAMES": "2",
+        "APXINF_QWEN3TTS_MAX_WINDOW": "3"
+      }
+    },
+    "selected_output_wavs": [
+      "mt_s1_E_t09.wav",
+      "mt_s1_E_t14.wav",
+      "mt_s1_F_t09.wav",
+      "mt_s1_F_t14.wav",
+      "mt_s2_E_t14.wav",
+      "mt_s2_F_t09.wav",
+      "mt_s2_F_t14.wav"
+    ],
+    "selected_output_wav_index": "assets/audio/multiturn/selected_wav_index.json",
+    "source_manifest_sha256": "5f065995c68113bc85f72100aeac6308d6bb75dec1b736b0936871e2a3082ad3"
+  }
+}

@@ -1,0 +1,29 @@
+===== [START] 2026-12-18T12:47:11Z (epoch 1797598031) =====
+  uptime:  20:47:11 up 1 day,  9:53,  0 users,  load average: 0.64, 0.51, 0.60
+  loadavg: 0.64 0.51 0.60 7/415 208515
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2764        7591          43        5288       12557
+    交换：       7821         358        7463
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=73437 tj_temp_mC=75625 cpu_temp_mC=75625
+  tegrastats: 12-18-2026 20:47:12 RAM 2876/15644MB (lfb 106x4MB) SWAP 358/7822MB (cached 1MB) CPU [9%@1984,5%@1984,1%@1984,3%@1984,6%@729,5%@729,0%@729,2%@729] GR3D_FREQ 0% cv0@70.656C cpu@74.562C soc2@68.656C soc0@71.218C cv1@71.156C gpu@72.718C tj@74.562C soc1@70.343C cv2@66.781C VDD_IN 6164mW/6471mW VDD_CPU_GPU_CV 1079mW/1156mW VDD_SOC 1849mW/2003mW
+asr before MiB 12551
+asr ready 6.14 MiB 11401
+RUN asr/footprint.py --split dev --limit 56 --mode pcm --out runs/profileAe/asr.json
+{"manifest_sha256": "7b825aa4b7500fc82be359d7ae5fc63072af135ebc4d07455fe70a3af930d20c", "n_selected": 56, "config": {"manifest": "/home/wwxq/apxopt/results/nx_eval_953de4/asr/manifest.jsonl", "split": "dev", "mode": "pcm", "conditions": null, "rounds": 1, "warmup": 2, "seed": 20261218, "limit": 56, "out": "runs/profileAe/asr.json", "check": false, "label": "", "port": 18401}}
+20 SSB03390507_gap200 
+40 SSB06930002_lp3400 
+{"n": 56, "ok": 56, "failed": 0, "unique_clips": 56, "speakers": 2, "asr_ms": {"p50": 610.72, "p95": 878.88}, "wall_ms": {"p50": 616.584578, "p95": 884.495146}, "rtf": {"p50": 0.16527406978959436, "p95": 0.20068445475638053}, "valid_tokens": {"p50": 11.5, "p95": 17}, "edits": 5, "ref_chars": 728, "exact": 53, "empty": 0, "non_eos": 0, "cer": 0.006868131868131868, "unstable_ids": []}
+min MiB 10279 reaped ['asr', 'probe']
+===== [END] 2026-12-18T12:47:55Z (epoch 1797598075) =====
+  uptime:  20:47:55 up 1 day,  9:53,  0 users,  load average: 0.97, 0.61, 0.64
+  loadavg: 0.97 0.61 0.64 2/417 208650
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2776        7039          43        5827       12545
+    交换：       7821         358        7463
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=72250 tj_temp_mC=74875 cpu_temp_mC=74875
+  tegrastats: 12-18-2026 20:47:56 RAM 2886/15644MB (lfb 85x4MB) SWAP 358/7822MB (cached 1MB) CPU [0%@729,0%@729,0%@729,3%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@68.875C cpu@73.062C soc2@67.187C soc0@69.812C cv1@69.781C gpu@71.406C tj@73.062C soc1@68.906C cv2@65.406C VDD_IN 6164mW/6776mW VDD_CPU_GPU_CV 1078mW/1463mW VDD_SOC 1694mW/1847mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T123110Z_205469.log 2026-12-18T12:47:56Z =====

@@ -1,0 +1,24 @@
+===== [START] 2026-12-18T12:42:13Z (epoch 1797597733) =====
+  uptime:  20:42:13 up 1 day,  9:48,  0 users,  load average: 0.61, 0.60, 0.67
+  loadavg: 0.61 0.60 0.67 2/412 207686
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2766        9818          43        3059       12553
+    交换：       7821         358        7463
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=71250 tj_temp_mC=73250 cpu_temp_mC=73250
+  tegrastats: 12-18-2026 20:42:14 RAM 2879/15644MB (lfb 268x4MB) SWAP 358/7822MB (cached 1MB) CPU [0%@729,1%@729,1%@729,4%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@68.437C cpu@72.718C soc2@66.593C soc0@69.406C cv1@69.062C gpu@70.687C tj@72.718C soc1@68.281C cv2@64.875C VDD_IN 5858mW/6011mW VDD_CPU_GPU_CV 925mW/1002mW VDD_SOC 1695mW/1695mW
+RUN asr/verify_tied.py
+{'status': 'exact_transpose', 'elements': 155582464, 'single_matrix_mib': 296.75, 'file_sha256': 'd679db46f885d1213281423b6ff2f424dd1a1fed3c12ead9e12d67c178bd0f52', 'expected': {'kind': 'ASR_MODEL_DIR', 'path': '/home/wwxq/Projects/users/wangchaofan/models/Qwen3-ASR-0.6B-apxinf/weights.safetensors', 'bytes': 1876203568, 'mtime_ns': 1797228482729838000, 'sha256': 'd679db46f885d1213281423b6ff2f424dd1a1fed3c12ead9e12d67c178bd0f52'}, 'checker_sha256': '1253be08392c9f00b32856e364d274b783db6917070b13adb463cdfe2bde0f70'}
+min MiB 12529 reaped ['probe']
+===== [END] 2026-12-18T12:42:21Z (epoch 1797597741) =====
+  uptime:  20:42:21 up 1 day,  9:48,  0 users,  load average: 0.64, 0.61, 0.67
+  loadavg: 0.64 0.61 0.67 1/411 207750
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2763        9820          43        3059       12556
+    交换：       7821         358        7463
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=69843 tj_temp_mC=72125 cpu_temp_mC=72125
+  tegrastats: 12-18-2026 20:42:22 RAM 2874/15644MB (lfb 268x4MB) SWAP 358/7822MB (cached 1MB) CPU [2%@1267,0%@1267,1%@1267,4%@1267,1%@729,5%@729,1%@729,0%@729] GR3D_FREQ 0% cv0@67.281C cpu@71.406C soc2@65.625C soc0@68.5C cv1@68.093C gpu@69.875C tj@71.406C soc1@67.25C cv2@63.843C VDD_IN 5858mW/6011mW VDD_CPU_GPU_CV 925mW/1079mW VDD_SOC 1695mW/1695mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T122154Z_204418.log 2026-12-18T12:42:22Z =====

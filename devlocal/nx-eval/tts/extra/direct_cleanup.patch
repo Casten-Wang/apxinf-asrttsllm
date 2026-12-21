@@ -1,0 +1,67 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -3464,11 +3464,13 @@
+         if spec_fields:
+             metrics.update(spec_fields)
+ 
++        stop_consumer = False
++
+         async def tts_consumer() -> None:
+             clause_idx = 0
+             while True:
+                 clause = await clause_q.get()
+-                if clause is None or epoch != self.epoch:
++                if stop_consumer or clause is None or epoch != self.epoch:
+                     break
+                 if clause_idx == 0:
+                     # Real measured boundary: LLM start -> first speakable clause.
+@@ -3491,7 +3493,7 @@
+                 # before opening a new single-request socket, and before
+                 # taking any LLM SIGSTOP hold.
+                 await self._wait_tts_idle()
+-                if epoch != self.epoch:
++                if stop_consumer or epoch != self.epoch:
+                     break
+                 t_tts0 = time.perf_counter()
+                 held = False
+@@ -3521,6 +3523,8 @@
+                             pcm_gen = self._edge_prebuffer_pcm(pcm_gen, sr, clause_meta)
+                         try:
+                             async for pcm in pcm_gen:
++                                if stop_consumer:
++                                    return
+                                 if epoch != self.epoch:
+                                     break
+                                 first_pcm = first_ms is None
+@@ -3593,6 +3597,8 @@
+                             # break/cancel; close explicitly so the worker socket
+                             # is shut down immediately on barge-in.
+                             await pcm_gen.aclose()
++                        if stop_consumer:
++                            return
+                         audio_bytes = b"".join(audio_parts)
+                         tts_ms = (time.perf_counter() - t_tts0) * 1000.0
+                         if self._trace:
+@@ -3616,7 +3622,7 @@
+                                 json={"text": self._tts_clause_text(clause), "text_lang": "zh", "format": "pcm"},
+                             )
+                             tts_resp.raise_for_status()
+-                            if epoch != self.epoch:
++                            if stop_consumer or epoch != self.epoch:
+                                 break
+                             sr = int(tts_resp.headers.get("X-Sample-Rate", "48000"))
+                             tts_ms = (time.perf_counter() - t_tts0) * 1000.0
+@@ -3813,6 +3819,13 @@
+             # other exceptions; otherwise it stays blocked on clause_q.get()
+             # forever and leaks one task per failed turn.
+             if not tts_task.done():
++                if (os.environ.get("TTS_COMPLETION_V1") == "1"
++                        and os.environ.get("TTS_HISTORY_AUDIO_NOTICE") == "1"):
++                    # A completed socket wait can win against task cancellation
++                    # on older asyncio. Block late PCM and queued clauses, and
++                    # let the consumer exit even if no SSE [DONE] was read.
++                    stop_consumer = True
++                    clause_q.put_nowait(None)
+                 tts_task.cancel()
+             try:
+                 await tts_task

@@ -1,0 +1,81 @@
+--- a/gateway/clause_splitter.py
++++ b/gateway/clause_splitter.py
+@@ -59,6 +59,7 @@
+         self.boundaries: List[int] = []
+         self.buf = ""
+         self.first_emitted = False
++        self._pending_cut = 0
+         # Optional: allow subsequent clauses to split at SOFT_PUNCT once the
+         # clause reaches this many chars (0 = disabled, legacy behavior).
+         try:
+@@ -68,13 +69,36 @@
+         except ValueError:
+             self.next_soft_min_chars = 0
+ 
++    @staticmethod
++    def _read_operators(text: str) -> str:
++        # Only inline numeric operators. An asterisk or '>' at the start of a
++        # Markdown line still introduces a list/quote. Never cross a newline.
++        if os.getenv("TTS_PROTECT_NUMBERS") != "1" or not (">" in text or "*" in text):
++            return text
++        words = {">": "大于", ">=": "大于等于", "*": "乘以"}
++        return re.sub(r"(?<=\d)([%％]?)[ \t]*(>=?|\*)[ \t]*(?=[+\-−]?\d)",
++                      lambda m: m[1] + words[m[2]], text)
++
+     def _safe_cut(self, cut: int, minimum: int) -> int:
+         # A delta may end just after the ':' of a time, the sign of a
+         # temperature, or the first digit of a decimal. Wait for lookahead.
+-        for match in re.finditer(r"[+\-−￥¥$]?[A-Za-z0-9０-９]+(?:[.:：,/\-][A-Za-z0-9０-９]+)*[%％℃]?|[+\-−￥¥$]", self.buf):
++        # Keep operands together across streamed deltas, including a trailing
++        # operator or horizontal space while the right operand is incomplete.
++        if self._pending_cut:
++            cut, self._pending_cut = self._pending_cut, 0
++        token = r"[A-Za-z0-9０-９]+"
++        join = r"(?:[.:：,/\-]|(?<=\d)[%％]?[ \t]*(?:>=?|\*)[ \t]*[+\-−]?(?=\d))"
++        for match in re.finditer(rf"[+\-−￥¥$]?{token}(?:{join}{token})*[%％℃]?|[+\-−￥¥$]", self.buf):
+             left, right = match.span()
+             if right < len(self.buf) and self.buf[right] in '.:：,/-' and right+1 == len(self.buf):
+                 right += 1
++            elif (left < cut and len(self.buf) - left <= 64
++                  and (self.buf[right-1].isdigit() or self.buf[right-1] in "%％")
++                  and right < len(self.buf)
++                  and re.fullmatch(r"[ \t]*(?:(?:>=?|\*)[ \t]*[+\-−]?)?", self.buf[right:])):
++                # Retry this exact cut when 5*8 vs closing emphasis 5** is clear.
++                self._pending_cut = cut
++                return -1
+             if left < cut and (cut < right or cut == right == len(self.buf)):
+                 if left >= minimum:
+                     return left
+@@ -167,10 +191,12 @@
+         chunk = self._clean(self.buf)
+         self.buf = ""
+         self.boundaries.clear()
++        self._pending_cut = 0
+         return Clause(chunk, needs_continuation=False)
+ 
+     @staticmethod
+     def _clean(text: str) -> str:
++        text = AdaptiveClauseSplitter._read_operators(text)
+         text = re.sub(r"[*_`#>]+", "", text)
+         text = text.strip()
+         # An LLM delta can send final punctuation after a hard cut. Keep the
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -2948,6 +2948,8 @@
+         t = str(text)
+         if not t:
+             return t
++        if ">" in t or "*" in t:
++            t = AdaptiveClauseSplitter._read_operators(t)
+         t = t.replace("\ufffd", "，")
+         # Newlines between two speakable chars become a short comma pause;
+         # leftover newlines next to punctuation/edges are dropped.
+@@ -3103,6 +3105,8 @@
+         t = str(text or "")
+         if not t:
+             return t
++        if ">" in t or "*" in t:
++            t = AdaptiveClauseSplitter._read_operators(t)
+         t = t.replace("\ufffd", "，")
+         t = t.replace("\r\n", "\n").replace("\r", "\n")
+         t = re.sub(r"\s*\n+\s*", "，", t)

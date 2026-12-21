@@ -1,0 +1,210 @@
+===== [START] 2026-12-18T18:44:47Z (epoch 1797619487) =====
+  uptime:  02:44:47 up 1 day, 15:50,  0 users,  load average: 0.19, 0.32, 0.30
+  loadavg: 0.19 0.32 0.30 1/413 260024
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2769        9968          57        2906       12546
+    交换：       7821         362        7459
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=71250 tj_temp_mC=73062 cpu_temp_mC=72937
+  tegrastats: 12-19-2026 02:44:48 RAM 2862/15644MB (lfb 253x4MB) SWAP 362/7822MB (cached 1MB) CPU [4%@729,7%@729,2%@729,3%@729,6%@1984,5%@1984,9%@1984,42%@1984] GR3D_FREQ 0% cv0@67.968C cpu@72.343C soc2@66.312C soc0@69C cv1@69C gpu@70.687C tj@72.343C soc1@67.968C cv2@64.593C VDD_IN 6318mW/6241mW VDD_CPU_GPU_CV 1387mW/1156mW VDD_SOC 1695mW/1695mW
+llm before MiB 12544
+llm ready 12.78 MiB 10830
+RUN llm/update42/probe.py --send 197e97797cea1a47e6b443174359e46194fc0c0171945a8416d0abe704944098
+{
+  "binary": "3faa6808b9086fcd86841fcf222145ff6344f4f4478e59d90f845a8567753e51",
+  "requests": 28,
+  "hits": 6,
+  "cold_warm_drift": [],
+  "control_drift": [],
+  "pairs": {
+    "s2/1": {
+      "raw": {
+        "text": "现在计划是收集资料、练习口语、复习所学内容和检查作业。",
+        "proxy": true,
+        "tokens": 536,
+        "cached": 0,
+        "ttft_ms": 248.8
+      },
+      "view": {
+        "text": "收集资料、练习口语、复习、检查作业。",
+        "proxy": true,
+        "tokens": 570,
+        "cached": 0,
+        "ttft_ms": 167.36
+      }
+    },
+    "s2/2": {
+      "raw": {
+        "text": "第二步是“整理笔记”，第四步是“检查作业”。",
+        "proxy": false,
+        "tokens": 576,
+        "cached": 536,
+        "ttft_ms": 56.46
+      },
+      "view": {
+        "text": "第二步是“练习口语”，第四步是“检查作业”。",
+        "proxy": true,
+        "tokens": 632,
+        "cached": 570,
+        "ttft_ms": 56.78
+      }
+    },
+    "garden/1": {
+      "view": {
+        "text": "浇水、松土、施肥。",
+        "proxy": true,
+        "tokens": 173,
+        "cached": 0,
+        "ttft_ms": 71.36
+      },
+      "raw": {
+        "text": "浇水、松土、施肥。",
+        "proxy": true,
+        "tokens": 146,
+        "cached": 0,
+        "ttft_ms": 60.9
+      }
+    },
+    "garden/2": {
+      "view": {
+        "text": "浇水。",
+        "proxy": true,
+        "tokens": 212,
+        "cached": 173,
+        "ttft_ms": 41.47
+      },
+      "raw": {
+        "text": "浇水。",
+        "proxy": true,
+        "tokens": 171,
+        "cached": 146,
+        "ttft_ms": 39.29
+      }
+    },
+    "reverse/1": {
+      "raw": {
+        "text": "施肥、松土、修剪。",
+        "proxy": true,
+        "tokens": 150,
+        "cached": 0,
+        "ttft_ms": 61.0
+      },
+      "view": {
+        "text": "施肥、松土、修剪。",
+        "proxy": true,
+        "tokens": 176,
+        "cached": 0,
+        "ttft_ms": 61.06
+      }
+    },
+    "reverse/2": {
+      "raw": {
+        "text": "修剪。",
+        "proxy": true,
+        "tokens": 177,
+        "cached": 150,
+        "ttft_ms": 39.23
+      },
+      "view": {
+        "text": "修剪。",
+        "proxy": true,
+        "tokens": 217,
+        "cached": 176,
+        "ttft_ms": 39.27
+      }
+    },
+    "past/1": {
+      "view": {
+        "text": "第一步最早叫排版。",
+        "proxy": null,
+        "tokens": 113,
+        "cached": 0,
+        "ttft_ms": 54.76
+      },
+      "raw": {
+        "text": "第一步最早叫排版。",
+        "proxy": null,
+        "tokens": 113,
+        "cached": 0,
+        "ttft_ms": 45.69
+      }
+    },
+    "unmodified/1": {
+      "raw": {
+        "text": "现在第二步是打样。",
+        "proxy": null,
+        "tokens": 114,
+        "cached": 0,
+        "ttft_ms": 45.32
+      },
+      "view": {
+        "text": "现在第二步是打样。",
+        "proxy": null,
+        "tokens": 114,
+        "cached": 0,
+        "ttft_ms": 45.24
+      }
+    },
+    "conditional/1": {
+      "view": {
+        "text": "第一步是装订。",
+        "proxy": null,
+        "tokens": 138,
+        "cached": 0,
+        "ttft_ms": 61.12
+      },
+      "raw": {
+        "text": "第一步是装订。",
+        "proxy": null,
+        "tokens": 138,
+        "cached": 0,
+        "ttft_ms": 60.8
+      }
+    },
+    "undo/1": {
+      "raw": {
+        "text": "第一步是校对。",
+        "proxy": null,
+        "tokens": 133,
+        "cached": 0,
+        "ttft_ms": 60.8
+      },
+      "view": {
+        "text": "第一步是校对。",
+        "proxy": null,
+        "tokens": 133,
+        "cached": 0,
+        "ttft_ms": 60.93
+      }
+    },
+    "reset/1": {
+      "view": {
+        "text": "现在第一步是明确你的目标，然后我们可以一起制定计划。",
+        "proxy": null,
+        "tokens": 67,
+        "cached": 0,
+        "ttft_ms": 44.8
+      },
+      "raw": {
+        "text": "现在第一步是明确你的目标，然后我们可以一起制定计划。",
+        "proxy": null,
+        "tokens": 67,
+        "cached": 0,
+        "ttft_ms": 44.87
+      }
+    }
+  }
+}
+min MiB 8652 reaped ['llm', 'probe']
+===== [END] 2026-12-18T18:45:09Z (epoch 1797619509) =====
+  uptime:  02:45:09 up 1 day, 15:50,  0 users,  load average: 0.34, 0.35, 0.31
+  loadavg: 0.34 0.35 0.31 2/412 260128
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2753        7772          57        5117       12562
+    交换：       7821         362        7459
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=72187 tj_temp_mC=74093 cpu_temp_mC=73875
+  tegrastats: 12-19-2026 02:45:11 RAM 2850/15644MB (lfb 64x4MB) SWAP 362/7822MB (cached 1MB) CPU [2%@729,0%@729,0%@729,0%@729,0%@729,1%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@68C cpu@72.593C soc2@66.281C soc0@69.031C cv1@68.875C gpu@70.562C tj@72.593C soc1@67.875C cv2@64.656C VDD_IN 7696mW/8919mW VDD_CPU_GPU_CV 1385mW/2075mW VDD_SOC 2924mW/3075mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T180314Z_255496.log 2026-12-18T18:45:11Z =====

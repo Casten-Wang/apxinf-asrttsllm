@@ -1,0 +1,101 @@
+--- a/apxinf-unified/crates/apxinf-model/src/tts_trait.rs
++++ b/apxinf-unified/crates/apxinf-model/src/tts_trait.rs
+@@ -37,6 +37,8 @@
+ /// the family applies its own default.
+ #[derive(Clone, Copy, Debug, Default)]
+ pub struct TtsSampling<'a> {
++    /// Qwen3 fixed Mandarin voice, a single stream retry after verified silence.
++    pub onset_retry_v1: bool,
+     /// Speaker identity for families with a voice catalog.
+     pub voice: Option<&'a str>,
+     /// Output language for families that need it spelled out.
+--- a/apxinf-unified/crates/apxinf-py/src/lib.rs
++++ b/apxinf-unified/crates/apxinf-py/src/lib.rs
+@@ -747,6 +747,11 @@
+         Ok(result.into())
+     }
+ 
++    #[getter]
++    fn supports_onset_retry_v1(&self) -> bool {
++        true
++    }
++
+     /// Native Qwen3-TTS, streaming: `sink` is called with each mono `f32`
+     /// window (24 kHz) while the talker is still generating, so the caller can
+     /// start playback after the first window instead of after the whole
+@@ -754,7 +759,7 @@
+     ///
+     /// The sink runs on the calling thread with the GIL held for the length of
+     /// the call: keep it to a queue put / socket write.
+-    #[pyo3(signature = (text, sink, voice=None, language=None, max_seconds=None))]
++    #[pyo3(signature = (text, sink, voice=None, language=None, max_seconds=None, *, onset_retry_v1=false))]
+     fn speak_stream<'py>(
+         &mut self,
+         py: Python<'py>,
+@@ -763,6 +768,7 @@
+         voice: Option<&str>,
+         language: Option<&str>,
+         max_seconds: Option<f32>,
++        onset_retry_v1: bool,
+     ) -> PyResult<PyObject> {
+         let request = TtsRequest {
+             text,
+@@ -771,6 +777,7 @@
+                 voice,
+                 language,
+                 max_seconds,
++                onset_retry_v1,
+                 ..Default::default()
+             },
+             extension: TtsExtension::None,
+--- a/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_tts/model_runner/mod.rs
++++ b/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_tts/model_runner/mod.rs
+@@ -232,7 +232,11 @@
+         let t_prompt = t_start.elapsed().as_secs_f64() * 1e3;
+ 
+         let t_prefill = Instant::now();
+-        let (mut code, mut hidden) = self.model.prefill_host_hidden(&values, prompt_rows)?;
++        let (mut code, mut hidden) = self.model.prefill_host_hidden_with_onset(
++            &values,
++            prompt_rows,
++            !collect && request.sampling.onset_retry_v1,
++        )?;
+         let prefill_ms = t_prefill.elapsed().as_secs_f64() * 1e3;
+         if timing_enabled() {
+             eprintln!("[qwen3-tts] prefill code={code}");
+--- a/apxinf-unified/crates/apxinf-model/src/qwen3_tts/model.rs
++++ b/apxinf-unified/crates/apxinf-model/src/qwen3_tts/model.rs
+@@ -931,11 +931,22 @@
+         values: &[bf16],
+         tokens: usize,
+     ) -> Result<(i32, Vec<bf16>)> {
++        self.prefill_host_hidden_with_onset(values, tokens, false)
++    }
++
++    pub(crate) fn prefill_host_hidden_with_onset(
++        &self,
++        values: &[bf16],
++        tokens: usize,
++        onset_retry_v1: bool,
++    ) -> Result<(i32, Vec<bf16>)> {
+         let mut code = self.prefill_host(values, tokens, None)?;
+         // Opt-in ablation for the fixed Mandarin voice pack. Only frame zero
+         // is eligible. Preserve the greedy choice for every other frame and
+         // never turn an EOS or special code into speech.
+-        if code == 468 && std::env::var("APXINF_TTS_ZH_ONSET").as_deref() == Ok("1") {
++        if code == 468
++            && (onset_retry_v1 || std::env::var("APXINF_TTS_ZH_ONSET").as_deref() == Ok("1"))
++        {
+             let state = self.decode_state.borrow();
+             let ws = state.prefill_ws.as_ref().ok_or_else(|| {
+                 Error::Other("no prefill workspace for onset selection".into())
+@@ -943,6 +954,9 @@
+             let host_logits = transfers::to_cpu(&ws.logits)
+                 .map_err(|e| Error::Other(format!("prefill logits to_cpu: {e}")))?;
+             let scores = host_logits.as_bf16()?;
++            if scores.len() < 2048 || !scores[468].to_f32().is_finite() {
++                return Err(Error::Other("bad prefill logits for onset retry".into()));
++            }
+             let mut best = f32::NEG_INFINITY;
+             for (i, value) in scores.iter().take(2048).enumerate() {
+                 let score = value.to_f32();

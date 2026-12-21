@@ -1,0 +1,38 @@
+===== [START] 2026-12-18T12:46:30Z (epoch 1797597990) =====
+  uptime:  20:46:30 up 1 day,  9:52,  0 users,  load average: 0.56, 0.48, 0.60
+  loadavg: 0.56 0.48 0.60 3/418 208396
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2777        9530          43        3335       12522
+    交换：       7821         358        7463
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=72437 tj_temp_mC=74375 cpu_temp_mC=74375
+  tegrastats: 12-18-2026 20:46:31 RAM 2890/15644MB (lfb 243x4MB) SWAP 358/7822MB (cached 1MB) CPU [8%@1984,0%@1984,0%@1984,0%@1984,1%@729,0%@729,0%@729,58%@729] GR3D_FREQ 0% cv0@69.718C cpu@73.781C soc2@67.843C soc0@70.593C cv1@70.406C gpu@72.031C tj@73.781C soc1@69.781C cv2@66.187C VDD_IN 6624mW/6855mW VDD_CPU_GPU_CV 1694mW/1771mW VDD_SOC 1694mW/1771mW
+llm before MiB 12518
+llm ready 12.49 MiB 10823
+RUN llm/spoken_diff.py --send
+plan 48 078e3feb3602a7796ec7cfc09d104d71108113dfc6a7f1b1b61d26243caeee66
+MM ID match 6
+median ms 61.78 facts 4 ['你好，我是AI助手。你的名字是小明。', '你住在北京。', '你最喜欢芒果。', '你不能吃香菜。']
+median ms 36.91 facts 4 ['你好，我是AI助手。你的名字是小明。', '你住在北京。', '你最喜欢芒果。', '你不能吃香菜。']
+MP ID match 4
+median ms 61.24 facts 3 ['你好，我是MiniCPM系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发。有什么我可以帮你的吗？', '根据你之前说，你住在北京。', '你最喜欢芒果。', '你不能吃香菜。']
+median ms 39.42 facts 3 ['你好，我是MiniCPM系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发。有什么我可以帮你的吗？', '根据之前的对话，你住在北京。', '你最喜欢芒果。', '你不能吃香菜。']
+PP ID match 3
+median ms 61.6 facts 1 ['你好，我是MiniCPM系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发。有什么我可以帮你的吗？', '我无法知道你的城市信息，因为我没有关于你个人背景的了解。如果你需要我帮助查找某个城市的信息，可以告诉我你感兴趣的内容，我会尽力提供帮助。', '根据之前的对话，你提到最喜欢的水果是芒果。不过，我无法获取实时信息，所以如果你有新的喜好或想了解其他水果，我可以帮你分析或推荐。', '我理解你不能吃某些食物，但具体是不能吃什么，我不清楚。如果你有特定的忌口或过敏情况，建议咨询专业医生或营养师以获得准确建议。']
+median ms 36.49 facts 1 ['你好，我是MiniCPM系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发。有什么我可以帮你的吗？', '我住在MiniCPM系列模型中，由面壁智能（ModelBest）和OpenBMB开源社区开发。', '根据之前的对话，你提到最喜欢的水果是芒果。如果你有其他偏好或想了解更多水果相关的信息，我也很乐意帮忙！', '我理解你不能吃某些食物，但具体是不能吃什么，我不清楚。如果你有特定的饮食限制或健康需求，可以告诉我更多细节，我会尽力提供相关建议或信息。']
+PM ID match 1
+median ms 61.41 facts 3 ['你叫小明。', '我住在北京。', '根据之前的对话，你提到最喜欢的水果是芒果。如果你有其他偏好或想了解更多水果相关的信息，我也很乐意帮忙。', '我理解你不能吃某些食物，但具体是不能吃什么，我目前没有相关信息。如果你有特定的忌口或过敏情况，建议咨询专业医生或营养师以获得准确指导。']
+median ms 39.94 facts 1 ['你好，我是MiniCPM系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发。有什么我可以帮你的吗？', '你好，我是MiniCPM系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发。我没有个人记忆，无法知道你的具体住址，但如果你需要帮助解决其他问题，我很乐意协助你。', '根据之前的对话，你提到最喜欢芒果，所以芒果应该是你的最爱水果哦。', '我理解你不能吃某些食物，但具体是不能吃什么，我不清楚。如果你有特定的忌口或过敏情况，建议咨询专业医生或营养师以获得准确建议。']
+min MiB 8644 reaped ['llm', 'probe']
+===== [END] 2026-12-18T12:47:10Z (epoch 1797598030) =====
+  uptime:  20:47:10 up 1 day,  9:52,  0 users,  load average: 0.64, 0.51, 0.60
+  loadavg: 0.64 0.51 0.60 2/418 208487
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2761        7593          43        5288       12560
+    交换：       7821         358        7463
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=74968 tj_temp_mC=77093 cpu_temp_mC=77093
+  tegrastats: 12-18-2026 20:47:11 RAM 2873/15644MB (lfb 106x4MB) SWAP 358/7822MB (cached 1MB) CPU [0%@729,0%@729,2%@729,0%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@71.312C cpu@75.125C soc2@69.25C soc0@71.843C cv1@71.75C gpu@73.562C tj@75.125C soc1@70.875C cv2@67.406C VDD_IN 7849mW/8919mW VDD_CPU_GPU_CV 1385mW/2075mW VDD_SOC 2924mW/3075mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T123025Z_205240.log 2026-12-18T12:47:11Z =====

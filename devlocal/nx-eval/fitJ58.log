@@ -1,0 +1,33 @@
+===== [START] 2026-12-21T02:31:54Z (epoch 1797820314) =====
+  uptime:  10:31:54 up 3 days, 23:37,  0 users,  load average: 0.24, 0.14, 0.10
+  loadavg: 0.24 0.14 0.10 1/374 437867
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2806        4415         104        8421       12454
+    交换：       7821         247        7574
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=52281 tj_temp_mC=54375 cpu_temp_mC=54375
+  tegrastats: 12-21-2026 10:31:55 RAM 2916/15644MB (lfb 43x4MB) SWAP 247/7822MB (cached 1MB) CPU [0%@729,0%@729,0%@729,3%@729,1%@729,0%@729,1%@729,0%@729] GR3D_FREQ 0% cv0@50.562C cpu@53.812C soc2@48C soc0@50.781C cv1@50.593C gpu@52.093C tj@53.812C soc1@50.812C cv2@46.531C VDD_IN 5391mW/5468mW VDD_CPU_GPU_CV 770mW/770mW VDD_SOC 1540mW/1540mW
+llm before MiB 12448
+llm ready 13.41 MiB 10632
+tts before MiB 10632
+tts ready 19.62 MiB 5777
+asr before MiB 5777
+min MiB 4515 reaped ['llm', 'tts', 'asr']
+Traceback (most recent call last):
+  File "/home/wwxq/apxopt/results/nx_eval_953de4/guard.py", line 66, in <module>
+    check()
+  File "/home/wwxq/apxopt/results/nx_eval_953de4/guard.py", line 38, in check
+    if m < 2150*1024 or swap-s>65536 or t>85000 or elapsed>5400 or shutil.disk_usage(root).free<8*2**30 or (root/'STOP').exists(): raise RuntimeError(('safety stop',phase,m,s,t))
+RuntimeError: ('safety stop', 'asr', 4624304, 7688288, 58125)
+===== [END] 2026-12-21T02:32:33Z (epoch 1797820353) =====
+  uptime:  10:32:33 up 3 days, 23:38,  0 users,  load average: 1.02, 0.35, 0.17
+  loadavg: 1.02 0.35 0.17 1/374 437977
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2628        7979          98        5035       12638
+    交换：       7821         281        7540
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=54750 tj_temp_mC=56968 cpu_temp_mC=57031
+  tegrastats: 12-21-2026 10:32:34 RAM 2744/15644MB (lfb 260x4MB) SWAP 281/7822MB (cached 1MB) CPU [3%@729,0%@729,0%@729,0%@729,0%@729,1%@729,0%@729,23%@729] GR3D_FREQ 0% cv0@52.437C cpu@55.968C soc2@50.156C soc0@52.812C cv1@52.718C gpu@54.343C tj@55.968C soc1@52.593C cv2@48.437C VDD_IN 5545mW/5775mW VDD_CPU_GPU_CV 770mW/924mW VDD_SOC 1539mW/1539mW
+===== [EXIT] exit_code=1 log=/home/wwxq/apxopt/logs/nx_locked_20261221T023154Z_437858.log 2026-12-21T02:32:35Z =====

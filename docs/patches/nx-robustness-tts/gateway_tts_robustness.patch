@@ -1,0 +1,550 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -1121,9 +1121,18 @@
+                     sr = self.tts_stream_sr
+                     first_ms: Optional[float] = None
+                     audio_parts: List[bytes] = []
++                    spec_robust_mode = (
++                        os.environ.get("TTS_ROBUST_STREAM", "0") == "1"
++                    )
++                    spec_clause_meta: Dict[str, Any] = {}
+                     if self.tts_stream_addr:
+                         sr = self.tts_stream_sr
+-                        pcm_gen = self._tts_stream_clause(clause, spec.epoch, clause_idx)
++                        pcm_gen = self._tts_stream_clause(
++                            clause,
++                            spec.epoch,
++                            clause_idx,
++                            meta=spec_clause_meta if spec_robust_mode else None,
++                        )
+                         try:
+                             async for pcm in pcm_gen:
+                                 if not self._spec_alive(spec):
+@@ -1156,7 +1165,9 @@
+                                         spec.overflow = True
+                         finally:
+                             await pcm_gen.aclose()
+-                        if first_ms is None:
++                        if first_ms is None and not (
++                            spec_robust_mode and spec_clause_meta.get("failed")
++                        ):
+                             raise RuntimeError("tts stream produced no audio")
+                         tts_ms = (time.perf_counter() - t_tts0) * 1000.0
+                         audio_bytes = b"".join(audio_parts)
+@@ -1195,6 +1206,24 @@
+                                         spec.overflow = True
+                         finally:
+                             self._tts_dec()
++                    spec_clause_extra: Dict[str, Any] = {}
++                    if spec_robust_mode:
++                        spec_failed = bool(spec_clause_meta.get("failed"))
++                        spec_speech_ms = self._tts_pcm_active_ms(
++                            audio_bytes,
++                            sr,
++                            float(os.environ.get("TTS_TRIM_THRESHOLD", "0.010")),
++                        )
++                        spec_clause_extra = {
++                            "failed": spec_failed,
++                            "speech_ms": round(spec_speech_ms, 1),
++                            "attempts": int(spec_clause_meta.get("attempts") or 0),
++                            "tail_cut": bool(spec_clause_meta.get("tail_cut")),
++                        }
++                        if spec_failed:
++                            spec_clause_extra["error"] = (
++                                spec_clause_meta.get("error") or "no_speech_onset"
++                            )
+                     done_ev = (
+                         "clause_done",
+                         clause_idx,
+@@ -1202,7 +1231,8 @@
+                         round(tts_ms, 2),
+                         sr,
+                         round(len(audio_bytes) / 2.0 / sr * 1000.0, 1),
+-                        round(first_ms, 2),
++                        round(first_ms, 2) if first_ms is not None else None,
++                        spec_clause_extra,
+                     )
+                     if spec.live:
+                         await spec.out_q.put(done_ev)
+@@ -1360,18 +1390,40 @@
+                 )
+ 
+         async def emit_clause_done(ev: Tuple[Any, ...]) -> None:
+-            _, clause_idx, clause, tts_ms, sr, audio_ms, _ = ev
+-            await self.send_json(
+-                {
+-                    "type": "tts_clause",
+-                    "epoch": epoch,
+-                    "clause_idx": clause_idx,
+-                    "text": clause,
+-                    "tts_ms": tts_ms,
+-                    "sample_rate": sr,
+-                    "audio_ms": audio_ms,
+-                }
+-            )
++            if len(ev) >= 8:
++                (
++                    _,
++                    clause_idx,
++                    clause,
++                    tts_ms,
++                    sr,
++                    audio_ms,
++                    _,
++                    clause_extra,
++                ) = ev[:8]
++            else:
++                _, clause_idx, clause, tts_ms, sr, audio_ms, _ = ev
++                clause_extra = {}
++            payload = {
++                "type": "tts_clause",
++                "epoch": epoch,
++                "clause_idx": clause_idx,
++                "text": clause,
++                "tts_ms": tts_ms,
++                "sample_rate": sr,
++                "audio_ms": audio_ms,
++            }
++            if clause_extra:
++                payload.update(clause_extra)
++                if clause_extra.get("failed"):
++                    metrics["tts_failed_clauses"] = (
++                        int(metrics.get("tts_failed_clauses") or 0) + 1
++                    )
++                if clause_extra.get("tail_cut"):
++                    metrics["tts_tail_cuts_clauses"] = (
++                        int(metrics.get("tts_tail_cuts_clauses") or 0) + 1
++                    )
++            await self.send_json(payload)
+             metrics["clauses"] = clause_idx + 1
+ 
+         try:
+@@ -1929,7 +1981,327 @@
+             return None
+         return int(hits[0]) * win * 2
+ 
+-    async def _tts_stream_clause(self, clause: str, epoch: int, clause_idx: int):
++    @staticmethod
++    def _tts_pcm_active_ms(
++        data: bytes, sr: int, threshold: float = 0.010, win_ms: float = 5.0
++    ) -> float:
++        if not data:
++            return 0.0
++        win = max(1, int(round(sr * win_ms / 1000.0)))
++        n_win = (len(data) // 2) // win
++        if n_win <= 0:
++            return 0.0
++        arr = np.frombuffer(data[: n_win * win * 2], dtype=np.int16).astype(np.float32)
++        arr = arr.reshape(n_win, win) * (1.0 / 32768.0)
++        rms = np.sqrt(np.mean(arr * arr, axis=1))
++        return float(np.count_nonzero(rms > threshold)) * win_ms
++
++    @staticmethod
++    def _tts_robust_clean_text(text: str) -> str:
++        """Canonical, TTS-safe clause text (used only when TTS_ROBUST_STREAM=1)."""
++        t = str(text or "")
++        if not t:
++            return t
++        t = t.replace("\ufffd", "，")
++        t = t.replace("\r\n", "\n").replace("\r", "\n")
++        t = re.sub(r"\s*\n+\s*", "，", t)
++        t = re.sub(r"[*_`#>]+", "", t)
++        t = re.sub(r"(^|[，,、；;：:。！？!?])\s*[-•·]+\s*", r"\1", t)
++        t = re.sub(r"[ \t\u3000]+", " ", t)
++        t = re.sub(r"\s*([，,、；;：:。！？!?])\s*", r"\1", t).strip()
++        t = re.sub(r"[，,、；;：:\s]+$", "", t)
++        t = re.sub(r"([。！？!?])(?:[。！？!?，,、；;：:]+)+$", r"\1", t)
++        if not t:
++            return ""
++        if t[-1] not in "。！？!?.":
++            t += "。"
++        return t
++
++    def _tts_robust_candidates(self, clause: str) -> List[str]:
++        base = self._tts_clause_base(clause)
++        clean = self._tts_robust_clean_text(base)
++        out: List[str] = []
++
++        def add(cand: str) -> None:
++            if cand and cand not in out and len(out) < 10:
++                out.append(cand)
++
++        add(clean)
++        if clean:
++            core = clean.rstrip("。！？!?.")
++            if core:
++                if clean[-1] in "？?":
++                    add(core + "？")
++                add(core + "！")
++                add(core + "。")
++                add(core + "，。")
++                add(core + "。，。")
++                plain = re.sub(r"[^\w\u4e00-\u9fff]+", "", core)
++                if plain:
++                    add(plain + "。")
++        try:
++            for cand in self._tts_clause_candidates(clause):
++                add(cand)
++        except Exception:
++            pass
++        return out or ([clean] if clean else [str(clause)])
++
++    async def _tts_stream_clause_robust(
++        self,
++        clause: str,
++        epoch: int,
++        clause_idx: int,
++        meta: Optional[Dict[str, Any]] = None,
++    ):
++        """Robust streaming TTS clause consumer (env-gated TTS_ROBUST_STREAM=1).
++
++        Differences vs the legacy path (all only active with the env gate ON):
++        - canonical punctuation / markdown-cleaned candidates are tried first
++          (fixes E's ``。、。。`` / colon double-punctuation silent clauses even
++          when TTS_PUNCT_DEDUP is OFF);
++        - an all-silent / no-onset request never yields silence as if it were
++          valid speech; after bounded candidate retries it returns ``failed``;
++        - trailing silence is held back instead of being streamed immediately,
++          and internal/trailing silence is capped to TTS_ROBUST_GAP_CAP_MS;
++        - a partial clause that already emitted speech is not retried (avoids
++          duplicated spoken prefixes); tail abort just drops the held tail.
++        """
++        loop = asyncio.get_running_loop()
++        t_gen = time.perf_counter()
++        host, port = self._tts_stream_host, self._tts_stream_port
++        sr = int(getattr(self, "tts_stream_sr", 24000) or 24000)
++        threshold = float(os.environ.get("TTS_TRIM_THRESHOLD", "0.010"))
++        preroll_ms = float(os.environ.get("TTS_TRIM_PREROLL_MS", "30"))
++        abort_ms = float(os.environ.get("TTS_RETRY_ABORT_MS", "900"))
++        tail_abort_ms = float(os.environ.get("TTS_TAIL_ABORT_MS", "600"))
++        stall_ms = max(
++            tail_abort_ms,
++            float(os.environ.get("TTS_ROBUST_STALL_MS", "1200")),
++        )
++        gap_cap_ms = max(0.0, float(os.environ.get("TTS_ROBUST_GAP_CAP_MS", "180")))
++        win_ms = 5.0
++        win = max(1, int(round(sr * win_ms / 1000.0)))
++        win_bytes = win * 2
++        cap_windows = int(round(gap_cap_ms / win_ms)) if gap_cap_ms > 0.0 else 0
++        preroll_windows = max(0, int(round(preroll_ms / win_ms)))
++        candidates = self._tts_robust_candidates(clause)
++        if meta is None:
++            meta = {}
++        meta["failed"] = True
++        meta["tail_cut"] = False
++        meta["attempts"] = 0
++        meta["candidates"] = list(candidates)
++        meta.pop("error", None)
++        inc = getattr(self, "_tts_inc", None)
++        dec = getattr(self, "_tts_dec", None)
++        counted = False
++        if callable(inc):
++            inc()
++            counted = True
++        try:
++            for attempt, tts_text in enumerate(candidates):
++                meta["attempts"] = attempt + 1
++                sock = None
++                emitted = False
++                tail_aborted = False
++                failed_error: Optional[str] = None
++                try:
++                    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
++                    sock.setblocking(False)
++                    try:
++                        sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
++                    except OSError:
++                        pass
++                    await asyncio.wait_for(
++                        loop.sock_connect(sock, (host, port)), timeout=30.0
++                    )
++                    req = (
++                        json.dumps({"text": tts_text}, ensure_ascii=False) + "\n"
++                    ).encode("utf-8")
++                    await asyncio.wait_for(loop.sock_sendall(sock, req), timeout=30.0)
++                    sent_ts = time.perf_counter()
++                    if self._trace:
++                        self._trc(
++                            "tts_connected",
++                            setup_ms=round((sent_ts - t_gen) * 1000.0, 2),
++                            chars=len(tts_text),
++                            attempt=attempt,
++                        )
++                    chunk_idx = 0
++                    buf = bytearray()
++                    rem = bytearray()
++                    pending_win: List[bytes] = []
++                    lead_ms = 0.0
++                    held_sil = bytearray()
++                    tail_sil_ms = 0.0
++                    trimming = True
++                    while True:
++                        while len(buf) < 4:
++                            chunk = await asyncio.wait_for(
++                                loop.sock_recv(sock, 65536), timeout=60.0
++                            )
++                            if not chunk:
++                                break
++                            buf.extend(chunk)
++                        if len(buf) < 4:
++                            break
++                        n = struct.unpack_from("<I", buf, 0)[0]
++                        del buf[:4]
++                        if n == 0:
++                            break
++                        while len(buf) < n:
++                            chunk = await asyncio.wait_for(
++                                loop.sock_recv(sock, max(65536, n - len(buf))),
++                                timeout=60.0,
++                            )
++                            if not chunk:
++                                break
++                            buf.extend(chunk)
++                        if len(buf) < n:
++                            break
++                        body = bytes(buf[:n])
++                        del buf[:n]
++                        chunk_idx += 1
++                        if self._trace:
++                            self._trc(
++                                "tts_chunk",
++                                idx=clause_idx,
++                                n=chunk_idx,
++                                bytes=len(body),
++                                ms=round((time.perf_counter() - sent_ts) * 1000.0, 2),
++                                attempt=attempt,
++                            )
++                        rem.extend(body)
++                        nwin = len(rem) // win_bytes
++                        if nwin <= 0:
++                            continue
++                        data = bytes(rem[: nwin * win_bytes])
++                        del rem[: nwin * win_bytes]
++                        arr = (
++                            np.frombuffer(data, dtype=np.int16)
++                            .astype(np.float32)
++                            .reshape(nwin, win)
++                            * (1.0 / 32768.0)
++                        )
++                        rms = np.sqrt(np.mean(arr * arr, axis=1))
++                        out = bytearray()
++                        for wi in range(nwin):
++                            w = data[wi * win_bytes : (wi + 1) * win_bytes]
++                            act = float(rms[wi]) > threshold
++                            if trimming:
++                                if not act:
++                                    lead_ms += win_ms
++                                    pending_win.append(w)
++                                    if len(pending_win) > preroll_windows:
++                                        pending_win.pop(0)
++                                    if lead_ms >= abort_ms:
++                                        break
++                                else:
++                                    for pw in pending_win:
++                                        out.extend(pw)
++                                    pending_win.clear()
++                                    out.extend(w)
++                                    trimming = False
++                                    emitted = True
++                            else:
++                                if act:
++                                    if held_sil:
++                                        out.extend(held_sil)
++                                        held_sil.clear()
++                                    out.extend(w)
++                                    tail_sil_ms = 0.0
++                                else:
++                                    tail_sil_ms += win_ms
++                                    if tail_sil_ms >= stall_ms:
++                                        tail_aborted = True
++                                        break
++                                    if (
++                                        cap_windows > 0
++                                        and len(held_sil) < cap_windows * win_bytes
++                                    ):
++                                        held_sil.extend(w)
++                        if out:
++                            yield bytes(out)
++                        if tail_aborted:
++                            break
++                        if trimming and lead_ms >= abort_ms:
++                            break
++                    if not trimming and emitted and not tail_aborted:
++                        if held_sil:
++                            yield bytes(held_sil)
++                            held_sil.clear()
++                        if rem:
++                            yield bytes(rem)
++                            rem.clear()
++                except asyncio.CancelledError:
++                    raise
++                except Exception as exc:
++                    failed_error = repr(exc)
++                    if self._trace:
++                        self._trc(
++                            "tts_attempt_error", attempt=attempt, error=repr(exc)
++                        )
++                finally:
++                    if sock is not None:
++                        try:
++                            sock.shutdown(socket.SHUT_RDWR)
++                        except OSError:
++                            pass
++                        try:
++                            sock.close()
++                        except OSError:
++                            pass
++                if emitted:
++                    meta["failed"] = False
++                    meta["tail_cut"] = bool(tail_aborted)
++                    meta["tts_text"] = tts_text
++                    if failed_error:
++                        meta["error"] = failed_error
++                    if tail_aborted:
++                        print(
++                            "[gw-tts] tail-cut clause=%d attempt=%d/%d text=%r"
++                            % (
++                                clause_idx,
++                                attempt + 1,
++                                len(candidates),
++                                tts_text,
++                            ),
++                            flush=True,
++                        )
++                    return
++                if attempt < len(candidates) - 1:
++                    print(
++                        "[gw-tts] retry clause=%d attempt=%d/%d text=%r "
++                        "(no speech onset)"
++                        % (
++                            clause_idx,
++                            attempt + 1,
++                            len(candidates),
++                            tts_text,
++                        ),
++                        flush=True,
++                    )
++                    continue
++                meta["failed"] = True
++                meta["error"] = failed_error or "no_speech_onset"
++                meta["tts_text"] = tts_text
++                print(
++                    "[gw-tts] FAILED clause=%d attempts=%d text=%r (%s)"
++                    % (clause_idx, len(candidates), tts_text, meta["error"]),
++                    flush=True,
++                )
++                return
++        finally:
++            if counted and callable(dec):
++                dec()
++
++    async def _tts_stream_clause(
++        self,
++        clause: str,
++        epoch: int,
++        clause_idx: int,
++        meta: Optional[Dict[str, Any]] = None,
++    ):
+         """Yield PCM chunks for one clause as the TTS thread produces them.
+ 
+         Uses non-blocking sockets directly on the event loop instead of a
+@@ -1947,7 +2319,15 @@
+           default 600 ms; normal clauses end with <=120 ms), close early too;
+           non-final candidates retry the next variant, the final candidate
+           just drops the dead tail.
++        - TTS_ROBUST_STREAM=1: use the robust streaming path below (canonical
++          candidates, no silent fallback, bounded gap cap and failure telemetry).
+         """
++        if os.environ.get("TTS_ROBUST_STREAM", "0") == "1":
++            async for pcm in self._tts_stream_clause_robust(
++                clause, epoch, clause_idx, meta=meta
++            ):
++                yield pcm
++            return
+         loop = asyncio.get_running_loop()
+         t_gen = time.perf_counter()
+         host, port = self._tts_stream_host, self._tts_stream_port
+@@ -2194,6 +2574,8 @@
+                     # Off the critical path: don't wait for the state WS frame
+                     # before opening the TTS stream / sending the request.
+                     self._set_state_nowait("speaking")
++                robust_mode = os.environ.get("TTS_ROBUST_STREAM", "0") == "1"
++                clause_meta: Dict[str, Any] = {}
+                 if self._trace:
+                     self._trc(
+                         "tts_clause_start",
+@@ -2224,7 +2606,12 @@
+                         sr = self.tts_stream_sr
+                         audio_parts: List[bytes] = []
+                         first_ms = None
+-                        pcm_gen = self._tts_stream_clause(clause, epoch, clause_idx)
++                        pcm_gen = self._tts_stream_clause(
++                            clause,
++                            epoch,
++                            clause_idx,
++                            meta=clause_meta if robust_mode else None,
++                        )
+                         try:
+                             async for pcm in pcm_gen:
+                                 if epoch != self.epoch:
+@@ -2301,7 +2688,9 @@
+                                 audio_ms=round(len(audio_bytes) / 2.0 / sr * 1000.0, 1),
+                                 first_ms=round(first_ms, 2) if first_ms is not None else None,
+                             )
+-                        if first_ms is None:
++                        if first_ms is None and not (
++                            robust_mode and clause_meta.get("failed")
++                        ):
+                             raise RuntimeError("tts stream produced no audio")
+                     else:
+                         self._tts_inc()
+@@ -2342,17 +2731,38 @@
+                         if not keep_paused:
+                             self._resume_llm()
+ 
+-                await self.send_json(
+-                    {
+-                        "type": "tts_clause",
+-                        "epoch": epoch,
+-                        "clause_idx": clause_idx,
+-                        "text": clause,
+-                        "tts_ms": round(tts_ms, 2),
+-                        "sample_rate": sr,
+-                        "audio_ms": round(len(audio_bytes) / 2.0 / sr * 1000.0, 1),
+-                    }
+-                )
++                clause_payload = {
++                    "type": "tts_clause",
++                    "epoch": epoch,
++                    "clause_idx": clause_idx,
++                    "text": clause,
++                    "tts_ms": round(tts_ms, 2),
++                    "sample_rate": sr,
++                    "audio_ms": round(len(audio_bytes) / 2.0 / sr * 1000.0, 1),
++                }
++                if robust_mode:
++                    failed = bool(clause_meta.get("failed"))
++                    speech_ms = self._tts_pcm_active_ms(
++                        audio_bytes,
++                        sr,
++                        float(os.environ.get("TTS_TRIM_THRESHOLD", "0.010")),
++                    )
++                    clause_payload["failed"] = failed
++                    clause_payload["speech_ms"] = round(speech_ms, 1)
++                    clause_payload["attempts"] = int(clause_meta.get("attempts") or 0)
++                    clause_payload["tail_cut"] = bool(clause_meta.get("tail_cut"))
++                    if failed:
++                        clause_payload["error"] = (
++                            clause_meta.get("error") or "no_speech_onset"
++                        )
++                        metrics["tts_failed_clauses"] = (
++                            int(metrics.get("tts_failed_clauses") or 0) + 1
++                        )
++                    if clause_meta.get("tail_cut"):
++                        metrics["tts_tail_cuts_clauses"] = (
++                            int(metrics.get("tts_tail_cuts_clauses") or 0) + 1
++                        )
++                await self.send_json(clause_payload)
+                 clause_idx += 1
+                 metrics["clauses"] = clause_idx
+ 

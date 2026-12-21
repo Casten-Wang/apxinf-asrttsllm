@@ -1,0 +1,429 @@
+{
+  "dry_run": true,
+  "asr": "127.0.0.1:18401/transcribe",
+  "asr_model_dir": null,
+  "asr_so_dir": null,
+  "script_sha256": "96470202ad29ec9306969ddc9539382f39d7449e82b3e48bca7fedb91121c374",
+  "runs": {
+    "tts:runs/ttsA": {
+      "expected": 10,
+      "statuses": {
+        "dry_run": 10
+      },
+      "excluded_reasons": {},
+      "scored": 0,
+      "unique_pcm": 0,
+      "ref_chars": 0,
+      "edits": 0,
+      "cer": null,
+      "exact": 0,
+      "empty": 0,
+      "flagged_rows": {
+        "missing_sentences": 0,
+        "repeated_sentences": 0,
+        "dropped_spans": 0,
+        "repeated_phrases": 0
+      },
+      "failed_clause_rows": 0,
+      "fallback_cuts": 0,
+      "non_eos_chunks": 0,
+      "groups": {
+        "command": {
+          "expected": 2,
+          "statuses": {
+            "dry_run": 2
+          },
+          "excluded_reasons": {},
+          "scored": 0,
+          "unique_pcm": 0,
+          "ref_chars": 0,
+          "edits": 0,
+          "cer": null,
+          "exact": 0,
+          "empty": 0,
+          "flagged_rows": {
+            "missing_sentences": 0,
+            "repeated_sentences": 0,
+            "dropped_spans": 0,
+            "repeated_phrases": 0
+          },
+          "failed_clause_rows": 0,
+          "fallback_cuts": 0,
+          "non_eos_chunks": 0
+        },
+        "long": {
+          "expected": 2,
+          "statuses": {
+            "dry_run": 2
+          },
+          "excluded_reasons": {},
+          "scored": 0,
+          "unique_pcm": 0,
+          "ref_chars": 0,
+          "edits": 0,
+          "cer": null,
+          "exact": 0,
+          "empty": 0,
+          "flagged_rows": {
+            "missing_sentences": 0,
+            "repeated_sentences": 0,
+            "dropped_spans": 0,
+            "repeated_phrases": 0
+          },
+          "failed_clause_rows": 0,
+          "fallback_cuts": 0,
+          "non_eos_chunks": 0
+        },
+        "med": {
+          "expected": 2,
+          "statuses": {
+            "dry_run": 2
+          },
+          "excluded_reasons": {},
+          "scored": 0,
+          "unique_pcm": 0,
+          "ref_chars": 0,
+          "edits": 0,
+          "cer": null,
+          "exact": 0,
+          "empty": 0,
+          "flagged_rows": {
+            "missing_sentences": 0,
+            "repeated_sentences": 0,
+            "dropped_spans": 0,
+            "repeated_phrases": 0
+          },
+          "failed_clause_rows": 0,
+          "fallback_cuts": 0,
+          "non_eos_chunks": 0
+        },
+        "short": {
+          "expected": 2,
+          "statuses": {
+            "dry_run": 2
+          },
+          "excluded_reasons": {},
+          "scored": 0,
+          "unique_pcm": 0,
+          "ref_chars": 0,
+          "edits": 0,
+          "cer": null,
+          "exact": 0,
+          "empty": 0,
+          "flagged_rows": {
+            "missing_sentences": 0,
+            "repeated_sentences": 0,
+            "dropped_spans": 0,
+            "repeated_phrases": 0
+          },
+          "failed_clause_rows": 0,
+          "fallback_cuts": 0,
+          "non_eos_chunks": 0
+        },
+        "xlong": {
+          "expected": 2,
+          "statuses": {
+            "dry_run": 2
+          },
+          "excluded_reasons": {},
+          "scored": 0,
+          "unique_pcm": 0,
+          "ref_chars": 0,
+          "edits": 0,
+          "cer": null,
+          "exact": 0,
+          "empty": 0,
+          "flagged_rows": {
+            "missing_sentences": 0,
+            "repeated_sentences": 0,
+            "dropped_spans": 0,
+            "repeated_phrases": 0
+          },
+          "failed_clause_rows": 0,
+          "fallback_cuts": 0,
+          "non_eos_chunks": 0
+        }
+      }
+    },
+    "tts:runs/ttsB": {
+      "expected": 10,
+      "statuses": {
+        "dry_run": 10
+      },
+      "excluded_reasons": {},
+      "scored": 0,
+      "unique_pcm": 0,
+      "ref_chars": 0,
+      "edits": 0,
+      "cer": null,
+      "exact": 0,
+      "empty": 0,
+      "flagged_rows": {
+        "missing_sentences": 0,
+        "repeated_sentences": 0,
+        "dropped_spans": 0,
+        "repeated_phrases": 0
+      },
+      "failed_clause_rows": 0,
+      "fallback_cuts": 0,
+      "non_eos_chunks": 0,
+      "groups": {
+        "command": {
+          "expected": 2,
+          "statuses": {
+            "dry_run": 2
+          },
+          "excluded_reasons": {},
+          "scored": 0,
+          "unique_pcm": 0,
+          "ref_chars": 0,
+          "edits": 0,
+          "cer": null,
+          "exact": 0,
+          "empty": 0,
+          "flagged_rows": {
+            "missing_sentences": 0,
+            "repeated_sentences": 0,
+            "dropped_spans": 0,
+            "repeated_phrases": 0
+          },
+          "failed_clause_rows": 0,
+          "fallback_cuts": 0,
+          "non_eos_chunks": 0
+        },
+        "long": {
+          "expected": 2,
+          "statuses": {
+            "dry_run": 2
+          },
+          "excluded_reasons": {},
+          "scored": 0,
+          "unique_pcm": 0,
+          "ref_chars": 0,
+          "edits": 0,
+          "cer": null,
+          "exact": 0,
+          "empty": 0,
+          "flagged_rows": {
+            "missing_sentences": 0,
+            "repeated_sentences": 0,
+            "dropped_spans": 0,
+            "repeated_phrases": 0
+          },
+          "failed_clause_rows": 0,
+          "fallback_cuts": 0,
+          "non_eos_chunks": 0
+        },
+        "med": {
+          "expected": 2,
+          "statuses": {
+            "dry_run": 2
+          },
+          "excluded_reasons": {},
+          "scored": 0,
+          "unique_pcm": 0,
+          "ref_chars": 0,
+          "edits": 0,
+          "cer": null,
+          "exact": 0,
+          "empty": 0,
+          "flagged_rows": {
+            "missing_sentences": 0,
+            "repeated_sentences": 0,
+            "dropped_spans": 0,
+            "repeated_phrases": 0
+          },
+          "failed_clause_rows": 0,
+          "fallback_cuts": 0,
+          "non_eos_chunks": 0
+        },
+        "short": {
+          "expected": 2,
+          "statuses": {
+            "dry_run": 2
+          },
+          "excluded_reasons": {},
+          "scored": 0,
+          "unique_pcm": 0,
+          "ref_chars": 0,
+          "edits": 0,
+          "cer": null,
+          "exact": 0,
+          "empty": 0,
+          "flagged_rows": {
+            "missing_sentences": 0,
+            "repeated_sentences": 0,
+            "dropped_spans": 0,
+            "repeated_phrases": 0
+          },
+          "failed_clause_rows": 0,
+          "fallback_cuts": 0,
+          "non_eos_chunks": 0
+        },
+        "xlong": {
+          "expected": 2,
+          "statuses": {
+            "dry_run": 2
+          },
+          "excluded_reasons": {},
+          "scored": 0,
+          "unique_pcm": 0,
+          "ref_chars": 0,
+          "edits": 0,
+          "cer": null,
+          "exact": 0,
+          "empty": 0,
+          "flagged_rows": {
+            "missing_sentences": 0,
+            "repeated_sentences": 0,
+            "dropped_spans": 0,
+            "repeated_phrases": 0
+          },
+          "failed_clause_rows": 0,
+          "fallback_cuts": 0,
+          "non_eos_chunks": 0
+        }
+      }
+    },
+    "tts:runs/ttsC": {
+      "expected": 10,
+      "statuses": {
+        "dry_run": 10
+      },
+      "excluded_reasons": {},
+      "scored": 0,
+      "unique_pcm": 0,
+      "ref_chars": 0,
+      "edits": 0,
+      "cer": null,
+      "exact": 0,
+      "empty": 0,
+      "flagged_rows": {
+        "missing_sentences": 0,
+        "repeated_sentences": 0,
+        "dropped_spans": 0,
+        "repeated_phrases": 0
+      },
+      "failed_clause_rows": 0,
+      "fallback_cuts": 0,
+      "non_eos_chunks": 0,
+      "groups": {
+        "command": {
+          "expected": 2,
+          "statuses": {
+            "dry_run": 2
+          },
+          "excluded_reasons": {},
+          "scored": 0,
+          "unique_pcm": 0,
+          "ref_chars": 0,
+          "edits": 0,
+          "cer": null,
+          "exact": 0,
+          "empty": 0,
+          "flagged_rows": {
+            "missing_sentences": 0,
+            "repeated_sentences": 0,
+            "dropped_spans": 0,
+            "repeated_phrases": 0
+          },
+          "failed_clause_rows": 0,
+          "fallback_cuts": 0,
+          "non_eos_chunks": 0
+        },
+        "long": {
+          "expected": 2,
+          "statuses": {
+            "dry_run": 2
+          },
+          "excluded_reasons": {},
+          "scored": 0,
+          "unique_pcm": 0,
+          "ref_chars": 0,
+          "edits": 0,
+          "cer": null,
+          "exact": 0,
+          "empty": 0,
+          "flagged_rows": {
+            "missing_sentences": 0,
+            "repeated_sentences": 0,
+            "dropped_spans": 0,
+            "repeated_phrases": 0
+          },
+          "failed_clause_rows": 0,
+          "fallback_cuts": 0,
+          "non_eos_chunks": 0
+        },
+        "med": {
+          "expected": 2,
+          "statuses": {
+            "dry_run": 2
+          },
+          "excluded_reasons": {},
+          "scored": 0,
+          "unique_pcm": 0,
+          "ref_chars": 0,
+          "edits": 0,
+          "cer": null,
+          "exact": 0,
+          "empty": 0,
+          "flagged_rows": {
+            "missing_sentences": 0,
+            "repeated_sentences": 0,
+            "dropped_spans": 0,
+            "repeated_phrases": 0
+          },
+          "failed_clause_rows": 0,
+          "fallback_cuts": 0,
+          "non_eos_chunks": 0
+        },
+        "short": {
+          "expected": 2,
+          "statuses": {
+            "dry_run": 2
+          },
+          "excluded_reasons": {},
+          "scored": 0,
+          "unique_pcm": 0,
+          "ref_chars": 0,
+          "edits": 0,
+          "cer": null,
+          "exact": 0,
+          "empty": 0,
+          "flagged_rows": {
+            "missing_sentences": 0,
+            "repeated_sentences": 0,
+            "dropped_spans": 0,
+            "repeated_phrases": 0
+          },
+          "failed_clause_rows": 0,
+          "fallback_cuts": 0,
+          "non_eos_chunks": 0
+        },
+        "xlong": {
+          "expected": 2,
+          "statuses": {
+            "dry_run": 2
+          },
+          "excluded_reasons": {},
+          "scored": 0,
+          "unique_pcm": 0,
+          "ref_chars": 0,
+          "edits": 0,
+          "cer": null,
+          "exact": 0,
+          "empty": 0,
+          "flagged_rows": {
+            "missing_sentences": 0,
+            "repeated_sentences": 0,
+            "dropped_spans": 0,
+            "repeated_phrases": 0
+          },
+          "failed_clause_rows": 0,
+          "fallback_cuts": 0,
+          "non_eos_chunks": 0
+        }
+      }
+    }
+  }
+}

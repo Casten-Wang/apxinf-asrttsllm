@@ -1,0 +1,186 @@
+{
+ "F32": {
+  "n": 25,
+  "measured": 25,
+  "missing": 0,
+  "p50": 933.4,
+  "p95": 1845.08,
+  "file_p50": 903.4,
+  "file_p95": 1845.08,
+  "le350": 0,
+  "le1000": 15,
+  "play": 18,
+  "joint350": 0,
+  "joint1000": 10,
+  "long": 5,
+  "strict": 23,
+  "observed": 25,
+  "input_exact": 23,
+  "readback_scored": 25,
+  "readback_exact": 18,
+  "readback_edits": 33,
+  "readback_cer": 0.016734,
+  "played_ids": [
+   "w00_weather",
+   "w02_sky",
+   "w03_fruits",
+   "w05_cpu_gpu",
+   "q_e08",
+   "q_f02",
+   "q_y03",
+   "w_10s",
+   "w_1s",
+   "w_1s_boundary",
+   "w_2s",
+   "w_30s",
+   "n01_short_statement",
+   "n02_short_command",
+   "n03_math_question",
+   "n05_s_pause600",
+   "n06_open_pause1000",
+   "n07_open_trailing"
+  ],
+  "excluded": {
+   "长断流": 5,
+   "技术或历史失败": 2,
+   "分句失败": 2,
+   "故障": 2,
+   "截尾": 1
+  },
+  "long_ids": [
+   "w01_greet",
+   "w04_story",
+   "q_f09",
+   "n04_q_pause350",
+   "p01_qf09_pause660"
+  ],
+  "missing_ids": [],
+  "read_fail_ids": [
+   "w05_cpu_gpu",
+   "w06_long_input",
+   "q_f02",
+   "q_f09",
+   "n04_q_pause350",
+   "p01_qf09_pause660",
+   "p04_long_pause600"
+  ]
+ },
+ "J59": {
+  "n": 25,
+  "measured": 25,
+  "missing": 0,
+  "p50": 932.37,
+  "p95": 1603.28,
+  "file_p50": 902.37,
+  "file_p95": 1603.28,
+  "le350": 0,
+  "le1000": 14,
+  "play": 20,
+  "joint350": 0,
+  "joint1000": 11,
+  "long": 5,
+  "strict": 25,
+  "observed": 25,
+  "input_exact": 23,
+  "readback_scored": 25,
+  "readback_exact": 21,
+  "readback_edits": 5,
+  "readback_cer": 0.002535,
+  "played_ids": [
+   "w00_weather",
+   "w02_sky",
+   "w03_fruits",
+   "w05_cpu_gpu",
+   "w06_long_input",
+   "q_e08",
+   "q_f02",
+   "q_y03",
+   "w_10s",
+   "w_1s",
+   "w_1s_boundary",
+   "w_2s",
+   "w_30s",
+   "n01_short_statement",
+   "n02_short_command",
+   "n03_math_question",
+   "n05_s_pause600",
+   "n06_open_pause1000",
+   "n07_open_trailing",
+   "p04_long_pause600"
+  ],
+  "excluded": {
+   "长断流": 5
+  },
+  "long_ids": [
+   "w01_greet",
+   "w04_story",
+   "q_f09",
+   "n04_q_pause350",
+   "p01_qf09_pause660"
+  ],
+  "missing_ids": [],
+  "read_fail_ids": [
+   "w05_cpu_gpu",
+   "q_f02",
+   "q_f09",
+   "p01_qf09_pause660"
+  ]
+ },
+ "J59_vs_F32": {
+  "faster": [
+   "w01_greet",
+   "w02_sky",
+   "w03_fruits",
+   "w05_cpu_gpu",
+   "w06_long_input",
+   "q_f02",
+   "q_f09",
+   "q_y03",
+   "w_10s",
+   "w_1s",
+   "w_1s_boundary",
+   "w_2s",
+   "n01_short_statement",
+   "n02_short_command",
+   "n03_math_question",
+   "p01_qf09_pause660"
+  ],
+  "slower": [
+   "w00_weather",
+   "w04_story",
+   "q_e08",
+   "w_30s",
+   "n04_q_pause350",
+   "n05_s_pause600",
+   "n06_open_pause1000",
+   "n07_open_trailing",
+   "p04_long_pause600"
+  ],
+  "delta_median": -0.54,
+  "play_gain": [
+   "w06_long_input",
+   "p04_long_pause600"
+  ],
+  "play_loss": [],
+  "joint_gain": [
+   "w06_long_input",
+   "p04_long_pause600"
+  ],
+  "joint_loss": [
+   "w00_weather"
+  ],
+  "reply_changed": [],
+  "asr_changed": [],
+  "pcm_changed": [
+   "w06_long_input",
+   "n04_q_pause350",
+   "p04_long_pause600"
+  ],
+  "read_exact_gain": [
+   "w06_long_input",
+   "n04_q_pause350",
+   "p04_long_pause600"
+  ],
+  "read_exact_loss": []
+ }
+}

@@ -1,0 +1,30 @@
+patching file 'gateway/clause_splitter.py'
+patching file 'gateway/session_orchestrator.py'
+test_accepted (__main__.Speech) ... ok
+test_bound (__main__.Speech) ... ok
+test_clock_domain (__main__.Speech) ... ok
+test_declined (__main__.Speech) ... ok
+test_flags (__main__.Speech) ... ok
+test_history (__main__.Speech) ... ok
+test_metadata_does_not_leak (__main__.Speech) ... ok
+test_numerals (__main__.Speech) ... ok
+test_numeric_sign (__main__.Speech) ... ok
+test_pending_cut (__main__.Speech) ... ok
+test_terminal_options (__main__.Speech) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 3.018s
+
+OK
+patch SHA256 35f404b05358502feb1a6701b08908dc0fa3ae8317b6f019062a0f250d039d6c
+positive 25 partitions 278
+negative 93 partitions 952
+Historical replay: {'files': 46, 'rows': 584, 'streams': 623, 'deltas': 16015, 'recorded_clauses': 2578, 'characters_clauses': 2561, 'no_delta': 12}
+请在9:35出发。 first 7 -> 9 robust ['请在九点三十五分。', '出发。']
+现在是9:35。 first 5 -> 5 robust ['现在是。', '九点三十五分。']
+今天气温是-5度。 first 6 -> 6 robust ['今天气温是。', '零下五度。']
+气温是-5度。 first 6 -> 7 robust ['气温是零下五度。']
+气温-12.5度。 first 8 -> 9 robust ['气温零下十二点五。', '度。']
+-5度，出门记得保暖。 first 4 -> 4 robust ['-5度。', '出门记得保暖。']
+气温是-5度至2度。 first 6 -> 7 robust ['气温是-5度。', '至2度。']
+请在9:35出发编号。 first 7 -> 9 robust ['请在9:35。', '出发编号。']

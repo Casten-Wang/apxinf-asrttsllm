@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-18",
+  "scope": "Qwen3-TTS-12Hz-1.7B-int8 single-model optimization on Jetson Orin NX 16GB (isolated port 18405)",
+  "production_untouched": {
+    "lib_path": "/home/wwxq/apxopt/libs/tts/apxinf_py.so",
+    "lib_md5": "488dd74af3d8d9bc00420d267f2f4de0",
+    "lib_size": 40510600,
+    "source_snapshot": "bbcf1c4",
+    "model_dir": "/home/wwxq/models/Qwen3-TTS-12Hz-1.7B-int8",
+    "voicepack": "/home/wwxq/.nx16g/vp_17",
+    "ports": [8100, 8101, 8102, 8103, 8104]
+  },
+  "isolated_experiment_lib": {
+    "path": "/home/wwxq/apxopt/results/nx_tts_single/lib_exp_prof/apxinf_py.so",
+    "md5": "421d710f42161b6192c70e8a493e5412",
+    "base_copy_md5": "488dd74af3d8d9bc00420d267f2f4de0",
+    "built_from": "isolated copy of bbcf1c4 + tts_single_all.patch",
+    "default_off_verified": "base_exp (no new env) 4-text baseline PCM shas"
+  },
+  "patches": [
+    {
+      "file": "w8a8_predictor.patch",
+      "lines": 268,
+      "md5": "a785ce1e9e1a39477aae38964365a37c",
+      "sha256": "c2bff77683700ef2c842355cbc2e52fdd1eb85d2d4e562020620bcd591bda0f5",
+      "env": {"APXINF_QWEN3TTS_W8A8_PRED": "default OFF (unset)"},
+      "mutually_exclusive_with": "APXINF_QWEN3TTS_W8=1",
+      "pcm_exact": false,
+      "status": "experimental; default OFF; not recommended for production without quality gating"
+    },
+    {
+      "file": "codec_profile.patch",
+      "lines": 236,
+      "md5": "0d7259657754b304092d6946af1b2023",
+      "sha256": "a030fd084825d5f12664a27e4049a130b44a6e9ad9c549ad873414cae18c1855",
+      "env": {"APXINF_QWEN3TTS_CODEC_PROFILE": "presence-based (var_os().is_some()); unset to disable; do not set =0"},
+      "pcm_exact": true,
+      "status": "diagnostic only; bypasses captured graph and syncs per stage, timing invalid; do not use for latency reporting"
+    },
+    {
+      "file": "tts_single_all.patch",
+      "lines": 504,
+      "md5": "993fdac431a02f2d13dfe35d539da524",
+      "sha256": "2f927841b53fd919fa87e0ee8665a4cce8022176284d2b4d27ce4a71847583ad",
+      "description": "codec_profile.patch + w8a8_predictor.patch (actual byte order; 6 non-overlapping files)",
+      "pcm_exact": false,
+      "status": "default OFF"
+    }
+  ],
+  "existing_env_options_no_rebuild": {
+    "exact_opt_ins_recommended": [
+      "APXINF_QWEN3TTS_PREFILL_BUCKET=16",
+      "APXINF_TTS_I8_GRID=32",
+      "APXINF_TTS_BF16_GRID=8"
+    ],
+    "exact_opt_in_optional": [
+      "APXINF_TTS_PREFILL_GRAPH_BUCKETS=2 (switch re-capture saving ~25-27 ms per short<->xlong switch, ~+63-64 MiB VmHWM; prior 5-cycle AB)"
+    ],
+    "exact_verified_all4_shas": {
+      "short": "1a13f3ec73d71aa9",
+      "med": "c682fbc38a9cb6f8",
+      "long": "56557e5c8015d7af",
+      "xlong": "ff0bd5a9ae221637"
+    },
+    "rejected_or_unbeneficial": [
+      "APXINF_TTS_PREFILL_GRAPH_BUCKETS=4 (pb16b4: +141 MB, no benefit)",
+      "APXINF_TTS_QK_PACK=1 (exact, neutral, +22 MB)",
+      "APXINF_TTS_PREFILL_QK_FUSE=1 (exact, ~10% slower prefill)",
+      "APXINF_CONV1D_CUDNN_FASTEST=1 (2-3x slower codec, +1.45 GB, non-exact)",
+      "APXINF_CONV1D_CUDNN_FASTEST_ALLOW_APPROX (not run; forbidden)"
+    ],
+    "non_exact_codec_candidates_research_only": [
+      "MAX_WINDOW=23 + CODEC_BUCKETS=4,16,31,48 + CODEC_GRAPHS=4 (m23c4: codec -19..-25%, +260 MB, PCM SNR 16-26 dB on med/long/xlong)",
+      "CODEC_BUCKETS=4,16,31,41 + CODEC_GRAPHS=4 (c4: codec -19..-20%, +266 MB, PCM tiny drift SNR 43-45 dB all4)",
+      "CODEC_BUCKETS=4,16,24,48 + CODEC_GRAPHS=4 (b24: short only -25%, +279 MB, med/long/xlong byte-exact)"
+    ]
+  },
+  "benchmark_calibers": {
+    "env": "BASE_ENV NX trim (PREFILL_CACHE_LENGTHS=1, PREFILL_GRAPH_BUCKETS=1, CODEC_BUCKETS=4,16,48, MAX_WINDOW=16, CODEC_GRAPHS=3, CODEC_SHARED_BUCKET=48, CODEC_OVERLAP=0, STREAM_FRAMES=1)",
+    "baseline": "fresh worker, prewarm=2, repeats=3 (n=3 warm p50)",
+    "screens": "fresh worker per config, prewarm=1, repeats=1 (n=1 warm)",
+    "first_chunk": "STREAM_FRAMES=1 -> 80 ms / 3840 bytes PCM",
+    "success_criterion": "all 4 texts PCM sha256_16 equal to baseline for exact; otherwise non-exact",
+    "golden_orin_r2c": "diagnostic only; not NX exactness reference"
+  },
+  "results_paths": {
+    "nx_root": "/home/wwxq/apxopt/results/nx_tts_single/runs",
+    "nx_tools": "/home/wwxq/apxopt/results/nx_tts_single/tools",
+    "local_mirror": "/Users/wwxq/Documents/ApxInf_December/scratch/tts_single/runs_local",
+    "local_pcm_diff_all": "/Users/wwxq/Documents/ApxInf_December/scratch/tts_single/runs_local/pcm_diff_all.json",
+    "report": "/Users/wwxq/Documents/ApxInf_December/docs/REPORT-2026-1218-NX-tts-single-model.md",
+    "completed_groups": ["baseline", "screen_exact1", "screen_exact2", "screen_codec", "screen_codec2", "screen_codec3", "screen_w8", "smoke_exp", "i8grid", "prof"],
+    "not_completed_due_to_nx_lock": ["screen_final (batch E/E2)", "screen_w8a8 (batch E)", "ab_exact / ab_m23c4 (batch F paired AB)"]
+  },
+  "cleanup": {
+    "isolated_source_removed": "/home/wwxq/apxopt/src/tts_single/apxinf-unified (719 MB, including target)",
+    "isolated_lib_empty_dir_removed": "/home/wwxq/apxopt/results/nx_tts_single/lib_exp",
+    "kept": "/home/wwxq/apxopt/results/nx_tts_single (130 MB: runs, tools, lib_base, lib_exp_prof)",
+    "port_18405_free": true,
+    "our_workers_leftover": false,
+    "prod_lib_md5_after": "488dd74af3d8d9bc00420d267f2f4de0",
+    "note": "other agent lock holder/processes untouched"
+  }
+}

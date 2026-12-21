@@ -1,0 +1,109 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -217,6 +217,7 @@
+         self.live = False
+         self.started_ts = started_ts
+         self.adopted_ts: Optional[float] = None
++        self.adopted_epoch: Optional[int] = None
+         self.dropped_ts: Optional[float] = None
+         self.reason: Optional[str] = None
+         self.norm_hash = _norm_hash(norm)
+@@ -2032,6 +2033,7 @@
+                             spec.epoch,
+                             clause_idx,
+                             meta=spec_clause_meta if spec_robust_mode else None,
++                            owner=spec,
+                         )
+                         try:
+                             async for pcm in pcm_gen:
+@@ -2243,6 +2245,7 @@
+             metrics["llm_usage"] = spec.llm_usage
+         # Synchronous handoff: no await between state flip and buffer snapshot.
+         spec.state = SPEC_S3_ADOPTED
++        spec.adopted_epoch = epoch
+         spec.adopted_ts = time.perf_counter()
+         spec.live = True
+         spec.adopt_event.set()
+@@ -3343,12 +3346,25 @@
+             pass
+         return out or ([clean] if clean else [str(clause)])
+ 
++    def _tts_retry_current(self, epoch: int, owner: Optional[SpecTurn]) -> bool:
++        # The producer keeps its original shadow epoch across adoption. A
++        # replacement, unadopted shadow or cancelled child cannot extend it.
++        task = asyncio.current_task()
++        if task is None or getattr(task, "cancelling", lambda: 0)():
++            return False
++        if owner is None:
++            return self.epoch == epoch
++        return (self._spec_alive(owner) and owner.state == SPEC_S3_ADOPTED
++                and owner.live and owner.epoch == epoch and owner.tts_task is task
++                and owner.adopted_epoch == self.epoch)
++
+     async def _tts_stream_clause_robust(
+         self,
+         clause: str,
+         epoch: int,
+         clause_idx: int,
+         meta: Optional[Dict[str, Any]] = None,
++        *, owner: Optional[SpecTurn] = None,
+     ):
+         """Robust streaming TTS clause consumer (env-gated TTS_ROBUST_STREAM=1).
+ 
+@@ -3383,6 +3399,14 @@
+         preroll_windows = max(0, int(round(preroll_ms / win_ms)))
+         completion = os.environ.get("TTS_COMPLETION_V1") == "1"
+         candidates = self._tts_robust_candidates(clause)
++        # One longer listen only after every normal candidate failed silently.
++        # The first clause and all ordinary retries keep their existing budget.
++        late_retry = (
++            os.getenv("TTS_LATE_ONSET_RETRY") == "1" and clause_idx > 0
++            and completion and sr == 24000 and 0 < abort_ms < 880
++            and os.getenv("TTS_CONFIRM_ONSET") == "1"
++            and os.getenv("TTS_STOP_SILENCE") == "1"
++        )
+         if meta is None:
+             meta = {}
+         meta["failed"] = True
+@@ -3630,6 +3654,24 @@
+                             flush=True,
+                         )
+                     return
++                # Every branch that emitted PCM already returned above. A failed
++                # transport, incomplete worker, or stalled tail rules out this
++                # extension even if subsequent candidates had no onset.
++                if failed_error or tail_aborted or not checked_windows:
++                    late_retry = False
++                if late_retry and attempt == len(candidates) - 1:
++                    # Deliver pending cancellation before opening another socket,
++                    # including on Python versions without Task.cancelling().
++                    await asyncio.sleep(0)
++                    late_retry = self._tts_retry_current(epoch, owner)
++                if late_retry and attempt == len(candidates) - 1:
++                    late_retry = False
++                    abort_ms = 880.0  # also passed to the worker in stop_silence_v1
++                    candidates.append(candidates[0])
++                    meta["candidates"] = list(candidates)
++                    meta["late_onset_retry"] = True
++                    print("[gw-tts] late-retry clause=%d adopted=%d budget_ms=880"
++                          % (clause_idx, int(owner is not None)), flush=True)
+                 if attempt < len(candidates) - 1:
+                     print(
+                         "[gw-tts] retry clause=%d attempt=%d/%d text=%r "
+@@ -3662,6 +3704,7 @@
+         epoch: int,
+         clause_idx: int,
+         meta: Optional[Dict[str, Any]] = None,
++        *, owner: Optional[SpecTurn] = None,
+     ):
+         """Yield PCM chunks for one clause as the TTS thread produces them.
+ 
+@@ -3684,7 +3727,7 @@
+           candidates, no silent fallback, bounded gap cap and failure telemetry).
+         """
+         if os.environ.get("TTS_ROBUST_STREAM", "0") == "1":
+-            stream = self._tts_stream_clause_robust(clause, epoch, clause_idx, meta=meta)
++            stream = self._tts_stream_clause_robust(clause, epoch, clause_idx, meta=meta, owner=owner)
+             try:
+                 async for pcm in stream:
+                     yield pcm

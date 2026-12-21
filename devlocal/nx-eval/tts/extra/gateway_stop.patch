@@ -1,0 +1,18 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -2777,9 +2777,12 @@
+                     await asyncio.wait_for(
+                         loop.sock_connect(sock, (host, port)), timeout=30.0
+                     )
+-                    req = (
+-                        json.dumps({"text": tts_text}, ensure_ascii=False) + "\n"
+-                    ).encode("utf-8")
++                    request = {"text": tts_text}
++                    # Opt in only for this exact 24 kHz robust stream contract.
++                    # A legacy worker ignores the extra field.
++                    if os.environ.get("TTS_STOP_SILENCE") == "1" and sr == 24000:
++                        request["stop_silence_v1"] = [threshold, abort_ms, stall_ms]
++                    req = (json.dumps(request, ensure_ascii=False) + "\n").encode("utf-8")
+                     await asyncio.wait_for(loop.sock_sendall(sock, req), timeout=30.0)
+                     sent_ts = time.perf_counter()
+                     if self._trace:

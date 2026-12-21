@@ -1,0 +1,33 @@
+===== [START] 2026-12-21T03:57:09Z (epoch 1797825429) =====
+  uptime:  11:57:09 up 4 days,  1:02,  0 users,  load average: 0.26, 0.35, 0.33
+  loadavg: 0.26 0.35 0.33 1/378 449719
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2807        9554          94        3282       12448
+    交换：       7821         282        7539
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=71062 tj_temp_mC=72937 cpu_temp_mC=72937
+  tegrastats: 12-21-2026 11:57:10 RAM 2898/15644MB (lfb 241x4MB) SWAP 282/7822MB (cached 1MB) CPU [1%@729,17%@729,0%@729,0%@729,0%@729,3%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@67.906C cpu@72.5C soc2@66.25C soc0@69.125C cv1@68.75C gpu@70.25C tj@72.5C soc1@67.843C cv2@64.437C VDD_IN 5858mW/5934mW VDD_CPU_GPU_CV 925mW/1002mW VDD_SOC 1695mW/1695mW
+llm before MiB 12447
+llm ready 12.99 MiB 10746
+tts before MiB 10746
+tts ready 19.73 MiB 5954
+asr before MiB 5954
+asr ready 5.33 MiB 3441
+gw before MiB 3441
+gw ready 1.13 MiB 3382
+RUN final64/cut_c.py
+start 0.0002829289878718555 70343 3441088 7720288
+cancel acknowledged after 3.32 ms. Follow-up: 我无法获取实时天气信息，建议您查看当地天气预报或使用天气应用获取最新数据。
+min MiB 3161 reaped ['llm', 'tts', 'asr', 'gw', 'probe']
+===== [END] 2026-12-21T03:58:35Z (epoch 1797825515) =====
+  uptime:  11:58:35 up 4 days,  1:04,  0 users,  load average: 0.64, 0.48, 0.38
+  loadavg: 0.64 0.48 0.38 2/376 449892
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2806        9956          94        2880       12443
+    交换：       7821         282        7539
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=72093 tj_temp_mC=74781 cpu_temp_mC=74781
+  tegrastats: 12-21-2026 11:58:36 RAM 2898/15644MB (lfb 255x4MB) SWAP 282/7822MB (cached 1MB) CPU [0%@1984,1%@1984,2%@1984,0%@1984,0%@729,6%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@68.312C cpu@72.5C soc2@66.593C soc0@69.25C cv1@69.031C gpu@71.093C tj@72.5C soc1@67.968C cv2@64.75C VDD_IN 7083mW/7848mW VDD_CPU_GPU_CV 1231mW/1615mW VDD_SOC 2462mW/2691mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261221T035709Z_449710.log 2026-12-21T03:58:36Z =====

@@ -1,0 +1,14 @@
+--- a/gateway/clause_splitter.py
++++ b/gateway/clause_splitter.py
+@@ -189,7 +189,10 @@
+             split_idx = -1
+             for idx, ch in enumerate(self.buf):
+                 pos = idx + 1
+-                if ch in self.STRONG_PUNCT and pos >= min_c:
++                early_stop = (self._emitted_count == 1 and ch in "。！？!?" and pos >= 5
++                              and os.getenv("CLAUSE_SECOND_SENTENCE") == "1"
++                              and sum("\u4e00" <= c <= "\u9fff" for c in self.buf[:idx]) >= 4)
++                if early_stop or (ch in self.STRONG_PUNCT and pos >= min_c):
+                     split_idx = pos
+                     break
+                 if ch in self.SOFT_PUNCT:

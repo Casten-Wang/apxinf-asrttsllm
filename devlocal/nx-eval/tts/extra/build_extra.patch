@@ -1,0 +1,28 @@
+--- a/build_isolated.sh
++++ b/build_isolated.sh
+@@ -39,6 +39,7 @@
+     rsync -a --exclude=/target/ --exclude=/.git/ --exclude=/devlocal/ "$base/" "$stage/apxinf-unified/"
+     patches=(fixed_prompt.patch)
+     if [[ $mode != --prompt-only ]]; then patches+=(predictor_kv4.patch); fi
++    patches+=(extra/codec_tail.patch)
+     for name in "${patches[@]}"; do
+         patch -p1 --batch --fuzz=0 -d "$stage" < "$bundle/$name"
+         sha256sum "$bundle/$name" >> "$run/sources.sha256"
+@@ -68,6 +69,8 @@
+     grep -q 'AArch64' "$run/elf.txt"
+     grep -q 'libcudnn' "$run/elf.txt"
+     grep -aFq 'APXINF_TTS_PACK_FIXED_ROWS' "$lib/apxinf_py.so"
++    grep -aFq 'APXINF_TTS_CODEC_TAIL_FRAMES' "$lib/apxinf_py.so"
++    grep -aFq 'APXINF_TTS_CODEC_READ_SLICE' "$lib/apxinf_py.so"
+     if [[ $mode == --all ]]; then grep -aFq 'APXINF_TTS_BF16_PERSIST_KV4' "$lib/apxinf_py.so"; fi
+ fi
+ sha256sum -c "$run/sources.sha256"
+@@ -76,6 +79,8 @@
+ cat > "$run/off.env" <<EOF
+ export QWEN3_TTS_LIB_DIR=$lib
+ export QWEN3_TTS_REUSE_PCM=0
++export APXINF_TTS_CODEC_TAIL_FRAMES=0
++export APXINF_TTS_CODEC_READ_SLICE=0
+ export APXINF_TTS_PACK_FIXED_ROWS=0
+ export APXINF_TTS_BF16_PERSIST_KV4=0
+ EOF

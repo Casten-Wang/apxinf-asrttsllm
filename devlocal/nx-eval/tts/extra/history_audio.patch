@@ -1,0 +1,151 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -886,7 +886,11 @@
+             try:
+                 await self.ws.send_text(json.dumps(payload, ensure_ascii=False))
+             except Exception:
+-                pass
++                # Only the optional audio-notice transaction depends on this
++                # final write. Keep best-effort delivery for other events.
++                if (payload.get("type") == "llm_final" and
++                        (payload.get("metrics") or {}).get("history_status") == "user_with_audio_notice"):
++                    raise
+ 
+     def _send_json_bg(self, payload: Dict[str, Any]) -> None:
+         """Send a non-critical JSON event without blocking the audio path."""
+@@ -998,6 +1002,30 @@
+                 and key.get("kv_turn") == self._kv_turn):
+             self._kv_id = uuid.uuid4().hex
+             self._kv_turn = 0
++
++    def _audio_history_current(self, epoch, key, spec=None) -> bool:
++        # Finalization advances the epoch when adopting a shadow turn. Check
++        # the adopted epoch and the live object, not the pre-adoption epoch.
++        task = asyncio.current_task()
++        if (epoch != self.epoch or task is None or self._active_task is not task
++                or getattr(task, "cancelling", lambda: 0)()):
++            return False
++        if spec is not None and not self._spec_alive(spec):
++            return False
++        return not self._use_kv or (
++            key.get("kv_session_id") == self._kv_id and key.get("kv_turn") == self._kv_turn
++        )
++
++    def _record_audio_notice(self, pending, key) -> None:
++        # The UI may show the full LLM text. History must not assert what
++        # the listener heard. Keep the latest user/notice together even when
++        # a long user message alone consumed the character budget.
++        notice = {"role": "assistant", "content": "【系统状态】语音回复未播全或未确认播完。"}
++        budget = max(1500, len(pending[-1]["content"]) + len(notice["content"]))
++        self.history = self._trim_history_copy([*pending, notice], budget_chars=budget)
++        # Invalidate before another task can read the changed prompt. The
++        # uncommitted KV cleanup in finally remains idempotent and keyed.
++        self._abort_kv_request(key)
+ 
+     def _pause_llm(self) -> bool:
+         """SIGSTOP the LLM so the first TTS window runs without contention."""
+@@ -2138,12 +2166,20 @@
+                     raise ev[1]
+             await flush_prebuffer()
+             if full_reply and epoch == self.epoch:
+-                # Preserve the UI transcript, but never feed an unconfirmed
+-                # spoken turn into future history or the matching KV session.
++                # Only a completed LLM turn may retain a user with an audio notice.
++                retain_user = False
+                 if os.environ.get("TTS_COMPLETION_V1") == "1" and (
+                     metrics.get("tts_failed_clauses") or metrics.get("tts_tail_cuts_clauses")
+                 ):
+-                    metrics["history_uncommitted"] = True
++                    if os.environ.get("TTS_HISTORY_AUDIO_NOTICE") == "1":
++                        if (not llm_done or not user_text.strip() or not pending_history
++                                or pending_history[-1] != {"role": "user", "content": user_text}
++                                or not self._audio_history_current(epoch, spec.kv_request, spec)):
++                            return
++                        retain_user = True
++                        metrics["history_status"] = "user_with_audio_notice"
++                    else:
++                        metrics["history_uncommitted"] = True
+                 else:
+                     self.history = self._trim_history_copy(
+                         [*pending_history, {"role": "assistant", "content": full_reply}]
+@@ -2157,6 +2193,12 @@
+                         "metrics": metrics,
+                     }
+                 )
++                if retain_user:
++                    # Cancellation, reset, a new turn or a failed send must not
++                    # publish a stale user message. No await across the commit.
++                    if not self._audio_history_current(epoch, spec.kv_request, spec):
++                        return
++                    self._record_audio_notice(pending_history, spec.kv_request)
+             if epoch == self.epoch:
+                 await self._set_state("idle")
+             self._emit_metrics_jsonl(metrics)
+@@ -2164,6 +2206,14 @@
+             if not committed:
+                 self._abort_kv_request(spec.kv_request)
+             if self._spec_turn is spec:
++                if (not committed and os.environ.get("TTS_COMPLETION_V1") == "1"
++                        and os.environ.get("TTS_HISTORY_AUDIO_NOTICE") == "1"
++                        and spec.tts_task is not None and not spec.tts_task.done()):
++                    # A live LLM failure may leave the consumer without an end
++                    # marker. On older asyncio, cancellation racing a completed
++                    # wait_for can be lost. Stop new clauses and wake the queue.
++                    spec.state = SPEC_S4_DISCARDING
++                    spec.clause_q.put_nowait(None)
+                 try:
+                     pending = await self._await_tasks(
+                         [spec.llm_task, spec.tts_task],
+@@ -3400,6 +3450,7 @@
+             avoid_dangling=os.environ.get("CLAUSE_AVOID_DANGLING", "1") == "1",
+         )
+         assistant_chunks: List[str] = []
++        llm_done = False
+         metrics: Dict[str, Any] = {
+             "seq": self._next_metrics_seq(),
+             "epoch": epoch,
+@@ -3670,6 +3721,7 @@
+                     if raw == "[DONE]":
+                         if self._use_kv and not isinstance(metrics.get("llm_usage"), dict):
+                             raise RuntimeError("LLM stream ended before KV usage")
++                        llm_done = True
+                         break
+                     data = json.loads(raw)
+                     if "error" in data:
+@@ -3721,12 +3773,20 @@
+ 
+             full_reply = "".join(assistant_chunks).strip()
+             if full_reply and epoch == self.epoch:
+-                # Preserve the UI transcript, but never feed an unconfirmed
+-                # spoken turn into future history or the matching KV session.
++                # Only a completed LLM turn may retain a user with an audio notice.
++                retain_user = False
+                 if os.environ.get("TTS_COMPLETION_V1") == "1" and (
+                     metrics.get("tts_failed_clauses") or metrics.get("tts_tail_cuts_clauses")
+                 ):
+-                    metrics["history_uncommitted"] = True
++                    if os.environ.get("TTS_HISTORY_AUDIO_NOTICE") == "1":
++                        if (not llm_done or not user_text.strip() or not pending_history
++                                or pending_history[-1] != {"role": "user", "content": user_text}
++                                or not self._audio_history_current(epoch, kv_request)):
++                            return
++                        retain_user = True
++                        metrics["history_status"] = "user_with_audio_notice"
++                    else:
++                        metrics["history_uncommitted"] = True
+                 else:
+                     self.history = self._trim_history_copy(
+                         [*pending_history, {"role": "assistant", "content": full_reply}]
+@@ -3735,6 +3795,12 @@
+                 await self.send_json(
+                     {"type": "llm_final", "epoch": epoch, "text": full_reply, "metrics": metrics}
+                 )
++                if retain_user:
++                    # Cancellation, reset, a new turn or a failed send must not
++                    # publish a stale user message. No await across the commit.
++                    if not self._audio_history_current(epoch, kv_request):
++                        return
++                    self._record_audio_notice(pending_history, kv_request)
+             if epoch == self.epoch:
+                 await self._set_state("idle")
+             self._emit_metrics_jsonl(metrics)

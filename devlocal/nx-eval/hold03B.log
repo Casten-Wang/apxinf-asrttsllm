@@ -1,0 +1,50 @@
+===== [START] 2026-12-18T12:53:56Z (epoch 1797598436) =====
+  uptime:  20:53:56 up 1 day,  9:59,  0 users,  load average: 0.19, 0.45, 0.57
+  loadavg: 0.19 0.45 0.57 6/417 209511
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2771        9625          43        3246       12500
+    交换：       7821         358        7463
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=306000000 gpu_temp_mC=71218 tj_temp_mC=73343 cpu_temp_mC=73343
+  tegrastats: 12-18-2026 20:53:57 RAM 2895/15644MB (lfb 250x4MB) SWAP 358/7822MB (cached 1MB) CPU [13%@729,1%@729,0%@729,2%@729,0%@729,1%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@68.593C cpu@72.718C soc2@66.875C soc0@69.656C cv1@69.343C gpu@70.968C tj@72.718C soc1@68.5C cv2@65.062C VDD_IN 6164mW/6470mW VDD_CPU_GPU_CV 1232mW/1540mW VDD_SOC 1694mW/1694mW
+tts before MiB 12495
+tts ready 18.29 MiB 9488
+RUN tts/heldout.py
+Frozen before first request {"plan_sha256": "4a5d54c180fe8b0a453dfd8c361fa2431071e0a8e0c783b6455bc69d0b1c11aa", "script_sha256": "d849deecfb921d7d4e4d65ec18700016955fa35f35b017364d2d114dfb571c75", "probe_sha256": "df070afec1709a7409db1b9735781a391227e6ab032df62e5dfae307c4a86438", "port": 18404}
+1 h_daily01 captured
+2 h_short01 captured
+3 h_story01 captured
+4 h_pause01 captured
+5 h_neg01 captured
+6 h_num01 captured
+7 h_entity01 captured
+8 h_mix01 captured
+9 h_daily02 captured
+10 h_short02 captured
+11 h_story02 captured
+12 h_pause02 captured
+13 h_neg02 captured
+14 h_num02 captured
+15 h_entity02 captured
+16 h_mix02 captured
+17 h_daily03 captured
+18 h_short03 captured
+min MiB 8886 reaped ['tts', 'probe']
+Traceback (most recent call last):
+  File "/home/wwxq/apxopt/results/nx_eval_953de4/guard.py", line 82, in <module>
+    while p.poll() is None:check();time.sleep(.1)
+  File "/home/wwxq/apxopt/results/nx_eval_953de4/guard.py", line 38, in check
+    if m < 2150*1024 or swap-s>65536 or t>85000 or elapsed>5400 or shutil.disk_usage(root).free<8*2**30 or (root/'STOP').exists(): raise RuntimeError(('safety stop',phase,m,s,t))
+RuntimeError: ('safety stop', 'tts/heldout.py', 9587516, 7642976, 85218)
+===== [END] 2026-12-18T12:55:52Z (epoch 1797598552) =====
+  uptime:  20:55:52 up 1 day, 10:01,  0 users,  load average: 0.29, 0.43, 0.55
+  loadavg: 0.29 0.43 0.55 2/419 209703
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2772        7684          43        5186       12545
+    交换：       7821         358        7463
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=78437 tj_temp_mC=80843 cpu_temp_mC=80843
+  tegrastats: 12-18-2026 20:55:53 RAM 2892/15644MB (lfb 175x4MB) SWAP 358/7822MB (cached 1MB) CPU [0%@729,0%@729,1%@729,0%@729,1%@729,1%@729,0%@729,1%@729] GR3D_FREQ 0% cv0@75C cpu@78.562C soc2@72.656C soc0@75.343C cv1@75.125C gpu@76.937C tj@78.562C soc1@74.437C cv2@70.718C VDD_IN 7849mW/8767mW VDD_CPU_GPU_CV 1385mW/1999mW VDD_SOC 2924mW/3076mW
+===== [EXIT] exit_code=1 log=/home/wwxq/apxopt/logs/nx_locked_20261218T123550Z_206364.log 2026-12-18T12:55:53Z =====

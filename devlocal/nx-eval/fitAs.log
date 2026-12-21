@@ -1,0 +1,38 @@
+===== [START] 2026-12-18T10:59:16Z (epoch 1797591556) =====
+  uptime:  18:59:16 up 1 day,  8:05,  0 users,  load average: 0.51, 0.46, 0.67
+  loadavg: 0.51 0.46 0.67 3/422 182695
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2833        6329          48        6481       12479
+    交换：       7821         248        7573
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=74843 tj_temp_mC=76875 cpu_temp_mC=76750
+  tegrastats: 12-18-2026 18:59:17 RAM 2955/15644MB (lfb 44x4MB) SWAP 248/7822MB (cached 1MB) CPU [0%@729,1%@729,1%@729,0%@729,1%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@72.25C cpu@76.062C soc2@70.156C soc0@72.75C cv1@72.656C gpu@74.343C tj@76.062C soc1@72.093C cv2@68.25C VDD_IN 6012mW/6395mW VDD_CPU_GPU_CV 925mW/1079mW VDD_SOC 1850mW/2003mW
+llm before MiB 12471
+llm ready 11.94 MiB 10755
+tts before MiB 10755
+tts ready 19.5 MiB 5672
+asr before MiB 5672
+asr ready 8.09 MiB 2842
+gw before MiB 2842
+gw ready 1.13 MiB 2787
+RUN voice.py w00_weather w03_fruits n02_short_command
+w00_weather_w00_weather 1337.97 3041.06 56 None None
+min MiB 2140 reaped ['llm', 'tts', 'asr', 'gw', 'probe']
+Traceback (most recent call last):
+  File "/home/wwxq/apxopt/results/nx_eval_953de4/guard.py", line 82, in <module>
+    while p.poll() is None:check();time.sleep(.1)
+  File "/home/wwxq/apxopt/results/nx_eval_953de4/guard.py", line 38, in check
+    if m < 2150*1024 or swap-s>65536 or t>85000 or elapsed>5400 or shutil.disk_usage(root).free<8*2**30 or (root/'STOP').exists(): raise RuntimeError(('safety stop',phase,m,s,t))
+RuntimeError: ('safety stop', 'voice.py', 2191764, 7755104, 73156)
+===== [END] 2026-12-18T11:00:17Z (epoch 1797591617) =====
+  uptime:  19:00:17 up 1 day,  8:06,  0 users,  load average: 0.72, 0.54, 0.69
+  loadavg: 0.72 0.54 0.69 1/421 182878
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2846       11048          48        1748       12367
+    交换：       7821         248        7573
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=71562 tj_temp_mC=73687 cpu_temp_mC=73687
+  tegrastats: 12-18-2026 19:00:18 RAM 2965/15644MB (lfb 346x4MB) SWAP 248/7822MB (cached 1MB) CPU [1%@729,3%@729,2%@729,0%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@68.75C cpu@72.718C soc2@67C soc0@69.656C cv1@69.468C gpu@70.906C tj@72.718C soc1@68.75C cv2@65.25C VDD_IN 5858mW/6165mW VDD_CPU_GPU_CV 925mW/1156mW VDD_SOC 1695mW/1695mW
+===== [EXIT] exit_code=1 log=/home/wwxq/apxopt/logs/nx_locked_20261218T104051Z_179920.log 2026-12-18T11:00:18Z =====

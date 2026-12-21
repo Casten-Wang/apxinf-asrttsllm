@@ -1,0 +1,336 @@
+{
+  "snapshot": "reports/hard36",
+  "verified_files": {
+    "proof.json": 55,
+    "sha256.json": 58
+  },
+  "skipped": [],
+  "unselected": [
+    "controls"
+  ],
+  "groups": {
+    "hard": {
+      "B": {
+        "planned": 44,
+        "warmup": 0,
+        "n": 44,
+        "observed": 31,
+        "strict": 30,
+        "valid_pass": 30,
+        "history_missing": 0,
+        "notice": 0,
+        "after_notice": 0,
+        "onset_changed": 0,
+        "heard": 0,
+        "no_input_tail": 1,
+        "no_full_bin": 0,
+        "readback": {
+          "missing": 44
+        },
+        "aligned_count": 28,
+        "aligned_types": {
+          "echo": 1,
+          "gain": 1,
+          "clip": 1,
+          "gap": 1,
+          "lp800": 8,
+          "noise0": 8,
+          "mixed": 8
+        },
+        "aligned_only": {
+          "actual": {
+            "n": 15,
+            "missing": 13,
+            "p50_ms": 1092.943,
+            "p95_ms": 7268.828,
+            "le350": 0,
+            "le1000": 5,
+            "playback": 7,
+            "joint350": 0,
+            "joint1000": 3
+          },
+          "reference": {
+            "n": 16,
+            "missing": 12,
+            "p50_ms": 1080.29,
+            "p95_ms": 7268.828,
+            "le350": 0,
+            "le1000": 5,
+            "playback": 7,
+            "joint350": 0,
+            "joint1000": 3
+          }
+        },
+        "file": {
+          "n": 31,
+          "missing": 13,
+          "p50_ms": 713.47,
+          "p95_ms": 2090.92,
+          "le350": 0,
+          "le1000": 26,
+          "playback": 14,
+          "joint350": 0,
+          "joint1000": 13
+        },
+        "actual": {
+          "n": 30,
+          "missing": 14,
+          "p50_ms": 1036.646,
+          "p95_ms": 2146.47,
+          "le350": 0,
+          "le1000": 12,
+          "playback": 14,
+          "joint350": 0,
+          "joint1000": 7
+        },
+        "reference": {
+          "n": 31,
+          "missing": 13,
+          "p50_ms": 1035.592,
+          "p95_ms": 2146.47,
+          "le350": 0,
+          "le1000": 12,
+          "playback": 14,
+          "joint350": 0,
+          "joint1000": 7
+        },
+        "threshold005": {
+          "n": 31,
+          "missing": 13,
+          "p50_ms": 980.817,
+          "p95_ms": 2146.47,
+          "le350": 0,
+          "le1000": 18,
+          "playback": 14,
+          "joint350": 0,
+          "joint1000": 10
+        },
+        "threshold015": {
+          "n": 30,
+          "missing": 14,
+          "p50_ms": 1139.484,
+          "p95_ms": 2156.47,
+          "le350": 0,
+          "le1000": 12,
+          "playback": 14,
+          "joint350": 0,
+          "joint1000": 7
+        }
+      },
+      "C11": {
+        "planned": 44,
+        "warmup": 0,
+        "n": 44,
+        "observed": 31,
+        "strict": 30,
+        "valid_pass": 30,
+        "history_missing": 0,
+        "notice": 2,
+        "after_notice": 0,
+        "onset_changed": 0,
+        "heard": 0,
+        "no_input_tail": 1,
+        "no_full_bin": 0,
+        "readback": {
+          "missing": 44
+        },
+        "aligned_count": 28,
+        "aligned_types": {
+          "echo": 1,
+          "gain": 1,
+          "clip": 1,
+          "gap": 1,
+          "lp800": 8,
+          "noise0": 8,
+          "mixed": 8
+        },
+        "aligned_only": {
+          "actual": {
+            "n": 15,
+            "missing": 13,
+            "p50_ms": 1279.697,
+            "p95_ms": 1733.013,
+            "le350": 0,
+            "le1000": 5,
+            "playback": 12,
+            "joint350": 0,
+            "joint1000": 3
+          },
+          "reference": {
+            "n": 16,
+            "missing": 12,
+            "p50_ms": 1187.849,
+            "p95_ms": 1743.013,
+            "le350": 0,
+            "le1000": 6,
+            "playback": 13,
+            "joint350": 0,
+            "joint1000": 4
+          }
+        },
+        "file": {
+          "n": 31,
+          "missing": 13,
+          "p50_ms": 752.1,
+          "p95_ms": 1554.14,
+          "le350": 0,
+          "le1000": 21,
+          "playback": 23,
+          "joint350": 0,
+          "joint1000": 16
+        },
+        "actual": {
+          "n": 30,
+          "missing": 14,
+          "p50_ms": 1075.724,
+          "p95_ms": 1733.013,
+          "le350": 0,
+          "le1000": 13,
+          "playback": 22,
+          "joint350": 0,
+          "joint1000": 9
+        },
+        "reference": {
+          "n": 31,
+          "missing": 13,
+          "p50_ms": 1025.447,
+          "p95_ms": 1743.013,
+          "le350": 0,
+          "le1000": 14,
+          "playback": 23,
+          "joint350": 0,
+          "joint1000": 10
+        },
+        "threshold005": {
+          "n": 31,
+          "missing": 13,
+          "p50_ms": 1005.98,
+          "p95_ms": 1716.37,
+          "le350": 0,
+          "le1000": 15,
+          "playback": 23,
+          "joint350": 0,
+          "joint1000": 11
+        },
+        "threshold015": {
+          "n": 30,
+          "missing": 14,
+          "p50_ms": 1160.724,
+          "p95_ms": 2361.092,
+          "le350": 0,
+          "le1000": 13,
+          "playback": 22,
+          "joint350": 0,
+          "joint1000": 9
+        }
+      },
+      "N26v": {
+        "planned": 44,
+        "warmup": 0,
+        "n": 44,
+        "observed": 40,
+        "strict": 39,
+        "valid_pass": 39,
+        "history_missing": 0,
+        "notice": 2,
+        "after_notice": 0,
+        "onset_changed": 0,
+        "heard": 0,
+        "no_input_tail": 1,
+        "no_full_bin": 0,
+        "readback": {
+          "missing": 44
+        },
+        "aligned_count": 28,
+        "aligned_types": {
+          "echo": 1,
+          "gain": 1,
+          "clip": 1,
+          "gap": 1,
+          "lp800": 8,
+          "noise0": 8,
+          "mixed": 8
+        },
+        "aligned_only": {
+          "actual": {
+            "n": 24,
+            "missing": 4,
+            "p50_ms": 892.23,
+            "p95_ms": 1593.67,
+            "le350": 1,
+            "le1000": 13,
+            "playback": 19,
+            "joint350": 0,
+            "joint1000": 9
+          },
+          "reference": {
+            "n": 25,
+            "missing": 3,
+            "p50_ms": 1034.858,
+            "p95_ms": 1779.312,
+            "le350": 0,
+            "le1000": 11,
+            "playback": 20,
+            "joint350": 0,
+            "joint1000": 9
+          }
+        },
+        "file": {
+          "n": 40,
+          "missing": 4,
+          "p50_ms": 721.9,
+          "p95_ms": 1477.04,
+          "le350": 2,
+          "le1000": 30,
+          "playback": 30,
+          "joint350": 1,
+          "joint1000": 23
+        },
+        "actual": {
+          "n": 39,
+          "missing": 5,
+          "p50_ms": 918.013,
+          "p95_ms": 1769.312,
+          "le350": 1,
+          "le1000": 21,
+          "playback": 29,
+          "joint350": 0,
+          "joint1000": 15
+        },
+        "reference": {
+          "n": 40,
+          "missing": 4,
+          "p50_ms": 1017.814,
+          "p95_ms": 1770.18,
+          "le350": 0,
+          "le1000": 19,
+          "playback": 30,
+          "joint350": 0,
+          "joint1000": 15
+        },
+        "threshold005": {
+          "n": 40,
+          "missing": 4,
+          "p50_ms": 871.264,
+          "p95_ms": 1645.56,
+          "le350": 1,
+          "le1000": 24,
+          "playback": 30,
+          "joint350": 0,
+          "joint1000": 18
+        },
+        "threshold015": {
+          "n": 39,
+          "missing": 5,
+          "p50_ms": 941.11,
+          "p95_ms": 2379.993,
+          "le350": 0,
+          "le1000": 21,
+          "playback": 29,
+          "joint350": 0,
+          "joint1000": 15
+        }
+      }
+    }
+  }
+}

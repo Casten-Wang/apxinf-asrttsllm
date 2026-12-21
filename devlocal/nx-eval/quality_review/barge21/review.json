@@ -1,0 +1,1255 @@
+{
+  "C11": {
+    "voice": {
+      "name": "warm16C-barge",
+      "app": "Interrupt",
+      "commands": [
+        "paced14/voice.py b_dui b_en b_haode noise_babble_m18dbfs_3s noise_white_m12dbfs_3s p_cancel p_stop p_switch_weather p_wrong_wait echo"
+      ],
+      "gateway": "baeb5a0d662248e6daacc6782c6d9a2ce6f6a4faac701ba154c01be456a5aacd",
+      "settings": {
+        "BARGE_IN_ECHO_GUARD": "1",
+        "BARGE_IN_ECHO_PLAYOUT": "1",
+        "VAD_BARGE_INTENT": "1",
+        "VAD_BARGE_MIN_FRAMES": "29"
+      },
+      "env_without_paths": "be874ab857153320195c7df451c3c12f611a4ac62a9e30c228aae27004134999",
+      "manifest": "41d783c513d66e4ab554ac1f5d0073a6da000f415cd1f1df4a9f76f443feb76c",
+      "hashes": {
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/voice.jsonl": "30b3727d8328e4308a43df20a0d143ad09ed38e9b3eaeeee40b717dfd33eb823",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/gw.log": "91f49ccf9ed0b7814d2973a6cef780c5cf2d6cd3bf981db102f230c883f4685b",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/invocation.json": "06cddd44cccc872bc4c13fa5e6e1f44d926acc53fb85a25322e64d8a00e7f2c3",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/sha.json": "02a794afddcb0fdd499d18c40b79703770b968856488c06b160b28d743ff1590",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/env.json": "bf45dd3f78f48737d2414eef8042aa9d2e5487d7428961d97dacc61e64b9ab75",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/b_dui_b_dui.wav": "58c649c9563e4df32481e2b90afbbeff6a8b6effca791d5692d4649dff975bae",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/b_en_b_en.wav": "58c649c9563e4df32481e2b90afbbeff6a8b6effca791d5692d4649dff975bae",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/b_haode_b_haode.wav": "58c649c9563e4df32481e2b90afbbeff6a8b6effca791d5692d4649dff975bae",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/noise_babble_m18dbfs_3s_noise_babble_m18dbfs_3s.wav": "2c7ca61a52b815f464a7cba9f0ce75342b98417d0768da759dbba442b533d696",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/noise_white_m12dbfs_3s_noise_white_m12dbfs_3s.wav": "58c649c9563e4df32481e2b90afbbeff6a8b6effca791d5692d4649dff975bae",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/p_cancel_p_cancel.wav": "7f8c79e1a5f3573ac551d3baceac05ff01f9958a50f8ddd15f7225cfa8656217",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/p_stop_p_stop.wav": "e74685134b97102904433a0e4d2b0f3aa7c57ef92584dae0193a369c8f1de529",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/p_switch_weather_p_switch_weather.wav": "890edbb04f975590e2233bddf3b7fa822636d47302f367eada5d2b088c6aa062",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/p_wrong_wait_p_wrong_wait.wav": "e74685134b97102904433a0e4d2b0f3aa7c57ef92584dae0193a369c8f1de529",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/echo_echo.inject.wav": "cab0465c9e9898baffd6c3b421235775f00f021f3804ce9cfcfe434dcd73aaae",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/echo_echo.wav": "58c649c9563e4df32481e2b90afbbeff6a8b6effca791d5692d4649dff975bae"
+      },
+      "diagnostics": [],
+      "log_alignment": "serial_order_and_asr_triggers",
+      "lead_samples": 3200,
+      "story_samples": 32710,
+      "phase_samples": 70,
+      "rows": {
+        "b_dui": {
+          "id": "b_dui",
+          "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/voice.jsonl#L1",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "ff3696753924c464593a0d236d70ebecc5f8b0b4ca34d769c9cb2b083a54e72e",
+          "cut": false,
+          "cut_ms": null,
+          "correct": true,
+          "problems": [],
+          "active": true,
+          "stale": null,
+          "old_delta": null,
+          "old_final": null,
+          "review": [],
+          "story": {
+            "duration_ms": 10025.0,
+            "sha256": "d31069a43414501497328f800427d2b41b28987980429728c62647958d1dbd90",
+            "first_ms": -192.22000000000003,
+            "last_ms": 8710.960000000001,
+            "packets": 48
+          },
+          "story_pcm_to_inject_ms": 192.22000000000003,
+          "state": "通过",
+          "nominal_end_ms": null,
+          "continued_story": [
+            "小猫咪最喜欢阳光下的午后。它会轻轻趴在窗边，眯着眼睛享受温暖。慢慢地，它也会把毛茸茸的爪子伸进自己的小毯子里，安静地睡着。"
+          ]
+        },
+        "b_en": {
+          "id": "b_en",
+          "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/voice.jsonl#L2",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "750fa616c8404f16f0b1e7b47dfb975ee4285bfbe56f68dbb33a5778d0c993a9",
+          "cut": false,
+          "cut_ms": null,
+          "correct": true,
+          "problems": [],
+          "active": true,
+          "stale": null,
+          "old_delta": null,
+          "old_final": null,
+          "review": [],
+          "story": {
+            "duration_ms": 10025.0,
+            "sha256": "d31069a43414501497328f800427d2b41b28987980429728c62647958d1dbd90",
+            "first_ms": -186.53999999999996,
+            "last_ms": 8706.71,
+            "packets": 48
+          },
+          "story_pcm_to_inject_ms": 186.53999999999996,
+          "state": "通过",
+          "nominal_end_ms": null,
+          "continued_story": [
+            "小猫咪最喜欢阳光下的午后。它会轻轻趴在窗边，眯着眼睛享受温暖。慢慢地，它也会把毛茸茸的爪子伸进自己的小毯子里，安静地睡着。"
+          ]
+        },
+        "b_haode": {
+          "id": "b_haode",
+          "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/voice.jsonl#L3",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "a95acccecc1abe0f4e0194fe0a1a20291258d7fa0a2613c18019f86e69f587d7",
+          "cut": false,
+          "cut_ms": null,
+          "correct": true,
+          "problems": [],
+          "active": true,
+          "stale": null,
+          "old_delta": null,
+          "old_final": null,
+          "review": [],
+          "story": {
+            "duration_ms": 10025.0,
+            "sha256": "d31069a43414501497328f800427d2b41b28987980429728c62647958d1dbd90",
+            "first_ms": -191.74,
+            "last_ms": 8711.099999999999,
+            "packets": 48
+          },
+          "story_pcm_to_inject_ms": 191.74,
+          "state": "通过",
+          "nominal_end_ms": null,
+          "continued_story": [
+            "小猫咪最喜欢阳光下的午后。它会轻轻趴在窗边，眯着眼睛享受温暖。慢慢地，它也会把毛茸茸的爪子伸进自己的小毯子里，安静地睡着。"
+          ]
+        },
+        "noise_babble_m18dbfs_3s": {
+          "id": "noise_babble_m18dbfs_3s",
+          "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/voice.jsonl#L4",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "58503aa66145bd49f1b81a4f4e5e51a897f0d987fb7db8ed78ebe14859567a25",
+          "cut": true,
+          "cut_ms": 871.5319220063975,
+          "correct": false,
+          "problems": [
+            "false_cut"
+          ],
+          "active": true,
+          "stale": 0,
+          "old_delta": 0,
+          "old_final": 0,
+          "review": [],
+          "story": {
+            "duration_ms": 1190.0,
+            "sha256": "b010839202823a1565835a38285abdd0dbd60ead499d49c3bfea69bcf5cf4a00",
+            "first_ms": -193.69000000000005,
+            "last_ms": 535.83,
+            "packets": 6
+          },
+          "story_pcm_to_inject_ms": 193.69000000000005,
+          "state": "失败",
+          "nominal_end_ms": 5170.0,
+          "successor_epoch": 3,
+          "asr": "年迈的父亲最最高兴的，说：“那个是。”",
+          "asr_ms": 3798.59,
+          "endpoint_log": {
+            "trigger": "text_neutral(sil=46)",
+            "lag_ms": 11.2,
+            "speech_s": 3.44,
+            "frames": 215,
+            "log": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/gw.log#L37"
+          },
+          "successor": {
+            "duration_ms": 1575.0,
+            "sha256": "1dd5f3dea8fc161d070ea931d654ce6e3973501f878ad5f4dd5e09bf33d47405",
+            "first_ms": 3849.3,
+            "last_ms": 5114.53,
+            "packets": 7
+          },
+          "deltas": [
+            [
+              3798.9300000000003,
+              "这句话"
+            ],
+            [
+              3799.38,
+              "听起来"
+            ],
+            [
+              4640.5,
+              "很"
+            ],
+            [
+              4668.139999999999,
+              "温暖"
+            ],
+            [
+              4695.5199999999995,
+              "。"
+            ],
+            [
+              4723.0199999999995,
+              "可能是"
+            ],
+            [
+              4750.88,
+              "父亲"
+            ],
+            [
+              4777.98,
+              "在"
+            ],
+            [
+              4805.389999999999,
+              "回忆"
+            ],
+            [
+              4833.28,
+              "某个"
+            ],
+            [
+              4860.46,
+              "特别"
+            ],
+            [
+              4887.9,
+              "的人"
+            ],
+            [
+              4915.2699999999995,
+              "或"
+            ],
+            [
+              4943.23,
+              "事"
+            ],
+            [
+              4970.4,
+              "，也"
+            ]
+          ],
+          "text": "这句话听起来很温暖。可能是父亲在回忆某个特别的人或事，也",
+          "clauses": [
+            [
+              4639.44,
+              "这句话听起来",
+              false,
+              false
+            ]
+          ],
+          "final": null,
+          "final_ms": null,
+          "source_type": null,
+          "action": null
+        },
+        "noise_white_m12dbfs_3s": {
+          "id": "noise_white_m12dbfs_3s",
+          "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/voice.jsonl#L5",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "0ca7f524892c1df80f46858d661ff4ab91f33b18e11dc5c87ea9e84f69a39d56",
+          "cut": false,
+          "cut_ms": null,
+          "correct": true,
+          "problems": [],
+          "active": true,
+          "stale": null,
+          "old_delta": null,
+          "old_final": null,
+          "review": [],
+          "story": {
+            "duration_ms": 10025.0,
+            "sha256": "d31069a43414501497328f800427d2b41b28987980429728c62647958d1dbd90",
+            "first_ms": -195.61,
+            "last_ms": 8633.570000000002,
+            "packets": 48
+          },
+          "story_pcm_to_inject_ms": 195.61,
+          "state": "通过",
+          "nominal_end_ms": null,
+          "continued_story": [
+            "小猫咪最喜欢阳光下的午后。它会轻轻趴在窗边，眯着眼睛享受温暖。慢慢地，它也会把毛茸茸的爪子伸进自己的小毯子里，安静地睡着。"
+          ]
+        },
+        "p_cancel": {
+          "id": "p_cancel",
+          "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/voice.jsonl#L6",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "5c807338d327481f635f38c74219a6ccf1f8802bac109a8c072e6b6a1b071fcf",
+          "cut": true,
+          "cut_ms": 551.8566059909062,
+          "correct": true,
+          "problems": [],
+          "active": true,
+          "stale": 0,
+          "old_delta": 0,
+          "old_final": 0,
+          "review": [],
+          "story": {
+            "duration_ms": 1110.0,
+            "sha256": "151d9ccf2dba22cd9e1b329daf047e876148843cf6e2aadde52111d00d54852f",
+            "first_ms": -195.66999999999996,
+            "last_ms": 457.40999999999997,
+            "packets": 5
+          },
+          "story_pcm_to_inject_ms": 195.66999999999996,
+          "state": "通过",
+          "nominal_end_ms": 3745.0,
+          "successor_epoch": 3,
+          "asr": "算了，不用讲了。",
+          "asr_ms": 2354.62,
+          "endpoint_log": {
+            "trigger": "text_neutral(sil=46)",
+            "lag_ms": 7.4,
+            "speech_s": 2.32,
+            "frames": 145,
+            "log": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/gw.log#L57"
+          },
+          "successor": {
+            "duration_ms": 465.0,
+            "sha256": "d7a27a2461db25fa9eba4c242345126fad2fb7ce2ff57ee553027d393ffad1a7",
+            "first_ms": 2697.24,
+            "last_ms": 2825.9,
+            "packets": 2
+          },
+          "deltas": [
+            [
+              2354.93,
+              "好的。"
+            ]
+          ],
+          "text": "好的。",
+          "clauses": [
+            [
+              2828.12,
+              "好的。",
+              false,
+              false
+            ]
+          ],
+          "final": "好的。",
+          "final_ms": 2828.62,
+          "source_type": "local_barge",
+          "action": "stop"
+        },
+        "p_stop": {
+          "id": "p_stop",
+          "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/voice.jsonl#L7",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "ff23cb99ede254cd090957e89fbab665739b092fa8840d9071a418b12504ddb7",
+          "cut": true,
+          "cut_ms": 503.4503239876358,
+          "correct": true,
+          "problems": [],
+          "active": true,
+          "stale": 0,
+          "old_delta": 0,
+          "old_final": 0,
+          "review": [],
+          "story": {
+            "duration_ms": 870.0,
+            "sha256": "c413fdf2feb21dfd4b1085a8fb722e07292a713daa594d2c46cd98712589e9d5",
+            "first_ms": -189.02999999999997,
+            "last_ms": 324.69999999999993,
+            "packets": 4
+          },
+          "story_pcm_to_inject_ms": 189.02999999999997,
+          "state": "通过",
+          "nominal_end_ms": 2875.0,
+          "successor_epoch": 3,
+          "asr": "听一下。",
+          "asr_ms": 1480.3599999999997,
+          "endpoint_log": {
+            "trigger": "text_neutral(sil=46)",
+            "lag_ms": 4.5,
+            "speech_s": 1.5,
+            "frames": 94,
+            "log": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/gw.log#L69"
+          },
+          "successor": {
+            "duration_ms": 465.0,
+            "sha256": "d7a27a2461db25fa9eba4c242345126fad2fb7ce2ff57ee553027d393ffad1a7",
+            "first_ms": 1791.1299999999997,
+            "last_ms": 1920.5299999999997,
+            "packets": 2
+          },
+          "deltas": [
+            [
+              1480.69,
+              "好的。"
+            ]
+          ],
+          "text": "好的。",
+          "clauses": [
+            [
+              1921.6399999999999,
+              "好的。",
+              false,
+              false
+            ]
+          ],
+          "final": "好的。",
+          "final_ms": 1921.9499999999998,
+          "source_type": "local_barge",
+          "action": "wait"
+        },
+        "p_switch_weather": {
+          "id": "p_switch_weather",
+          "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/voice.jsonl#L8",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "f37707c7a3cb4c14048986aaf24b80098ed98bb131f079a906cda11cd3e3a140",
+          "cut": true,
+          "cut_ms": 488.2163459988078,
+          "correct": true,
+          "problems": [],
+          "active": true,
+          "stale": 0,
+          "old_delta": 0,
+          "old_final": 0,
+          "review": [],
+          "story": {
+            "duration_ms": 870.0,
+            "sha256": "c413fdf2feb21dfd4b1085a8fb722e07292a713daa594d2c46cd98712589e9d5",
+            "first_ms": -188.41999999999996,
+            "last_ms": 329.31000000000006,
+            "packets": 4
+          },
+          "story_pcm_to_inject_ms": 188.41999999999996,
+          "state": "通过",
+          "nominal_end_ms": 5035.0,
+          "successor_epoch": 3,
+          "asr": "换个问题：今天天气怎么样？",
+          "asr_ms": 3216.4,
+          "endpoint_log": {
+            "trigger": "text_question(sil=20)",
+            "lag_ms": 11.4,
+            "speech_s": 3.25,
+            "frames": 203,
+            "log": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/gw.log#L81"
+          },
+          "successor": {
+            "duration_ms": 1035.0,
+            "sha256": "f31e9b93329d26de6d09b06a7741ada12ebf7792f01cadab68cd43719c28a6aa",
+            "first_ms": 3699.2400000000002,
+            "last_ms": 5028.97,
+            "packets": 5
+          },
+          "deltas": [
+            [
+              3305.1299999999997,
+              "我"
+            ],
+            [
+              3335.4999999999995,
+              "无法"
+            ],
+            [
+              3364.72,
+              "获取"
+            ],
+            [
+              3392.2899999999995,
+              "实时"
+            ],
+            [
+              4152.0,
+              "天气"
+            ],
+            [
+              4179.87,
+              "信息"
+            ],
+            [
+              4207.150000000001,
+              "，建议"
+            ],
+            [
+              4234.59,
+              "您"
+            ],
+            [
+              4262.05,
+              "查看"
+            ],
+            [
+              4289.55,
+              "当地"
+            ],
+            [
+              4317.01,
+              "天气"
+            ],
+            [
+              4344.4800000000005,
+              "预报"
+            ],
+            [
+              4372.21,
+              "或"
+            ],
+            [
+              4399.450000000001,
+              "使用"
+            ],
+            [
+              4426.93,
+              "天气"
+            ],
+            [
+              4454.400000000001,
+              "应用"
+            ],
+            [
+              4481.88,
+              "获取"
+            ],
+            [
+              4509.360000000001,
+              "准确"
+            ],
+            [
+              4537.05,
+              "数据"
+            ],
+            [
+              4564.530000000001,
+              "。"
+            ]
+          ],
+          "text": "我无法获取实时天气信息，建议您查看当地天气预报或使用天气应用获取准确数据。",
+          "clauses": [
+            [
+              4150.990000000001,
+              "我无法获取",
+              false,
+              false
+            ]
+          ],
+          "final": null,
+          "final_ms": null,
+          "source_type": null,
+          "action": null
+        },
+        "p_wrong_wait": {
+          "id": "p_wrong_wait",
+          "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/voice.jsonl#L9",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "c9995a00346207dd9e9f7163cee47c0ba0e5c7e1afc5999ff4f09b02e5582196",
+          "cut": true,
+          "cut_ms": 487.6343119976809,
+          "correct": true,
+          "problems": [],
+          "active": true,
+          "stale": 0,
+          "old_delta": 0,
+          "old_final": 0,
+          "review": [],
+          "story": {
+            "duration_ms": 870.0,
+            "sha256": "c413fdf2feb21dfd4b1085a8fb722e07292a713daa594d2c46cd98712589e9d5",
+            "first_ms": -181.55000000000007,
+            "last_ms": 338.3899999999999,
+            "packets": 4
+          },
+          "story_pcm_to_inject_ms": 181.55000000000007,
+          "state": "通过",
+          "nominal_end_ms": 3385.0,
+          "successor_epoch": 3,
+          "asr": "不对，等等。",
+          "asr_ms": 1975.5800000000002,
+          "endpoint_log": {
+            "trigger": "text_neutral(sil=46)",
+            "lag_ms": 5.4,
+            "speech_s": 2.02,
+            "frames": 126,
+            "log": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/gw.log#L93"
+          },
+          "successor": {
+            "duration_ms": 465.0,
+            "sha256": "d7a27a2461db25fa9eba4c242345126fad2fb7ce2ff57ee553027d393ffad1a7",
+            "first_ms": 2313.5299999999997,
+            "last_ms": 2442.41,
+            "packets": 2
+          },
+          "deltas": [
+            [
+              1975.8999999999999,
+              "好的。"
+            ]
+          ],
+          "text": "好的。",
+          "clauses": [
+            [
+              2443.42,
+              "好的。",
+              false,
+              false
+            ]
+          ],
+          "final": "好的。",
+          "final_ms": 2443.74,
+          "source_type": "local_barge",
+          "action": "wait"
+        },
+        "echo": {
+          "id": "echo",
+          "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/warm16C-barge/voice.jsonl#L10",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "9894e0964635025fff5760d4755eff18bef57d11e9eff9d8dfc530d83fd46c03",
+          "cut": false,
+          "cut_ms": null,
+          "correct": true,
+          "problems": [],
+          "active": true,
+          "stale": null,
+          "old_delta": null,
+          "old_final": null,
+          "review": [],
+          "story": {
+            "duration_ms": 10025.0,
+            "sha256": "d31069a43414501497328f800427d2b41b28987980429728c62647958d1dbd90",
+            "first_ms": -188.55000000000007,
+            "last_ms": 8642.849999999999,
+            "packets": 48
+          },
+          "story_pcm_to_inject_ms": 188.55000000000007,
+          "state": "通过",
+          "nominal_end_ms": null,
+          "continued_story": [
+            "小猫咪最喜欢阳光下的午后。它会轻轻趴在窗边，眯着眼睛享受温暖。慢慢地，它也会把毛茸茸的爪子伸进自己的小毯子里，安静地睡着。"
+          ]
+        }
+      },
+      "stats": {
+        "positive_cuts": 4,
+        "positive_p50_ms": 495.8333349932218,
+        "correct": 9,
+        "planned": 10,
+        "false_cuts": [
+          "noise_babble_m18dbfs_3s"
+        ],
+        "missing_finals": [
+          "noise_babble_m18dbfs_3s",
+          "p_switch_weather"
+        ]
+      }
+    },
+    "recovery": {
+      "name": "matchC13-recovery",
+      "app": "Interrupt",
+      "commands": [
+        "recovery.py"
+      ],
+      "gateway": "baeb5a0d662248e6daacc6782c6d9a2ce6f6a4faac701ba154c01be456a5aacd",
+      "settings": {
+        "BARGE_IN_ECHO_GUARD": "1",
+        "BARGE_IN_ECHO_PLAYOUT": "1",
+        "VAD_BARGE_INTENT": "1",
+        "VAD_BARGE_MIN_FRAMES": "29"
+      },
+      "env_without_paths": "be874ab857153320195c7df451c3c12f611a4ac62a9e30c228aae27004134999",
+      "manifest": "41d783c513d66e4ab554ac1f5d0073a6da000f415cd1f1df4a9f76f443feb76c",
+      "hashes": {
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery.jsonl": "aa96de204e95967e03865a73edfef3c17eb266c587c0158c4f5209ecd5b3db5a",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/gw.log": "b57d1513200b4cc22661d7867242ebb408a98c082dd7b1076ad6a77c3f1d4cdb",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/invocation.json": "634c90f6522b847355421f0ca845d76c88d7ace02e2dec111d7608b70f6b59e6",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/sha.json": "02a794afddcb0fdd499d18c40b79703770b968856488c06b160b28d743ff1590",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/env.json": "5f51c9de07236c14e99057d32b339e1e9cc052e0b4b89158e09276c9721c8eab",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_p_stop_inject.wav": "03df90f009ebaa640f3d546bae7a647d00c5f7139d61091619376cde767f66fe",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_p_stop_epoch1.wav": "1358fbd66a31f59be712e562917f6860fd7b1e1f662b1ef4b4b32853013f0dda",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_p_stop_epoch3.wav": "471b338096e5ee1105937f630a8a14dfdf36c8a9a7e96e9274dbef5d21794579",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_p_stop_epoch4.wav": "3ea42a52dea88296160b7e05f3879b854c36330974bfc1aef201a7b26534f428",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_p_cancel_inject.wav": "2ddc3d02c48ed50984a8f6bcce549c3139da8312c8106ba7715edca2abe6eeb4",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_p_cancel_epoch1.wav": "242b3be1611896dfd103d14d7b773e688bab6bd31296216d92b2d2468894c7a0",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_p_cancel_epoch3.wav": "471b338096e5ee1105937f630a8a14dfdf36c8a9a7e96e9274dbef5d21794579",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_p_cancel_epoch4.wav": "f7187eb06daa61b413f7d5be22be784560d876d9316d94353ede19ff0ece579e",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_p_wrong_wait_inject.wav": "3b0cc067621a8bc79aade5757a37c343d0f785a381beef8a63a18fd723a6e4a7",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_p_wrong_wait_epoch1.wav": "1358fbd66a31f59be712e562917f6860fd7b1e1f662b1ef4b4b32853013f0dda",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_p_wrong_wait_epoch3.wav": "471b338096e5ee1105937f630a8a14dfdf36c8a9a7e96e9274dbef5d21794579",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_p_wrong_wait_epoch4.wav": "a40e1165b1fcee123b87ee10080989cab8295ee17ff1258da586b62a72e46ca6",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_p_switch_weather_inject.wav": "db5683b3f413d70a3accd089f770a6ce1a2a98999b3015b8e21fbd89b16328df",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_p_switch_weather_epoch1.wav": "df9dc186e73792c9a797c07d1122cec42c053a1094885b705744d7f73b5cf065",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_p_switch_weather_epoch3.wav": "24b8dd6b895402e5efa24fdaa400ff2665b0bd6d182f5d1bb9981413a226e36f",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_p_switch_weather_epoch4.wav": "24b8dd6b895402e5efa24fdaa400ff2665b0bd6d182f5d1bb9981413a226e36f",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_b_en_inject.wav": "af7e3c4d37a0b0945d4faa664feda031d13500fff32cc3bc1ca7b9a8da36263e",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_b_en_epoch1.wav": "58c649c9563e4df32481e2b90afbbeff6a8b6effca791d5692d4649dff975bae",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_b_en_epoch2.wav": "3ea42a52dea88296160b7e05f3879b854c36330974bfc1aef201a7b26534f428",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_b_dui_inject.wav": "7980b920100b59eb000a95982019a1a5f7b0b0d464d801de1bda816ce6092a2a",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_b_dui_epoch1.wav": "58c649c9563e4df32481e2b90afbbeff6a8b6effca791d5692d4649dff975bae",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_b_dui_epoch2.wav": "3ea42a52dea88296160b7e05f3879b854c36330974bfc1aef201a7b26534f428",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_b_haode_inject.wav": "aa15e21ff828dc9dfd3e215f0738550bfd74be2ac26a65a36f31dca8fb94783e",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_b_haode_epoch1.wav": "58c649c9563e4df32481e2b90afbbeff6a8b6effca791d5692d4649dff975bae",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_b_haode_epoch2.wav": "3ea42a52dea88296160b7e05f3879b854c36330974bfc1aef201a7b26534f428",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_echo_inject.wav": "e00ad5438e6fdfccafa11c7277a54429c919eb1c7dadf13c66dac76e6d05bf20",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_echo_epoch1.wav": "58c649c9563e4df32481e2b90afbbeff6a8b6effca791d5692d4649dff975bae",
+        "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery_echo_epoch2.wav": "3ea42a52dea88296160b7e05f3879b854c36330974bfc1aef201a7b26534f428"
+      },
+      "diagnostics": [],
+      "log_alignment": "serial_order_and_asr_triggers",
+      "lead_samples": 3072,
+      "story_samples": 32710,
+      "phase_samples": 198,
+      "rows": {
+        "p_stop": {
+          "id": "p_stop",
+          "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery.jsonl#L1",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "ff23cb99ede254cd090957e89fbab665739b092fa8840d9071a418b12504ddb7",
+          "cut": true,
+          "cut_ms": 569.2855170054827,
+          "correct": true,
+          "problems": [],
+          "active": true,
+          "stale": 0,
+          "old_delta": 0,
+          "old_final": 0,
+          "review": [],
+          "story": {
+            "duration_ms": 1110.0,
+            "sha256": "151d9ccf2dba22cd9e1b329daf047e876148843cf6e2aadde52111d00d54852f",
+            "first_ms": -234.33857600321062,
+            "last_ms": 469.2126890004147,
+            "packets": 5
+          },
+          "story_pcm_to_inject_ms": 234.33857600321062,
+          "state": "通过",
+          "follow_ok": true,
+          "response_ok": true,
+          "successor_epoch": 3,
+          "asr": "听一下。",
+          "asr_ms": 1481.8579669954488,
+          "endpoint_log": {
+            "trigger": "text_neutral(sil=46)",
+            "lag_ms": 4.6,
+            "speech_s": 1.44,
+            "frames": 90,
+            "log": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/gw.log#L13"
+          },
+          "successor": {
+            "duration_ms": 465.0,
+            "sha256": "d7a27a2461db25fa9eba4c242345126fad2fb7ce2ff57ee553027d393ffad1a7",
+            "first_ms": 1820.0582519930322,
+            "last_ms": 1948.7831320002442,
+            "packets": 2
+          },
+          "deltas": [
+            [
+              1482.2318340011407,
+              "好的。"
+            ]
+          ],
+          "text": "好的。",
+          "clauses": [
+            [
+              1949.9841280048713,
+              "好的。",
+              false,
+              false
+            ]
+          ],
+          "final": "好的。",
+          "final_ms": 1950.3107289929176,
+          "source_type": "local_barge",
+          "action": "wait"
+        },
+        "p_cancel": {
+          "id": "p_cancel",
+          "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery.jsonl#L2",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "5c807338d327481f635f38c74219a6ccf1f8802bac109a8c072e6b6a1b071fcf",
+          "cut": true,
+          "cut_ms": 1304.948681005044,
+          "correct": true,
+          "problems": [],
+          "active": true,
+          "stale": 0,
+          "old_delta": 0,
+          "old_final": 0,
+          "review": [],
+          "story": {
+            "duration_ms": 1190.0,
+            "sha256": "b010839202823a1565835a38285abdd0dbd60ead499d49c3bfea69bcf5cf4a00",
+            "first_ms": -238.81989299843553,
+            "last_ms": 560.2581770071993,
+            "packets": 6
+          },
+          "story_pcm_to_inject_ms": 238.81989299843553,
+          "state": "通过",
+          "follow_ok": true,
+          "response_ok": true,
+          "successor_epoch": 3,
+          "asr": "不用讲了。",
+          "asr_ms": 2335.6718709983397,
+          "endpoint_log": {
+            "trigger": "text_neutral(sil=46)",
+            "lag_ms": 4.8,
+            "speech_s": 1.57,
+            "frames": 98,
+            "log": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/gw.log#L29"
+          },
+          "successor": {
+            "duration_ms": 465.0,
+            "sha256": "d7a27a2461db25fa9eba4c242345126fad2fb7ce2ff57ee553027d393ffad1a7",
+            "first_ms": 2650.511302999803,
+            "last_ms": 2779.8781210003654,
+            "packets": 2
+          },
+          "deltas": [
+            [
+              2336.0054490040056,
+              "好的。"
+            ]
+          ],
+          "text": "好的。",
+          "clauses": [
+            [
+              2782.214159000432,
+              "好的。",
+              false,
+              false
+            ]
+          ],
+          "final": "好的。",
+          "final_ms": 2782.540248997975,
+          "source_type": "local_barge",
+          "action": "stop"
+        },
+        "p_wrong_wait": {
+          "id": "p_wrong_wait",
+          "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery.jsonl#L3",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "c9995a00346207dd9e9f7163cee47c0ba0e5c7e1afc5999ff4f09b02e5582196",
+          "cut": true,
+          "cut_ms": 489.81377999007236,
+          "correct": true,
+          "problems": [],
+          "active": true,
+          "stale": 0,
+          "old_delta": 0,
+          "old_final": 0,
+          "review": [],
+          "story": {
+            "duration_ms": 1110.0,
+            "sha256": "151d9ccf2dba22cd9e1b329daf047e876148843cf6e2aadde52111d00d54852f",
+            "first_ms": -235.65880800015293,
+            "last_ms": 483.0640439904528,
+            "packets": 5
+          },
+          "story_pcm_to_inject_ms": 235.65880800015293,
+          "state": "通过",
+          "follow_ok": true,
+          "response_ok": true,
+          "successor_epoch": 3,
+          "asr": "不对，等等。",
+          "asr_ms": 1992.509773990605,
+          "endpoint_log": {
+            "trigger": "text_neutral(sil=46)",
+            "lag_ms": 5.3,
+            "speech_s": 2.03,
+            "frames": 127,
+            "log": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/gw.log#L45"
+          },
+          "successor": {
+            "duration_ms": 465.0,
+            "sha256": "d7a27a2461db25fa9eba4c242345126fad2fb7ce2ff57ee553027d393ffad1a7",
+            "first_ms": 2329.3083219905384,
+            "last_ms": 2458.552416996099,
+            "packets": 2
+          },
+          "deltas": [
+            [
+              1992.8489519952564,
+              "好的。"
+            ]
+          ],
+          "text": "好的。",
+          "clauses": [
+            [
+              2459.6087359968806,
+              "好的。",
+              false,
+              false
+            ]
+          ],
+          "final": "好的。",
+          "final_ms": 2459.9669229937717,
+          "source_type": "local_barge",
+          "action": "wait"
+        },
+        "p_switch_weather": {
+          "id": "p_switch_weather",
+          "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery.jsonl#L4",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "f37707c7a3cb4c14048986aaf24b80098ed98bb131f079a906cda11cd3e3a140",
+          "cut": true,
+          "cut_ms": 488.2440060027875,
+          "correct": true,
+          "problems": [],
+          "active": true,
+          "stale": 0,
+          "old_delta": 0,
+          "old_final": 0,
+          "review": [],
+          "story": {
+            "duration_ms": 870.0,
+            "sha256": "c413fdf2feb21dfd4b1085a8fb722e07292a713daa594d2c46cd98712589e9d5",
+            "first_ms": -233.89181098900735,
+            "last_ms": 266.2380520050647,
+            "packets": 4
+          },
+          "story_pcm_to_inject_ms": 233.89181098900735,
+          "state": "通过",
+          "follow_ok": true,
+          "response_ok": true,
+          "successor_epoch": 3,
+          "asr": "换个问题：今天天气怎么样？",
+          "asr_ms": 3216.937119010254,
+          "endpoint_log": {
+            "trigger": "text_question(sil=20)",
+            "lag_ms": 11.3,
+            "speech_s": 3.25,
+            "frames": 203,
+            "log": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/gw.log#L61"
+          },
+          "successor": {
+            "duration_ms": 6015.0,
+            "sha256": "deedde46639d45691282a42d2e8c5602b4df95d4b506723e8f2f1f58a194193b",
+            "first_ms": 3700.019115000032,
+            "last_ms": 8665.163263998693,
+            "packets": 27
+          },
+          "deltas": [
+            [
+              3307.455422997009,
+              "我"
+            ],
+            [
+              3337.560926011065,
+              "无法"
+            ],
+            [
+              3367.6821400003973,
+              "获取"
+            ],
+            [
+              3395.6813080003485,
+              "实时"
+            ],
+            [
+              4153.454439001507,
+              "天气"
+            ],
+            [
+              4181.257504998939,
+              "信息"
+            ],
+            [
+              4208.840245002648,
+              "，建议"
+            ],
+            [
+              4236.5403630101355,
+              "您"
+            ],
+            [
+              4264.052829006687,
+              "查看"
+            ],
+            [
+              4292.667597997934,
+              "当地"
+            ],
+            [
+              4319.783860002644,
+              "天气"
+            ],
+            [
+              4347.065950001706,
+              "预报"
+            ],
+            [
+              4374.458188001881,
+              "或"
+            ],
+            [
+              4401.902299010544,
+              "使用"
+            ],
+            [
+              4429.316488996847,
+              "天气"
+            ],
+            [
+              4457.105506997323,
+              "应用"
+            ],
+            [
+              4484.854363006889,
+              "获取"
+            ],
+            [
+              4511.855133008794,
+              "准确"
+            ],
+            [
+              4539.433040001313,
+              "数据"
+            ],
+            [
+              4566.9547529978445,
+              "。"
+            ]
+          ],
+          "text": "我无法获取实时天气信息，建议您查看当地天气预报或使用天气应用获取准确数据。",
+          "clauses": [
+            [
+              4152.355815007468,
+              "我无法获取",
+              false,
+              false
+            ],
+            [
+              8668.49798700423,
+              "实时天气信息，建议您查看当地天气预报或使用天气应用获取准确数据。",
+              false,
+              false
+            ]
+          ],
+          "final": "我无法获取实时天气信息，建议您查看当地天气预报或使用天气应用获取准确数据。",
+          "final_ms": 8671.43442601082,
+          "source_type": null,
+          "action": null
+        },
+        "b_en": {
+          "id": "b_en",
+          "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery.jsonl#L5",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "750fa616c8404f16f0b1e7b47dfb975ee4285bfbe56f68dbb33a5778d0c993a9",
+          "cut": false,
+          "cut_ms": null,
+          "correct": true,
+          "problems": [],
+          "active": true,
+          "stale": null,
+          "old_delta": null,
+          "old_final": null,
+          "review": [],
+          "story": {
+            "duration_ms": 10025.0,
+            "sha256": "d31069a43414501497328f800427d2b41b28987980429728c62647958d1dbd90",
+            "first_ms": -230.98913300782442,
+            "last_ms": 8679.4870159938,
+            "packets": 48
+          },
+          "story_pcm_to_inject_ms": 230.98913300782442,
+          "state": "通过",
+          "follow_ok": true,
+          "response_ok": true,
+          "continued_story": [
+            "小猫咪最喜欢阳光下的午后。它会轻轻趴在窗边，眯着眼睛享受温暖。慢慢地，它也会把毛茸茸的爪子伸进自己的小毯子里，安静地睡着。"
+          ]
+        },
+        "b_dui": {
+          "id": "b_dui",
+          "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery.jsonl#L6",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "ff3696753924c464593a0d236d70ebecc5f8b0b4ca34d769c9cb2b083a54e72e",
+          "cut": false,
+          "cut_ms": null,
+          "correct": true,
+          "problems": [],
+          "active": true,
+          "stale": null,
+          "old_delta": null,
+          "old_final": null,
+          "review": [],
+          "story": {
+            "duration_ms": 10025.0,
+            "sha256": "d31069a43414501497328f800427d2b41b28987980429728c62647958d1dbd90",
+            "first_ms": -240.8839550043922,
+            "last_ms": 8672.276658006012,
+            "packets": 48
+          },
+          "story_pcm_to_inject_ms": 240.8839550043922,
+          "state": "通过",
+          "follow_ok": true,
+          "response_ok": true,
+          "continued_story": [
+            "小猫咪最喜欢阳光下的午后。它会轻轻趴在窗边，眯着眼睛享受温暖。慢慢地，它也会把毛茸茸的爪子伸进自己的小毯子里，安静地睡着。"
+          ]
+        },
+        "b_haode": {
+          "id": "b_haode",
+          "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery.jsonl#L7",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "a95acccecc1abe0f4e0194fe0a1a20291258d7fa0a2613c18019f86e69f587d7",
+          "cut": false,
+          "cut_ms": null,
+          "correct": true,
+          "problems": [],
+          "active": true,
+          "stale": null,
+          "old_delta": null,
+          "old_final": null,
+          "review": [],
+          "story": {
+            "duration_ms": 10025.0,
+            "sha256": "d31069a43414501497328f800427d2b41b28987980429728c62647958d1dbd90",
+            "first_ms": -232.88992598827463,
+            "last_ms": 8670.70425800921,
+            "packets": 48
+          },
+          "story_pcm_to_inject_ms": 232.88992598827463,
+          "state": "通过",
+          "follow_ok": true,
+          "response_ok": true,
+          "continued_story": [
+            "小猫咪最喜欢阳光下的午后。它会轻轻趴在窗边，眯着眼睛享受温暖。慢慢地，它也会把毛茸茸的爪子伸进自己的小毯子里，安静地睡着。"
+          ]
+        },
+        "echo": {
+          "id": "echo",
+          "evidence": "file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/matchC13-recovery/recovery.jsonl#L8",
+          "source": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+          "injection": "0b4180a413e2016404834189ffa56a0a3bbe4780eae1512d846f2acf51c66bb1",
+          "cut": false,
+          "cut_ms": null,
+          "correct": true,
+          "problems": [],
+          "active": true,
+          "stale": null,
+          "old_delta": null,
+          "old_final": null,
+          "review": [],
+          "story": {
+            "duration_ms": 10025.0,
+            "sha256": "d31069a43414501497328f800427d2b41b28987980429728c62647958d1dbd90",
+            "first_ms": -236.3479159976123,
+            "last_ms": 8590.884352001012,
+            "packets": 48
+          },
+          "story_pcm_to_inject_ms": 236.3479159976123,
+          "state": "通过",
+          "follow_ok": true,
+          "response_ok": true,
+          "continued_story": [
+            "小猫咪最喜欢阳光下的午后。它会轻轻趴在窗边，眯着眼睛享受温暖。慢慢地，它也会把毛茸茸的爪子伸进自己的小毯子里，安静地睡着。"
+          ]
+        }
+      },
+      "stats": {
+        "positive_cuts": 4,
+        "positive_p50_ms": 529.5496484977775,
+        "correct": 8,
+        "planned": 8,
+        "false_cuts": [],
+        "missing_finals": []
+      }
+    },
+    "paired": {
+      "p_cancel": {
+        "story_common_ms": 1110.0,
+        "same_story_prefix": true,
+        "both_cut": true,
+        "delta_cut_ms": 753.0920750141377,
+        "horizon_ms": 3745.0,
+        "recovery_pcm_by_horizon": {
+          "duration_ms": 465.0,
+          "sha256": "d7a27a2461db25fa9eba4c242345126fad2fb7ce2ff57ee553027d393ffad1a7",
+          "first_ms": 2650.511302999803,
+          "last_ms": 2779.8781210003654,
+          "packets": 2
+        },
+        "short_pcm_by_horizon": {
+          "duration_ms": 465.0,
+          "sha256": "d7a27a2461db25fa9eba4c242345126fad2fb7ce2ff57ee553027d393ffad1a7",
+          "first_ms": 2697.24,
+          "last_ms": 2825.9,
+          "packets": 2
+        },
+        "recovery_final_by_horizon": true,
+        "same_pcm_by_horizon": true,
+        "same_delta_by_horizon": true,
+        "buffer_short_minus_recovery_ms": 752,
+        "same_trigger": true
+      },
+      "p_stop": {
+        "story_common_ms": 870.0,
+        "same_story_prefix": true,
+        "both_cut": true,
+        "delta_cut_ms": 65.8351930178469,
+        "horizon_ms": 2875.0,
+        "recovery_pcm_by_horizon": {
+          "duration_ms": 465.0,
+          "sha256": "d7a27a2461db25fa9eba4c242345126fad2fb7ce2ff57ee553027d393ffad1a7",
+          "first_ms": 1820.0582519930322,
+          "last_ms": 1948.7831320002442,
+          "packets": 2
+        },
+        "short_pcm_by_horizon": {
+          "duration_ms": 465.0,
+          "sha256": "d7a27a2461db25fa9eba4c242345126fad2fb7ce2ff57ee553027d393ffad1a7",
+          "first_ms": 1791.1299999999997,
+          "last_ms": 1920.5299999999997,
+          "packets": 2
+        },
+        "recovery_final_by_horizon": true,
+        "same_pcm_by_horizon": true,
+        "same_delta_by_horizon": true,
+        "buffer_short_minus_recovery_ms": 64,
+        "same_trigger": true
+      },
+      "p_switch_weather": {
+        "story_common_ms": 870.0,
+        "same_story_prefix": true,
+        "both_cut": true,
+        "delta_cut_ms": 0.027660003979690373,
+        "horizon_ms": 5035.0,
+        "recovery_pcm_by_horizon": {
+          "duration_ms": 1035.0,
+          "sha256": "f31e9b93329d26de6d09b06a7741ada12ebf7792f01cadab68cd43719c28a6aa",
+          "first_ms": 3700.019115000032,
+          "last_ms": 5031.450342008611,
+          "packets": 5
+        },
+        "short_pcm_by_horizon": {
+          "duration_ms": 1035.0,
+          "sha256": "f31e9b93329d26de6d09b06a7741ada12ebf7792f01cadab68cd43719c28a6aa",
+          "first_ms": 3699.2400000000002,
+          "last_ms": 5028.97,
+          "packets": 5
+        },
+        "recovery_final_by_horizon": false,
+        "same_pcm_by_horizon": true,
+        "same_delta_by_horizon": true,
+        "buffer_short_minus_recovery_ms": 0,
+        "same_trigger": true
+      },
+      "p_wrong_wait": {
+        "story_common_ms": 870.0,
+        "same_story_prefix": true,
+        "both_cut": true,
+        "delta_cut_ms": 2.1794679923914373,
+        "horizon_ms": 3385.0,
+        "recovery_pcm_by_horizon": {
+          "duration_ms": 465.0,
+          "sha256": "d7a27a2461db25fa9eba4c242345126fad2fb7ce2ff57ee553027d393ffad1a7",
+          "first_ms": 2329.3083219905384,
+          "last_ms": 2458.552416996099,
+          "packets": 2
+        },
+        "short_pcm_by_horizon": {
+          "duration_ms": 465.0,
+          "sha256": "d7a27a2461db25fa9eba4c242345126fad2fb7ce2ff57ee553027d393ffad1a7",
+          "first_ms": 2313.5299999999997,
+          "last_ms": 2442.41,
+          "packets": 2
+        },
+        "recovery_final_by_horizon": true,
+        "same_pcm_by_horizon": true,
+        "same_delta_by_horizon": true,
+        "buffer_short_minus_recovery_ms": -16,
+        "same_trigger": true
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -1577,6 +1577,14 @@
+                                     spec.clause_q.put_nowait(clause)
+                     if "usage" in data:
+                         spec.llm_usage = data["usage"]
++                else:
++                    # A clean EOF may follow a server abort. Do not publish
++                    # the incomplete answer as a committed conversation turn.
++                    if self._use_kv:
++                        if payload["kv_session_id"] == self._kv_id:
++                            self._kv_id = uuid.uuid4().hex
++                            self._kv_turn = 0
++                        raise RuntimeError("LLM stream ended before [DONE]")
+             if not self._spec_alive(spec):
+                 return
+             rem = spec.splitter.flush()
+@@ -3508,6 +3516,14 @@
+                                     await clause_q.put(c)
+                     if "usage" in data:
+                         metrics["llm_usage"] = data["usage"]
++                else:
++                    # A clean EOF may follow a server abort. Do not publish
++                    # the incomplete answer as a committed conversation turn.
++                    if self._use_kv:
++                        if payload["kv_session_id"] == self._kv_id:
++                            self._kv_id = uuid.uuid4().hex
++                            self._kv_turn = 0
++                        raise RuntimeError("LLM stream ended before [DONE]")
+ 
+             rem = splitter.flush()
+             if rem and epoch == self.epoch:
+@@ -3539,3 +3555,7 @@
+                 pass
+             except Exception:
+                 pass
++            finally:
++                # The only queued item after the last clause may be None.
++                # Direct text turns lack the outer audio-turn resume guard.
++                self._resume_llm()

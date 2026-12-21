@@ -1,0 +1,61 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -1827,11 +1827,36 @@
+                 return text + "，"
+             if not text:
+                 return "，"
++        return text
++
++    @staticmethod
++    def _tts_punct_clean(text: str) -> str:
++        """Normalize clause-final punctuation for Qwen3-TTS (opt-in).
++
++        Repeated or mixed terminal punctuation (e.g. ``。。``, ``？。``,
++        ``！。``) and trailing soft separators are a major source of silent
++        EOS misses on NX.  Collapse them to a single clean terminal mark and
++        strip trailing soft separators so the terminal-safe step can append
++        exactly one suffix when needed.
++        """
++        if not text:
++            return text
++        text = re.sub(r"[，,、；;：:\s]+$", "", text)
++        text = re.sub(r"([。！？!?])(?:[。！？!?，,、；;：:]+)+$", r"\1", text)
+         return text
+ 
+     def _tts_terminal_safe(self, text: str) -> str:
+         suffix = os.environ.get("TTS_TERMINAL_SUFFIX", "。")
+-        return text + suffix if text else text
++        if not text:
++            return text
++        if os.environ.get("TTS_PUNCT_DEDUP", "0") == "1":
++            cleaned = self._tts_punct_clean(text)
++            if not cleaned:
++                return text
++            if cleaned[-1] in "。！？!?.":
++                return cleaned
++            return cleaned + suffix
++        return text + suffix
+ 
+     def _tts_clause_text(self, clause: str) -> str:
+         """TTS-facing text for one clause (UI/subtitle text stays unchanged).
+@@ -1853,6 +1878,20 @@
+         if os.environ.get("TTS_RETRY_SILENT", "0") != "1":
+             return [primary]
+         base = self._tts_clause_base(clause)
++        if os.environ.get("TTS_PUNCT_DEDUP", "0") == "1":
++            cleaned = self._tts_punct_clean(base)
++            core = cleaned.rstrip("。！？!?. ")
++            if not core:
++                extras = []
++            elif base.endswith(("。", "！", "？", "!", "?", ".", "，", ",", "、", "；", ";", "：", ":")):
++                extras = [core + "！", core + "。", core + "，。", core + "。，。"]
++            else:
++                extras = [cleaned + "。", cleaned + "！", cleaned + "，。", cleaned + "。，。"]
++            out = [primary]
++            for cand in extras:
++                if cand and cand not in out:
++                    out.append(cand)
++            return out
+         soft = "，,、；;：:"
+         if base and base[-1] in soft:
+             stripped = base.rstrip(soft)

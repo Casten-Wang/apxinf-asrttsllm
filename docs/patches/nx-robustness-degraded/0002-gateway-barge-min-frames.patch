@@ -1,0 +1,87 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -233,6 +233,18 @@
+ 
+         # Tuning parameters (16ms per 256-sample frame @ 16kHz)
+         self.vad_onset_frames = int(os.environ.get("VAD_ONSET_FRAMES", "4"))       # ~64 ms
++        # Env-gated barge-in guards (both default OFF = legacy instant cut on
++        # the first 4 speech frames).  VAD_BARGE_MIN_FRAMES delays a barge-in
++        # decision until that many consecutive speech frames are observed
++        # (short backchannels/noise blips below this never interrupt TTS).
++        # VAD_BARGE_PROB_MIN additionally requires the confirming frame's VAD
++        # probability to reach this threshold.
++        self._barge_min_frames = max(
++            0, int(os.environ.get("VAD_BARGE_MIN_FRAMES", "0") or "0")
++        )
++        self._barge_prob_min = float(
++            os.environ.get("VAD_BARGE_PROB_MIN", "0") or "0"
++        )
+         # Env-gated server-side echo guard (default OFF): suppress mic frames
+         # that correlate with recently transmitted assistant PCM while the
+         # assistant is thinking/speaking.  Prevents an acoustic loopback /
+@@ -1866,14 +1878,27 @@
+             self._speech_frames += 1
+             self._speech_buf.append(frame_s16)
+ 
+-            if not self._in_speech and self._speech_frames >= self.vad_onset_frames:
+-                self._in_speech = True
+-                self._speech_start_ts = time.perf_counter()
+-                # Barge-in if assistant is currently thinking or speaking
+-                if self.state in ("thinking", "speaking"):
+-                    self.epoch += 1
+-                    await self._cancel_active("speech_barge_in")
+-                await self._set_state("listening", vad_prob=round(prob, 3))
++            barge_active = self.state in ("thinking", "speaking")
++            barge_need_frames = self.vad_onset_frames
++            if barge_active and self._barge_min_frames > barge_need_frames:
++                barge_need_frames = self._barge_min_frames
++            if not self._in_speech and self._speech_frames >= barge_need_frames:
++                if (
++                    barge_active
++                    and self._barge_prob_min > 0.0
++                    and prob < self._barge_prob_min
++                ):
++                    # Not enough VAD confidence yet: keep buffering frames and
++                    # retry on the next consecutive speech frame.
++                    pass
++                else:
++                    self._in_speech = True
++                    self._speech_start_ts = time.perf_counter()
++                    # Barge-in if assistant is currently thinking or speaking
++                    if barge_active:
++                        self.epoch += 1
++                        await self._cancel_active("speech_barge_in")
++                    await self._set_state("listening", vad_prob=round(prob, 3))
+             if self._speech_frames >= self.max_speech_frames:
+                 # A live SpecTurn was already dropped by the speech-return
+                 # branch above (or is discarded in _run_full_turn).  Do NOT
+@@ -1995,6 +2020,29 @@
+             await self._set_state("idle")
+             return
+ 
++        # Env-gated barge-in guard: while the assistant is thinking/speaking,
++        # a short buffered utterance shorter than VAD_BARGE_MIN_FRAMES is a
++        # backchannel or noise blip.  Drop it here (instead of finalizing a
++        # new_turn that would cancel the active reply) when the endpoint
++        # (explicit_eos / text_endpoint / vad_hangover) fires before the
++        # speech duration reaches the threshold.  Default OFF: unchanged.
++        if (
++            self._barge_min_frames > 0
++            and self.state in ("thinking", "speaking")
++            and len(audio_s16) <= self._barge_min_frames * int(self.td.hop_size)
++        ):
++            if spec_task is not None and not spec_task.done():
++                spec_task.cancel()
++            await self._await_tasks([spec_task], timeout=0.2)
++            if self._trace:
++                self._trc(
++                    "barge_short_ignored",
++                    speech_ms=round(len(audio_s16) / 16.0, 1),
++                    need_frames=self._barge_min_frames,
++                    trigger=trigger,
++                )
++            return
++
+         self.epoch += 1
+         my_epoch = self.epoch
+         spec_turn = self._spec_turn

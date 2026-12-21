@@ -1,0 +1,73 @@
+===== [START] 2026-12-18T14:10:35Z (epoch 1797603035) =====
+  uptime:  22:10:35 up 1 day, 11:16,  0 users,  load average: 0.17, 0.31, 0.51
+  loadavg: 0.17 0.31 0.51 2/401 224234
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2756        8089          42        4797       12564
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=73812 tj_temp_mC=75687 cpu_temp_mC=75687
+  tegrastats: 12-18-2026 22:10:36 RAM 2872/15644MB (lfb 256x4MB) SWAP 361/7822MB (cached 1MB) CPU [5%@1984,98%@1984,3%@1984,0%@1984,0%@729,2%@729,3%@729,5%@729] GR3D_FREQ 0% cv0@71.531C cpu@75.781C soc2@69.156C soc0@71.593C cv1@72.125C gpu@73.125C tj@75.781C soc1@70.812C cv2@67.187C VDD_IN 7391mW/7239mW VDD_CPU_GPU_CV 2463mW/2156mW VDD_SOC 1693mW/1771mW
+asr before MiB 12551
+asr ready 6.33 MiB 11767
+RUN readback/readback.py --tts runs/gwZdev02 --tts runs/gwBdev02
+tts:runs/gwZdev02 ack_0 ok 0.0
+tts:runs/gwZdev02 name_0 ok 0.6666666666666666
+tts:runs/gwZdev02 confirm_0 ok 0.0
+tts:runs/gwZdev02 pause_0 ok 0.0
+tts:runs/gwZdev02 joined_0 ok 0.0
+tts:runs/gwZdev02 retry_0 ok 0.0
+tts:runs/gwZdev02 retry_alt_0 ok 0.0
+tts:runs/gwZdev02 story_0 ok 0.0
+tts:runs/gwZdev02 fruit_0 ok 0.0
+tts:runs/gwZdev02 correction_0 ok 0.0
+tts:runs/gwZdev02 negative_0 ok 0.0
+tts:runs/gwZdev02 date_0 ok 0.0
+tts:runs/gwZdev02 currency_0 ok 0.07692307692307693
+tts:runs/gwZdev02 polyphone_0 ok 0.0
+tts:runs/gwZdev02 list_0 ok 0.0
+tts:runs/gwZdev02 numbers_0 ok 0.0
+tts:runs/gwZdev02 digits_0 ok 0.5714285714285714
+tts:runs/gwZdev02 english_0 ok 0.0
+tts:runs/gwZdev02 decimal_0 ok 0.0
+tts:runs/gwZdev02 longform_0 ok 0.0
+tts:runs/gwZdev02 rhetorical_0 ok 0.0
+tts:runs/gwZdev02 quotation_0 ok 0.0
+tts:runs/gwZdev02 repeat_0 ok 0.0
+tts:runs/gwZdev02 end_0 ok 0.0
+tts:runs/gwBdev02 ack_0 ok 0.0
+tts:runs/gwBdev02 name_0 ok 0.6666666666666666
+tts:runs/gwBdev02 confirm_0 ok 0.0
+tts:runs/gwBdev02 pause_0 ok 0.7777777777777778
+tts:runs/gwBdev02 joined_0 ok 0.0
+tts:runs/gwBdev02 retry_0 ok 0.0
+tts:runs/gwBdev02 retry_alt_0 ok 0.0
+tts:runs/gwBdev02 story_0 ok 0.0
+tts:runs/gwBdev02 fruit_0 ok 0.0
+tts:runs/gwBdev02 correction_0 ok 0.0
+tts:runs/gwBdev02 negative_0 ok 0.0
+tts:runs/gwBdev02 date_0 ok 0.0
+tts:runs/gwBdev02 currency_0 ok 0.07692307692307693
+tts:runs/gwBdev02 polyphone_0 ok 0.0
+tts:runs/gwBdev02 list_0 ok 0.0
+tts:runs/gwBdev02 numbers_0 ok 0.0
+tts:runs/gwBdev02 digits_0 ok 0.5714285714285714
+tts:runs/gwBdev02 english_0 ok 0.0
+tts:runs/gwBdev02 decimal_0 ok 0.0
+tts:runs/gwBdev02 longform_0 ok 0.0
+tts:runs/gwBdev02 rhetorical_0 ok 0.0
+tts:runs/gwBdev02 quotation_0 ok 0.0
+tts:runs/gwBdev02 repeat_0 ok 0.0
+tts:runs/gwBdev02 end_0 ok 0.0
+min MiB 10300 reaped ['asr', 'probe']
+===== [END] 2026-12-18T14:10:56Z (epoch 1797603056) =====
+  uptime:  22:10:56 up 1 day, 11:16,  0 users,  load average: 0.33, 0.34, 0.52
+  loadavg: 0.33 0.34 0.52 2/402 224363
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2748        7428          42        5467       12572
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=408000000 gpu_temp_mC=73375 tj_temp_mC=75468 cpu_temp_mC=75468
+  tegrastats: 12-18-2026 22:10:57 RAM 2856/15644MB (lfb 252x4MB) SWAP 361/7822MB (cached 1MB) CPU [0%@729,0%@729,0%@729,0%@729,0%@729,2%@729,0%@729,3%@729] GR3D_FREQ 0% cv0@70.187C cpu@74.093C soc2@68.25C soc0@70.75C cv1@70.687C gpu@72.625C tj@74.093C soc1@69.906C cv2@66.343C VDD_IN 6932mW/7926mW VDD_CPU_GPU_CV 1232mW/1616mW VDD_SOC 2310mW/2693mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T134412Z_220685.log 2026-12-18T14:10:57Z =====

@@ -1,0 +1,43 @@
+===== [START] 2026-12-18T14:12:54Z (epoch 1797603174) =====
+  uptime:  22:12:54 up 1 day, 11:18,  0 users,  load average: 0.21, 0.32, 0.49
+  loadavg: 0.21 0.32 0.49 3/398 224742
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2750        7621          42        5272       12570
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=74156 tj_temp_mC=76062 cpu_temp_mC=76031
+  tegrastats: 12-18-2026 22:12:55 RAM 2865/15644MB (lfb 238x4MB) SWAP 361/7822MB (cached 1MB) CPU [6%@729,0%@729,3%@729,1%@729,0%@729,0%@729,0%@729,15%@729] GR3D_FREQ 0% cv0@71.656C cpu@75.656C soc2@69.625C soc0@72.156C cv1@72.062C gpu@73.531C tj@75.656C soc1@71.437C cv2@67.656C VDD_IN 6318mW/6702mW VDD_CPU_GPU_CV 1232mW/1617mW VDD_SOC 1695mW/1694mW
+asr before MiB 12563
+asr ready 7.46 MiB 11785
+RUN readback/readback.py --voice runs/fitFlow09 --voice runs/fitZP04
+voice:runs/fitFlow09 w00_weather_w00_weather ok 0.0
+voice:runs/fitFlow09 w03_fruits_w03_fruits ok 0.0
+voice:runs/fitFlow09 n02_short_command_n02_short_command ok 0.0
+voice:runs/fitFlow09 s1_t01_s1_t01 ok 0.0
+voice:runs/fitFlow09 s1_t02_s1_t02 ok 0.2
+voice:runs/fitFlow09 s1_t03_s1_t03 ok 0.02702702702702703
+voice:runs/fitFlow09 s1_t04_s1_t04 ok 0.0
+voice:runs/fitFlow09 s1_t05_s1_t05 ok 0.0
+voice:runs/fitFlow09 s1_t06_s1_t06 ok 0.0
+voice:runs/fitZP04 w00_weather_w00_weather ok 0.0
+voice:runs/fitZP04 w03_fruits_w03_fruits ok 0.0
+voice:runs/fitZP04 n02_short_command_n02_short_command ok 0.0
+voice:runs/fitZP04 s1_t01_s1_t01 ok 0.0
+voice:runs/fitZP04 s1_t02_s1_t02 ok 0.0
+voice:runs/fitZP04 s1_t03_s1_t03 ok 0.0
+voice:runs/fitZP04 s1_t04_s1_t04 ok 0.0
+voice:runs/fitZP04 s1_t05_s1_t05 ok 0.0
+voice:runs/fitZP04 s1_t06_s1_t06 ok 0.0
+min MiB 10316 reaped ['asr', 'probe']
+===== [END] 2026-12-18T14:13:10Z (epoch 1797603190) =====
+  uptime:  22:13:10 up 1 day, 11:18,  0 users,  load average: 0.31, 0.34, 0.49
+  loadavg: 0.31 0.34 0.49 2/398 224837
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2748        7476          42        5419       12571
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=73906 tj_temp_mC=75718 cpu_temp_mC=75718
+  tegrastats: 12-18-2026 22:13:11 RAM 2860/15644MB (lfb 239x4MB) SWAP 361/7822MB (cached 1MB) CPU [0%@729,0%@729,1%@729,1%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@70.531C cpu@74.437C soc2@68.531C soc0@71.156C cv1@71C gpu@72.562C tj@74.437C soc1@70.25C cv2@66.625C VDD_IN 7086mW/8080mW VDD_CPU_GPU_CV 1232mW/1693mW VDD_SOC 2310mW/2693mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T134924Z_221822.log 2026-12-18T14:13:11Z =====

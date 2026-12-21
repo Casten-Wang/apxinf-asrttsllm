@@ -1,0 +1,194 @@
+===== [START] 2026-12-18T13:42:50Z (epoch 1797601370) =====
+  uptime:  21:42:50 up 1 day, 10:48,  0 users,  load average: 0.06, 0.64, 1.21
+  loadavg: 0.06 0.64 1.21 7/414 220108
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2769        8352          43        4522       12547
+    交换：       7821         360        7461
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=73562 tj_temp_mC=76187 cpu_temp_mC=76187
+  tegrastats: 12-18-2026 21:42:51 RAM 2903/15644MB (lfb 206x4MB) SWAP 360/7822MB (cached 1MB) CPU [4%@729,1%@729,0%@729,1%@729,0%@1984,0%@1984,94%@1984,5%@1984] GR3D_FREQ 0% cv0@71.187C cpu@75.343C soc2@69.031C soc0@71.593C cv1@71.843C gpu@73.406C tj@75.343C soc1@70.843C cv2@67.187C VDD_IN 7391mW/7391mW VDD_CPU_GPU_CV 2463mW/2309mW VDD_SOC 1693mW/1770mW
+RUN build.py asr/tied/build.sh
+../lm_single.patch: 成功
+tied.patch: 成功
+source.sha256: 成功
+patched.sha256: 成功
+Cargo.lock: 成功
+Cargo.toml: 成功
+crates/apxinf-cuda-new/Cargo.toml: 成功
+crates/apxinf-cuda-new/native/adapters/gather/launch.cu: 成功
+crates/apxinf-cuda-new/native/adapters/gemm/gemv.cpp: 成功
+crates/apxinf-cuda-new/native/adapters/qk_norm_rope.cu: 成功
+crates/apxinf-cuda-new/native/include/apxinf_cuda/gather_types.h: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gather.cuh: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gather_embedding.cu: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gather_embedding.h: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gemv.cu: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gemv.h: 成功
+crates/apxinf-cuda-new/src/buffer.rs: 成功
+crates/apxinf-cuda-new/src/ffi/abi/gemm.rs: 成功
+crates/apxinf-cuda-new/src/ops/gather/embedding.rs: 成功
+crates/apxinf-cuda-new/src/ops/gather/mod.rs: 成功
+crates/apxinf-cuda-new/src/ops/gemm/contracts.rs: 成功
+crates/apxinf-cuda-new/src/ops/gemm/gemv.rs: 成功
+crates/apxinf-cuda-new/src/ops/gemm/mod.rs: 成功
+crates/apxinf-cuda-new/src/ops/mod.rs: 成功
+crates/apxinf-cuda-new/src/stream.rs: 成功
+crates/apxinf-loader/src/safetensors.rs: 成功
+crates/apxinf-model/Cargo.toml: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/config.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/load.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/mod.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/decode_step.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/decoder.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/encoder.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/frontend.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/mod.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model_runner/decode.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model_runner/mod.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/tests.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/weights.rs: 成功
+Cargo.lock: 成功
+Cargo.toml: 成功
+crates/apxinf-cuda-new/Cargo.toml: 成功
+crates/apxinf-cuda-new/native/adapters/gather/launch.cu: 成功
+crates/apxinf-cuda-new/native/adapters/gemm/gemv.cpp: 成功
+crates/apxinf-cuda-new/native/adapters/qk_norm_rope.cu: 成功
+crates/apxinf-cuda-new/native/include/apxinf_cuda/gather_types.h: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gather.cuh: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gather_embedding.cu: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gather_embedding.h: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gemv.cu: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gemv.h: 成功
+crates/apxinf-cuda-new/src/buffer.rs: 成功
+crates/apxinf-cuda-new/src/ffi/abi/gemm.rs: 成功
+crates/apxinf-cuda-new/src/ops/gather/embedding.rs: 成功
+crates/apxinf-cuda-new/src/ops/gather/mod.rs: 成功
+crates/apxinf-cuda-new/src/ops/gemm/contracts.rs: 成功
+crates/apxinf-cuda-new/src/ops/gemm/gemv.rs: 成功
+crates/apxinf-cuda-new/src/ops/gemm/mod.rs: 成功
+crates/apxinf-cuda-new/src/ops/mod.rs: 成功
+crates/apxinf-cuda-new/src/stream.rs: 成功
+crates/apxinf-loader/src/safetensors.rs: 成功
+crates/apxinf-model/Cargo.toml: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/config.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/load.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/mod.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/decode_step.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/decoder.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/encoder.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/frontend.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/mod.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model_runner/decode.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model_runner/mod.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/tests.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/weights.rs: 成功
+patching file crates/apxinf-model/src/cuda_qwen3_asr/weights.rs
+patching file crates/apxinf-model/src/cuda_qwen3_asr/model/mod.rs
+patching file crates/apxinf-model/src/cuda_qwen3_asr/model/decoder.rs
+patching file crates/apxinf-cuda-new/native/kernels/custom/gather_embedding.cu
+patching file crates/apxinf-cuda-new/src/ops/gather/embedding.rs
+patching file crates/apxinf-cuda-new/src/ops/gather/mod.rs
+patching file crates/apxinf-model/Cargo.toml
+patching file crates/apxinf-model/src/cuda_qwen3_asr/mod.rs
+patching file crates/apxinf-model/src/cuda_qwen3_asr/model/decode_step.rs
+patching file crates/apxinf-model/src/cuda_qwen3_asr/model/decoder.rs
+patching file crates/apxinf-model/src/cuda_qwen3_asr/tied.rs
+patching file crates/apxinf-model/src/cuda_qwen3_asr/weights.rs
+Cargo.lock: 成功
+Cargo.toml: 成功
+crates/apxinf-cuda-new/Cargo.toml: 成功
+crates/apxinf-cuda-new/native/adapters/gather/launch.cu: 成功
+crates/apxinf-cuda-new/native/adapters/gemm/gemv.cpp: 成功
+crates/apxinf-cuda-new/native/adapters/qk_norm_rope.cu: 成功
+crates/apxinf-cuda-new/native/include/apxinf_cuda/gather_types.h: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gather.cuh: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gather_embedding.cu: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gather_embedding.h: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gemv.cu: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gemv.h: 成功
+crates/apxinf-cuda-new/src/buffer.rs: 成功
+crates/apxinf-cuda-new/src/ffi/abi/gemm.rs: 成功
+crates/apxinf-cuda-new/src/ops/gather/embedding.rs: 成功
+crates/apxinf-cuda-new/src/ops/gather/mod.rs: 成功
+crates/apxinf-cuda-new/src/ops/gemm/contracts.rs: 成功
+crates/apxinf-cuda-new/src/ops/gemm/gemv.rs: 成功
+crates/apxinf-cuda-new/src/ops/gemm/mod.rs: 成功
+crates/apxinf-cuda-new/src/ops/mod.rs: 成功
+crates/apxinf-cuda-new/src/stream.rs: 成功
+crates/apxinf-loader/src/safetensors.rs: 成功
+crates/apxinf-model/Cargo.toml: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/config.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/load.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/mod.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/decode_step.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/decoder.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/encoder.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/frontend.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/mod.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model_runner/decode.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model_runner/mod.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/tests.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/tied.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/weights.rs: 成功
+/home/wwxq/apxopt/results/nx_eval_953de4/asr/tied/build.sh: 成功
+/home/wwxq/apxopt/results/nx_eval_953de4/asr/tied/tied.patch: 成功
+/home/wwxq/apxopt/results/nx_eval_953de4/asr/tied/source.sha256: 成功
+/home/wwxq/apxopt/results/nx_eval_953de4/asr/tied/patched.sha256: 成功
+/home/wwxq/apxopt/results/nx_eval_953de4/asr/tied/../lm_single.patch: 成功
+Cargo.lock: 成功
+Cargo.toml: 成功
+crates/apxinf-cuda-new/Cargo.toml: 成功
+crates/apxinf-cuda-new/native/adapters/gather/launch.cu: 成功
+crates/apxinf-cuda-new/native/adapters/gemm/gemv.cpp: 成功
+crates/apxinf-cuda-new/native/adapters/qk_norm_rope.cu: 成功
+crates/apxinf-cuda-new/native/include/apxinf_cuda/gather_types.h: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gather.cuh: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gather_embedding.cu: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gather_embedding.h: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gemv.cu: 成功
+crates/apxinf-cuda-new/native/kernels/custom/gemv.h: 成功
+crates/apxinf-cuda-new/src/buffer.rs: 成功
+crates/apxinf-cuda-new/src/ffi/abi/gemm.rs: 成功
+crates/apxinf-cuda-new/src/ops/gather/embedding.rs: 成功
+crates/apxinf-cuda-new/src/ops/gather/mod.rs: 成功
+crates/apxinf-cuda-new/src/ops/gemm/contracts.rs: 成功
+crates/apxinf-cuda-new/src/ops/gemm/gemv.rs: 成功
+crates/apxinf-cuda-new/src/ops/gemm/mod.rs: 成功
+crates/apxinf-cuda-new/src/ops/mod.rs: 成功
+crates/apxinf-cuda-new/src/stream.rs: 成功
+crates/apxinf-loader/src/safetensors.rs: 成功
+crates/apxinf-model/Cargo.toml: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/config.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/load.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/mod.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/decode_step.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/decoder.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/encoder.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/frontend.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model/mod.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model_runner/decode.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/model_runner/mod.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/tests.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/tied.rs: 成功
+crates/apxinf-model/src/cuda_qwen3_asr/weights.rs: 成功
+error: failed to download `block-buffer v0.10.4`
+
+Caused by:
+  attempting to make an HTTP request, but --offline was specified
+min MiB 12523 reaped ['probe']
+Traceback (most recent call last):
+  File "/home/wwxq/apxopt/results/nx_eval_953de4/guard.py", line 83, in <module>
+    if p.returncode:raise RuntimeError(('probe',p.returncode))
+RuntimeError: ('probe', 101)
+===== [END] 2026-12-18T13:42:53Z (epoch 1797601373) =====
+  uptime:  21:42:53 up 1 day, 10:48,  0 users,  load average: 0.21, 0.66, 1.21
+  loadavg: 0.21 0.66 1.21 1/414 220305
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2766        8052          43        4824       12550
+    交换：       7821         360        7461
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=72468 tj_temp_mC=74812 cpu_temp_mC=74812
+  tegrastats: 12-18-2026 21:42:54 RAM 2900/15644MB (lfb 206x4MB) SWAP 360/7822MB (cached 1MB) CPU [1%@729,0%@729,3%@729,0%@729,0%@729,0%@729,1%@729,0%@729] GR3D_FREQ 0% cv0@70.093C cpu@73.968C soc2@68.156C soc0@70.843C cv1@70.625C gpu@72.281C tj@73.968C soc1@70C cv2@66.343C VDD_IN 5858mW/6011mW VDD_CPU_GPU_CV 925mW/1079mW VDD_SOC 1695mW/1695mW
+===== [EXIT] exit_code=1 log=/home/wwxq/apxopt/logs/nx_locked_20261218T125818Z_210253.log 2026-12-18T13:42:54Z =====

@@ -1,0 +1,73 @@
+===== [START] 2026-12-18T16:54:26Z (epoch 1797612866) =====
+  uptime:  00:54:26 up 1 day, 14:00,  0 users,  load average: 0.31, 0.29, 0.31
+  loadavg: 0.31 0.29 0.31 2/435 247090
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2787        9997          58        2858       12499
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=306000000 gpu_temp_mC=68656 tj_temp_mC=70968 cpu_temp_mC=70968
+  tegrastats: 12-19-2026 00:54:27 RAM 2914/15644MB (lfb 244x4MB) SWAP 362/7822MB (cached 1MB) CPU [6%@729,3%@729,0%@729,0%@729,0%@1344,62%@1344,13%@1344,0%@1344] GR3D_FREQ 0% cv0@66.031C cpu@70.375C soc2@64.343C soc0@66.937C cv1@67C gpu@68.312C tj@70.375C soc1@65.687C cv2@62.593C VDD_IN 6624mW/6701mW VDD_CPU_GPU_CV 1694mW/1694mW VDD_SOC 1694mW/1694mW
+asr before MiB 12492
+asr ready 6.24 MiB 11630
+RUN readback/readback.py --tts runs/quiet17devQ17off --tts runs/quiet17devQ17
+tts:runs/quiet17devQ17off ack_0 ok 0.0
+tts:runs/quiet17devQ17off name_0 ok 0.6666666666666666
+tts:runs/quiet17devQ17off confirm_0 ok 0.0
+tts:runs/quiet17devQ17off pause_0 ok 0.0
+tts:runs/quiet17devQ17off joined_0 ok 0.0
+tts:runs/quiet17devQ17off retry_0 ok 0.0
+tts:runs/quiet17devQ17off retry_alt_0 ok 0.0
+tts:runs/quiet17devQ17off story_0 ok 0.0
+tts:runs/quiet17devQ17off fruit_0 ok 0.0
+tts:runs/quiet17devQ17off correction_0 ok 0.0
+tts:runs/quiet17devQ17off negative_0 ok 0.0
+tts:runs/quiet17devQ17off date_0 ok 0.0
+tts:runs/quiet17devQ17off currency_0 ok 0.07692307692307693
+tts:runs/quiet17devQ17off polyphone_0 ok 0.0
+tts:runs/quiet17devQ17off list_0 ok 0.0
+tts:runs/quiet17devQ17off numbers_0 ok 0.0
+tts:runs/quiet17devQ17off digits_0 ok 0.5714285714285714
+tts:runs/quiet17devQ17off english_0 ok 0.0
+tts:runs/quiet17devQ17off decimal_0 ok 0.0
+tts:runs/quiet17devQ17off longform_0 ok 0.0
+tts:runs/quiet17devQ17off rhetorical_0 ok 0.0
+tts:runs/quiet17devQ17off quotation_0 ok 0.0
+tts:runs/quiet17devQ17off repeat_0 ok 0.0
+tts:runs/quiet17devQ17off end_0 ok 0.0
+tts:runs/quiet17devQ17 ack_0 ok 0.0
+tts:runs/quiet17devQ17 name_0 ok 0.6666666666666666
+tts:runs/quiet17devQ17 confirm_0 ok 0.0
+tts:runs/quiet17devQ17 pause_0 ok 0.0
+tts:runs/quiet17devQ17 joined_0 ok 0.0
+tts:runs/quiet17devQ17 retry_0 ok 0.0
+tts:runs/quiet17devQ17 retry_alt_0 ok 0.0
+tts:runs/quiet17devQ17 story_0 ok 0.0
+tts:runs/quiet17devQ17 fruit_0 ok 0.0
+tts:runs/quiet17devQ17 correction_0 ok 0.0
+tts:runs/quiet17devQ17 negative_0 ok 0.0
+tts:runs/quiet17devQ17 date_0 ok 0.0
+tts:runs/quiet17devQ17 currency_0 ok 0.07692307692307693
+tts:runs/quiet17devQ17 polyphone_0 ok 0.0
+tts:runs/quiet17devQ17 list_0 ok 0.0
+tts:runs/quiet17devQ17 numbers_0 ok 0.0
+tts:runs/quiet17devQ17 digits_0 ok 0.5714285714285714
+tts:runs/quiet17devQ17 english_0 ok 0.0
+tts:runs/quiet17devQ17 decimal_0 ok 0.0
+tts:runs/quiet17devQ17 longform_0 ok 0.0
+tts:runs/quiet17devQ17 rhetorical_0 ok 0.0
+tts:runs/quiet17devQ17 quotation_0 ok 0.0
+tts:runs/quiet17devQ17 repeat_0 ok 0.0
+tts:runs/quiet17devQ17 end_0 ok 0.0
+min MiB 10232 reaped ['asr', 'probe']
+===== [END] 2026-12-18T16:54:46Z (epoch 1797612886) =====
+  uptime:  00:54:46 up 1 day, 14:00,  0 users,  load average: 0.37, 0.30, 0.32
+  loadavg: 0.37 0.30 0.32 2/437 247221
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2790        9670          58        3182       12496
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=69625 tj_temp_mC=71781 cpu_temp_mC=71781
+  tegrastats: 12-19-2026 00:54:47 RAM 2905/15644MB (lfb 245x4MB) SWAP 362/7822MB (cached 1MB) CPU [0%@729,0%@729,0%@729,3%@729,0%@729,0%@729,1%@729,0%@729] GR3D_FREQ 0% cv0@66.062C cpu@70.343C soc2@64.562C soc0@67.125C cv1@67C gpu@68.75C tj@70.343C soc1@65.812C cv2@62.75C VDD_IN 6932mW/7926mW VDD_CPU_GPU_CV 1232mW/1693mW VDD_SOC 2463mW/2769mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T161224Z_242371.log 2026-12-18T16:54:48Z =====

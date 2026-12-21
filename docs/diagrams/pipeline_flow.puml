@@ -1,0 +1,61 @@
+@startuml pipeline_flow
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Helvetica"
+skinparam shadowing false
+skinparam padding 6
+skinparam ArrowColor #6b7280
+skinparam activity {
+  BackgroundColor #EEF2FF
+  BorderColor #C7D2FE
+  FontColor #1F2937
+  DiamondBackgroundColor #FEF3C7
+  DiamondBorderColor #FCD34D
+}
+title 本地语音助手 · 全链路流程（orin1 优化后，TTFA p50 = 361.7 ms）
+
+start
+:客户端推流 1.04 s\n（512 样本 / 32 ms 实时）;
+:VAD 逐帧判定（ten-vad, CPU）;
+
+repeat
+  :静音帧计数 +1;
+  if (静音 >= 2 帧?) then (是)
+    :speculative ASR 发起\nQwen3-ASR-1.7B ≈165 ms;
+  endif
+  if (又检测到语音?) then (是)
+    :取消本次 ASR\n清空静音计数;
+  endif
+repeat while (静音 < 12 帧?) is (否) -> 收句
+
+:收句 t_turn_end（TTFA 起点）\n网关积压实测 0.3 ms;
+:取 spec ASR 结果\nwait = 0.5 ms;
+
+:LLM 首 token（MiniCPM5-2B bf16）\n70.2 ms;
+
+:分句器等第一个逗号\nLLM 再吐 13 字 ≈ 173 ms;
+note right
+  当前最大单项（48%）
+  8 字强制切句可省 ≈65 ms
+  代价：断句落在词中间
+end note
+
+:SIGSTOP LLM，TTS 独占 GPU;
+:TTS 首包 2 帧（72 ms 音频）\n117.8 ms;
+note right
+  prompt 7 / prefill 26
+  首 2 帧 AR 36 / codec 8
+  其余 40（D2H、打包、socket）
+end note
+:SIGCONT LLM;
+:首帧 PCM 下发 → 客户端播放\nTTFA = 361.7 ms;
+
+while (后续分句?) is (是)
+  :TTS 流式合成\n（与 LLM 并行，不受 SIGSTOP 影响）;
+  :音频续播;
+endwhile (否)
+
+:整轮结束 turn ≈ 3748.7 ms\n（音频总长 6.96 s）;
+stop
+
+@enduml

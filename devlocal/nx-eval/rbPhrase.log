@@ -1,0 +1,49 @@
+===== [START] 2026-12-18T12:39:36Z (epoch 1797597576) =====
+  uptime:  20:39:36 up 1 day,  9:45,  0 users,  load average: 0.43, 0.55, 0.66
+  loadavg: 0.43 0.55 0.66 7/426 207092
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2770       10621          43        2251       12531
+    交换：       7821         358        7463
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=71718 tj_temp_mC=73750 cpu_temp_mC=73750
+  tegrastats: 12-18-2026 20:39:37 RAM 2882/15644MB (lfb 276x4MB) SWAP 358/7822MB (cached 1MB) CPU [4%@1984,3%@1984,3%@1984,0%@1984,1%@729,0%@729,3%@729,2%@729] GR3D_FREQ 0% cv0@68.875C cpu@72.968C soc2@67.031C soc0@69.687C cv1@69.531C gpu@71.406C tj@72.968C soc1@68.718C cv2@65.312C VDD_IN 6164mW/6471mW VDD_CPU_GPU_CV 1079mW/1387mW VDD_SOC 1695mW/1695mW
+asr before MiB 12524
+asr ready 6.54 MiB 11716
+RUN readback/readback.py --tts runs/phraseT23
+tts:runs/phraseT23 retry_0 ok 1.0
+tts:runs/phraseT23 retry_alt_0 ok 0.0
+tts:runs/phraseT23 story_0 ok 1.0
+tts:runs/phraseT23 story_alt_0 ok 0.0
+tts:runs/phraseT23 polyphone_0 ok 1.0
+tts:runs/phraseT23 polyphone_pause_0 ok 0.0
+tts:runs/phraseT23 fruit_0 ok 0.0
+tts:runs/phraseT23 fruit_pause_0 ok 1.0
+tts:runs/phraseT23 rhetorical_0 ok 1.0
+tts:runs/phraseT23 rhetorical_join_0 ok 0.0
+tts:runs/phraseT23 rhetorical_part1_0 ok 0.0
+tts:runs/phraseT23 rhetorical_part2_0 ok 0.0
+tts:runs/phraseT23 name_stop_0 ok 0.7777777777777778
+tts:runs/phraseT23 joined_0 ok 0.0
+tts:runs/phraseT23 compute_0 ok 0.6875
+tts:runs/phraseT23 compute_join_0 ok 0.0625
+tts:runs/phraseT23 compute_part1_0 ok 0.0
+tts:runs/phraseT23 compute_part2_0 ok 0.0
+tts:runs/phraseT23 first_0 ok 1.0
+tts:runs/phraseT23 first_alt_0 ok 0.0
+tts:runs/phraseT23 digits_0 ok 0.5714285714285714
+tts:runs/phraseT23 digits_spoken_0 ok 0.0
+tts:runs/phraseT23 english_0 ok 0.0
+tts:runs/phraseT23 english_spaced_0 ok 0.0
+min MiB 10281 reaped ['asr', 'probe']
+===== [END] 2026-12-18T12:39:50Z (epoch 1797597590) =====
+  uptime:  20:39:50 up 1 day,  9:45,  0 users,  load average: 0.56, 0.57, 0.67
+  loadavg: 0.56 0.57 0.67 3/421 207181
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2762        9690          43        3190       12539
+    交换：       7821         358        7463
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=71375 tj_temp_mC=73062 cpu_temp_mC=73062
+  tegrastats: 12-18-2026 20:39:51 RAM 2874/15644MB (lfb 278x4MB) SWAP 358/7822MB (cached 1MB) CPU [5%@729,0%@729,1%@729,0%@729,0%@729,3%@729,0%@729,1%@729] GR3D_FREQ 0% cv0@67.937C cpu@72.031C soc2@66.218C soc0@68.906C cv1@68.718C gpu@70.218C tj@72.031C soc1@67.843C cv2@64.468C VDD_IN 6778mW/7849mW VDD_CPU_GPU_CV 1232mW/1616mW VDD_SOC 2156mW/2616mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T121933Z_203743.log 2026-12-18T12:39:52Z =====

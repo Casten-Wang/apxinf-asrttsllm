@@ -1,0 +1,6205 @@
+[
+ {
+  "group": "base",
+  "id": "w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "7fca751fd453129187dbdb045aaac9b412eca57424b614e1907e7c44cdd5535d",
+  "sec": 1.04,
+  "category": "question_short"
+ },
+ {
+  "group": "base",
+  "id": "w01_greet",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/w01_greet.wav",
+  "ref": "你好，你是谁？",
+  "sha256": "c2a4c26603da8a7a99bc2a1caf26504e18da46f33012fa74b2f0d19b7a5253fa",
+  "sec": 0.998625,
+  "category": "question_identity"
+ },
+ {
+  "group": "base",
+  "id": "w02_sky",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/w02_sky.wav",
+  "ref": "为什么天空是蓝色的？",
+  "sha256": "5a05c0ab0fad9e064425c8b3e5c55030ca519fd38fb27cbc7985a304f96f64ba",
+  "sec": 1.1613125,
+  "category": "question_knowledge"
+ },
+ {
+  "group": "base",
+  "id": "w03_fruits",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/w03_fruits.wav",
+  "ref": "请推荐三种适合冬天吃的水果。",
+  "sha256": "95609ed1fef7ded1982add061107529b1b1009bc901ded686078abaf3d15a181",
+  "sec": 1.939875,
+  "category": "request_list"
+ },
+ {
+  "group": "base",
+  "id": "w04_story",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/w04_story.wav",
+  "ref": "请用三句话讲一个关于小猫的故事。",
+  "sha256": "858aecb815ae89bd07105ff4cd2460b2ec6c8619742f551f9af7f543596f89cd",
+  "sec": 2.044375,
+  "category": "request_story"
+ },
+ {
+  "group": "base",
+  "id": "w05_cpu_gpu",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/w05_cpu_gpu.wav",
+  "ref": "请介绍一下CPU和GPU的区别。",
+  "sha256": "0024504a0a33c67641584f175655f212307075cc8521d6a865dbcebfe27f147b",
+  "sec": 3.7278125,
+  "category": "request_explain"
+ },
+ {
+  "group": "base",
+  "id": "w06_long_input",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/w06_long_input.wav",
+  "ref": "请帮我详细介绍一下如何在家制作简单又健康的早餐，包括需要的材料和步骤。",
+  "sha256": "bb7c6cda12f667c4dfd9859c42a889535147eaf8bb0f8770a9c8baafbc4e4e99",
+  "sec": 4.93525,
+  "category": "request_long"
+ },
+ {
+  "group": "base",
+  "id": "q_e08",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/q_e08.wav",
+  "ref": "这些不是富人的邻居，平均每年的收入超过自己全部家当的百分之四十。换句话说，家庭加起来还不到两年半的收入。",
+  "sha256": "c709751325723e057369c102903675a513d842efa960bcd0f47e5d3537743506",
+  "sec": 8.78,
+  "category": "declarative_long"
+ },
+ {
+  "group": "base",
+  "id": "q_f02",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/q_f02.wav",
+  "ref": "其实不用那么复杂，我就用这个免费的剪辑软件，跟着视频教程学了两天，就能上手了。",
+  "sha256": "8df76eaf281a31557c4a16e57231627d9a0662adfe9d6a1075daf8b202e9ad1d",
+  "sec": 6.09,
+  "category": "declarative_long"
+ },
+ {
+  "group": "base",
+  "id": "q_f09",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/q_f09.wav",
+  "ref": "这是电影最动人的一幕：年迈的父亲躺在病床上，儿子含泪递上一碗热粥。",
+  "sha256": "efd00cd391b4ceeb8f0e14375d0896fba1c7796edde563ea00fbbe62ea7b8333",
+  "sec": 4.95,
+  "category": "declarative_pause368"
+ },
+ {
+  "group": "base",
+  "id": "q_y03",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/q_y03.wav",
+  "ref": "我知道人家也没做错什么，但是我就是很烦很烦，然后就完全没法专心看书了。",
+  "sha256": "634cf6b1225a772ea2eed4a239986e8bc5e19d201b0909d8c772d0365f83754b",
+  "sec": 5.3,
+  "category": "declarative_casual"
+ },
+ {
+  "group": "base",
+  "id": "w_10s",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/w_10s.wav",
+  "ref": "这个人年收入八万四千美元，两套房子摆在他面前：一套三十一万，一套二十万。换你选哪套？评论区打一个字：大或者小。",
+  "sha256": "c5aa9fabe4132b7dc26d2101974078ec9f5e2a728a3b5bf01c8ec0aa5d2ae1b6",
+  "sec": 10.0,
+  "category": "declarative_multi_pause"
+ },
+ {
+  "group": "base",
+  "id": "w_1s",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/w_1s.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "7888431ef02bf46d071fb5b198ed47a2be750825d6ce43d5338afbb6fb63a09c",
+  "sec": 1.0,
+  "category": "question_boundary_1s"
+ },
+ {
+  "group": "base",
+  "id": "w_1s_boundary",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/w_1s_boundary.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "7fca751fd453129187dbdb045aaac9b412eca57424b614e1907e7c44cdd5535d",
+  "sec": 1.04,
+  "category": "question_boundary_1p04s"
+ },
+ {
+  "group": "base",
+  "id": "w_2s",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/w_2s.wav",
+  "ref": "今天天气怎么样？今天天气怎么样？",
+  "sha256": "621f0ff393cd1a6970877a873eacb745c05a24c97d0a14c03413f456f540aa6b",
+  "sec": 2.0,
+  "category": "question_repeat2"
+ },
+ {
+  "group": "base",
+  "id": "w_30s",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/w_30s.wav",
+  "ref": "这个人年收入八万四千美元，两套房子摆在他面前，一套三十一万，一套二十万。换你选了一套。评论区打一个字：大或者小。这些不是富人的邻居，平均每年的收入超过自己全部家当的百分之四十。换句话说，家里加起来还不到两年半的收入。我知道人家也没做错什么，但是我就是很烦很烦，然后就完全没法专心看书了。其实不用那么复杂，我就用这个免费的剪辑软件，跟着视频教程学了两天就能上手。",
+  "sha256": "91704443794d8f4b3eb2ec2520f28f6bb8ae8f12247af61d4db4e92e4ce85f64",
+  "sec": 30.0,
+  "category": "edge_30s_max_speech"
+ },
+ {
+  "group": "base",
+  "id": "n01_short_statement",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/n01_short_statement.wav",
+  "ref": "北京是中国的首都。",
+  "sha256": "988b4e0de414517b8f635ffd9d12ff4933403f72eee8e8fe2030607f22943bb3",
+  "sec": 1.68,
+  "category": "declarative_short"
+ },
+ {
+  "group": "base",
+  "id": "n02_short_command",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/n02_short_command.wav",
+  "ref": "请把客厅的灯打开。",
+  "sha256": "b6a89265ac72dd386a9f7bae47ed08c89fe15b07b7856f39a40d65fff04e61ed",
+  "sec": 1.9,
+  "category": "request_short_command"
+ },
+ {
+  "group": "base",
+  "id": "n03_math_question",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/n03_math_question.wav",
+  "ref": "请计算一百二十三加四百五十六等于多少？",
+  "sha256": "4fe2af6f6b25d74209a3d1c85138c164af896bba5f98b66b9f5d7b5ccbea1d8b",
+  "sec": 3.91775,
+  "category": "question_math"
+ },
+ {
+  "group": "base",
+  "id": "n04_q_pause350",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/n04_q_pause350.wav",
+  "ref": "如果明天天气好的话，我们去公园散步，好不好？",
+  "sha256": "cf4344acdb5489b6c00fa809ab0b2095da2febd911881f891dd42beba8aaecaa",
+  "sec": 4.9774375,
+  "category": "question_pause336"
+ },
+ {
+  "group": "base",
+  "id": "n05_s_pause600",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/n05_s_pause600.wav",
+  "ref": "我今天早上去了趟超市，买了很多水果和蔬菜。",
+  "sha256": "58c964c7227721bb6236242224b1ea8817631a1248a46fb37091374ba9de1339",
+  "sec": 5.057125,
+  "category": "declarative_pause592"
+ },
+ {
+  "group": "base",
+  "id": "n06_open_pause1000",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/n06_open_pause1000.wav",
+  "ref": "因为明天可能会下雨，所以我们决定把野餐改到下周末。",
+  "sha256": "c941ef91e3cf1039a032cbaef18725c55fbbd0694ec1f89fdaed064e8944a7df",
+  "sec": 6.24175,
+  "category": "open_pause1104"
+ },
+ {
+  "group": "base",
+  "id": "n07_open_trailing",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/n07_open_trailing.wav",
+  "ref": "我本来想今天去爬山，但是",
+  "sha256": "70e0888b76ca1a609489eafabc2f153dd74fb4d230b7b6451700276d4a9822f4",
+  "sec": 3.09,
+  "category": "open_trailing_incomplete"
+ },
+ {
+  "group": "base",
+  "id": "p01_qf09_pause660",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/p01_qf09_pause660.wav",
+  "ref": "这是电影最动人的一幕：年迈的父亲躺在病床上，儿子含泪递上一碗热粥。",
+  "sha256": "7daf9b6936f1217bd36362114d974a9207ee91613b8e473f4135d608325343f1",
+  "sec": 5.25,
+  "category": "declarative_pause672"
+ },
+ {
+  "group": "base",
+  "id": "p04_long_pause600",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261217T114313Z_suite2/work/wavs/p04_long_pause600.wav",
+  "ref": "请帮我详细介绍一下如何在家制作简单又健康的早餐，包括需要的材料和步骤。",
+  "sha256": "f226fee7504ab9a7dd09b7a0cf566fc6ed05b86f858434f2ba547261e1261178",
+  "sec": 5.38525,
+  "category": "request_pause624"
+ },
+ {
+  "group": "s1",
+  "id": "s1_t01",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s1_t01.wav",
+  "ref": "你好，请记住几件事：我叫小明，我住在北京，我最喜欢的水果是芒果。",
+  "sha256": "e54aca1af85206c003de80b3c45055b2268ef840eff81f1cf16c32892993e19c",
+  "sec": 7.529625,
+  "expect": [],
+  "exclude": [],
+  "keywords": [
+   "小明",
+   "北京",
+   "芒果"
+  ]
+ },
+ {
+  "group": "s1",
+  "id": "s1_t02",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s1_t02.wav",
+  "ref": "还有，我不能吃香菜，请记住我的忌口。",
+  "sha256": "d3c6fdcd9cc211f01cb181016f810f5e81eb56f354e4d629bca8e24b8d8e8862",
+  "sec": 3.9779375,
+  "expect": [],
+  "exclude": [],
+  "keywords": [
+   "香菜"
+  ]
+ },
+ {
+  "group": "s1",
+  "id": "s1_t03",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s1_t03.wav",
+  "ref": "我叫什么名字？",
+  "sha256": "7bebb5266d4f1785d9b0fca46e45e655dd3f07e65309da0e6d3af01c1502d225",
+  "sec": 1.19,
+  "expect": [
+   [
+    "小明"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "小明"
+  ]
+ },
+ {
+  "group": "s1",
+  "id": "s1_t04",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s1_t04.wav",
+  "ref": "我住在哪个城市？",
+  "sha256": "7330c3b131a3471b8e11f583ddcaa2acab00f64ade194bdcbe6b198ef425393b",
+  "sec": 1.5364375,
+  "expect": [
+   [
+    "北京"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "北京"
+  ]
+ },
+ {
+  "group": "s1",
+  "id": "s1_t05",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s1_t05.wav",
+  "ref": "那我最喜欢吃什么水果？",
+  "sha256": "ad359f52f2fd6dcc92be3b1a0990264f5e4dc92d0e3a1cb92f101b26cfe996ac",
+  "sec": 2.21,
+  "expect": [
+   [
+    "芒果"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "芒果"
+  ]
+ },
+ {
+  "group": "s1",
+  "id": "s1_t06",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s1_t06.wav",
+  "ref": "我不能吃什么？",
+  "sha256": "ec12fc9e68a670c46a4899e8ec08b9fa8a45d9d56a24be50c5d82c8c117c19d1",
+  "sec": 1.18,
+  "expect": [
+   [
+    "香菜"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "香菜"
+  ]
+ },
+ {
+  "group": "s1",
+  "id": "s1_t07",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s1_t07.wav",
+  "ref": "不对，我已经搬到上海了，以后请说我住在上海。",
+  "sha256": "b23183170e988105f2962c4f67bd7fb76934d3af9e0117f59d172e6e3beb8037",
+  "sec": 5.08,
+  "expect": [
+   [
+    "上海"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "上海"
+  ]
+ },
+ {
+  "group": "s1",
+  "id": "s1_t08",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s1_t08.wav",
+  "ref": "那我现在住在哪里？",
+  "sha256": "058b4751122eb0c1c09917ac48a4732cfa62f70bc5af7233478de24c6bb43697",
+  "sec": 1.73,
+  "expect": [
+   [
+    "上海"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "上海"
+  ]
+ },
+ {
+  "group": "s1",
+  "id": "s1_t09",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s1_t09.wav",
+  "ref": "请总结一下我的情况：名字、城市和忌口分别是什么？",
+  "sha256": "39078b3c5ed6789edf1bdd14111117ea2821967bd1e261e2e2e90f7446e2501f",
+  "sec": 5.4,
+  "expect": [
+   [
+    "小明"
+   ],
+   [
+    "上海"
+   ],
+   [
+    "香菜"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "小明",
+   "上海",
+   "香菜"
+  ]
+ },
+ {
+  "group": "s1",
+  "id": "s1_t10",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s1_t10.wav",
+  "ref": "我原来住在北京，现在还在北京吗？",
+  "sha256": "633ed5d0dfb72cf280d3855f2c5dc86b2551977918596a5927a5520b67208dec",
+  "sec": 3.54,
+  "expect": [
+   [
+    "上海"
+   ],
+   [
+    "不"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "上海"
+  ]
+ },
+ {
+  "group": "s1",
+  "id": "s1_t11",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s1_t11.wav",
+  "ref": "对了，把我的名字改成小刚吧。",
+  "sha256": "8613f47d921ce1c30b9c540b5b263dae605f88dc87a2af6d77e2a787d12094d7",
+  "sec": 2.91,
+  "expect": [
+   [
+    "小刚"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "小刚"
+  ]
+ },
+ {
+  "group": "s1",
+  "id": "s1_t12",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s1_t12.wav",
+  "ref": "那我现在叫什么？",
+  "sha256": "289f32d77a64ce354ebe9f53e47312bad32eca927d121ba86535778b1bdfbf28",
+  "sec": 1.53,
+  "expect": [
+   [
+    "小刚"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "小刚"
+  ]
+ },
+ {
+  "group": "s1",
+  "id": "s1_t13",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s1_t13.wav",
+  "ref": "请用一句话总结现在的情况：包括我的名字、城市和忌口。",
+  "sha256": "4932d050b4c0dd873544e792568d7b9a00276627079d8eff3f06b2f2f4bbed21",
+  "sec": 5.9199375,
+  "expect": [
+   [
+    "小刚"
+   ],
+   [
+    "上海"
+   ],
+   [
+    "香菜"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "小刚",
+   "上海",
+   "香菜"
+  ]
+ },
+ {
+  "group": "s1",
+  "id": "s1_t14",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s1_t14.wav",
+  "ref": "最后确认一下：我叫什么，住在哪里，不能吃什么？",
+  "sha256": "de491d1455eae7b353338d8ca733d87d52893beb65a104a83bd9e27eb6e340a5",
+  "sec": 4.9,
+  "expect": [
+   [
+    "小刚"
+   ],
+   [
+    "上海"
+   ],
+   [
+    "香菜"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "小刚",
+   "上海",
+   "香菜"
+  ]
+ },
+ {
+  "group": "s2",
+  "id": "s2_t01",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s2_t01.wav",
+  "ref": "请帮我制定一个周末学习计划，分三步，用第一、第二、第三编号，每一步一句话，第三步必须是复习。",
+  "sha256": "1d66aca0aad0deb7b690b5d750c428b17c45253984d6952c17fd1d037f574c6d",
+  "sec": 10.37,
+  "expect": [],
+  "exclude": [],
+  "keywords": [
+   "复习"
+  ]
+ },
+ {
+  "group": "s2",
+  "id": "s2_t02",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s2_t02.wav",
+  "ref": "请把第一步改名为收集资料，第二步改名为整理笔记。",
+  "sha256": "f909383ca864aef18355599d9fb4fdcaa75b9cb068dd0ca0b1eacf20b14a808b",
+  "sec": 5.1,
+  "expect": [],
+  "exclude": [],
+  "keywords": [
+   "收集资料",
+   "整理笔记"
+  ]
+ },
+ {
+  "group": "s2",
+  "id": "s2_t03",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s2_t03.wav",
+  "ref": "现在第二步是什么？",
+  "sha256": "c033dbd2c946f8061af032c02fe6572e7b127e1f8808645d7e8ff870bae1f3c5",
+  "sec": 1.7,
+  "expect": [
+   [
+    "整理笔记"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "整理笔记"
+  ]
+ },
+ {
+  "group": "s2",
+  "id": "s2_t04",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s2_t04.wav",
+  "ref": "第三步是什么？",
+  "sha256": "91799649936430c628ee2bdc7f50419f9ac585641ab1e7a1c7a393aac9e68d77",
+  "sec": 1.24,
+  "expect": [
+   [
+    "复习"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "复习"
+  ]
+ },
+ {
+  "group": "s2",
+  "id": "s2_t05",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s2_t05.wav",
+  "ref": "那么第一步和第二步分别是什么？",
+  "sha256": "2041ae5427316d121adbdaf899f4f99c5aca64bc226d705ebe58b1c78a566b24",
+  "sec": 3.1696875,
+  "expect": [
+   [
+    "收集资料"
+   ],
+   [
+    "整理笔记"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "收集资料",
+   "整理笔记"
+  ]
+ },
+ {
+  "group": "s2",
+  "id": "s2_t06",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s2_t06.wav",
+  "ref": "请把第二步改成练习口语。",
+  "sha256": "c6f6d0976ceacca3427787a4c0c3e84ee5232d0b7d0c15c226393b6597ee78e7",
+  "sec": 2.59,
+  "expect": [
+   [
+    "练习口语"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "练习口语"
+  ]
+ },
+ {
+  "group": "s2",
+  "id": "s2_t07",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s2_t07.wav",
+  "ref": "刚才我把第二步改成了什么？",
+  "sha256": "580f743bc632c9db03134c49b4325116e4a639c0d91e0d16f8675f11e1d1da99",
+  "sec": 2.54,
+  "expect": [
+   [
+    "练习口语"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "练习口语"
+  ]
+ },
+ {
+  "group": "s2",
+  "id": "s2_t08",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s2_t08.wav",
+  "ref": "第二步最早叫什么？",
+  "sha256": "cd4b971a9026f3e8897ddbed98714d38041a687f4c4e0d0ebf25494b40182ad8",
+  "sec": 1.71,
+  "expect": [
+   [
+    "整理笔记"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "整理笔记"
+  ]
+ },
+ {
+  "group": "s2",
+  "id": "s2_t09",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s2_t09.wav",
+  "ref": "因为周末时间比较紧，所以整个计划不能超过两个小时。",
+  "sha256": "85c49ef92c94e2c6b494f99a07d83e289c319ac2f0f184f1ca444e0282d169fd",
+  "sec": 5.82,
+  "expect": [
+   [
+    "两个小时",
+    "两小时",
+    "2小时",
+    "二小时",
+    "120分钟"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "两个小时"
+  ]
+ },
+ {
+  "group": "s2",
+  "id": "s2_t10",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s2_t10.wav",
+  "ref": "刚才新增的限制条件是什么？",
+  "sha256": "e9fd47123f8db5f388a158eeb2174a6d720d87b1be8c5c40278087f054edfae3",
+  "sec": 2.68,
+  "expect": [
+   [
+    "两小时",
+    "两个小时",
+    "2小时",
+    "二小时",
+    "120分钟"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "两小时"
+  ]
+ },
+ {
+  "group": "s2",
+  "id": "s2_t11",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s2_t11.wav",
+  "ref": "请保留第一步收集资料，并新增第四步检查作业。",
+  "sha256": "796f28c5cce8e6513516b777e26cca7896abc0ff2a712dd43138025894fc6866",
+  "sec": 4.9394375,
+  "expect": [
+   [
+    "收集资料"
+   ],
+   [
+    "检查作业"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "收集资料",
+   "检查作业"
+  ]
+ },
+ {
+  "group": "s2",
+  "id": "s2_t12",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s2_t12.wav",
+  "ref": "现在计划一共有几步？第四步是什么？",
+  "sha256": "11152c0787a3ca4c30086e2c73bd9d334f2969d9f7c815d5a8b66669d17ee35a",
+  "sec": 3.44,
+  "expect": [
+   [
+    "四",
+    "4"
+   ],
+   [
+    "检查作业"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "四",
+   "检查作业"
+  ]
+ },
+ {
+  "group": "s2",
+  "id": "s2_t13",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s2_t13.wav",
+  "ref": "请用一句话简短总结现在的四个步骤。",
+  "sha256": "e3a15b9652e89b7a6cf5809dbffba7aa1eee2d5e7400b7f25f070f39a5f94a7a",
+  "sec": 3.44,
+  "expect": [
+   [
+    "收集资料"
+   ],
+   [
+    "练习口语"
+   ],
+   [
+    "复习"
+   ],
+   [
+    "检查作业"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "收集资料",
+   "练习口语",
+   "复习",
+   "检查作业"
+  ]
+ },
+ {
+  "group": "s2",
+  "id": "s2_t14",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T033045Z_mt_s1/work/wavs/s2_t14.wav",
+  "ref": "最后确认一下，第二步和第四步分别是什么？",
+  "sha256": "c214a9fd72e82ae7d40dd4ffe7583223decb650e4880a393f4259a09b555f18b",
+  "sec": 4.219125,
+  "expect": [
+   [
+    "练习口语"
+   ],
+   [
+    "检查作业"
+   ]
+  ],
+  "exclude": [],
+  "keywords": [
+   "练习口语",
+   "检查作业"
+  ]
+ },
+ {
+  "group": "degraded",
+  "id": "clean_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/clean_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "7fca751fd453129187dbdb045aaac9b412eca57424b614e1907e7c44cdd5535d",
+  "sec": 1.04,
+  "category": "clean_control"
+ },
+ {
+  "group": "degraded",
+  "id": "clean_w03_fruits",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/clean_w03_fruits.wav",
+  "ref": "请推荐三种适合冬天吃的水果。",
+  "sha256": "5a6d803c4fc8bfe03addb8e8bd633fe938c946bad4c5db1a62168399c554e170",
+  "sec": 1.939875,
+  "category": "clean_control"
+ },
+ {
+  "group": "degraded",
+  "id": "clean_q_f09",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/clean_q_f09.wav",
+  "ref": "这是电影最动人的一幕：年迈的父亲躺在病床上，儿子含泪递上一碗热粥。",
+  "sha256": "145de04ff03624873c0bf35dabcbd93ea4f4281f3178b9716dc65fb1f4d7a876",
+  "sec": 4.95,
+  "category": "clean_control"
+ },
+ {
+  "group": "degraded",
+  "id": "clean_n07_open_trailing",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/clean_n07_open_trailing.wav",
+  "ref": "我本来想今天去爬山，但是",
+  "sha256": "0f0f311246f5d999470d43a719640b664c4c65fc1117cc3ba89ba1f2616aa4c2",
+  "sec": 3.09,
+  "category": "clean_control"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_white_s20_w00",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_white_s20_w00.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "bf70c6095598a13b2af090726107c99a65b0363b6e2bbf0095d5f133ad5a18c9",
+  "sec": 1.04,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_white_s10_w00",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_white_s10_w00.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "5b616ab1f4b05dd74de99c9559d5ede85567643586e0962a472eb58d7db11a8c",
+  "sec": 1.04,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_white_s05_w00",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_white_s05_w00.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "8fa7a83944ed904514bbef523893157793e5f7bc643ef7a603c8e6cf9552d35b",
+  "sec": 1.04,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_white_s00_w00",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_white_s00_w00.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "f4ff47a89d4e27a6d52a39d47776276665c1009cf17a12232f423d95d68348fd",
+  "sec": 1.04,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_pink_s20_w00",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_pink_s20_w00.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "077382998712875703e37c90b0d869fdd5787e0182b61dd4ac4ab4595615fb2f",
+  "sec": 1.04,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_pink_s10_w00",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_pink_s10_w00.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "e78b2f4a206b43ef9add694970e1b900c6837a954ccbcb0021ab5ac33de4d1dc",
+  "sec": 1.04,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_pink_s05_w00",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_pink_s05_w00.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "7ecd48c820d11fde540aef845efdd1a6a5a73b469dfdaf147da30e72a861b02d",
+  "sec": 1.04,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_pink_s00_w00",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_pink_s00_w00.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "8e0f0bc12d1a021eca7c6358b11fcf7ab8eca6669fc7e2362abf62087f04152e",
+  "sec": 1.04,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_babble_s20_w00",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_babble_s20_w00.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "8a7936fe2c57956d4e8a9817834c97d5d640f97fb35e464b7daed8bbdf6a9bf7",
+  "sec": 1.04,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_babble_s10_w00",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_babble_s10_w00.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "e44bf85b8e59226471fa6c72408bad5970c428d64ab8e6b88309870be4fc70c4",
+  "sec": 1.04,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_babble_s05_w00",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_babble_s05_w00.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "3ec8855d8b5d401e4f69905839046f9f042e0d4ac3ef23a083022b986985f260",
+  "sec": 1.04,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_babble_s00_w00",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_babble_s00_w00.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "75352847469bb346834d3bcdc20717b1a1c6d2551e0f4111b8affb433003b35b",
+  "sec": 1.04,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_tv_s20_w00",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_tv_s20_w00.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "adf799935c42319df01df89ca2ab0481fcfd6fffba29501f370c091b1146f329",
+  "sec": 1.04,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_tv_s10_w00",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_tv_s10_w00.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "9ed03f3902d743fd8b757fa86b0c11599919ab296b61ecd547c0942d46279eba",
+  "sec": 1.04,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_tv_s05_w00",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_tv_s05_w00.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "2e4cb80fbc64943fbbcaee1454b6d9ba5ccc8a5f33f6ff8a4dc45862514ac3f6",
+  "sec": 1.04,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_tv_s00_w00",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_tv_s00_w00.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "2148da7519c0205fbf485efd084d24378edd2e566e771aa23824c8473d2921f5",
+  "sec": 1.04,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_music_s20_w00",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_music_s20_w00.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "2a0e74de2a53b361870f331d80aa8a9dc004db705928ee55304765b57cb929b8",
+  "sec": 1.04,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_music_s10_w00",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_music_s10_w00.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "8f40edfc42c96bc951e9051e1fe87b71935b895019cd9450e796f6c023bc1d04",
+  "sec": 1.04,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_music_s05_w00",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_music_s05_w00.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "e1abfa800092fb8065fca93f35dfcb4e6e0950f802e374fbc258a24587e47f31",
+  "sec": 1.04,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_music_s00_w00",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_music_s00_w00.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "187afbcfd1a0589eec3916c4829f8cd34b14e7bc0e67651bf9720a27f54be3af",
+  "sec": 1.04,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_white_s10_n01_short_statement",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_white_s10_n01_short_statement.wav",
+  "ref": "北京是中国的首都。",
+  "sha256": "611c2a1b6ccfea4659716d2c03a7f8f08a095d16e91240ef4a4433dd616e0387",
+  "sec": 1.68,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_white_s00_n01_short_statement",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_white_s00_n01_short_statement.wav",
+  "ref": "北京是中国的首都。",
+  "sha256": "3594702a0d0726150a431a15bfad145859f0d5481d688f39b71f972ed0764a15",
+  "sec": 1.68,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_babble_s10_n01_short_statement",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_babble_s10_n01_short_statement.wav",
+  "ref": "北京是中国的首都。",
+  "sha256": "279c41b90076fc44366f8b29dbf59fbd2ad8820c8dcdca0c9b3435f282ec3d10",
+  "sec": 1.68,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_babble_s00_n01_short_statement",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_babble_s00_n01_short_statement.wav",
+  "ref": "北京是中国的首都。",
+  "sha256": "bdd9c356824ac27c71803c9bd56485f75e8ed9d41ea283e68afc4ab46b4cd1a4",
+  "sec": 1.68,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_music_s00_n01_short_statement",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_music_s00_n01_short_statement.wav",
+  "ref": "北京是中国的首都。",
+  "sha256": "89d6ac7206f55cc1b96c87cf93d32527f378dbe4ef1ca99cde3346e0c6bfc5b1",
+  "sec": 1.68,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_white_s10_w03_fruits",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_white_s10_w03_fruits.wav",
+  "ref": "请推荐三种适合冬天吃的水果。",
+  "sha256": "a42bedd79abac94c86bf9b279c1189240dd9fc997441ff82617621e836b98e77",
+  "sec": 1.939875,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_babble_s10_w03_fruits",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_babble_s10_w03_fruits.wav",
+  "ref": "请推荐三种适合冬天吃的水果。",
+  "sha256": "fbd1c698de2790050994ad1cff9c1067174beabb4705e827df8245230844c1ec",
+  "sec": 1.939875,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_babble_s00_w03_fruits",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_babble_s00_w03_fruits.wav",
+  "ref": "请推荐三种适合冬天吃的水果。",
+  "sha256": "4d28dca10f942ca754d960f5760ca4acf76ce90fee188557a5e822e86ce06809",
+  "sec": 1.939875,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_music_s00_w03_fruits",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_music_s00_w03_fruits.wav",
+  "ref": "请推荐三种适合冬天吃的水果。",
+  "sha256": "1432455a7bb78a5075d8572802a29ca09091867ce30d86478706e5588cfbabbf",
+  "sec": 1.939875,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_white_s00_n07_open_trailing",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_white_s00_n07_open_trailing.wav",
+  "ref": "我本来想今天去爬山，但是",
+  "sha256": "1e7f904b96e39f382b734c7372f88444ee308d191f7e47aef506dc29d8469600",
+  "sec": 3.09,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_babble_s10_n07_open_trailing",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_babble_s10_n07_open_trailing.wav",
+  "ref": "我本来想今天去爬山，但是",
+  "sha256": "6b6acbdad131bec9ccfd84a1bd7c74c74c3b45b1ac86daeb6e268bb7b5a5aa0e",
+  "sec": 3.09,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_babble_s00_n07_open_trailing",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_babble_s00_n07_open_trailing.wav",
+  "ref": "我本来想今天去爬山，但是",
+  "sha256": "86f22c598d7925ce58bb6245e4f1e860444c346bce4d5bd901c64c730c0317b0",
+  "sec": 3.09,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_music_s00_n07_open_trailing",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_music_s00_n07_open_trailing.wav",
+  "ref": "我本来想今天去爬山，但是",
+  "sha256": "ce7f8bb03296f8ad289f2199294b500e20397cae1100bc60ca83585b94e6f38f",
+  "sec": 3.09,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_tv_s00_n07_open_trailing",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_tv_s00_n07_open_trailing.wav",
+  "ref": "我本来想今天去爬山，但是",
+  "sha256": "fd9c3ce5848b344f9ae5b0e11330656eb7fea4701b60bb835ebe654edb830a5b",
+  "sec": 3.09,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_babble_s10_n06_open_pause1000",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_babble_s10_n06_open_pause1000.wav",
+  "ref": "因为明天可能会下雨，所以我们决定把野餐改到下周末。",
+  "sha256": "f37b7291b05c7d5afc3c5c2125a41aad6508b7b4940d1c2ce8a21e4c1c845986",
+  "sec": 6.24175,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_babble_s00_n06_open_pause1000",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_babble_s00_n06_open_pause1000.wav",
+  "ref": "因为明天可能会下雨，所以我们决定把野餐改到下周末。",
+  "sha256": "c3b0149fa9eb33517ba151c01b4cdfd8bcfdaf524a737fdb147b35f84c7264d9",
+  "sec": 6.24175,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_babble_s05_n04_q_pause350",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_babble_s05_n04_q_pause350.wav",
+  "ref": "如果明天天气好的话，我们去公园散步，好不好？",
+  "sha256": "aa4825120c78f36f3650b6cc1d817155343052dbcbf87decc71ae1048b671fd9",
+  "sec": 4.9774375,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_babble_s00_n04_q_pause350",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_babble_s00_n04_q_pause350.wav",
+  "ref": "如果明天天气好的话，我们去公园散步，好不好？",
+  "sha256": "a9ac433f77f9f03638b7a7dcd4e5326c37819981b49f4b381c7b16e6d240e2e6",
+  "sec": 4.9774375,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_babble_s10_n05_s_pause600",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_babble_s10_n05_s_pause600.wav",
+  "ref": "我今天早上去了趟超市，买了很多水果和蔬菜。",
+  "sha256": "4e1f539fc87f661dd5e50b3c4f86db309cf3ce88f94d4ef7d5900c20d8fd9bad",
+  "sec": 5.057125,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_babble_s00_n05_s_pause600",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_babble_s00_n05_s_pause600.wav",
+  "ref": "我今天早上去了趟超市，买了很多水果和蔬菜。",
+  "sha256": "0562fc6ead4a967ce167c73942d0a9a6cb821bb1d74fe35544bc8f34e35e9bc1",
+  "sec": 5.057125,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_babble_s10_w_10s",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_babble_s10_w_10s.wav",
+  "ref": "这个人年收入八万四千美元，两套房子摆在他面前：一套三十一万，一套二十万。换你选哪套？评论区打一个字：大或者小。",
+  "sha256": "33245664a225d444bc0d68282071c0acce1f3d7d030530043628f37f6b4787ff",
+  "sec": 10.0,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_babble_s00_w_10s",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_babble_s00_w_10s.wav",
+  "ref": "这个人年收入八万四千美元，两套房子摆在他面前：一套三十一万，一套二十万。换你选哪套？评论区打一个字：大或者小。",
+  "sha256": "e27c67cb1bf4f1a68085d55c23b9eaa33d4a08590edcb285d91f50cf06250e01",
+  "sec": 10.0,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_white_s00_w_10s",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_white_s00_w_10s.wav",
+  "ref": "这个人年收入八万四千美元，两套房子摆在他面前：一套三十一万，一套二十万。换你选哪套？评论区打一个字：大或者小。",
+  "sha256": "d773226df8771b9451110d52930d96876fae15bf36125622449c02cfe15c9432",
+  "sec": 10.0,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_babble_s10_p04_long_pause600",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_babble_s10_p04_long_pause600.wav",
+  "ref": "请帮我详细介绍一下如何在家制作简单又健康的早餐，包括需要的材料和步骤。",
+  "sha256": "5ac0b62776f967116e4549939ad322d2f2d1707ebec1834dc10400cb530b80c3",
+  "sec": 5.38525,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "noise_babble_s00_p04_long_pause600",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/noise_babble_s00_p04_long_pause600.wav",
+  "ref": "请帮我详细介绍一下如何在家制作简单又健康的早餐，包括需要的材料和步骤。",
+  "sha256": "47d0be8e7db8c29ac56e1dc8c0f17f2d23af61d5f92b31e274c0c215a9844c93",
+  "sec": 5.38525,
+  "category": "noise"
+ },
+ {
+  "group": "degraded",
+  "id": "reverb_rt25_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/reverb_rt25_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "9dddde2bad9ecf5af4c614efc88a4120db90123559ffc5f5f771c074775606f5",
+  "sec": 1.4149375,
+  "category": "reverb_echo"
+ },
+ {
+  "group": "degraded",
+  "id": "reverb_rt50_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/reverb_rt50_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "d97ec6e6ba369ac4ab82d59fe292f6a8b97c370bb4b678039153ea03bb4cf1e6",
+  "sec": 1.7899375,
+  "category": "reverb_echo"
+ },
+ {
+  "group": "degraded",
+  "id": "reverb_rt80_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/reverb_rt80_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "7d493f9e5e74171197dc871c016823dee0aa091c1bfbc2ed6c1606404eb05e13",
+  "sec": 2.2399375,
+  "category": "reverb_echo"
+ },
+ {
+  "group": "degraded",
+  "id": "reverb_rt50_w03_fruits",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/reverb_rt50_w03_fruits.wav",
+  "ref": "请推荐三种适合冬天吃的水果。",
+  "sha256": "3c9f1edeca5999a7f80745dcaee75c8c156c456eeb86361b266651a9b0ddf566",
+  "sec": 2.6898125,
+  "category": "reverb_echo"
+ },
+ {
+  "group": "degraded",
+  "id": "reverb_rt50_q_f09",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/reverb_rt50_q_f09.wav",
+  "ref": "这是电影最动人的一幕：年迈的父亲躺在病床上，儿子含泪递上一碗热粥。",
+  "sha256": "346bfec8f531d95e1687c82dd6fb66101e1398ef3e6f000f3e7ee1866cd6b0c9",
+  "sec": 5.6999375,
+  "category": "reverb_echo"
+ },
+ {
+  "group": "degraded",
+  "id": "echo_delay60ms_12db_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/echo_delay60ms_12db_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "ac1941e9794512f118947578ec1903d0d2f70631f35cec7500dd377412ed6a61",
+  "sec": 1.1,
+  "category": "reverb_echo"
+ },
+ {
+  "group": "degraded",
+  "id": "echo_delay120ms_06db_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/echo_delay120ms_06db_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "d2844b5548808f39e4baee6720dd55cb78581c441a6ec2a11b0e3dd06dcd9183",
+  "sec": 1.16,
+  "category": "reverb_echo"
+ },
+ {
+  "group": "degraded",
+  "id": "echo_delay80ms_09db_w03_fruits",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/echo_delay80ms_09db_w03_fruits.wav",
+  "ref": "请推荐三种适合冬天吃的水果。",
+  "sha256": "c20b0bf7699cd311aebf1094c549728c08dd52a1a9f085563413055990c9b9e8",
+  "sec": 2.019875,
+  "category": "reverb_echo"
+ },
+ {
+  "group": "degraded",
+  "id": "leakback_m12db_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/leakback_m12db_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "6b05af580246667ede5ff1521e52dc09c14d6c31c65daedbb0073033220e6bef",
+  "sec": 1.24,
+  "category": "reverb_echo"
+ },
+ {
+  "group": "degraded",
+  "id": "leakback_m6db_w03_fruits",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/leakback_m6db_w03_fruits.wav",
+  "ref": "请推荐三种适合冬天吃的水果。",
+  "sha256": "9e5d624e45eb61baa675f7c9dad6581cd3ced02f09fe8c6d58e985bef970bac0",
+  "sec": 2.139875,
+  "category": "reverb_echo"
+ },
+ {
+  "group": "degraded",
+  "id": "leakback_m15db_q_f09",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/leakback_m15db_q_f09.wav",
+  "ref": "这是电影最动人的一幕：年迈的父亲躺在病床上，儿子含泪递上一碗热粥。",
+  "sha256": "3c376f0a1cff2c811e64e0a95eda9f4becee570d42fe566c4709a25be0b097c9",
+  "sec": 5.15,
+  "category": "reverb_echo"
+ },
+ {
+  "group": "degraded",
+  "id": "leakback_only_asst_3p5s",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/leakback_only_asst_3p5s.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "5fe670972acbaa60c0c8357777847f982f71728434eb4d9755abc54ede5959b3",
+  "sec": 3.7,
+  "category": "reverb_echo"
+ },
+ {
+  "group": "degraded",
+  "id": "gain_m20db_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/gain_m20db_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "931410d56808f6cfb1a7dde5e9cf2ebf88ea1fbf12590ad0cba4fa68163110a0",
+  "sec": 1.04,
+  "category": "mic_extremes"
+ },
+ {
+  "group": "degraded",
+  "id": "gain_m30db_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/gain_m30db_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "805f634b2060af7844af99b742d8211c1e2e1239209d6742ce41d2b3edd9849c",
+  "sec": 1.04,
+  "category": "mic_extremes"
+ },
+ {
+  "group": "degraded",
+  "id": "gain_m20db_w03_fruits",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/gain_m20db_w03_fruits.wav",
+  "ref": "请推荐三种适合冬天吃的水果。",
+  "sha256": "203c94396de3615facbb23c7603c99a58c7fadfb117bf374e2cb6fd492bd5844",
+  "sec": 1.939875,
+  "category": "mic_extremes"
+ },
+ {
+  "group": "degraded",
+  "id": "gain_m30db_w03_fruits",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/gain_m30db_w03_fruits.wav",
+  "ref": "请推荐三种适合冬天吃的水果。",
+  "sha256": "6ea2c201f28f07a7103a8086a96469089ff32bfd8ab9bebb7192fe5504d81670",
+  "sec": 1.939875,
+  "category": "mic_extremes"
+ },
+ {
+  "group": "degraded",
+  "id": "gain_m20db_n07_open_trailing",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/gain_m20db_n07_open_trailing.wav",
+  "ref": "我本来想今天去爬山，但是",
+  "sha256": "10e3d033c5b479037be4fb0b78309a7f0e1b44566e89b576e371b3d0bba88bda",
+  "sec": 3.09,
+  "category": "mic_extremes"
+ },
+ {
+  "group": "degraded",
+  "id": "clip_hard12db_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/clip_hard12db_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "faa08c5ee2527afbaf47c7a2d57675f864ab0306b7c01c2e2edf713ec522bb29",
+  "sec": 1.04,
+  "category": "mic_extremes"
+ },
+ {
+  "group": "degraded",
+  "id": "clip_hard20db_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/clip_hard20db_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "d7578bcc596b97570702950594b1a4ed99fdd5444b7299cd2b0588efe476a296",
+  "sec": 1.04,
+  "category": "mic_extremes"
+ },
+ {
+  "group": "degraded",
+  "id": "clip_soft_tanh12db_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/clip_soft_tanh12db_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "842ea10ff8fe1918494e29650cb8513fe04b8cc7836e3881272f2cb7511a90c1",
+  "sec": 1.04,
+  "category": "mic_extremes"
+ },
+ {
+  "group": "degraded",
+  "id": "clip_hard20db_w03_fruits",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/clip_hard20db_w03_fruits.wav",
+  "ref": "请推荐三种适合冬天吃的水果。",
+  "sha256": "251f6cd923b9393a5503b6121f5d9807cee858bccf40e5f6c5b19f0f77ee5de5",
+  "sec": 1.939875,
+  "category": "mic_extremes"
+ },
+ {
+  "group": "degraded",
+  "id": "band_telephone_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/band_telephone_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "e8cb5a19339a2e9cd1b16c8d4489d65cf5faaec5b46c6743022427c450ea7781",
+  "sec": 1.04,
+  "category": "mic_extremes"
+ },
+ {
+  "group": "degraded",
+  "id": "band_telephone_w03_fruits",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/band_telephone_w03_fruits.wav",
+  "ref": "请推荐三种适合冬天吃的水果。",
+  "sha256": "e372c2fb25253c1a20496e026eef7472705d60ccf220dbbfac21029a1b99debd",
+  "sec": 1.939875,
+  "category": "mic_extremes"
+ },
+ {
+  "group": "degraded",
+  "id": "band_telephone_q_f09",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/band_telephone_q_f09.wav",
+  "ref": "这是电影最动人的一幕：年迈的父亲躺在病床上，儿子含泪递上一碗热粥。",
+  "sha256": "17c5d4dd8f816bb96e55ce3244de64c74abac51bdae95263752c2ab19f9b7a03",
+  "sec": 4.95,
+  "category": "mic_extremes"
+ },
+ {
+  "group": "degraded",
+  "id": "band_lp4k_8k_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/band_lp4k_8k_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "1ce385889a8f29ee254e2ca1dc0f78f97a18cd0d76b07f07b6b0d1489ae69338",
+  "sec": 1.04,
+  "category": "mic_extremes"
+ },
+ {
+  "group": "degraded",
+  "id": "dc_offset_0p08_w00",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/dc_offset_0p08_w00.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "c7bf8136a1dc04dfa5c468f6a7c1314ac03c7ec1f8a3f589d478b3d34b980472",
+  "sec": 1.04,
+  "category": "mic_extremes"
+ },
+ {
+  "group": "degraded",
+  "id": "hum_50hz_m24db_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/hum_50hz_m24db_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "d8a408bd8a6f76187c3bc01150cf5e3be15a01efc83b314535b797680a655e69",
+  "sec": 1.04,
+  "category": "mic_extremes"
+ },
+ {
+  "group": "degraded",
+  "id": "hum_60hz_m18db_q_f09",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/hum_60hz_m18db_q_f09.wav",
+  "ref": "这是电影最动人的一幕：年迈的父亲躺在病床上，儿子含泪递上一碗热粥。",
+  "sha256": "c3f32dff1aeeb578d982ba70a5da7edaba09f48dec8f851ab2a190772635bc45",
+  "sec": 4.95,
+  "category": "mic_extremes"
+ },
+ {
+  "group": "degraded",
+  "id": "drop_w00_weather_50ms",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/drop_w00_weather_50ms.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "51f9f93a074fd9c95b116e090d529413705a8be92e22b37f3f85553955a1d9fa",
+  "sec": 1.04,
+  "category": "frame_loss_gaps"
+ },
+ {
+  "group": "degraded",
+  "id": "drop_w00_weather_100ms",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/drop_w00_weather_100ms.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "df1b9e11b6ec2714a264561fff480aa130cdb6ea29af7444966181d509384acb",
+  "sec": 1.04,
+  "category": "frame_loss_gaps"
+ },
+ {
+  "group": "degraded",
+  "id": "drop_w00_weather_200ms",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/drop_w00_weather_200ms.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "46b1ae5f7dd0493b91f5cb8be4f3c34a744a5c4dc2406d56105aab3992c1e808",
+  "sec": 1.04,
+  "category": "frame_loss_gaps"
+ },
+ {
+  "group": "degraded",
+  "id": "drop_w03_fruits_150ms",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/drop_w03_fruits_150ms.wav",
+  "ref": "请推荐三种适合冬天吃的水果。",
+  "sha256": "41351c02bc818d9ddf6883c43a91a70b3fc1af98c51f716bc306670f9f44d43e",
+  "sec": 1.939875,
+  "category": "frame_loss_gaps"
+ },
+ {
+  "group": "degraded",
+  "id": "drop_w03_fruits_150p150ms",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/drop_w03_fruits_150p150ms.wav",
+  "ref": "请推荐三种适合冬天吃的水果。",
+  "sha256": "232bdaa30904cb80642d2deac11945c0c9811548611382220d9e46cbdd450e2d",
+  "sec": 1.939875,
+  "category": "frame_loss_gaps"
+ },
+ {
+  "group": "degraded",
+  "id": "drop_q_f09_200ms",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/drop_q_f09_200ms.wav",
+  "ref": "这是电影最动人的一幕：年迈的父亲躺在病床上，儿子含泪递上一碗热粥。",
+  "sha256": "fce8d94a6073ebc0def0d510afc09f46e9eb78252ce8aae0cf80f9341a7810fe",
+  "sec": 4.95,
+  "category": "frame_loss_gaps"
+ },
+ {
+  "group": "degraded",
+  "id": "drop_w00_weather_400p300ms",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/drop_w00_weather_400p300ms.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "6172dcfdaae68a077c8a9c5a6af1285a1f35ff205438fd70b79501a2777f216b",
+  "sec": 1.04,
+  "category": "frame_loss_gaps"
+ },
+ {
+  "group": "degraded",
+  "id": "gap_400ms_at450ms_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/gap_400ms_at450ms_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "0dbfd87d36a192cac153f193b8736a45074c3f52245552cb9758872fdb5d051e",
+  "sec": 1.44,
+  "category": "frame_loss_gaps"
+ },
+ {
+  "group": "degraded",
+  "id": "gap_900ms_at450ms_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/gap_900ms_at450ms_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "cb2bee6fd7282e66bdc85c26024049f52bf733541e49579d4905fed324f4358d",
+  "sec": 1.94,
+  "category": "frame_loss_gaps"
+ },
+ {
+  "group": "degraded",
+  "id": "gap_500ms_at750ms_n01_short_statement",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/gap_500ms_at750ms_n01_short_statement.wav",
+  "ref": "北京是中国的首都。",
+  "sha256": "848cb46f30a05e8e4b9f867d0bbadc0abe71bd52f2593f3ec7ef3ca3bca845b4",
+  "sec": 2.18,
+  "category": "frame_loss_gaps"
+ },
+ {
+  "group": "degraded",
+  "id": "gap_1000ms_at850ms_w03_fruits",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/gap_1000ms_at850ms_w03_fruits.wav",
+  "ref": "请推荐三种适合冬天吃的水果。",
+  "sha256": "f70afaa3eb478a7d18cfce0aa74bf0850168d7411d89c755bc72b347dd218bb9",
+  "sec": 2.939875,
+  "category": "frame_loss_gaps"
+ },
+ {
+  "group": "degraded",
+  "id": "gap_500ms_at1300ms_n07_open_trailing",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/gap_500ms_at1300ms_n07_open_trailing.wav",
+  "ref": "我本来想今天去爬山，但是",
+  "sha256": "1e056e12b36050018d213964d02c4f6b9ea0f08e8e02a8537c9ee41d5dfd138b",
+  "sec": 3.59,
+  "category": "frame_loss_gaps"
+ },
+ {
+  "group": "degraded",
+  "id": "pacing_burst_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/pacing_burst_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "7fca751fd453129187dbdb045aaac9b412eca57424b614e1907e7c44cdd5535d",
+  "sec": 1.04,
+  "category": "frame_loss_gaps"
+ },
+ {
+  "group": "degraded",
+  "id": "pacing_jitter_random_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/pacing_jitter_random_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "7fca751fd453129187dbdb045aaac9b412eca57424b614e1907e7c44cdd5535d",
+  "sec": 1.04,
+  "category": "frame_loss_gaps"
+ },
+ {
+  "group": "degraded",
+  "id": "pacing_stall_w03_fruits",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/pacing_stall_w03_fruits.wav",
+  "ref": "请推荐三种适合冬天吃的水果。",
+  "sha256": "5a6d803c4fc8bfe03addb8e8bd633fe938c946bad4c5db1a62168399c554e170",
+  "sec": 1.939875,
+  "category": "frame_loss_gaps"
+ },
+ {
+  "group": "degraded",
+  "id": "fmt44100_mono_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/fmt44100_mono_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "db95e0ba055251d04583366e506fbd059a992d60007d9f389a4f917562c157b7",
+  "sec": 1.04,
+  "category": "format_rate_channel"
+ },
+ {
+  "group": "degraded",
+  "id": "fmt48000_mono_w03_fruits",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/fmt48000_mono_w03_fruits.wav",
+  "ref": "请推荐三种适合冬天吃的水果。",
+  "sha256": "29c10de33e5a3e6f1e5bbbe0787c8ad4a7388abc9a3769ba0619318465724556",
+  "sec": 1.939875,
+  "category": "format_rate_channel"
+ },
+ {
+  "group": "degraded",
+  "id": "fmt16000_stereo_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/fmt16000_stereo_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "7fca751fd453129187dbdb045aaac9b412eca57424b614e1907e7c44cdd5535d",
+  "sec": 1.04,
+  "category": "format_rate_channel"
+ },
+ {
+  "group": "degraded",
+  "id": "fmt48000_stereo_q_f09",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/fmt48000_stereo_q_f09.wav",
+  "ref": "这是电影最动人的一幕：年迈的父亲躺在病床上，儿子含泪递上一碗热粥。",
+  "sha256": "974c8df8de3586b1e09a9aa7c78535f8ce9681280cda05119ac0805ff42e9c4a",
+  "sec": 4.95,
+  "category": "format_rate_channel"
+ },
+ {
+  "group": "degraded",
+  "id": "fmt44100_stereo_n07_open_trailing",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/fmt44100_stereo_n07_open_trailing.wav",
+  "ref": "我本来想今天去爬山，但是",
+  "sha256": "2faf8290314132c954ac650ea79f4262edb5088621d3477b399fc78e343d18ea",
+  "sec": 3.09,
+  "category": "format_rate_channel"
+ },
+ {
+  "group": "degraded",
+  "id": "raw48000_mono_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/raw48000_mono_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "b458a8d9b29709d0d177a2be322b8e8d58c06dbdcda391cb9462b471f34652f9",
+  "sec": 1.04,
+  "category": "format_rate_channel"
+ },
+ {
+  "group": "degraded",
+  "id": "raw16000_stereo_w00_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/corpus_wavs/raw16000_stereo_w00_weather.wav",
+  "ref": "今天天气怎么样？",
+  "sha256": "7fca751fd453129187dbdb045aaac9b412eca57424b614e1907e7c44cdd5535d",
+  "sec": 1.04,
+  "category": "format_rate_channel"
+ },
+ {
+  "group": "interrupt",
+  "id": "b_dui",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/barge_wavs/b_dui.wav",
+  "ref": "",
+  "sha256": "ff3696753924c464593a0d236d70ebecc5f8b0b4ca34d769c9cb2b083a54e72e",
+  "sec": 0.245
+ },
+ {
+  "group": "interrupt",
+  "id": "b_en",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/barge_wavs/b_en.wav",
+  "ref": "",
+  "sha256": "750fa616c8404f16f0b1e7b47dfb975ee4285bfbe56f68dbb33a5778d0c993a9",
+  "sec": 0.245
+ },
+ {
+  "group": "interrupt",
+  "id": "b_haode",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/barge_wavs/b_haode.wav",
+  "ref": "",
+  "sha256": "a95acccecc1abe0f4e0194fe0a1a20291258d7fa0a2613c18019f86e69f587d7",
+  "sec": 0.415
+ },
+ {
+  "group": "interrupt",
+  "id": "noise_babble_m18dbfs_3s",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/barge_wavs/noise_babble_m18dbfs_3s.wav",
+  "ref": "",
+  "sha256": "58503aa66145bd49f1b81a4f4e5e51a897f0d987fb7db8ed78ebe14859567a25",
+  "sec": 3.0
+ },
+ {
+  "group": "interrupt",
+  "id": "noise_white_m12dbfs_3s",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/barge_wavs/noise_white_m12dbfs_3s.wav",
+  "ref": "",
+  "sha256": "0ca7f524892c1df80f46858d661ff4ab91f33b18e11dc5c87ea9e84f69a39d56",
+  "sec": 3.0
+ },
+ {
+  "group": "interrupt",
+  "id": "p_cancel",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/barge_wavs/p_cancel.wav",
+  "ref": "",
+  "sha256": "5c807338d327481f635f38c74219a6ccf1f8802bac109a8c072e6b6a1b071fcf",
+  "sec": 1.575
+ },
+ {
+  "group": "interrupt",
+  "id": "p_stop",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/barge_wavs/p_stop.wav",
+  "ref": "",
+  "sha256": "ff23cb99ede254cd090957e89fbab665739b092fa8840d9071a418b12504ddb7",
+  "sec": 0.705
+ },
+ {
+  "group": "interrupt",
+  "id": "p_switch_weather",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/barge_wavs/p_switch_weather.wav",
+  "ref": "",
+  "sha256": "f37707c7a3cb4c14048986aaf24b80098ed98bb131f079a906cda11cd3e3a140",
+  "sec": 2.865
+ },
+ {
+  "group": "interrupt",
+  "id": "p_wrong_wait",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/barge_wavs/p_wrong_wait.wav",
+  "ref": "",
+  "sha256": "c9995a00346207dd9e9f7163cee47c0ba0e5c7e1afc5999ff4f09b02e5582196",
+  "sec": 1.215
+ },
+ {
+  "group": "interrupt",
+  "id": "echo",
+  "path": "/home/wwxq/apxopt/results/nx_system/final_v2/runs/20261218T050326Z_degraded/work/barge_wavs/p_stop.wav",
+  "ref": "",
+  "sha256": "ff23cb99ede254cd090957e89fbab665739b092fa8840d9071a418b12504ddb7",
+  "sec": 0.705
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390073_clean",
+  "path": "asr/wav/SSB03390073_clean.wav",
+  "ref": "嗯来一首邓紫棋夜空中最亮的星",
+  "sha256": "ce288c4daa82179c4e4ded1fcfd21a392bbf1233537b5c0a5130a0dc0370d84c",
+  "sec": 4.31,
+  "speaker": "SSB0339",
+  "condition": "clean"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390073_lp3400",
+  "path": "asr/wav/SSB03390073_lp3400.wav",
+  "ref": "嗯来一首邓紫棋夜空中最亮的星",
+  "sha256": "a632419f0247ca6bd876438717479f7ac5e7b09c5554112f958508ea94f89219",
+  "sec": 4.31,
+  "speaker": "SSB0339",
+  "condition": "lp3400"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390073_lp1500",
+  "path": "asr/wav/SSB03390073_lp1500.wav",
+  "ref": "嗯来一首邓紫棋夜空中最亮的星",
+  "sha256": "45b26342ecf64e8def02f2e8a961099c378b1fe93858eee1558d56d6b4625cb2",
+  "sec": 4.31,
+  "speaker": "SSB0339",
+  "condition": "lp1500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390073_lp800",
+  "path": "asr/wav/SSB03390073_lp800.wav",
+  "ref": "嗯来一首邓紫棋夜空中最亮的星",
+  "sha256": "f2513b5f9953d2b81d9e76a5e9dc9f93ce1363269b9b7fc01c3cfbd00924bbd4",
+  "sec": 4.31,
+  "speaker": "SSB0339",
+  "condition": "lp800"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390073_noise20",
+  "path": "asr/wav/SSB03390073_noise20.wav",
+  "ref": "嗯来一首邓紫棋夜空中最亮的星",
+  "sha256": "42f91521d64b6e7497fcf5110562a8c1680165127e5c9ab0fc35b9b3c486edc3",
+  "sec": 4.31,
+  "speaker": "SSB0339",
+  "condition": "noise20"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390073_noise10",
+  "path": "asr/wav/SSB03390073_noise10.wav",
+  "ref": "嗯来一首邓紫棋夜空中最亮的星",
+  "sha256": "68b3d5f253a44428f8715de6ec38e1c1dbb9eaad18a6cdd9d885f3fcaffb5399",
+  "sec": 4.31,
+  "speaker": "SSB0339",
+  "condition": "noise10"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390073_noise0",
+  "path": "asr/wav/SSB03390073_noise0.wav",
+  "ref": "嗯来一首邓紫棋夜空中最亮的星",
+  "sha256": "b530224b2742f4ae949743aaf26f47e972b7bcb9a6c9b2ed540095bbae41d9f4",
+  "sec": 4.31,
+  "speaker": "SSB0339",
+  "condition": "noise0"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390073_gap200",
+  "path": "asr/wav/SSB03390073_gap200.wav",
+  "ref": "嗯来一首邓紫棋夜空中最亮的星",
+  "sha256": "c105d34428c7c7643af5b6efb17cda194ccbaaaf59dc0c58280548230cd31e9a",
+  "sec": 4.51,
+  "speaker": "SSB0339",
+  "condition": "gap200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390073_gap500",
+  "path": "asr/wav/SSB03390073_gap500.wav",
+  "ref": "嗯来一首邓紫棋夜空中最亮的星",
+  "sha256": "d57d5f6a32caf437ebb95122cc1c1211f5676caad4e36e4c7239cc00a5326922",
+  "sec": 4.81,
+  "speaker": "SSB0339",
+  "condition": "gap500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390073_gap900",
+  "path": "asr/wav/SSB03390073_gap900.wav",
+  "ref": "嗯来一首邓紫棋夜空中最亮的星",
+  "sha256": "9cf7ac3a78d50ef6efb844fb272ad8b9b08cd36927309a622f9c48871aab5e94",
+  "sec": 5.21,
+  "speaker": "SSB0339",
+  "condition": "gap900"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390073_drop80",
+  "path": "asr/wav/SSB03390073_drop80.wav",
+  "ref": "嗯来一首邓紫棋夜空中最亮的星",
+  "sha256": "b4a9c1e11091e178a7bd30d059e558694b31d244e5d7ae99bb544ecfdb6b8063",
+  "sec": 4.31,
+  "speaker": "SSB0339",
+  "condition": "drop80"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390073_drop200",
+  "path": "asr/wav/SSB03390073_drop200.wav",
+  "ref": "嗯来一首邓紫棋夜空中最亮的星",
+  "sha256": "b552f0af9e7ee7332f79d5a8044f8deffbd83b19d1feedbd7020dd0a0e464e6d",
+  "sec": 4.31,
+  "speaker": "SSB0339",
+  "condition": "drop200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390073_multi_gap",
+  "path": "asr/wav/SSB03390073_multi_gap.wav",
+  "ref": "嗯来一首邓紫棋夜空中最亮的星",
+  "sha256": "d38e89a04f9b1a6139d49e6f8a4d983afa5db1df0c3a07e8eb075bf3210fe1e1",
+  "sec": 5.21,
+  "speaker": "SSB0339",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390073_mixed",
+  "path": "asr/wav/SSB03390073_mixed.wav",
+  "ref": "嗯来一首邓紫棋夜空中最亮的星",
+  "sha256": "c3bf3d41afa96c6d96ea2306727d0d229156c194e055d263503a20c789aa2c91",
+  "sec": 4.81,
+  "speaker": "SSB0339",
+  "condition": "mixed"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390507_clean",
+  "path": "asr/wav/SSB03390507_clean.wav",
+  "ref": "播放音乐",
+  "sha256": "078329b9dcdad5d141f532f60b2612d2de919ea691b6cf923666ed60bbcea5d2",
+  "sec": 1.5773125,
+  "speaker": "SSB0339",
+  "condition": "clean"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390507_lp3400",
+  "path": "asr/wav/SSB03390507_lp3400.wav",
+  "ref": "播放音乐",
+  "sha256": "6382122cb93e4e3744d8f753d900949fc617164ea6573495b48fc052feae8704",
+  "sec": 1.5773125,
+  "speaker": "SSB0339",
+  "condition": "lp3400"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390507_lp1500",
+  "path": "asr/wav/SSB03390507_lp1500.wav",
+  "ref": "播放音乐",
+  "sha256": "199f3e3c369b81293c0632274a08716c0f599fee27ae768ad6cf42d9a1ce9b24",
+  "sec": 1.5773125,
+  "speaker": "SSB0339",
+  "condition": "lp1500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390507_lp800",
+  "path": "asr/wav/SSB03390507_lp800.wav",
+  "ref": "播放音乐",
+  "sha256": "73b6b52e06fa08c31a575d89bccf03e5a29756ff981219bc3e4328cbe2589e62",
+  "sec": 1.5773125,
+  "speaker": "SSB0339",
+  "condition": "lp800"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390507_noise20",
+  "path": "asr/wav/SSB03390507_noise20.wav",
+  "ref": "播放音乐",
+  "sha256": "a29ac1a0b6d48812068fe002c85b862d07350b773b7c0a84e9e50a0c60dcb315",
+  "sec": 1.5773125,
+  "speaker": "SSB0339",
+  "condition": "noise20"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390507_noise10",
+  "path": "asr/wav/SSB03390507_noise10.wav",
+  "ref": "播放音乐",
+  "sha256": "75c3ac0dea122696f2ab34b901ec798b37f172894615f2f1f6bc82b5633a3d17",
+  "sec": 1.5773125,
+  "speaker": "SSB0339",
+  "condition": "noise10"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390507_noise0",
+  "path": "asr/wav/SSB03390507_noise0.wav",
+  "ref": "播放音乐",
+  "sha256": "673796038653e8b6aac47977c4efc3ede4cf0003996859a2312bff836fe57270",
+  "sec": 1.5773125,
+  "speaker": "SSB0339",
+  "condition": "noise0"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390507_gap200",
+  "path": "asr/wav/SSB03390507_gap200.wav",
+  "ref": "播放音乐",
+  "sha256": "2724b4fc9037a337acb110c9e0dc99a88f2c11dfa8e4fcbd18968f64d185c1f5",
+  "sec": 1.7773125,
+  "speaker": "SSB0339",
+  "condition": "gap200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390507_gap500",
+  "path": "asr/wav/SSB03390507_gap500.wav",
+  "ref": "播放音乐",
+  "sha256": "7e4a35b75a9ac12db208cde46d8102b06d746ba634a06280f798e598d8fa694d",
+  "sec": 2.0773125,
+  "speaker": "SSB0339",
+  "condition": "gap500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390507_gap900",
+  "path": "asr/wav/SSB03390507_gap900.wav",
+  "ref": "播放音乐",
+  "sha256": "ebd43fcdfe6b4470a3289964a2667feee467d14dc78ed6484bf39e8b45617cd1",
+  "sec": 2.4773125,
+  "speaker": "SSB0339",
+  "condition": "gap900"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390507_drop80",
+  "path": "asr/wav/SSB03390507_drop80.wav",
+  "ref": "播放音乐",
+  "sha256": "44cd9e4b119e8538ed86d8b21a3919186e3c7a252b67dffdecb181af144850e4",
+  "sec": 1.5773125,
+  "speaker": "SSB0339",
+  "condition": "drop80"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390507_drop200",
+  "path": "asr/wav/SSB03390507_drop200.wav",
+  "ref": "播放音乐",
+  "sha256": "c6573b796f4cc656efc9485eed9b9a1b8ad709c1336cc08754fb7e38fc979c24",
+  "sec": 1.5773125,
+  "speaker": "SSB0339",
+  "condition": "drop200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390507_multi_gap",
+  "path": "asr/wav/SSB03390507_multi_gap.wav",
+  "ref": "播放音乐",
+  "sha256": "08c5c0cf3571abefdf3bd5e134a7f95800bb10b28742def57f6d6172aeedb531",
+  "sec": 2.4773125,
+  "speaker": "SSB0339",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03390507_mixed",
+  "path": "asr/wav/SSB03390507_mixed.wav",
+  "ref": "播放音乐",
+  "sha256": "9700a8e9eaaca7a5755ffc8f5292d98da3c62a7e9fe0761810fe31dbe9f761ff",
+  "sec": 2.0773125,
+  "speaker": "SSB0339",
+  "condition": "mixed"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930002_clean",
+  "path": "asr/wav/SSB06930002_clean.wav",
+  "ref": "武术始终被看作我国的国粹",
+  "sha256": "8664e5522b3994668fe00b760c01dea741e467765c6ded8aea2f15c392679ae9",
+  "sec": 3.271,
+  "speaker": "SSB0693",
+  "condition": "clean"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930002_lp3400",
+  "path": "asr/wav/SSB06930002_lp3400.wav",
+  "ref": "武术始终被看作我国的国粹",
+  "sha256": "35a30d4ffd40340a017472bd6d7e676f13ee6bb300d662e24f723be1f6743754",
+  "sec": 3.271,
+  "speaker": "SSB0693",
+  "condition": "lp3400"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930002_lp1500",
+  "path": "asr/wav/SSB06930002_lp1500.wav",
+  "ref": "武术始终被看作我国的国粹",
+  "sha256": "aaea666d87e78f071d5154a86bd83a5e0ab7953194da08fdc1298bdca73f778e",
+  "sec": 3.271,
+  "speaker": "SSB0693",
+  "condition": "lp1500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930002_lp800",
+  "path": "asr/wav/SSB06930002_lp800.wav",
+  "ref": "武术始终被看作我国的国粹",
+  "sha256": "d135d46b1841f19b924e3da89057b01dda5777feebcd788db85687999104e7dc",
+  "sec": 3.271,
+  "speaker": "SSB0693",
+  "condition": "lp800"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930002_noise20",
+  "path": "asr/wav/SSB06930002_noise20.wav",
+  "ref": "武术始终被看作我国的国粹",
+  "sha256": "b302538ddf9e9342307cfb716fa7d2f049b38fb997274b57a4cf3bf7c5816978",
+  "sec": 3.271,
+  "speaker": "SSB0693",
+  "condition": "noise20"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930002_noise10",
+  "path": "asr/wav/SSB06930002_noise10.wav",
+  "ref": "武术始终被看作我国的国粹",
+  "sha256": "08273681a197e4b8bdf5e009056b15c992f6eeddd81aff04b9daacc059a54d7d",
+  "sec": 3.271,
+  "speaker": "SSB0693",
+  "condition": "noise10"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930002_noise0",
+  "path": "asr/wav/SSB06930002_noise0.wav",
+  "ref": "武术始终被看作我国的国粹",
+  "sha256": "577f201e9e52673e9a89447824f1c8bf788560d6a740fe616ca614579e888258",
+  "sec": 3.271,
+  "speaker": "SSB0693",
+  "condition": "noise0"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930002_gap200",
+  "path": "asr/wav/SSB06930002_gap200.wav",
+  "ref": "武术始终被看作我国的国粹",
+  "sha256": "bbfd9fbf0196b83d3c72c976ca31edffd9953e89465e75e8ce2464bab9bc2300",
+  "sec": 3.471,
+  "speaker": "SSB0693",
+  "condition": "gap200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930002_gap500",
+  "path": "asr/wav/SSB06930002_gap500.wav",
+  "ref": "武术始终被看作我国的国粹",
+  "sha256": "8f066eb56b060378a01d774744b4a18da5562912a07d4f074a63e5c1808d5776",
+  "sec": 3.771,
+  "speaker": "SSB0693",
+  "condition": "gap500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930002_gap900",
+  "path": "asr/wav/SSB06930002_gap900.wav",
+  "ref": "武术始终被看作我国的国粹",
+  "sha256": "10186020766af59a9e2955060a48b9facf7aca1779ff18f09f0b006d83e9aaa5",
+  "sec": 4.171,
+  "speaker": "SSB0693",
+  "condition": "gap900"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930002_drop80",
+  "path": "asr/wav/SSB06930002_drop80.wav",
+  "ref": "武术始终被看作我国的国粹",
+  "sha256": "cd7409e74e9517fea2573e4d4f4dda957e2d78a857e0f17cd1e8202078239dab",
+  "sec": 3.271,
+  "speaker": "SSB0693",
+  "condition": "drop80"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930002_drop200",
+  "path": "asr/wav/SSB06930002_drop200.wav",
+  "ref": "武术始终被看作我国的国粹",
+  "sha256": "55ca105ba04ba225aa9f2ca9baf44fff849eb0c5e137995ef08e6fb39d78c903",
+  "sec": 3.271,
+  "speaker": "SSB0693",
+  "condition": "drop200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930002_multi_gap",
+  "path": "asr/wav/SSB06930002_multi_gap.wav",
+  "ref": "武术始终被看作我国的国粹",
+  "sha256": "aa4bbed4f4de31c807ca8230d47225339b68889fd146d64eee6bb23e3c4e4cc5",
+  "sec": 4.171,
+  "speaker": "SSB0693",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930002_mixed",
+  "path": "asr/wav/SSB06930002_mixed.wav",
+  "ref": "武术始终被看作我国的国粹",
+  "sha256": "8faf3f1d7cb1a89d745d39f44d35f4c5f1520be7ce6bbface5357c1a9450718e",
+  "sec": 3.771,
+  "speaker": "SSB0693",
+  "condition": "mixed"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930077_clean",
+  "path": "asr/wav/SSB06930077_clean.wav",
+  "ref": "目前市场上搭载英特尔芯片的智能手机不超过十款",
+  "sha256": "db6a48a59c3a88def69c87ab4237dd3fbee8e0fad0ce8cf5d287eb0de3abd3eb",
+  "sec": 5.36,
+  "speaker": "SSB0693",
+  "condition": "clean"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930077_lp3400",
+  "path": "asr/wav/SSB06930077_lp3400.wav",
+  "ref": "目前市场上搭载英特尔芯片的智能手机不超过十款",
+  "sha256": "cbc85d3d6bd5904a8eae5533017c9ee3e52c0f1c087a301171255784b5c53077",
+  "sec": 5.36,
+  "speaker": "SSB0693",
+  "condition": "lp3400"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930077_lp1500",
+  "path": "asr/wav/SSB06930077_lp1500.wav",
+  "ref": "目前市场上搭载英特尔芯片的智能手机不超过十款",
+  "sha256": "b4a38698c8d58c196cd3432c459663d92eb37f8150c126eb839c88173b066471",
+  "sec": 5.36,
+  "speaker": "SSB0693",
+  "condition": "lp1500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930077_lp800",
+  "path": "asr/wav/SSB06930077_lp800.wav",
+  "ref": "目前市场上搭载英特尔芯片的智能手机不超过十款",
+  "sha256": "3a38a139f1cf7f4f808eba35312c959be534bcdaef07be2366c9bda40f72190d",
+  "sec": 5.36,
+  "speaker": "SSB0693",
+  "condition": "lp800"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930077_noise20",
+  "path": "asr/wav/SSB06930077_noise20.wav",
+  "ref": "目前市场上搭载英特尔芯片的智能手机不超过十款",
+  "sha256": "86d84e81d6b6c4242e0a664ac7f1e230747bc0973f6fa9ab567b1284a00d3bda",
+  "sec": 5.36,
+  "speaker": "SSB0693",
+  "condition": "noise20"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930077_noise10",
+  "path": "asr/wav/SSB06930077_noise10.wav",
+  "ref": "目前市场上搭载英特尔芯片的智能手机不超过十款",
+  "sha256": "b942aaf5eb19295132d22b59e8eeec9c1e8320958a2f1a974752d508c8965bb2",
+  "sec": 5.36,
+  "speaker": "SSB0693",
+  "condition": "noise10"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930077_noise0",
+  "path": "asr/wav/SSB06930077_noise0.wav",
+  "ref": "目前市场上搭载英特尔芯片的智能手机不超过十款",
+  "sha256": "9d8b12d64bf742830a161b4e178bb97a33d88f482e41511b6d6a157b4641d8ab",
+  "sec": 5.36,
+  "speaker": "SSB0693",
+  "condition": "noise0"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930077_gap200",
+  "path": "asr/wav/SSB06930077_gap200.wav",
+  "ref": "目前市场上搭载英特尔芯片的智能手机不超过十款",
+  "sha256": "8450360e22b070f8d4f6cbbecc330ea8c20610a70b544e8c06c7b8558150ff87",
+  "sec": 5.56,
+  "speaker": "SSB0693",
+  "condition": "gap200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930077_gap500",
+  "path": "asr/wav/SSB06930077_gap500.wav",
+  "ref": "目前市场上搭载英特尔芯片的智能手机不超过十款",
+  "sha256": "7c6785bc2a565f382e736186d2fb2f58d671632c9d9daaaf1bbe3bb6f11694bb",
+  "sec": 5.86,
+  "speaker": "SSB0693",
+  "condition": "gap500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930077_gap900",
+  "path": "asr/wav/SSB06930077_gap900.wav",
+  "ref": "目前市场上搭载英特尔芯片的智能手机不超过十款",
+  "sha256": "ae5a5686d0da96f5f337b84cfae17703a8009ad8aa07ed0d8323102de6a53fbb",
+  "sec": 6.26,
+  "speaker": "SSB0693",
+  "condition": "gap900"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930077_drop80",
+  "path": "asr/wav/SSB06930077_drop80.wav",
+  "ref": "目前市场上搭载英特尔芯片的智能手机不超过十款",
+  "sha256": "ff97e4769a6a3d2967a31ab9565b932b142d84deb8c996387a7c44184b158956",
+  "sec": 5.36,
+  "speaker": "SSB0693",
+  "condition": "drop80"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930077_drop200",
+  "path": "asr/wav/SSB06930077_drop200.wav",
+  "ref": "目前市场上搭载英特尔芯片的智能手机不超过十款",
+  "sha256": "d52ad9ed6634398343f8e2d40c505be1b16717f9beb4b735fe61e433cdff385e",
+  "sec": 5.36,
+  "speaker": "SSB0693",
+  "condition": "drop200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930077_multi_gap",
+  "path": "asr/wav/SSB06930077_multi_gap.wav",
+  "ref": "目前市场上搭载英特尔芯片的智能手机不超过十款",
+  "sha256": "54c08075311c63af0747d61f8b442b00faa574231a3138fa0386179fbfca102d",
+  "sec": 6.26,
+  "speaker": "SSB0693",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06930077_mixed",
+  "path": "asr/wav/SSB06930077_mixed.wav",
+  "ref": "目前市场上搭载英特尔芯片的智能手机不超过十款",
+  "sha256": "1cd0f0be9a3763350d3db3f216a23bfd48e3ccabfbc4941cfafab138fc098073",
+  "sec": 5.86,
+  "speaker": "SSB0693",
+  "condition": "mixed"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940366_clean",
+  "path": "asr/wav/SSB03940366_clean.wav",
+  "ref": "不如一块儿玩儿吧",
+  "sha256": "0092fb9501480ba08f0d3f3bf2d297fc455c3b53436742312dd407ef1e852e3f",
+  "sec": 1.5876875,
+  "speaker": "SSB0394",
+  "condition": "clean"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940366_lp3400",
+  "path": "asr/wav/SSB03940366_lp3400.wav",
+  "ref": "不如一块儿玩儿吧",
+  "sha256": "158cc7a7e6eb692c4b7ea69368a8a0bc8ded981228e8883720e04471bbe9a166",
+  "sec": 1.5876875,
+  "speaker": "SSB0394",
+  "condition": "lp3400"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940366_lp1500",
+  "path": "asr/wav/SSB03940366_lp1500.wav",
+  "ref": "不如一块儿玩儿吧",
+  "sha256": "3e79acb01db73ad2091dc97e0fedf80ee8fa77c856391a50b83412189e911c8f",
+  "sec": 1.5876875,
+  "speaker": "SSB0394",
+  "condition": "lp1500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940366_lp800",
+  "path": "asr/wav/SSB03940366_lp800.wav",
+  "ref": "不如一块儿玩儿吧",
+  "sha256": "d3317ef262244001e3f94e558f117996c9d7e4341aad18a81b3bf7bd07c131bf",
+  "sec": 1.5876875,
+  "speaker": "SSB0394",
+  "condition": "lp800"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940366_noise20",
+  "path": "asr/wav/SSB03940366_noise20.wav",
+  "ref": "不如一块儿玩儿吧",
+  "sha256": "f85d24623d4b6f7d7c48a021c0661947054a8c38d6c4a2142e391284b9a2880a",
+  "sec": 1.5876875,
+  "speaker": "SSB0394",
+  "condition": "noise20"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940366_noise10",
+  "path": "asr/wav/SSB03940366_noise10.wav",
+  "ref": "不如一块儿玩儿吧",
+  "sha256": "479fa3ba060f82c57c4b55a3cb077c28438998c997c144de7e457e174c0c8a73",
+  "sec": 1.5876875,
+  "speaker": "SSB0394",
+  "condition": "noise10"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940366_noise0",
+  "path": "asr/wav/SSB03940366_noise0.wav",
+  "ref": "不如一块儿玩儿吧",
+  "sha256": "d44772caa68631dcff71a527a0304fb2a0abf14c16f3e558348033fcaa88e657",
+  "sec": 1.5876875,
+  "speaker": "SSB0394",
+  "condition": "noise0"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940366_gap200",
+  "path": "asr/wav/SSB03940366_gap200.wav",
+  "ref": "不如一块儿玩儿吧",
+  "sha256": "436911412bb3a53310d5591046b93c0acb7970243773944f604611a68902f362",
+  "sec": 1.7876875,
+  "speaker": "SSB0394",
+  "condition": "gap200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940366_gap500",
+  "path": "asr/wav/SSB03940366_gap500.wav",
+  "ref": "不如一块儿玩儿吧",
+  "sha256": "aaaadf2a8f4883cdb59e810ce7ed74a2f655434dd59889309e7b1a223d035944",
+  "sec": 2.0876875,
+  "speaker": "SSB0394",
+  "condition": "gap500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940366_gap900",
+  "path": "asr/wav/SSB03940366_gap900.wav",
+  "ref": "不如一块儿玩儿吧",
+  "sha256": "d3ca92eca27ecae954b8a52313b4fe0bd7ce5ec714f0c601474e3e68cf97a5d7",
+  "sec": 2.4876875,
+  "speaker": "SSB0394",
+  "condition": "gap900"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940366_drop80",
+  "path": "asr/wav/SSB03940366_drop80.wav",
+  "ref": "不如一块儿玩儿吧",
+  "sha256": "4c62b9398d8a3bfc12b9a174f8ddabbc4e40edd9859e1d0e74a6dde309294d2e",
+  "sec": 1.5876875,
+  "speaker": "SSB0394",
+  "condition": "drop80"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940366_drop200",
+  "path": "asr/wav/SSB03940366_drop200.wav",
+  "ref": "不如一块儿玩儿吧",
+  "sha256": "e4fd5c3e11366dc256e39e9fb8e4fa9394a3d1f19c7e9a1aa865648a58e947d1",
+  "sec": 1.5876875,
+  "speaker": "SSB0394",
+  "condition": "drop200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940366_multi_gap",
+  "path": "asr/wav/SSB03940366_multi_gap.wav",
+  "ref": "不如一块儿玩儿吧",
+  "sha256": "464eb02120f2c2975377b44b08b3cd532db5e6510c3a596ff45fa13be583847d",
+  "sec": 2.4876875,
+  "speaker": "SSB0394",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940366_mixed",
+  "path": "asr/wav/SSB03940366_mixed.wav",
+  "ref": "不如一块儿玩儿吧",
+  "sha256": "e63908e69f522f95693bec336be7fa2e92f1e07cf78ec4bb1f3f6a2d643428fd",
+  "sec": 2.0876875,
+  "speaker": "SSB0394",
+  "condition": "mixed"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940282_clean",
+  "path": "asr/wav/SSB03940282_clean.wav",
+  "ref": "信上说了什么",
+  "sha256": "895511f9bd126d679418e0fbf1ec8baaa6ac1d036912b9617f5153b3a2e10820",
+  "sec": 1.4915,
+  "speaker": "SSB0394",
+  "condition": "clean"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940282_lp3400",
+  "path": "asr/wav/SSB03940282_lp3400.wav",
+  "ref": "信上说了什么",
+  "sha256": "272966b23bcbca76a19c80ade1c857a4d6c08b42eade829b8bd79d609e377f0e",
+  "sec": 1.4915,
+  "speaker": "SSB0394",
+  "condition": "lp3400"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940282_lp1500",
+  "path": "asr/wav/SSB03940282_lp1500.wav",
+  "ref": "信上说了什么",
+  "sha256": "05c794ef5b252aada75fa1e14c164adcb67de1a343205a2d38e9b0a50f5e0198",
+  "sec": 1.4915,
+  "speaker": "SSB0394",
+  "condition": "lp1500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940282_lp800",
+  "path": "asr/wav/SSB03940282_lp800.wav",
+  "ref": "信上说了什么",
+  "sha256": "1f7ed531bf466f3590aa4654a65b7e7a81579bf5cf3a52cdc53df48335554f1f",
+  "sec": 1.4915,
+  "speaker": "SSB0394",
+  "condition": "lp800"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940282_noise20",
+  "path": "asr/wav/SSB03940282_noise20.wav",
+  "ref": "信上说了什么",
+  "sha256": "49fb1fc421f2d9207e686c3b402f7199f277e2884f308436a67ea738d6429670",
+  "sec": 1.4915,
+  "speaker": "SSB0394",
+  "condition": "noise20"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940282_noise10",
+  "path": "asr/wav/SSB03940282_noise10.wav",
+  "ref": "信上说了什么",
+  "sha256": "90ef990ff6f44cbf5ef6e27a327ef67eb947543425dfd80006c2e414b83262d8",
+  "sec": 1.4915,
+  "speaker": "SSB0394",
+  "condition": "noise10"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940282_noise0",
+  "path": "asr/wav/SSB03940282_noise0.wav",
+  "ref": "信上说了什么",
+  "sha256": "305a81da7578c34233815503d243c4da191220afa7958ecb2d23d489d8fdc594",
+  "sec": 1.4915,
+  "speaker": "SSB0394",
+  "condition": "noise0"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940282_gap200",
+  "path": "asr/wav/SSB03940282_gap200.wav",
+  "ref": "信上说了什么",
+  "sha256": "13c264628ae6e62d59b7de745d184802782f87bccc216506f8c228398c16de5e",
+  "sec": 1.6915,
+  "speaker": "SSB0394",
+  "condition": "gap200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940282_gap500",
+  "path": "asr/wav/SSB03940282_gap500.wav",
+  "ref": "信上说了什么",
+  "sha256": "6387191133079bcabcf45a819bef61530da2cb23910b8098c2cde4696625e36b",
+  "sec": 1.9915,
+  "speaker": "SSB0394",
+  "condition": "gap500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940282_gap900",
+  "path": "asr/wav/SSB03940282_gap900.wav",
+  "ref": "信上说了什么",
+  "sha256": "8cdf10a66b9410c9b9a0a1bf4eb67265743b004f1edc4458f50e2291a6ed35c7",
+  "sec": 2.3915,
+  "speaker": "SSB0394",
+  "condition": "gap900"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940282_drop80",
+  "path": "asr/wav/SSB03940282_drop80.wav",
+  "ref": "信上说了什么",
+  "sha256": "fc1a09783206f77c5976d28bb50d184e26c4d9f727ac430ce50a0447efc11056",
+  "sec": 1.4915,
+  "speaker": "SSB0394",
+  "condition": "drop80"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940282_drop200",
+  "path": "asr/wav/SSB03940282_drop200.wav",
+  "ref": "信上说了什么",
+  "sha256": "0ecc008809602cba73e9508012e65aecbaefdc79c41498fcb38adadbf57b6319",
+  "sec": 1.4915,
+  "speaker": "SSB0394",
+  "condition": "drop200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940282_multi_gap",
+  "path": "asr/wav/SSB03940282_multi_gap.wav",
+  "ref": "信上说了什么",
+  "sha256": "946a8cfff710c5323af289f785130d2641a7f747fb497c688b9aeab2188c8068",
+  "sec": 2.3915,
+  "speaker": "SSB0394",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03940282_mixed",
+  "path": "asr/wav/SSB03940282_mixed.wav",
+  "ref": "信上说了什么",
+  "sha256": "e0f95f12b9659227a00307b9dc51951d865af68634773cf818eb7b3659120713",
+  "sec": 1.9915,
+  "speaker": "SSB0394",
+  "condition": "mixed"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230264_clean",
+  "path": "asr/wav/SSB06230264_clean.wav",
+  "ref": "冷冻温度设为零下十九度档",
+  "sha256": "e27ff49ee0bb385eff00932eb45d00adf37a5e6077b6a95d84dbf932a759d67b",
+  "sec": 3.6688125,
+  "speaker": "SSB0623",
+  "condition": "clean"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230264_lp3400",
+  "path": "asr/wav/SSB06230264_lp3400.wav",
+  "ref": "冷冻温度设为零下十九度档",
+  "sha256": "ab5bb502f3675d4807efaf145dbf2ab44430ba1c9d24927ba5e4c5f0ccd0221b",
+  "sec": 3.6688125,
+  "speaker": "SSB0623",
+  "condition": "lp3400"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230264_lp1500",
+  "path": "asr/wav/SSB06230264_lp1500.wav",
+  "ref": "冷冻温度设为零下十九度档",
+  "sha256": "213b7d3f36b06eacad2f015a0fd0bbf342a90da3725f2b8bfc8b46ea81c340b1",
+  "sec": 3.6688125,
+  "speaker": "SSB0623",
+  "condition": "lp1500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230264_lp800",
+  "path": "asr/wav/SSB06230264_lp800.wav",
+  "ref": "冷冻温度设为零下十九度档",
+  "sha256": "6fbc5f94e22539e2ffcaa04c37cef6bbbd284a24a6f6daf97e9f4aa58036cf1b",
+  "sec": 3.6688125,
+  "speaker": "SSB0623",
+  "condition": "lp800"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230264_noise20",
+  "path": "asr/wav/SSB06230264_noise20.wav",
+  "ref": "冷冻温度设为零下十九度档",
+  "sha256": "3033a0677b52cae51e8f419c1366056de4274a5a16a1a54f983f8c5b2f20fc3f",
+  "sec": 3.6688125,
+  "speaker": "SSB0623",
+  "condition": "noise20"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230264_noise10",
+  "path": "asr/wav/SSB06230264_noise10.wav",
+  "ref": "冷冻温度设为零下十九度档",
+  "sha256": "60b128d65d07d55693cbef6087acbfc5b612c0cbcf999ff2a71cbf7d30954217",
+  "sec": 3.6688125,
+  "speaker": "SSB0623",
+  "condition": "noise10"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230264_noise0",
+  "path": "asr/wav/SSB06230264_noise0.wav",
+  "ref": "冷冻温度设为零下十九度档",
+  "sha256": "4e08ca9b96b4dea39981d874c5626ee7da7e987c2e6e9ffcca38cdb3014f22aa",
+  "sec": 3.6688125,
+  "speaker": "SSB0623",
+  "condition": "noise0"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230264_gap200",
+  "path": "asr/wav/SSB06230264_gap200.wav",
+  "ref": "冷冻温度设为零下十九度档",
+  "sha256": "98f749f2b817497957ba506cddce331347328209597d619bed6ba0ee78872871",
+  "sec": 3.8688125,
+  "speaker": "SSB0623",
+  "condition": "gap200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230264_gap500",
+  "path": "asr/wav/SSB06230264_gap500.wav",
+  "ref": "冷冻温度设为零下十九度档",
+  "sha256": "de4931d7c36da57bc267b67d171cfb930e385f72368b539c21a9b7a4e2a89119",
+  "sec": 4.1688125,
+  "speaker": "SSB0623",
+  "condition": "gap500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230264_gap900",
+  "path": "asr/wav/SSB06230264_gap900.wav",
+  "ref": "冷冻温度设为零下十九度档",
+  "sha256": "126632114a9a941104bb143f4de487dd73366cc8714be542daf8d55129769001",
+  "sec": 4.5688125,
+  "speaker": "SSB0623",
+  "condition": "gap900"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230264_drop80",
+  "path": "asr/wav/SSB06230264_drop80.wav",
+  "ref": "冷冻温度设为零下十九度档",
+  "sha256": "536444c6303b878659e5a6a645aea56d90084e3db0426cc673d3f94bd16796ed",
+  "sec": 3.6688125,
+  "speaker": "SSB0623",
+  "condition": "drop80"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230264_drop200",
+  "path": "asr/wav/SSB06230264_drop200.wav",
+  "ref": "冷冻温度设为零下十九度档",
+  "sha256": "5ca279a4207ed27b9ad2dcde1e67670479ca272d3c6378f7cff917acfe9601be",
+  "sec": 3.6688125,
+  "speaker": "SSB0623",
+  "condition": "drop200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230264_multi_gap",
+  "path": "asr/wav/SSB06230264_multi_gap.wav",
+  "ref": "冷冻温度设为零下十九度档",
+  "sha256": "97877598786d77eeea980a7ea07d0bd69d8af3091d225e19fddec147579d50c2",
+  "sec": 4.5688125,
+  "speaker": "SSB0623",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230264_mixed",
+  "path": "asr/wav/SSB06230264_mixed.wav",
+  "ref": "冷冻温度设为零下十九度档",
+  "sha256": "32cf95961882ec852894faddc4e0d542e4993b33122283ad7b30b786f924744c",
+  "sec": 4.1688125,
+  "speaker": "SSB0623",
+  "condition": "mixed"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230134_clean",
+  "path": "asr/wav/SSB06230134_clean.wav",
+  "ref": "我要回家去了",
+  "sha256": "9fd3c9ddfdf14bd3c55e01aba040da7c51073336fa122e16e133eb715ff15a2e",
+  "sec": 1.486125,
+  "speaker": "SSB0623",
+  "condition": "clean"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230134_lp3400",
+  "path": "asr/wav/SSB06230134_lp3400.wav",
+  "ref": "我要回家去了",
+  "sha256": "9a8514af683a139efeb15757637e379966e31692d2f3094610a54809f68d406c",
+  "sec": 1.486125,
+  "speaker": "SSB0623",
+  "condition": "lp3400"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230134_lp1500",
+  "path": "asr/wav/SSB06230134_lp1500.wav",
+  "ref": "我要回家去了",
+  "sha256": "7eb9fe038b4a1b9239d61447da91dd03302e1edb73dc5e18ac3d7ccf5d10bfa6",
+  "sec": 1.486125,
+  "speaker": "SSB0623",
+  "condition": "lp1500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230134_lp800",
+  "path": "asr/wav/SSB06230134_lp800.wav",
+  "ref": "我要回家去了",
+  "sha256": "96f532110cfeac1e82102c7d4038896520a62a4754e1200c9b0c8f3fc9946906",
+  "sec": 1.486125,
+  "speaker": "SSB0623",
+  "condition": "lp800"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230134_noise20",
+  "path": "asr/wav/SSB06230134_noise20.wav",
+  "ref": "我要回家去了",
+  "sha256": "504c880ea26c72a3a08de6c9ca33716aab4fdb846d4105e1e4fe5658ba1950e7",
+  "sec": 1.486125,
+  "speaker": "SSB0623",
+  "condition": "noise20"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230134_noise10",
+  "path": "asr/wav/SSB06230134_noise10.wav",
+  "ref": "我要回家去了",
+  "sha256": "ce044b4d614b79a7126d76cd2dc95c378dfecd4fa9a54181017bb1b767152f1e",
+  "sec": 1.486125,
+  "speaker": "SSB0623",
+  "condition": "noise10"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230134_noise0",
+  "path": "asr/wav/SSB06230134_noise0.wav",
+  "ref": "我要回家去了",
+  "sha256": "40adff8fcc5a1c32d03360c69f6978368127eae398e1471aa13dd11696b0890a",
+  "sec": 1.486125,
+  "speaker": "SSB0623",
+  "condition": "noise0"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230134_gap200",
+  "path": "asr/wav/SSB06230134_gap200.wav",
+  "ref": "我要回家去了",
+  "sha256": "5b006012a9e9a6e27e89b2464cb7e7a3ba69b09c76dca3da4204144d6c4198af",
+  "sec": 1.686125,
+  "speaker": "SSB0623",
+  "condition": "gap200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230134_gap500",
+  "path": "asr/wav/SSB06230134_gap500.wav",
+  "ref": "我要回家去了",
+  "sha256": "43f7e419ec36ff8614d3e1d0537f20a6a322e5549904032056f2cd3ff2405e59",
+  "sec": 1.986125,
+  "speaker": "SSB0623",
+  "condition": "gap500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230134_gap900",
+  "path": "asr/wav/SSB06230134_gap900.wav",
+  "ref": "我要回家去了",
+  "sha256": "1a280885b902ae69d957ae9dc5380c4024a46d0a10a8eadb20c0875ab37ca4fa",
+  "sec": 2.386125,
+  "speaker": "SSB0623",
+  "condition": "gap900"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230134_drop80",
+  "path": "asr/wav/SSB06230134_drop80.wav",
+  "ref": "我要回家去了",
+  "sha256": "a5ca346258fe217f2e49cf149dd8dc8ce1dce20cbc2de37d81e01c55fa5ce924",
+  "sec": 1.486125,
+  "speaker": "SSB0623",
+  "condition": "drop80"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230134_drop200",
+  "path": "asr/wav/SSB06230134_drop200.wav",
+  "ref": "我要回家去了",
+  "sha256": "c3011e3d8f2a33b48fb5722aa9319a75fd6229f16b561c5f0b301e1347cb96b1",
+  "sec": 1.486125,
+  "speaker": "SSB0623",
+  "condition": "drop200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230134_multi_gap",
+  "path": "asr/wav/SSB06230134_multi_gap.wav",
+  "ref": "我要回家去了",
+  "sha256": "b8a83d2b8fd03e87b8161444597edbb6daae65d58aaecba5f769fa515cf6eff3",
+  "sec": 2.386125,
+  "speaker": "SSB0623",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "dev",
+  "id": "SSB06230134_mixed",
+  "path": "asr/wav/SSB06230134_mixed.wav",
+  "ref": "我要回家去了",
+  "sha256": "51c3a239155530d68db17e8512e05c95f3aff2b7088b1cde992b6e8b44db66c8",
+  "sec": 1.986125,
+  "speaker": "SSB0623",
+  "condition": "mixed"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540124_clean",
+  "path": "asr/wav/SSB03540124_clean.wav",
+  "ref": "你还好吗嗯我没问题谢谢",
+  "sha256": "9e03bded7690d040bdfa2e08d0dee7322b9b47709f4416ccfd8d7b0e16f63db2",
+  "sec": 6.2436875,
+  "speaker": "SSB0354",
+  "condition": "clean"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540124_lp3400",
+  "path": "asr/wav/SSB03540124_lp3400.wav",
+  "ref": "你还好吗嗯我没问题谢谢",
+  "sha256": "68631456ad186c33185bb08976173fd75d63532c7bbc8f5b3fecf6e53b6721eb",
+  "sec": 6.2436875,
+  "speaker": "SSB0354",
+  "condition": "lp3400"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540124_lp1500",
+  "path": "asr/wav/SSB03540124_lp1500.wav",
+  "ref": "你还好吗嗯我没问题谢谢",
+  "sha256": "b19f79a771a3bf53c4b2574bfa88e0addac06c5ed04895cf77d102ef4ec17617",
+  "sec": 6.2436875,
+  "speaker": "SSB0354",
+  "condition": "lp1500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540124_lp800",
+  "path": "asr/wav/SSB03540124_lp800.wav",
+  "ref": "你还好吗嗯我没问题谢谢",
+  "sha256": "f8a90b07c575a34d71872062d395efa6990caa2e508c599bc1b8f1aae9e8f6c0",
+  "sec": 6.2436875,
+  "speaker": "SSB0354",
+  "condition": "lp800"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540124_noise20",
+  "path": "asr/wav/SSB03540124_noise20.wav",
+  "ref": "你还好吗嗯我没问题谢谢",
+  "sha256": "b51b661e4a96e4e5cdbca6d34719b9879a9a6a0603ea9f22a420cf03048ef3ea",
+  "sec": 6.2436875,
+  "speaker": "SSB0354",
+  "condition": "noise20"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540124_noise10",
+  "path": "asr/wav/SSB03540124_noise10.wav",
+  "ref": "你还好吗嗯我没问题谢谢",
+  "sha256": "291554a1e27007d4c3799b8191afe28f8887636aff87b0de8e68c5471e7e95b2",
+  "sec": 6.2436875,
+  "speaker": "SSB0354",
+  "condition": "noise10"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540124_noise0",
+  "path": "asr/wav/SSB03540124_noise0.wav",
+  "ref": "你还好吗嗯我没问题谢谢",
+  "sha256": "9bc33202a9094ed244ea7cfdc34772234930fa46222578282538cf04430e15f3",
+  "sec": 6.2436875,
+  "speaker": "SSB0354",
+  "condition": "noise0"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540124_gap200",
+  "path": "asr/wav/SSB03540124_gap200.wav",
+  "ref": "你还好吗嗯我没问题谢谢",
+  "sha256": "5a8f3205c2123e7c32b4ebbb0c2a05e7812c9a94c7032bf02f0c72132d6f2bb2",
+  "sec": 6.4436875,
+  "speaker": "SSB0354",
+  "condition": "gap200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540124_gap500",
+  "path": "asr/wav/SSB03540124_gap500.wav",
+  "ref": "你还好吗嗯我没问题谢谢",
+  "sha256": "92f225d175f9d0f75f0d9376c29056c2a060212b4c8b64a4787698d2020ed86a",
+  "sec": 6.7436875,
+  "speaker": "SSB0354",
+  "condition": "gap500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540124_gap900",
+  "path": "asr/wav/SSB03540124_gap900.wav",
+  "ref": "你还好吗嗯我没问题谢谢",
+  "sha256": "3f2a46f84212d7d797ef267a09b8a51cb0b5583097ce2c67358a1133933b3632",
+  "sec": 7.1436875,
+  "speaker": "SSB0354",
+  "condition": "gap900"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540124_drop80",
+  "path": "asr/wav/SSB03540124_drop80.wav",
+  "ref": "你还好吗嗯我没问题谢谢",
+  "sha256": "b7c6d91412b98a67675ccfe5de7b8d0c74aa6c307f5f3c88fd6e1cfaa35c67b2",
+  "sec": 6.2436875,
+  "speaker": "SSB0354",
+  "condition": "drop80"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540124_drop200",
+  "path": "asr/wav/SSB03540124_drop200.wav",
+  "ref": "你还好吗嗯我没问题谢谢",
+  "sha256": "77fd93c119821fc357f64317d738d9ca3b2552e12c02c1a9e1ea9c971fb87feb",
+  "sec": 6.2436875,
+  "speaker": "SSB0354",
+  "condition": "drop200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540124_multi_gap",
+  "path": "asr/wav/SSB03540124_multi_gap.wav",
+  "ref": "你还好吗嗯我没问题谢谢",
+  "sha256": "4d65664ec28a117ea640a4851daac7cfffeea7f42c22ca6262728e0998fa4629",
+  "sec": 7.1436875,
+  "speaker": "SSB0354",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540124_mixed",
+  "path": "asr/wav/SSB03540124_mixed.wav",
+  "ref": "你还好吗嗯我没问题谢谢",
+  "sha256": "7897dae211dbcd227bfc97152736fa5d2e53492237bca6ea9e5d0555dd023ba9",
+  "sec": 6.7436875,
+  "speaker": "SSB0354",
+  "condition": "mixed"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540314_clean",
+  "path": "asr/wav/SSB03540314_clean.wav",
+  "ref": "等着我",
+  "sha256": "8e30ef75877b93257014e5d1ed753ad8eb4a1c4886fbff1f74eaf9e12b07ffce",
+  "sec": 1.5800625,
+  "speaker": "SSB0354",
+  "condition": "clean"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540314_lp3400",
+  "path": "asr/wav/SSB03540314_lp3400.wav",
+  "ref": "等着我",
+  "sha256": "d95a6da079bca5d27e5bc36439f6d19392a78c4b0b094d2f2aa362f0da5f4df3",
+  "sec": 1.5800625,
+  "speaker": "SSB0354",
+  "condition": "lp3400"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540314_lp1500",
+  "path": "asr/wav/SSB03540314_lp1500.wav",
+  "ref": "等着我",
+  "sha256": "c38fab91c22b0d5ee876439eddcf2222546f1d869fd8ed4829efc0e6635f5a38",
+  "sec": 1.5800625,
+  "speaker": "SSB0354",
+  "condition": "lp1500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540314_lp800",
+  "path": "asr/wav/SSB03540314_lp800.wav",
+  "ref": "等着我",
+  "sha256": "79ad857875ffffec1cc1e905795084329c736f4265f8026b3e2b90c000a6dda7",
+  "sec": 1.5800625,
+  "speaker": "SSB0354",
+  "condition": "lp800"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540314_noise20",
+  "path": "asr/wav/SSB03540314_noise20.wav",
+  "ref": "等着我",
+  "sha256": "dfb3dc141ffbd52082096c28b42c8d82c0defcfea8bca4333f3c173479a04210",
+  "sec": 1.5800625,
+  "speaker": "SSB0354",
+  "condition": "noise20"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540314_noise10",
+  "path": "asr/wav/SSB03540314_noise10.wav",
+  "ref": "等着我",
+  "sha256": "72f3e7a57b5b0482833e06fb83159853ddbef28cffad7cb912ec6d3b002c759f",
+  "sec": 1.5800625,
+  "speaker": "SSB0354",
+  "condition": "noise10"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540314_noise0",
+  "path": "asr/wav/SSB03540314_noise0.wav",
+  "ref": "等着我",
+  "sha256": "48e9b12cd021e5540977bf62bd5e6bf8ed505b86c0f8a165988aa15eb49859d3",
+  "sec": 1.5800625,
+  "speaker": "SSB0354",
+  "condition": "noise0"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540314_gap200",
+  "path": "asr/wav/SSB03540314_gap200.wav",
+  "ref": "等着我",
+  "sha256": "72b6cbe9dac87026e111b2d25dd341877cfc823035ceb3e54462bb4967700320",
+  "sec": 1.7800625,
+  "speaker": "SSB0354",
+  "condition": "gap200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540314_gap500",
+  "path": "asr/wav/SSB03540314_gap500.wav",
+  "ref": "等着我",
+  "sha256": "6395653efbbe82a8a9b06467b2c2ee8ad95fd013a15aaa786859425311a1a82c",
+  "sec": 2.0800625,
+  "speaker": "SSB0354",
+  "condition": "gap500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540314_gap900",
+  "path": "asr/wav/SSB03540314_gap900.wav",
+  "ref": "等着我",
+  "sha256": "de2d1be64a326af1357355a57146a68be3f949f878a724f132bb8fdf61d6d924",
+  "sec": 2.4800625,
+  "speaker": "SSB0354",
+  "condition": "gap900"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540314_drop80",
+  "path": "asr/wav/SSB03540314_drop80.wav",
+  "ref": "等着我",
+  "sha256": "a05aa066342af817b46648f6da62759b11c2674b76d9900ac11f2d664deb8174",
+  "sec": 1.5800625,
+  "speaker": "SSB0354",
+  "condition": "drop80"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540314_drop200",
+  "path": "asr/wav/SSB03540314_drop200.wav",
+  "ref": "等着我",
+  "sha256": "dad85ad36c5ac7a98adfa724d3c3589078012884c126dcf9f7cb597d803a574d",
+  "sec": 1.5800625,
+  "speaker": "SSB0354",
+  "condition": "drop200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540314_multi_gap",
+  "path": "asr/wav/SSB03540314_multi_gap.wav",
+  "ref": "等着我",
+  "sha256": "38ec4dfa1ee2f6dbad166bf5cb8e1bb28be50a6c1709d14f4a6bbe00c6a49b35",
+  "sec": 2.4800625,
+  "speaker": "SSB0354",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "dev",
+  "id": "SSB03540314_mixed",
+  "path": "asr/wav/SSB03540314_mixed.wav",
+  "ref": "等着我",
+  "sha256": "afd0e2f428d6eb2d238b057578d7875b3f8b201f5947a5e4ec276d3b5de3aa5e",
+  "sec": 2.0800625,
+  "speaker": "SSB0354",
+  "condition": "mixed"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180003_clean",
+  "path": "asr/wav/SSB00180003_clean.wav",
+  "ref": "梁家仁出演的电视剧有什么",
+  "sha256": "63692255a49ec6a719e29f5836b5938897588a7b1c4e59ded0d74fe363f804bb",
+  "sec": 3.29725,
+  "speaker": "SSB0018",
+  "condition": "clean"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180003_lp3400",
+  "path": "asr/wav/SSB00180003_lp3400.wav",
+  "ref": "梁家仁出演的电视剧有什么",
+  "sha256": "18349a1fc6ea9ac60ede80e1764aa42a151030914dde7b6cbe2d9588315b53bb",
+  "sec": 3.29725,
+  "speaker": "SSB0018",
+  "condition": "lp3400"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180003_lp1500",
+  "path": "asr/wav/SSB00180003_lp1500.wav",
+  "ref": "梁家仁出演的电视剧有什么",
+  "sha256": "30f3bafc731d0688e98032129d24054af49a2ada26dc331137233e56958c73cb",
+  "sec": 3.29725,
+  "speaker": "SSB0018",
+  "condition": "lp1500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180003_lp800",
+  "path": "asr/wav/SSB00180003_lp800.wav",
+  "ref": "梁家仁出演的电视剧有什么",
+  "sha256": "f7f72f9ae7f9f8a5ad42581cbeb0f9108a65900e9cf6c51840416c9384295cee",
+  "sec": 3.29725,
+  "speaker": "SSB0018",
+  "condition": "lp800"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180003_noise20",
+  "path": "asr/wav/SSB00180003_noise20.wav",
+  "ref": "梁家仁出演的电视剧有什么",
+  "sha256": "02049048342e2b62962d6dd7f0165286a12e08d343b2cbc210e676b173f9e2ca",
+  "sec": 3.29725,
+  "speaker": "SSB0018",
+  "condition": "noise20"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180003_noise10",
+  "path": "asr/wav/SSB00180003_noise10.wav",
+  "ref": "梁家仁出演的电视剧有什么",
+  "sha256": "eb12989ac38c0673b180972c7ab201deb942e938cb60195662cfc1fa36ca8b00",
+  "sec": 3.29725,
+  "speaker": "SSB0018",
+  "condition": "noise10"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180003_noise0",
+  "path": "asr/wav/SSB00180003_noise0.wav",
+  "ref": "梁家仁出演的电视剧有什么",
+  "sha256": "86036eb56b047bb4d22bebe3e2f4eec556a65f4bc9dedff66f271925214ba0bb",
+  "sec": 3.29725,
+  "speaker": "SSB0018",
+  "condition": "noise0"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180003_gap200",
+  "path": "asr/wav/SSB00180003_gap200.wav",
+  "ref": "梁家仁出演的电视剧有什么",
+  "sha256": "c75c504bce5107a2f0367beb4542856b8ad02d08c8497674231fdd62493580c6",
+  "sec": 3.49725,
+  "speaker": "SSB0018",
+  "condition": "gap200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180003_gap500",
+  "path": "asr/wav/SSB00180003_gap500.wav",
+  "ref": "梁家仁出演的电视剧有什么",
+  "sha256": "200e5a7ebf48dadf97f8cfeff6abbc90c9640e68394713664967e9dfe5ff8689",
+  "sec": 3.79725,
+  "speaker": "SSB0018",
+  "condition": "gap500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180003_gap900",
+  "path": "asr/wav/SSB00180003_gap900.wav",
+  "ref": "梁家仁出演的电视剧有什么",
+  "sha256": "c2efa6f490b36e5835a25be36b78e311f7b886619e0b7cb5e8e8d0ac67d53eef",
+  "sec": 4.19725,
+  "speaker": "SSB0018",
+  "condition": "gap900"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180003_drop80",
+  "path": "asr/wav/SSB00180003_drop80.wav",
+  "ref": "梁家仁出演的电视剧有什么",
+  "sha256": "f6670368c046ff108c24a1fbc7326b3991107fbdbaa83df2894fe292df683a61",
+  "sec": 3.29725,
+  "speaker": "SSB0018",
+  "condition": "drop80"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180003_drop200",
+  "path": "asr/wav/SSB00180003_drop200.wav",
+  "ref": "梁家仁出演的电视剧有什么",
+  "sha256": "82a4bcc37912d733ab5e79c72120e90265acf666a1efcd368c8bd6ae30262a48",
+  "sec": 3.29725,
+  "speaker": "SSB0018",
+  "condition": "drop200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180003_multi_gap",
+  "path": "asr/wav/SSB00180003_multi_gap.wav",
+  "ref": "梁家仁出演的电视剧有什么",
+  "sha256": "34ac95b076fb1b4455fcc8708dd620b013052995f81394ab04b593e2dc1ec916",
+  "sec": 4.19725,
+  "speaker": "SSB0018",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180003_mixed",
+  "path": "asr/wav/SSB00180003_mixed.wav",
+  "ref": "梁家仁出演的电视剧有什么",
+  "sha256": "615df229978e793f7c2c7f43f8094e9265b14f96c17d79411dcd23dd8d1cd244",
+  "sec": 3.79725,
+  "speaker": "SSB0018",
+  "condition": "mixed"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180030_clean",
+  "path": "asr/wav/SSB00180030_clean.wav",
+  "ref": "怎么这么多呀",
+  "sha256": "fb4cc06fe98ca56e1569f07390a45b9d44654da84aac2de3a821170c087ff103",
+  "sec": 1.2539375,
+  "speaker": "SSB0018",
+  "condition": "clean"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180030_lp3400",
+  "path": "asr/wav/SSB00180030_lp3400.wav",
+  "ref": "怎么这么多呀",
+  "sha256": "a8f5819ee705d9d46de566c816e9a366b8e05e77b19b7717a368c6851030f6d4",
+  "sec": 1.2539375,
+  "speaker": "SSB0018",
+  "condition": "lp3400"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180030_lp1500",
+  "path": "asr/wav/SSB00180030_lp1500.wav",
+  "ref": "怎么这么多呀",
+  "sha256": "d620b19187ef1eabcb0e6c138ad74facb2e335af4f02c25231d9b141188b1101",
+  "sec": 1.2539375,
+  "speaker": "SSB0018",
+  "condition": "lp1500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180030_lp800",
+  "path": "asr/wav/SSB00180030_lp800.wav",
+  "ref": "怎么这么多呀",
+  "sha256": "85add47b858f3b4a3a088e8312e41f0d459e431673e4fff81966e21b2a161dc5",
+  "sec": 1.2539375,
+  "speaker": "SSB0018",
+  "condition": "lp800"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180030_noise20",
+  "path": "asr/wav/SSB00180030_noise20.wav",
+  "ref": "怎么这么多呀",
+  "sha256": "bc0952fb7af3443f1b24360bf0cf791c67960ac228f68b56efb50796666522b8",
+  "sec": 1.2539375,
+  "speaker": "SSB0018",
+  "condition": "noise20"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180030_noise10",
+  "path": "asr/wav/SSB00180030_noise10.wav",
+  "ref": "怎么这么多呀",
+  "sha256": "9da40694e5edb7cd954e877e0c76ec5185705ba8218972af730ce0b5fd9e8720",
+  "sec": 1.2539375,
+  "speaker": "SSB0018",
+  "condition": "noise10"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180030_noise0",
+  "path": "asr/wav/SSB00180030_noise0.wav",
+  "ref": "怎么这么多呀",
+  "sha256": "a62e04b81dbb84b2a7876cede4aeccdab50d0d733b41d343931575b68debe072",
+  "sec": 1.2539375,
+  "speaker": "SSB0018",
+  "condition": "noise0"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180030_gap200",
+  "path": "asr/wav/SSB00180030_gap200.wav",
+  "ref": "怎么这么多呀",
+  "sha256": "55935dcef13048be71e33358731c727b870b69c64b4d7b856fcf82ffe23ed78e",
+  "sec": 1.4539375,
+  "speaker": "SSB0018",
+  "condition": "gap200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180030_gap500",
+  "path": "asr/wav/SSB00180030_gap500.wav",
+  "ref": "怎么这么多呀",
+  "sha256": "f674ee4418a16029245fe3e76cfda0800750f09c589753718095e8e0d4cef535",
+  "sec": 1.7539375,
+  "speaker": "SSB0018",
+  "condition": "gap500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180030_gap900",
+  "path": "asr/wav/SSB00180030_gap900.wav",
+  "ref": "怎么这么多呀",
+  "sha256": "fcafcd3910904ad592abfbde4cde7c3d8d87d3a97979ee6cc2d1869fe3494d4e",
+  "sec": 2.1539375,
+  "speaker": "SSB0018",
+  "condition": "gap900"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180030_drop80",
+  "path": "asr/wav/SSB00180030_drop80.wav",
+  "ref": "怎么这么多呀",
+  "sha256": "f3cbbb8943db8783496cb3efa28388ebacf4667ba4731190069fc66704eed67b",
+  "sec": 1.2539375,
+  "speaker": "SSB0018",
+  "condition": "drop80"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180030_drop200",
+  "path": "asr/wav/SSB00180030_drop200.wav",
+  "ref": "怎么这么多呀",
+  "sha256": "dd282b39ac6c4e938eb5dc767733e8eb0eebf75525121f1f9848a2a70ac5681c",
+  "sec": 1.2539375,
+  "speaker": "SSB0018",
+  "condition": "drop200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180030_multi_gap",
+  "path": "asr/wav/SSB00180030_multi_gap.wav",
+  "ref": "怎么这么多呀",
+  "sha256": "7e844dc4689e1298aac9c3eed0552cf668b854b17e19f46a9faf00632cc07f82",
+  "sec": 2.1539375,
+  "speaker": "SSB0018",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "dev",
+  "id": "SSB00180030_mixed",
+  "path": "asr/wav/SSB00180030_mixed.wav",
+  "ref": "怎么这么多呀",
+  "sha256": "4066cfedaa26a1db028abf88ca0efd0f89f8b4d4094fe9ca747cb15171bd922a",
+  "sec": 1.7539375,
+  "speaker": "SSB0018",
+  "condition": "mixed"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350009_clean",
+  "path": "asr/wav/SSB05350009_clean.wav",
+  "ref": "很多人料想到了中国女排恐怕赢不了美国队",
+  "sha256": "611e43d7adc4b5688c75b8eb05ad2af9123dd275d5fb8ad03a429e598ba779e4",
+  "sec": 5.4165625,
+  "speaker": "SSB0535",
+  "condition": "clean"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350009_lp3400",
+  "path": "asr/wav/SSB05350009_lp3400.wav",
+  "ref": "很多人料想到了中国女排恐怕赢不了美国队",
+  "sha256": "883bd4bd3ff92f967a804a21d8f8b3b063d33ed69f6be6ee85a17715cbaffbf6",
+  "sec": 5.4165625,
+  "speaker": "SSB0535",
+  "condition": "lp3400"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350009_lp1500",
+  "path": "asr/wav/SSB05350009_lp1500.wav",
+  "ref": "很多人料想到了中国女排恐怕赢不了美国队",
+  "sha256": "61e9b10160dbad0094b03daa5f68d4d59f0779285252072853f19000de45387f",
+  "sec": 5.4165625,
+  "speaker": "SSB0535",
+  "condition": "lp1500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350009_lp800",
+  "path": "asr/wav/SSB05350009_lp800.wav",
+  "ref": "很多人料想到了中国女排恐怕赢不了美国队",
+  "sha256": "a2c652d72a0c27d293e63b2eaeb7e976fa3bdae20fb10bf1ac0e842e48c1c593",
+  "sec": 5.4165625,
+  "speaker": "SSB0535",
+  "condition": "lp800"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350009_noise20",
+  "path": "asr/wav/SSB05350009_noise20.wav",
+  "ref": "很多人料想到了中国女排恐怕赢不了美国队",
+  "sha256": "bfac08dd4dc5de493521c986b7d8fc24bbe8977664e571e7bcf9602d63863788",
+  "sec": 5.4165625,
+  "speaker": "SSB0535",
+  "condition": "noise20"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350009_noise10",
+  "path": "asr/wav/SSB05350009_noise10.wav",
+  "ref": "很多人料想到了中国女排恐怕赢不了美国队",
+  "sha256": "88d79dd58925170647e8253696eef6c63c9cacd226a16e0c924a8bf7d816575c",
+  "sec": 5.4165625,
+  "speaker": "SSB0535",
+  "condition": "noise10"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350009_noise0",
+  "path": "asr/wav/SSB05350009_noise0.wav",
+  "ref": "很多人料想到了中国女排恐怕赢不了美国队",
+  "sha256": "dbadf2f01e3bd403e2de39a2bc73705e12ad4d195d093c8adb6a4ba37a524150",
+  "sec": 5.4165625,
+  "speaker": "SSB0535",
+  "condition": "noise0"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350009_gap200",
+  "path": "asr/wav/SSB05350009_gap200.wav",
+  "ref": "很多人料想到了中国女排恐怕赢不了美国队",
+  "sha256": "7802f741743b36887b44da4e1faebb90ac14f9059d620e75d2167b36173d28c6",
+  "sec": 5.6165625,
+  "speaker": "SSB0535",
+  "condition": "gap200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350009_gap500",
+  "path": "asr/wav/SSB05350009_gap500.wav",
+  "ref": "很多人料想到了中国女排恐怕赢不了美国队",
+  "sha256": "ba51a0e69c18bd3dbb8f31621b64bda8d39968ddb9b7a56c22be5cb737ca7b41",
+  "sec": 5.9165625,
+  "speaker": "SSB0535",
+  "condition": "gap500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350009_gap900",
+  "path": "asr/wav/SSB05350009_gap900.wav",
+  "ref": "很多人料想到了中国女排恐怕赢不了美国队",
+  "sha256": "88971fd4bf68859906cae4db059683d0a449e615ccad309ef501a6d123588b06",
+  "sec": 6.3165625,
+  "speaker": "SSB0535",
+  "condition": "gap900"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350009_drop80",
+  "path": "asr/wav/SSB05350009_drop80.wav",
+  "ref": "很多人料想到了中国女排恐怕赢不了美国队",
+  "sha256": "fe39d5f9f2a70bc4f8f1c61699011bf1f01692cf6482fe114519a14ff38ce89f",
+  "sec": 5.4165625,
+  "speaker": "SSB0535",
+  "condition": "drop80"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350009_drop200",
+  "path": "asr/wav/SSB05350009_drop200.wav",
+  "ref": "很多人料想到了中国女排恐怕赢不了美国队",
+  "sha256": "5fbc3e824027c25bd1e5c98fa241dd9673f6c45d435d1fcc89e1a7a43b7502a8",
+  "sec": 5.4165625,
+  "speaker": "SSB0535",
+  "condition": "drop200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350009_multi_gap",
+  "path": "asr/wav/SSB05350009_multi_gap.wav",
+  "ref": "很多人料想到了中国女排恐怕赢不了美国队",
+  "sha256": "83940b84c942ee601e25179b9d4a9d7b859f44288f4cdd4fb84a71b94aaa9402",
+  "sec": 6.3165625,
+  "speaker": "SSB0535",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350009_mixed",
+  "path": "asr/wav/SSB05350009_mixed.wav",
+  "ref": "很多人料想到了中国女排恐怕赢不了美国队",
+  "sha256": "d272e8d38cc6d5e9035700f958a5f8e59446c658d8e8311fb855e5e2beb4dc0b",
+  "sec": 5.9165625,
+  "speaker": "SSB0535",
+  "condition": "mixed"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350411_clean",
+  "path": "asr/wav/SSB05350411_clean.wav",
+  "ref": "当前在负利率时代初期",
+  "sha256": "78167861542b8e9fd1b6966f60c906842c266ccf448118bb8df36527b3fed9ee",
+  "sec": 3.33,
+  "speaker": "SSB0535",
+  "condition": "clean"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350411_lp3400",
+  "path": "asr/wav/SSB05350411_lp3400.wav",
+  "ref": "当前在负利率时代初期",
+  "sha256": "06dd85495b3b1abe5a97eb663b88ee6640e59ef609413e7396ea5334c3ff0e0f",
+  "sec": 3.33,
+  "speaker": "SSB0535",
+  "condition": "lp3400"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350411_lp1500",
+  "path": "asr/wav/SSB05350411_lp1500.wav",
+  "ref": "当前在负利率时代初期",
+  "sha256": "2c6fcbdd1fc96f10a4cc08124353978676bd3d8c3372be09c6c3d0599cbcfabd",
+  "sec": 3.33,
+  "speaker": "SSB0535",
+  "condition": "lp1500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350411_lp800",
+  "path": "asr/wav/SSB05350411_lp800.wav",
+  "ref": "当前在负利率时代初期",
+  "sha256": "bfde66c52b874b514c07b6690fa8ae653c88643393c34fe3734b329f5bea0df5",
+  "sec": 3.33,
+  "speaker": "SSB0535",
+  "condition": "lp800"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350411_noise20",
+  "path": "asr/wav/SSB05350411_noise20.wav",
+  "ref": "当前在负利率时代初期",
+  "sha256": "d351f5c7d5e1e631cbb9b6a6a8b77e25c9972b45aa657808c6ecbcd2dabd5f50",
+  "sec": 3.33,
+  "speaker": "SSB0535",
+  "condition": "noise20"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350411_noise10",
+  "path": "asr/wav/SSB05350411_noise10.wav",
+  "ref": "当前在负利率时代初期",
+  "sha256": "c869ab4617160941abb62777580e5c61492316bedb0829902bc68398040c50ac",
+  "sec": 3.33,
+  "speaker": "SSB0535",
+  "condition": "noise10"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350411_noise0",
+  "path": "asr/wav/SSB05350411_noise0.wav",
+  "ref": "当前在负利率时代初期",
+  "sha256": "4f15858e43643c1c9b07527558e6159bd81e348b5b74dbfda0c9f3402e32c8d7",
+  "sec": 3.33,
+  "speaker": "SSB0535",
+  "condition": "noise0"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350411_gap200",
+  "path": "asr/wav/SSB05350411_gap200.wav",
+  "ref": "当前在负利率时代初期",
+  "sha256": "1b43192b20233b4ed219ed785221f0d76ae59e653146a533c3bba1c0ef993878",
+  "sec": 3.53,
+  "speaker": "SSB0535",
+  "condition": "gap200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350411_gap500",
+  "path": "asr/wav/SSB05350411_gap500.wav",
+  "ref": "当前在负利率时代初期",
+  "sha256": "f15fbac2f4096938d02b440b2b18f98fbcbb333640775d8812378317d0db0b33",
+  "sec": 3.83,
+  "speaker": "SSB0535",
+  "condition": "gap500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350411_gap900",
+  "path": "asr/wav/SSB05350411_gap900.wav",
+  "ref": "当前在负利率时代初期",
+  "sha256": "f29f391ccd361e0d01c21332626c5ac0bb40100bd4f80679e4fd926c8ca961a3",
+  "sec": 4.23,
+  "speaker": "SSB0535",
+  "condition": "gap900"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350411_drop80",
+  "path": "asr/wav/SSB05350411_drop80.wav",
+  "ref": "当前在负利率时代初期",
+  "sha256": "f8c2871ff32fce69ad6312df741bc3d77c3f49ef426383da52e2392903e66b99",
+  "sec": 3.33,
+  "speaker": "SSB0535",
+  "condition": "drop80"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350411_drop200",
+  "path": "asr/wav/SSB05350411_drop200.wav",
+  "ref": "当前在负利率时代初期",
+  "sha256": "8d7dc7754bb06b1a9efda642247841991d1aca0db0730f73f0a192ed6e0a705d",
+  "sec": 3.33,
+  "speaker": "SSB0535",
+  "condition": "drop200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350411_multi_gap",
+  "path": "asr/wav/SSB05350411_multi_gap.wav",
+  "ref": "当前在负利率时代初期",
+  "sha256": "dba8ec886998c759fbbea166d8d1c3a0df5cd734c8de08bf2c5c48c35dddc567",
+  "sec": 4.23,
+  "speaker": "SSB0535",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "dev",
+  "id": "SSB05350411_mixed",
+  "path": "asr/wav/SSB05350411_mixed.wav",
+  "ref": "当前在负利率时代初期",
+  "sha256": "3bbe680c82e44d04232307146b69bf369ffa86088d7cba49f4cdc8671056820e",
+  "sec": 3.83,
+  "speaker": "SSB0535",
+  "condition": "mixed"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360031_clean",
+  "path": "asr/wav/SSB07360031_clean.wav",
+  "ref": "机器人还可以在危险污染等环境中替换人力",
+  "sha256": "4f2e2b9979a2826206c0ec90e51841647a406ee987b36e277eb2bf8f030d0719",
+  "sec": 4.551125,
+  "speaker": "SSB0736",
+  "condition": "clean"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360031_lp3400",
+  "path": "asr/wav/SSB07360031_lp3400.wav",
+  "ref": "机器人还可以在危险污染等环境中替换人力",
+  "sha256": "c1933b27b467eee26c861a68ecad44f1622dbe06fe92a9d7f4fffae1f90f99c4",
+  "sec": 4.551125,
+  "speaker": "SSB0736",
+  "condition": "lp3400"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360031_lp1500",
+  "path": "asr/wav/SSB07360031_lp1500.wav",
+  "ref": "机器人还可以在危险污染等环境中替换人力",
+  "sha256": "f2227e40f705afbff441f677cb088745a11aef8ab11be3565e3bc7bc141f2622",
+  "sec": 4.551125,
+  "speaker": "SSB0736",
+  "condition": "lp1500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360031_lp800",
+  "path": "asr/wav/SSB07360031_lp800.wav",
+  "ref": "机器人还可以在危险污染等环境中替换人力",
+  "sha256": "1e59c0c120220909b2744b4625b940daae0b464b3818d1b7581b99048a0542a5",
+  "sec": 4.551125,
+  "speaker": "SSB0736",
+  "condition": "lp800"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360031_noise20",
+  "path": "asr/wav/SSB07360031_noise20.wav",
+  "ref": "机器人还可以在危险污染等环境中替换人力",
+  "sha256": "65da959735219e85e2ca3fcf5abb564db4eed508a0cc010aec76e1dfb609d061",
+  "sec": 4.551125,
+  "speaker": "SSB0736",
+  "condition": "noise20"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360031_noise10",
+  "path": "asr/wav/SSB07360031_noise10.wav",
+  "ref": "机器人还可以在危险污染等环境中替换人力",
+  "sha256": "34d35c2df2d35045e8e5a01986d724ae53ff03bc61afa8c515376dd1ac779a32",
+  "sec": 4.551125,
+  "speaker": "SSB0736",
+  "condition": "noise10"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360031_noise0",
+  "path": "asr/wav/SSB07360031_noise0.wav",
+  "ref": "机器人还可以在危险污染等环境中替换人力",
+  "sha256": "4870415cdcc621bc796bb955021541fb79290346f3c6141a4aed62cd11b947d1",
+  "sec": 4.551125,
+  "speaker": "SSB0736",
+  "condition": "noise0"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360031_gap200",
+  "path": "asr/wav/SSB07360031_gap200.wav",
+  "ref": "机器人还可以在危险污染等环境中替换人力",
+  "sha256": "5af42566faabd7927157bd12e76e9464a3f625e62694b261fab747ad4b76b13c",
+  "sec": 4.751125,
+  "speaker": "SSB0736",
+  "condition": "gap200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360031_gap500",
+  "path": "asr/wav/SSB07360031_gap500.wav",
+  "ref": "机器人还可以在危险污染等环境中替换人力",
+  "sha256": "3eef1651ffabba8329afa820522913ee66efd94019ab41a8be90646507b7f88c",
+  "sec": 5.051125,
+  "speaker": "SSB0736",
+  "condition": "gap500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360031_gap900",
+  "path": "asr/wav/SSB07360031_gap900.wav",
+  "ref": "机器人还可以在危险污染等环境中替换人力",
+  "sha256": "309a623082774eec463884bef8da8f27ac9682b3dd7ed0ab3324007f61cf5fb6",
+  "sec": 5.451125,
+  "speaker": "SSB0736",
+  "condition": "gap900"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360031_drop80",
+  "path": "asr/wav/SSB07360031_drop80.wav",
+  "ref": "机器人还可以在危险污染等环境中替换人力",
+  "sha256": "76c6050d5e3f4b5a5ba817f63967e60f1f1af92dfc517ee6fb469f2dd5506ec9",
+  "sec": 4.551125,
+  "speaker": "SSB0736",
+  "condition": "drop80"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360031_drop200",
+  "path": "asr/wav/SSB07360031_drop200.wav",
+  "ref": "机器人还可以在危险污染等环境中替换人力",
+  "sha256": "9f5d175715376b749f86fc15888cb773f9d7a71d86bc3b0b8647f71e803a66c7",
+  "sec": 4.551125,
+  "speaker": "SSB0736",
+  "condition": "drop200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360031_multi_gap",
+  "path": "asr/wav/SSB07360031_multi_gap.wav",
+  "ref": "机器人还可以在危险污染等环境中替换人力",
+  "sha256": "fb8553c3293bacd09a3593612f61df2c96846ab40f95e7758f4a623bfd00879e",
+  "sec": 5.451125,
+  "speaker": "SSB0736",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360031_mixed",
+  "path": "asr/wav/SSB07360031_mixed.wav",
+  "ref": "机器人还可以在危险污染等环境中替换人力",
+  "sha256": "7600ab35449a9906873057b4574a22635fdcb85a83306e56d69f99bd16704f7f",
+  "sec": 5.051125,
+  "speaker": "SSB0736",
+  "condition": "mixed"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360015_clean",
+  "path": "asr/wav/SSB07360015_clean.wav",
+  "ref": "但是我发现不少的组织没有调整它们的备份方案",
+  "sha256": "6f45d90bf9b7e0da540ba3f6c316eb0ec8d110a30fb837e1afeca80eb9d20edd",
+  "sec": 5.154875,
+  "speaker": "SSB0736",
+  "condition": "clean"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360015_lp3400",
+  "path": "asr/wav/SSB07360015_lp3400.wav",
+  "ref": "但是我发现不少的组织没有调整它们的备份方案",
+  "sha256": "160e24806a031c27e19c8aedac039c94fb048c8fa6c560ce055607d281b34057",
+  "sec": 5.154875,
+  "speaker": "SSB0736",
+  "condition": "lp3400"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360015_lp1500",
+  "path": "asr/wav/SSB07360015_lp1500.wav",
+  "ref": "但是我发现不少的组织没有调整它们的备份方案",
+  "sha256": "d64a3f07c4b6bb2842bcc32be9422d20b3f834aeee2413c07a37208f124f1238",
+  "sec": 5.154875,
+  "speaker": "SSB0736",
+  "condition": "lp1500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360015_lp800",
+  "path": "asr/wav/SSB07360015_lp800.wav",
+  "ref": "但是我发现不少的组织没有调整它们的备份方案",
+  "sha256": "d21f5d577a7eb229aaca8883b35bb061c8972b10564d3f57e57c1b8c343202ab",
+  "sec": 5.154875,
+  "speaker": "SSB0736",
+  "condition": "lp800"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360015_noise20",
+  "path": "asr/wav/SSB07360015_noise20.wav",
+  "ref": "但是我发现不少的组织没有调整它们的备份方案",
+  "sha256": "3b3e0b86a5286082ae915fbbc9e14ba24ee5d6ec2ae43b20aa0a3480b404882d",
+  "sec": 5.154875,
+  "speaker": "SSB0736",
+  "condition": "noise20"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360015_noise10",
+  "path": "asr/wav/SSB07360015_noise10.wav",
+  "ref": "但是我发现不少的组织没有调整它们的备份方案",
+  "sha256": "d7fba88dfad5ae45750d0a8812ecb7a5c0115af842a56087fe15e894c96e7af3",
+  "sec": 5.154875,
+  "speaker": "SSB0736",
+  "condition": "noise10"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360015_noise0",
+  "path": "asr/wav/SSB07360015_noise0.wav",
+  "ref": "但是我发现不少的组织没有调整它们的备份方案",
+  "sha256": "b58562a5529824c67f19ac722be536e028552f21208ca3a3d28dcc4b9e5e6099",
+  "sec": 5.154875,
+  "speaker": "SSB0736",
+  "condition": "noise0"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360015_gap200",
+  "path": "asr/wav/SSB07360015_gap200.wav",
+  "ref": "但是我发现不少的组织没有调整它们的备份方案",
+  "sha256": "5db61f8810a7b2c719d75682046a2cfcdb955a32bb412d8c5c0d13ec0ad5d249",
+  "sec": 5.354875,
+  "speaker": "SSB0736",
+  "condition": "gap200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360015_gap500",
+  "path": "asr/wav/SSB07360015_gap500.wav",
+  "ref": "但是我发现不少的组织没有调整它们的备份方案",
+  "sha256": "4c667b7dd0a8bacd12673b2eb4cd056620de52d6a9e0347a247da5ff36378850",
+  "sec": 5.654875,
+  "speaker": "SSB0736",
+  "condition": "gap500"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360015_gap900",
+  "path": "asr/wav/SSB07360015_gap900.wav",
+  "ref": "但是我发现不少的组织没有调整它们的备份方案",
+  "sha256": "00b62838208e2d2fca78961c0d8bc4d2bf087e57df2bee964d86f767e06eeeac",
+  "sec": 6.054875,
+  "speaker": "SSB0736",
+  "condition": "gap900"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360015_drop80",
+  "path": "asr/wav/SSB07360015_drop80.wav",
+  "ref": "但是我发现不少的组织没有调整它们的备份方案",
+  "sha256": "7f6e7044df4610ba786040adac7fbeec95b3c9f678a99bf383a39775f43d77b6",
+  "sec": 5.154875,
+  "speaker": "SSB0736",
+  "condition": "drop80"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360015_drop200",
+  "path": "asr/wav/SSB07360015_drop200.wav",
+  "ref": "但是我发现不少的组织没有调整它们的备份方案",
+  "sha256": "35b9160226a759d5b455de3b9a1338540f3f969d2e5d47b2c848c43b8df2b177",
+  "sec": 5.154875,
+  "speaker": "SSB0736",
+  "condition": "drop200"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360015_multi_gap",
+  "path": "asr/wav/SSB07360015_multi_gap.wav",
+  "ref": "但是我发现不少的组织没有调整它们的备份方案",
+  "sha256": "ae4514fb15685ec623c11fa7196b7617fab586d55e9628b7b989dea501cec70d",
+  "sec": 6.054875,
+  "speaker": "SSB0736",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "dev",
+  "id": "SSB07360015_mixed",
+  "path": "asr/wav/SSB07360015_mixed.wav",
+  "ref": "但是我发现不少的组织没有调整它们的备份方案",
+  "sha256": "f03304f1b6300626182099ea15e7727820ea6392af6e41e70b0ea67e65b26977",
+  "sec": 5.654875,
+  "speaker": "SSB0736",
+  "condition": "mixed"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460029_clean",
+  "path": "asr/wav/SSB07460029_clean.wav",
+  "ref": "公共健康机关完全忽略了汤米的话",
+  "sha256": "700277529b256848029ed59835d9ddeef6b897c8c95995a03ef4af178b5c4f44",
+  "sec": 3.3576875,
+  "speaker": "SSB0746",
+  "condition": "clean"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460029_lp3400",
+  "path": "asr/wav/SSB07460029_lp3400.wav",
+  "ref": "公共健康机关完全忽略了汤米的话",
+  "sha256": "fb1701373091ea9570ab6dfddec6f37f5198f5fabffefa575356a48aa7771417",
+  "sec": 3.3576875,
+  "speaker": "SSB0746",
+  "condition": "lp3400"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460029_lp1500",
+  "path": "asr/wav/SSB07460029_lp1500.wav",
+  "ref": "公共健康机关完全忽略了汤米的话",
+  "sha256": "2c95747392294e157c3e8cf46e50a85214ff864f54da8bf68c4fc26ad399330c",
+  "sec": 3.3576875,
+  "speaker": "SSB0746",
+  "condition": "lp1500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460029_lp800",
+  "path": "asr/wav/SSB07460029_lp800.wav",
+  "ref": "公共健康机关完全忽略了汤米的话",
+  "sha256": "334555f032678098e548fb9d0066ee5a203e35f8640841a7e59cd208251e8b4e",
+  "sec": 3.3576875,
+  "speaker": "SSB0746",
+  "condition": "lp800"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460029_noise20",
+  "path": "asr/wav/SSB07460029_noise20.wav",
+  "ref": "公共健康机关完全忽略了汤米的话",
+  "sha256": "8b29fc5b3120137b168ea4061c947e4f2174576a1c95c8c13468e8054ab167f6",
+  "sec": 3.3576875,
+  "speaker": "SSB0746",
+  "condition": "noise20"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460029_noise10",
+  "path": "asr/wav/SSB07460029_noise10.wav",
+  "ref": "公共健康机关完全忽略了汤米的话",
+  "sha256": "d88a29c0fb67da47ad6df8c6d8b9306d0c89f480837a7a0fb16525fdd62853f2",
+  "sec": 3.3576875,
+  "speaker": "SSB0746",
+  "condition": "noise10"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460029_noise0",
+  "path": "asr/wav/SSB07460029_noise0.wav",
+  "ref": "公共健康机关完全忽略了汤米的话",
+  "sha256": "2d78fe545f43f9ccb2e7dac1703acf5d9e188ef73ec5b324b98f8fb3a72caed7",
+  "sec": 3.3576875,
+  "speaker": "SSB0746",
+  "condition": "noise0"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460029_gap200",
+  "path": "asr/wav/SSB07460029_gap200.wav",
+  "ref": "公共健康机关完全忽略了汤米的话",
+  "sha256": "9ef1dbe8a778d80b975d19382099f439f743a0bfd05c24552d3a73f126f8cc94",
+  "sec": 3.5576875,
+  "speaker": "SSB0746",
+  "condition": "gap200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460029_gap500",
+  "path": "asr/wav/SSB07460029_gap500.wav",
+  "ref": "公共健康机关完全忽略了汤米的话",
+  "sha256": "64fd1e62b3052a19ae48d4534b6e2c1ae97f3cabb7edae135b9c6d4f001e732d",
+  "sec": 3.8576875,
+  "speaker": "SSB0746",
+  "condition": "gap500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460029_gap900",
+  "path": "asr/wav/SSB07460029_gap900.wav",
+  "ref": "公共健康机关完全忽略了汤米的话",
+  "sha256": "f2b950a39e31fad860346b815ec17141fc478f9abe6bc5ecdf360c6762b6b603",
+  "sec": 4.2576875,
+  "speaker": "SSB0746",
+  "condition": "gap900"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460029_drop80",
+  "path": "asr/wav/SSB07460029_drop80.wav",
+  "ref": "公共健康机关完全忽略了汤米的话",
+  "sha256": "270fe58da6ed8cff80f8a16316c1eecf536adca9aa0a5a7602e1c1e6eceef14b",
+  "sec": 3.3576875,
+  "speaker": "SSB0746",
+  "condition": "drop80"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460029_drop200",
+  "path": "asr/wav/SSB07460029_drop200.wav",
+  "ref": "公共健康机关完全忽略了汤米的话",
+  "sha256": "a057544a2aedd60fc47c908e56c8f30f7dc4bbe5bca871a9f3cf630a4be045bb",
+  "sec": 3.3576875,
+  "speaker": "SSB0746",
+  "condition": "drop200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460029_multi_gap",
+  "path": "asr/wav/SSB07460029_multi_gap.wav",
+  "ref": "公共健康机关完全忽略了汤米的话",
+  "sha256": "9866d92bc17d6f1d2cfd59232e00115b771c2dcc5bace4fc8d510711af1c43d2",
+  "sec": 4.2576875,
+  "speaker": "SSB0746",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460029_mixed",
+  "path": "asr/wav/SSB07460029_mixed.wav",
+  "ref": "公共健康机关完全忽略了汤米的话",
+  "sha256": "a66fe370c96d6adc79cfd678e475e5d86114f86d351683fc0ff51641511a54e8",
+  "sec": 3.8576875,
+  "speaker": "SSB0746",
+  "condition": "mixed"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460446_clean",
+  "path": "asr/wav/SSB07460446_clean.wav",
+  "ref": "你就坦白点儿吧",
+  "sha256": "0849c2386b3f53b364e5b25a9a06112e733a1d7f2491c733bd9d41181c139d55",
+  "sec": 1.5824375,
+  "speaker": "SSB0746",
+  "condition": "clean"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460446_lp3400",
+  "path": "asr/wav/SSB07460446_lp3400.wav",
+  "ref": "你就坦白点儿吧",
+  "sha256": "9744140656b6fd350e9b6778886a63915fa9d1d54b6d68cb87cb1a028e4e41e6",
+  "sec": 1.5824375,
+  "speaker": "SSB0746",
+  "condition": "lp3400"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460446_lp1500",
+  "path": "asr/wav/SSB07460446_lp1500.wav",
+  "ref": "你就坦白点儿吧",
+  "sha256": "5225dd665ef187149087ee75810aca1620630fd775fb08f51fd924302556e4fc",
+  "sec": 1.5824375,
+  "speaker": "SSB0746",
+  "condition": "lp1500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460446_lp800",
+  "path": "asr/wav/SSB07460446_lp800.wav",
+  "ref": "你就坦白点儿吧",
+  "sha256": "ce1fb3efe952a780dabc21c9e0439b93e7a25de31c4dab52b76dd5ed5dee628a",
+  "sec": 1.5824375,
+  "speaker": "SSB0746",
+  "condition": "lp800"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460446_noise20",
+  "path": "asr/wav/SSB07460446_noise20.wav",
+  "ref": "你就坦白点儿吧",
+  "sha256": "f24d6d3b51d814987b5590b2ea0fbee29ba5e55c9e65997a842c151586afd281",
+  "sec": 1.5824375,
+  "speaker": "SSB0746",
+  "condition": "noise20"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460446_noise10",
+  "path": "asr/wav/SSB07460446_noise10.wav",
+  "ref": "你就坦白点儿吧",
+  "sha256": "5a1ed4349a159ad49b59701ed25a1ab11e203fdee22765859e6f5a02905ba9fc",
+  "sec": 1.5824375,
+  "speaker": "SSB0746",
+  "condition": "noise10"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460446_noise0",
+  "path": "asr/wav/SSB07460446_noise0.wav",
+  "ref": "你就坦白点儿吧",
+  "sha256": "278f7ebf2a33fbff193099f246f2cef732000dedb887be594b7a5154f852d734",
+  "sec": 1.5824375,
+  "speaker": "SSB0746",
+  "condition": "noise0"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460446_gap200",
+  "path": "asr/wav/SSB07460446_gap200.wav",
+  "ref": "你就坦白点儿吧",
+  "sha256": "210f5faa9c39e8ac21acb269c5ac939ed9def95a2ea34d7a379d6972da8802a4",
+  "sec": 1.7824375,
+  "speaker": "SSB0746",
+  "condition": "gap200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460446_gap500",
+  "path": "asr/wav/SSB07460446_gap500.wav",
+  "ref": "你就坦白点儿吧",
+  "sha256": "3dddb9df55b8ee4c0e7c5e29c610438b248fa9958163c3bece3c474b9515824f",
+  "sec": 2.0824375,
+  "speaker": "SSB0746",
+  "condition": "gap500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460446_gap900",
+  "path": "asr/wav/SSB07460446_gap900.wav",
+  "ref": "你就坦白点儿吧",
+  "sha256": "52345ce2c23f59f9877c4e37d9f4acf5a0157014bc79a03b324b1d7450bd63e0",
+  "sec": 2.4824375,
+  "speaker": "SSB0746",
+  "condition": "gap900"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460446_drop80",
+  "path": "asr/wav/SSB07460446_drop80.wav",
+  "ref": "你就坦白点儿吧",
+  "sha256": "7cdb5888092b858138a5c8fa1d99b21752df2f890a579af2831966505754c716",
+  "sec": 1.5824375,
+  "speaker": "SSB0746",
+  "condition": "drop80"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460446_drop200",
+  "path": "asr/wav/SSB07460446_drop200.wav",
+  "ref": "你就坦白点儿吧",
+  "sha256": "e1309e58450e4603fa707abce1923cfaedb35f7439e5d35b9e2204edefed1877",
+  "sec": 1.5824375,
+  "speaker": "SSB0746",
+  "condition": "drop200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460446_multi_gap",
+  "path": "asr/wav/SSB07460446_multi_gap.wav",
+  "ref": "你就坦白点儿吧",
+  "sha256": "c16f04ba460eab986ccd1a20dc12b5b78b9e4617dcbf8fd819d9415bfa3c0189",
+  "sec": 2.4824375,
+  "speaker": "SSB0746",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07460446_mixed",
+  "path": "asr/wav/SSB07460446_mixed.wav",
+  "ref": "你就坦白点儿吧",
+  "sha256": "360287eaaabda2ed08fc2985b4bbbd56fe377c8f1ae756c59bcfbbdafeeaf852",
+  "sec": 2.0824375,
+  "speaker": "SSB0746",
+  "condition": "mixed"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490091_clean",
+  "path": "asr/wav/SSB07490091_clean.wav",
+  "ref": "多家机构仍预测公司在二零一六年有望迎来业绩拐点",
+  "sha256": "4b837b69a8ce11a2388bffb02d26788b3339becaa2cb14695fb232606ae5cca5",
+  "sec": 6.4400625,
+  "speaker": "SSB0749",
+  "condition": "clean"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490091_lp3400",
+  "path": "asr/wav/SSB07490091_lp3400.wav",
+  "ref": "多家机构仍预测公司在二零一六年有望迎来业绩拐点",
+  "sha256": "43de2b392bd7a4a01acd397645ebd4131be57277f71ae948e750cbe8d0472c6c",
+  "sec": 6.4400625,
+  "speaker": "SSB0749",
+  "condition": "lp3400"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490091_lp1500",
+  "path": "asr/wav/SSB07490091_lp1500.wav",
+  "ref": "多家机构仍预测公司在二零一六年有望迎来业绩拐点",
+  "sha256": "e18dddcb230e682956dc5a6dfa0fd53a836b12daa5d54a354a2e7e47acfa188f",
+  "sec": 6.4400625,
+  "speaker": "SSB0749",
+  "condition": "lp1500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490091_lp800",
+  "path": "asr/wav/SSB07490091_lp800.wav",
+  "ref": "多家机构仍预测公司在二零一六年有望迎来业绩拐点",
+  "sha256": "2ab9684345e950aecfd67dc26eaf25e86fdac6209b9e7367b4e2339572edb5d3",
+  "sec": 6.4400625,
+  "speaker": "SSB0749",
+  "condition": "lp800"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490091_noise20",
+  "path": "asr/wav/SSB07490091_noise20.wav",
+  "ref": "多家机构仍预测公司在二零一六年有望迎来业绩拐点",
+  "sha256": "1049f94b5e428d8c29cb425030ef1f0bc560def0756ddaaf48155cf7592d207c",
+  "sec": 6.4400625,
+  "speaker": "SSB0749",
+  "condition": "noise20"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490091_noise10",
+  "path": "asr/wav/SSB07490091_noise10.wav",
+  "ref": "多家机构仍预测公司在二零一六年有望迎来业绩拐点",
+  "sha256": "81256bf4241f81250ff0cbbcc63a74270860c7df7c487547a4e5d51c51121d2b",
+  "sec": 6.4400625,
+  "speaker": "SSB0749",
+  "condition": "noise10"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490091_noise0",
+  "path": "asr/wav/SSB07490091_noise0.wav",
+  "ref": "多家机构仍预测公司在二零一六年有望迎来业绩拐点",
+  "sha256": "d8ba0977233e823b03d38903d811c596528ac515d78f33efb003582f22901189",
+  "sec": 6.4400625,
+  "speaker": "SSB0749",
+  "condition": "noise0"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490091_gap200",
+  "path": "asr/wav/SSB07490091_gap200.wav",
+  "ref": "多家机构仍预测公司在二零一六年有望迎来业绩拐点",
+  "sha256": "40c9521f60f071fdd82af5acfdec3e2c0544ea663abe6f9fdb7840b4374bf78f",
+  "sec": 6.6400625,
+  "speaker": "SSB0749",
+  "condition": "gap200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490091_gap500",
+  "path": "asr/wav/SSB07490091_gap500.wav",
+  "ref": "多家机构仍预测公司在二零一六年有望迎来业绩拐点",
+  "sha256": "fcdfeb25d66436dcf24f867c6c86ef8a0bc3339746c267a9070b888d7c73e18b",
+  "sec": 6.9400625,
+  "speaker": "SSB0749",
+  "condition": "gap500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490091_gap900",
+  "path": "asr/wav/SSB07490091_gap900.wav",
+  "ref": "多家机构仍预测公司在二零一六年有望迎来业绩拐点",
+  "sha256": "ae35d5e68ae1b239ed16e0865e37775d8b862f89820da9fc73711db3837c9a59",
+  "sec": 7.3400625,
+  "speaker": "SSB0749",
+  "condition": "gap900"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490091_drop80",
+  "path": "asr/wav/SSB07490091_drop80.wav",
+  "ref": "多家机构仍预测公司在二零一六年有望迎来业绩拐点",
+  "sha256": "8db967550115470c99e00242beccbc7bbd0d88c0fa9c8bb246f559dc5117b487",
+  "sec": 6.4400625,
+  "speaker": "SSB0749",
+  "condition": "drop80"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490091_drop200",
+  "path": "asr/wav/SSB07490091_drop200.wav",
+  "ref": "多家机构仍预测公司在二零一六年有望迎来业绩拐点",
+  "sha256": "514b1ef8ce20a6cc8e2f86b04c3451c2a06f19149623432c1ea85c87d3aec9e9",
+  "sec": 6.4400625,
+  "speaker": "SSB0749",
+  "condition": "drop200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490091_multi_gap",
+  "path": "asr/wav/SSB07490091_multi_gap.wav",
+  "ref": "多家机构仍预测公司在二零一六年有望迎来业绩拐点",
+  "sha256": "ba9a9de565c3c2b50a1679dd4e0214f82eea5c9839d57d25efae98f0a44d9dc9",
+  "sec": 7.3400625,
+  "speaker": "SSB0749",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490091_mixed",
+  "path": "asr/wav/SSB07490091_mixed.wav",
+  "ref": "多家机构仍预测公司在二零一六年有望迎来业绩拐点",
+  "sha256": "0390e7a94e5dfd66d5ecac64e12afc1ac1854142114bba787117785372c948ad",
+  "sec": 6.9400625,
+  "speaker": "SSB0749",
+  "condition": "mixed"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490027_clean",
+  "path": "asr/wav/SSB07490027_clean.wav",
+  "ref": "我们也承揽客户来料和来样加工零件和辅件",
+  "sha256": "02e0e27829b9d2c032bb317afb8adbe589fc3b4a518ad9706a4001654468a08e",
+  "sec": 6.350125,
+  "speaker": "SSB0749",
+  "condition": "clean"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490027_lp3400",
+  "path": "asr/wav/SSB07490027_lp3400.wav",
+  "ref": "我们也承揽客户来料和来样加工零件和辅件",
+  "sha256": "22960a9d2597d40abe01b667c6c10708eaad134685bcef837fb4c9aa480611e6",
+  "sec": 6.350125,
+  "speaker": "SSB0749",
+  "condition": "lp3400"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490027_lp1500",
+  "path": "asr/wav/SSB07490027_lp1500.wav",
+  "ref": "我们也承揽客户来料和来样加工零件和辅件",
+  "sha256": "dcbf2bd4ab7bad317ae6f22246d2bb4e65eba43153c29a4279fb32892b82afc7",
+  "sec": 6.350125,
+  "speaker": "SSB0749",
+  "condition": "lp1500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490027_lp800",
+  "path": "asr/wav/SSB07490027_lp800.wav",
+  "ref": "我们也承揽客户来料和来样加工零件和辅件",
+  "sha256": "7658c0452fd3f8efa4930a83c0c07dca352f9187ab9909729762f74a9b430a53",
+  "sec": 6.350125,
+  "speaker": "SSB0749",
+  "condition": "lp800"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490027_noise20",
+  "path": "asr/wav/SSB07490027_noise20.wav",
+  "ref": "我们也承揽客户来料和来样加工零件和辅件",
+  "sha256": "c6c4a9d2a8662a8a816381fec3b27323e3672f934640d5cf4bd329e07fd39b98",
+  "sec": 6.350125,
+  "speaker": "SSB0749",
+  "condition": "noise20"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490027_noise10",
+  "path": "asr/wav/SSB07490027_noise10.wav",
+  "ref": "我们也承揽客户来料和来样加工零件和辅件",
+  "sha256": "c6997e91d0caf3c3432a5a1fb843d834c2a9300b38f464efa00f850728f31d14",
+  "sec": 6.350125,
+  "speaker": "SSB0749",
+  "condition": "noise10"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490027_noise0",
+  "path": "asr/wav/SSB07490027_noise0.wav",
+  "ref": "我们也承揽客户来料和来样加工零件和辅件",
+  "sha256": "2354ba50f0b9d79a2f034f801c0ab7243c007afa38c65802e222c2e9c5bb6baa",
+  "sec": 6.350125,
+  "speaker": "SSB0749",
+  "condition": "noise0"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490027_gap200",
+  "path": "asr/wav/SSB07490027_gap200.wav",
+  "ref": "我们也承揽客户来料和来样加工零件和辅件",
+  "sha256": "1ae9448366de9308aac1ca5e249f3583faf950bdd54134db25a4f7a4982c7d45",
+  "sec": 6.550125,
+  "speaker": "SSB0749",
+  "condition": "gap200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490027_gap500",
+  "path": "asr/wav/SSB07490027_gap500.wav",
+  "ref": "我们也承揽客户来料和来样加工零件和辅件",
+  "sha256": "f6b7c991c2449f9ebc6d273f858fa3c55f471d1dc7cebcbdf71f2a1f19b926e6",
+  "sec": 6.850125,
+  "speaker": "SSB0749",
+  "condition": "gap500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490027_gap900",
+  "path": "asr/wav/SSB07490027_gap900.wav",
+  "ref": "我们也承揽客户来料和来样加工零件和辅件",
+  "sha256": "79188c0bca9b70a4f27b8faad6afbb0ecbd0a62787caa23bce67127996b0b845",
+  "sec": 7.250125,
+  "speaker": "SSB0749",
+  "condition": "gap900"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490027_drop80",
+  "path": "asr/wav/SSB07490027_drop80.wav",
+  "ref": "我们也承揽客户来料和来样加工零件和辅件",
+  "sha256": "524900696d00b2df9a9acec133ea0ee7ada6d5952b6ea09fbc2c4b322b4b0bd9",
+  "sec": 6.350125,
+  "speaker": "SSB0749",
+  "condition": "drop80"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490027_drop200",
+  "path": "asr/wav/SSB07490027_drop200.wav",
+  "ref": "我们也承揽客户来料和来样加工零件和辅件",
+  "sha256": "847a788e9cccf7cb001ef5ffaeb1f0a909bb2b398059a40e7beccbf46026cf43",
+  "sec": 6.350125,
+  "speaker": "SSB0749",
+  "condition": "drop200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490027_multi_gap",
+  "path": "asr/wav/SSB07490027_multi_gap.wav",
+  "ref": "我们也承揽客户来料和来样加工零件和辅件",
+  "sha256": "99e6ec359d856de1e1cf04b20f913e089c14119c6ac8b2636ebf60b48929d9d3",
+  "sec": 7.250125,
+  "speaker": "SSB0749",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB07490027_mixed",
+  "path": "asr/wav/SSB07490027_mixed.wav",
+  "ref": "我们也承揽客户来料和来样加工零件和辅件",
+  "sha256": "66751a4cb6f0bd9b9bd6eed1551adb528e71e97a2fe2e6d075f0d959a185a872",
+  "sec": 6.850125,
+  "speaker": "SSB0749",
+  "condition": "mixed"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070406_clean",
+  "path": "asr/wav/SSB04070406_clean.wav",
+  "ref": "挺好玩儿的吧",
+  "sha256": "584b7aa83991aacddfa58ac828d5ae526932e0f196d7b14bc5d11a028bea9ff0",
+  "sec": 1.3776875,
+  "speaker": "SSB0407",
+  "condition": "clean"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070406_lp3400",
+  "path": "asr/wav/SSB04070406_lp3400.wav",
+  "ref": "挺好玩儿的吧",
+  "sha256": "af1f449bfac8bb99773034d7794f4c0deb9cd609d2320a8a1d3d51ae34368cc5",
+  "sec": 1.3776875,
+  "speaker": "SSB0407",
+  "condition": "lp3400"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070406_lp1500",
+  "path": "asr/wav/SSB04070406_lp1500.wav",
+  "ref": "挺好玩儿的吧",
+  "sha256": "868a2c96542c06776e36f61bc174b506a024c0806528b252107c8d636f66a40f",
+  "sec": 1.3776875,
+  "speaker": "SSB0407",
+  "condition": "lp1500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070406_lp800",
+  "path": "asr/wav/SSB04070406_lp800.wav",
+  "ref": "挺好玩儿的吧",
+  "sha256": "116eddfda7381f5189077375921581d1b6c1dd861117ec82824c4d0b0446aee1",
+  "sec": 1.3776875,
+  "speaker": "SSB0407",
+  "condition": "lp800"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070406_noise20",
+  "path": "asr/wav/SSB04070406_noise20.wav",
+  "ref": "挺好玩儿的吧",
+  "sha256": "09c09f1ed25dc2ec8ea105c0c9b2e88bc1c54f8f504131dca7f2bf621b547c78",
+  "sec": 1.3776875,
+  "speaker": "SSB0407",
+  "condition": "noise20"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070406_noise10",
+  "path": "asr/wav/SSB04070406_noise10.wav",
+  "ref": "挺好玩儿的吧",
+  "sha256": "ab886a6dcbcc074d1de9af1029ca5c4e9eb4079704128dd8cc3a8399677d0167",
+  "sec": 1.3776875,
+  "speaker": "SSB0407",
+  "condition": "noise10"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070406_noise0",
+  "path": "asr/wav/SSB04070406_noise0.wav",
+  "ref": "挺好玩儿的吧",
+  "sha256": "529e441301fd826c441ce8760074e908380963be5eb60bf0fb5ff41c8bc0cd7c",
+  "sec": 1.3776875,
+  "speaker": "SSB0407",
+  "condition": "noise0"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070406_gap200",
+  "path": "asr/wav/SSB04070406_gap200.wav",
+  "ref": "挺好玩儿的吧",
+  "sha256": "763a0a50f7c138122ce83634d8e43371ed9a99d102a46ab61f05e3941ddef0cd",
+  "sec": 1.5776875,
+  "speaker": "SSB0407",
+  "condition": "gap200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070406_gap500",
+  "path": "asr/wav/SSB04070406_gap500.wav",
+  "ref": "挺好玩儿的吧",
+  "sha256": "5fdb598162320620808881be9732ea43fd1861a12a28da9d8800004500571fd5",
+  "sec": 1.8776875,
+  "speaker": "SSB0407",
+  "condition": "gap500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070406_gap900",
+  "path": "asr/wav/SSB04070406_gap900.wav",
+  "ref": "挺好玩儿的吧",
+  "sha256": "4890b322f0add05f0889518cac939382f6771968f438921e02570631da6d5b47",
+  "sec": 2.2776875,
+  "speaker": "SSB0407",
+  "condition": "gap900"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070406_drop80",
+  "path": "asr/wav/SSB04070406_drop80.wav",
+  "ref": "挺好玩儿的吧",
+  "sha256": "3ea32b74bd2eb8e0af0c3254e386e8403c9db93b10448b3e872b6b94c5620aca",
+  "sec": 1.3776875,
+  "speaker": "SSB0407",
+  "condition": "drop80"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070406_drop200",
+  "path": "asr/wav/SSB04070406_drop200.wav",
+  "ref": "挺好玩儿的吧",
+  "sha256": "8c481d04ad8bc5c6accd0aed6be2c94b267eb7e1624e672f9832b4af9d81afc2",
+  "sec": 1.3776875,
+  "speaker": "SSB0407",
+  "condition": "drop200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070406_multi_gap",
+  "path": "asr/wav/SSB04070406_multi_gap.wav",
+  "ref": "挺好玩儿的吧",
+  "sha256": "eb842fe91c33a1f58812ba07d4cf6e10e854bb382f9544b2c93eb288f78480fa",
+  "sec": 2.2776875,
+  "speaker": "SSB0407",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070406_mixed",
+  "path": "asr/wav/SSB04070406_mixed.wav",
+  "ref": "挺好玩儿的吧",
+  "sha256": "e419b15e40e3c0f03904a9e7d1165cce9dfc21d518c01e72487cfa58610a6b8d",
+  "sec": 1.8776875,
+  "speaker": "SSB0407",
+  "condition": "mixed"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070045_clean",
+  "path": "asr/wav/SSB04070045_clean.wav",
+  "ref": "你觉得冷吗",
+  "sha256": "bd8604736e4d127f73f2b58e84b849d9bfd90769bf7faf0ef188c14c5fda66ab",
+  "sec": 1.5049375,
+  "speaker": "SSB0407",
+  "condition": "clean"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070045_lp3400",
+  "path": "asr/wav/SSB04070045_lp3400.wav",
+  "ref": "你觉得冷吗",
+  "sha256": "db9df1a11255fb73a0abfd4b1580d37c06b48e6f5ba0b369e7264d7c7c140832",
+  "sec": 1.5049375,
+  "speaker": "SSB0407",
+  "condition": "lp3400"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070045_lp1500",
+  "path": "asr/wav/SSB04070045_lp1500.wav",
+  "ref": "你觉得冷吗",
+  "sha256": "cd2fae849bd238a6a8b11b3a62f9c6b75b36af5ee797281c1d362656ba1a4c47",
+  "sec": 1.5049375,
+  "speaker": "SSB0407",
+  "condition": "lp1500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070045_lp800",
+  "path": "asr/wav/SSB04070045_lp800.wav",
+  "ref": "你觉得冷吗",
+  "sha256": "ba4a598ca23dbc919811c9ce27fbc13079647861e2b57d379637a8aa6d2895f5",
+  "sec": 1.5049375,
+  "speaker": "SSB0407",
+  "condition": "lp800"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070045_noise20",
+  "path": "asr/wav/SSB04070045_noise20.wav",
+  "ref": "你觉得冷吗",
+  "sha256": "5b90693d47a2a4d6ea4d99401ab8f0d9cb1881d61421ce6ad33b794ad562fbf7",
+  "sec": 1.5049375,
+  "speaker": "SSB0407",
+  "condition": "noise20"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070045_noise10",
+  "path": "asr/wav/SSB04070045_noise10.wav",
+  "ref": "你觉得冷吗",
+  "sha256": "bf0f1c6bea1de6e9676d9b202cd3f1a65bc9203a46abd441ffc82f2a92263173",
+  "sec": 1.5049375,
+  "speaker": "SSB0407",
+  "condition": "noise10"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070045_noise0",
+  "path": "asr/wav/SSB04070045_noise0.wav",
+  "ref": "你觉得冷吗",
+  "sha256": "3d4b92143245e6fcf5b7dc421b8b121166bdfbbb72292bf8c40c795160d95b4b",
+  "sec": 1.5049375,
+  "speaker": "SSB0407",
+  "condition": "noise0"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070045_gap200",
+  "path": "asr/wav/SSB04070045_gap200.wav",
+  "ref": "你觉得冷吗",
+  "sha256": "c337bd675541c7370561a8c7d97f72088f870e8e86d873f4ee900d60e911a58e",
+  "sec": 1.7049375,
+  "speaker": "SSB0407",
+  "condition": "gap200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070045_gap500",
+  "path": "asr/wav/SSB04070045_gap500.wav",
+  "ref": "你觉得冷吗",
+  "sha256": "02e6c18f2f7e30ef00588700aca97ffcb15050618a4cb514309fbb129fd3768e",
+  "sec": 2.0049375,
+  "speaker": "SSB0407",
+  "condition": "gap500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070045_gap900",
+  "path": "asr/wav/SSB04070045_gap900.wav",
+  "ref": "你觉得冷吗",
+  "sha256": "95239260f8c669892bdd59e9e2f13946a453945706c5d709712a56d943f52384",
+  "sec": 2.4049375,
+  "speaker": "SSB0407",
+  "condition": "gap900"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070045_drop80",
+  "path": "asr/wav/SSB04070045_drop80.wav",
+  "ref": "你觉得冷吗",
+  "sha256": "e860ef732a8da067136a4f2f69244d68c64d962ba3fc040401a0c5b15c6e4b78",
+  "sec": 1.5049375,
+  "speaker": "SSB0407",
+  "condition": "drop80"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070045_drop200",
+  "path": "asr/wav/SSB04070045_drop200.wav",
+  "ref": "你觉得冷吗",
+  "sha256": "705f435b0067b2e6aa6deed5f378ae46d9d7663968e7f2c582e52f9983c9dd4b",
+  "sec": 1.5049375,
+  "speaker": "SSB0407",
+  "condition": "drop200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070045_multi_gap",
+  "path": "asr/wav/SSB04070045_multi_gap.wav",
+  "ref": "你觉得冷吗",
+  "sha256": "78ae3adfddd16dfadd1b75ab476548e70202f4758c5035e2b1683d235c8983de",
+  "sec": 2.4049375,
+  "speaker": "SSB0407",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04070045_mixed",
+  "path": "asr/wav/SSB04070045_mixed.wav",
+  "ref": "你觉得冷吗",
+  "sha256": "794686293729a39acadc1f7ec2e45435606f4336567d2ffae180f186aa5a0ffc",
+  "sec": 2.0049375,
+  "speaker": "SSB0407",
+  "condition": "mixed"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390365_clean",
+  "path": "asr/wav/SSB01390365_clean.wav",
+  "ref": "电脑很干净",
+  "sha256": "3b1fdae9db71831a601c2ffe1978aa0e9ee0d7640499eb10ef8b1f7423f24a16",
+  "sec": 1.5866875,
+  "speaker": "SSB0139",
+  "condition": "clean"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390365_lp3400",
+  "path": "asr/wav/SSB01390365_lp3400.wav",
+  "ref": "电脑很干净",
+  "sha256": "b95d92201e68546b598701fcede822aa4b0656e324e86c58dabf949aabe62e01",
+  "sec": 1.5866875,
+  "speaker": "SSB0139",
+  "condition": "lp3400"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390365_lp1500",
+  "path": "asr/wav/SSB01390365_lp1500.wav",
+  "ref": "电脑很干净",
+  "sha256": "387062b306658195b51ce29b8cba1c29d05bbee88220b7047cc6c67812ef8b04",
+  "sec": 1.5866875,
+  "speaker": "SSB0139",
+  "condition": "lp1500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390365_lp800",
+  "path": "asr/wav/SSB01390365_lp800.wav",
+  "ref": "电脑很干净",
+  "sha256": "4d6d050ad2d96a3d1ff8034524a94496883ec3af7e765cf042178974fd770e1c",
+  "sec": 1.5866875,
+  "speaker": "SSB0139",
+  "condition": "lp800"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390365_noise20",
+  "path": "asr/wav/SSB01390365_noise20.wav",
+  "ref": "电脑很干净",
+  "sha256": "4a796d16c780a50041ef825cfc86c9415af6d30ec416150578a19b504f7345ee",
+  "sec": 1.5866875,
+  "speaker": "SSB0139",
+  "condition": "noise20"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390365_noise10",
+  "path": "asr/wav/SSB01390365_noise10.wav",
+  "ref": "电脑很干净",
+  "sha256": "871f9bf8c2586f75f3396c7493dd0bebc9902712f85cb3137579999b2354cbca",
+  "sec": 1.5866875,
+  "speaker": "SSB0139",
+  "condition": "noise10"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390365_noise0",
+  "path": "asr/wav/SSB01390365_noise0.wav",
+  "ref": "电脑很干净",
+  "sha256": "21458f05ab6cd13e7406c4689708c61d5aec07cad49a19e5e3f9549d29525e05",
+  "sec": 1.5866875,
+  "speaker": "SSB0139",
+  "condition": "noise0"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390365_gap200",
+  "path": "asr/wav/SSB01390365_gap200.wav",
+  "ref": "电脑很干净",
+  "sha256": "af9da828ddeaeb9023e13994f403a3aa08374fb78a0311f300a94ef4d1141bf3",
+  "sec": 1.7866875,
+  "speaker": "SSB0139",
+  "condition": "gap200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390365_gap500",
+  "path": "asr/wav/SSB01390365_gap500.wav",
+  "ref": "电脑很干净",
+  "sha256": "629e101982674605927d3053bdd4732dbd309e016b90103f5b9a55bb80da8fba",
+  "sec": 2.0866875,
+  "speaker": "SSB0139",
+  "condition": "gap500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390365_gap900",
+  "path": "asr/wav/SSB01390365_gap900.wav",
+  "ref": "电脑很干净",
+  "sha256": "bb464c0a66247e81694e1f5f000a5df759a2a2b0cae08eed6cc6758155b0eeee",
+  "sec": 2.4866875,
+  "speaker": "SSB0139",
+  "condition": "gap900"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390365_drop80",
+  "path": "asr/wav/SSB01390365_drop80.wav",
+  "ref": "电脑很干净",
+  "sha256": "0e9e957837857f8bd6ff48032de3d155b4f4e6de3bbac5126eb501c059a0eb5a",
+  "sec": 1.5866875,
+  "speaker": "SSB0139",
+  "condition": "drop80"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390365_drop200",
+  "path": "asr/wav/SSB01390365_drop200.wav",
+  "ref": "电脑很干净",
+  "sha256": "c73445a70faa5728dd74302a3c5f05a409e09337270c2fa25553bd01a8df7899",
+  "sec": 1.5866875,
+  "speaker": "SSB0139",
+  "condition": "drop200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390365_multi_gap",
+  "path": "asr/wav/SSB01390365_multi_gap.wav",
+  "ref": "电脑很干净",
+  "sha256": "ae458c8751e36ff74950e11f5100da7aa344941f2b529ad23f6d08a3c188b99f",
+  "sec": 2.4866875,
+  "speaker": "SSB0139",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390365_mixed",
+  "path": "asr/wav/SSB01390365_mixed.wav",
+  "ref": "电脑很干净",
+  "sha256": "7c9ab8e611154713c1cb446cd3c26237a1eb814e2d41c5d657e749a5fa5ec487",
+  "sec": 2.0866875,
+  "speaker": "SSB0139",
+  "condition": "mixed"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390359_clean",
+  "path": "asr/wav/SSB01390359_clean.wav",
+  "ref": "这起案件当中的两男一女都另有家室",
+  "sha256": "02ffae36c9aa7500fee4fa8e46c9d6de161554cce674077991d39ac1c0efe133",
+  "sec": 3.99,
+  "speaker": "SSB0139",
+  "condition": "clean"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390359_lp3400",
+  "path": "asr/wav/SSB01390359_lp3400.wav",
+  "ref": "这起案件当中的两男一女都另有家室",
+  "sha256": "f635e8d6d4eb81c3aa89b9d89d5234802bed7109886513e3e9fff54f8f4dbf24",
+  "sec": 3.99,
+  "speaker": "SSB0139",
+  "condition": "lp3400"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390359_lp1500",
+  "path": "asr/wav/SSB01390359_lp1500.wav",
+  "ref": "这起案件当中的两男一女都另有家室",
+  "sha256": "e6abd5c55c8af0d03cf23522b1427e0418abc67362a34a35e73d8ee34447e308",
+  "sec": 3.99,
+  "speaker": "SSB0139",
+  "condition": "lp1500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390359_lp800",
+  "path": "asr/wav/SSB01390359_lp800.wav",
+  "ref": "这起案件当中的两男一女都另有家室",
+  "sha256": "2babf6ebdb548c96a828744eacd9d38cfc7fb425541ff1faf12c4de486728e9e",
+  "sec": 3.99,
+  "speaker": "SSB0139",
+  "condition": "lp800"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390359_noise20",
+  "path": "asr/wav/SSB01390359_noise20.wav",
+  "ref": "这起案件当中的两男一女都另有家室",
+  "sha256": "d78806d2695d78f24be7bab01a6ef1c515a2249725a517c76936b80f1ad812e8",
+  "sec": 3.99,
+  "speaker": "SSB0139",
+  "condition": "noise20"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390359_noise10",
+  "path": "asr/wav/SSB01390359_noise10.wav",
+  "ref": "这起案件当中的两男一女都另有家室",
+  "sha256": "09dda7047bcf2da937e0d1e648a58517d02c50fc0b2b3630c8fccd34f98c6e25",
+  "sec": 3.99,
+  "speaker": "SSB0139",
+  "condition": "noise10"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390359_noise0",
+  "path": "asr/wav/SSB01390359_noise0.wav",
+  "ref": "这起案件当中的两男一女都另有家室",
+  "sha256": "db22eea2000360cf455146fcb2e57f9eec91f9c7876d01cefbce199232f55608",
+  "sec": 3.99,
+  "speaker": "SSB0139",
+  "condition": "noise0"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390359_gap200",
+  "path": "asr/wav/SSB01390359_gap200.wav",
+  "ref": "这起案件当中的两男一女都另有家室",
+  "sha256": "b20ce84fa16c005dc06d766e214a306b704901680cc85e1f31eef133973abf7d",
+  "sec": 4.19,
+  "speaker": "SSB0139",
+  "condition": "gap200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390359_gap500",
+  "path": "asr/wav/SSB01390359_gap500.wav",
+  "ref": "这起案件当中的两男一女都另有家室",
+  "sha256": "052aefb5dbb6036526b9939524e8188093cdb05becef2ae63101c246c011c8c4",
+  "sec": 4.49,
+  "speaker": "SSB0139",
+  "condition": "gap500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390359_gap900",
+  "path": "asr/wav/SSB01390359_gap900.wav",
+  "ref": "这起案件当中的两男一女都另有家室",
+  "sha256": "234f9bea8e0240a3c99e402081db4c38ed6e531ef30c365c699ac07f108c82fc",
+  "sec": 4.89,
+  "speaker": "SSB0139",
+  "condition": "gap900"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390359_drop80",
+  "path": "asr/wav/SSB01390359_drop80.wav",
+  "ref": "这起案件当中的两男一女都另有家室",
+  "sha256": "1b759f59014d065242ba180add431b374df712a7eac5d8716cfc08dc361b1591",
+  "sec": 3.99,
+  "speaker": "SSB0139",
+  "condition": "drop80"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390359_drop200",
+  "path": "asr/wav/SSB01390359_drop200.wav",
+  "ref": "这起案件当中的两男一女都另有家室",
+  "sha256": "aafbd87cf4a0d3b0216ad21398c20e6e5cadc56a32f6f284ddbe9bdaef33680f",
+  "sec": 3.99,
+  "speaker": "SSB0139",
+  "condition": "drop200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390359_multi_gap",
+  "path": "asr/wav/SSB01390359_multi_gap.wav",
+  "ref": "这起案件当中的两男一女都另有家室",
+  "sha256": "bdfd484bdf869e29fc320a4d8bf5d6b4a1caaca8993f05e1178f769350b5896f",
+  "sec": 4.89,
+  "speaker": "SSB0139",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01390359_mixed",
+  "path": "asr/wav/SSB01390359_mixed.wav",
+  "ref": "这起案件当中的两男一女都另有家室",
+  "sha256": "333b740708f9f134536247835a8fcaa7dbb35a0288f952741a496b1aa999fec9",
+  "sec": 4.49,
+  "speaker": "SSB0139",
+  "condition": "mixed"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390268_clean",
+  "path": "asr/wav/SSB05390268_clean.wav",
+  "ref": "十三公分的身材劣势似乎完全起不到任何影响",
+  "sha256": "c0698de3b64b4a810ae1f1859d4357decabb9064a2cfef657a576d7bbcb1fc1a",
+  "sec": 5.4199375,
+  "speaker": "SSB0539",
+  "condition": "clean"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390268_lp3400",
+  "path": "asr/wav/SSB05390268_lp3400.wav",
+  "ref": "十三公分的身材劣势似乎完全起不到任何影响",
+  "sha256": "756e3ed399d989a1bd4c96eec9a2e3fc30605c10e3ea5d8ae18b98da7eff7905",
+  "sec": 5.4199375,
+  "speaker": "SSB0539",
+  "condition": "lp3400"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390268_lp1500",
+  "path": "asr/wav/SSB05390268_lp1500.wav",
+  "ref": "十三公分的身材劣势似乎完全起不到任何影响",
+  "sha256": "dbbf3e7c3b4f6996ef66cc15e86c9a8ebadecda8b0b5f4ba11df4b134e99f06f",
+  "sec": 5.4199375,
+  "speaker": "SSB0539",
+  "condition": "lp1500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390268_lp800",
+  "path": "asr/wav/SSB05390268_lp800.wav",
+  "ref": "十三公分的身材劣势似乎完全起不到任何影响",
+  "sha256": "cf622bae3fcc14547d1a40b859f6ba1109b85ec0ec9966f89d8e7bbf0c2514e9",
+  "sec": 5.4199375,
+  "speaker": "SSB0539",
+  "condition": "lp800"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390268_noise20",
+  "path": "asr/wav/SSB05390268_noise20.wav",
+  "ref": "十三公分的身材劣势似乎完全起不到任何影响",
+  "sha256": "8733863ede316fe5877e9a471f225a012fe20107917edda6482c94cd0117f837",
+  "sec": 5.4199375,
+  "speaker": "SSB0539",
+  "condition": "noise20"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390268_noise10",
+  "path": "asr/wav/SSB05390268_noise10.wav",
+  "ref": "十三公分的身材劣势似乎完全起不到任何影响",
+  "sha256": "f2dd37953b5d3d76b92baf6490239a122072c10f828eb3a0caa4f40ec5e7c38f",
+  "sec": 5.4199375,
+  "speaker": "SSB0539",
+  "condition": "noise10"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390268_noise0",
+  "path": "asr/wav/SSB05390268_noise0.wav",
+  "ref": "十三公分的身材劣势似乎完全起不到任何影响",
+  "sha256": "b75ef2a73e6b1573f3d4ec403faf8e665b8a192fc929e6bb78849230da6d0a16",
+  "sec": 5.4199375,
+  "speaker": "SSB0539",
+  "condition": "noise0"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390268_gap200",
+  "path": "asr/wav/SSB05390268_gap200.wav",
+  "ref": "十三公分的身材劣势似乎完全起不到任何影响",
+  "sha256": "c8c4429cca6c6062a9df8fd51db88c14729f704041fbce6bd1da038f1526b34d",
+  "sec": 5.6199375,
+  "speaker": "SSB0539",
+  "condition": "gap200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390268_gap500",
+  "path": "asr/wav/SSB05390268_gap500.wav",
+  "ref": "十三公分的身材劣势似乎完全起不到任何影响",
+  "sha256": "f5c477862359eccd4cfc0001f40eadda5afdc88ee0a31f604d71fafdbeaf8023",
+  "sec": 5.9199375,
+  "speaker": "SSB0539",
+  "condition": "gap500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390268_gap900",
+  "path": "asr/wav/SSB05390268_gap900.wav",
+  "ref": "十三公分的身材劣势似乎完全起不到任何影响",
+  "sha256": "83cf3f9ae3925f4fef0a4738837a423f6017da49c7ac58aa0c676d333a28342a",
+  "sec": 6.3199375,
+  "speaker": "SSB0539",
+  "condition": "gap900"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390268_drop80",
+  "path": "asr/wav/SSB05390268_drop80.wav",
+  "ref": "十三公分的身材劣势似乎完全起不到任何影响",
+  "sha256": "8cafd742627a22529fd4805046ffdb201d3359a704b12d0bc48422ecaa3924b8",
+  "sec": 5.4199375,
+  "speaker": "SSB0539",
+  "condition": "drop80"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390268_drop200",
+  "path": "asr/wav/SSB05390268_drop200.wav",
+  "ref": "十三公分的身材劣势似乎完全起不到任何影响",
+  "sha256": "055e857305cc629c13f10183d1f7b190d9c38d70f7834d63eee0f46c662e06d7",
+  "sec": 5.4199375,
+  "speaker": "SSB0539",
+  "condition": "drop200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390268_multi_gap",
+  "path": "asr/wav/SSB05390268_multi_gap.wav",
+  "ref": "十三公分的身材劣势似乎完全起不到任何影响",
+  "sha256": "ffe87cc13636321a98a222807062110a893e93033b80e0eaf0521ba9020e2d49",
+  "sec": 6.3199375,
+  "speaker": "SSB0539",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390268_mixed",
+  "path": "asr/wav/SSB05390268_mixed.wav",
+  "ref": "十三公分的身材劣势似乎完全起不到任何影响",
+  "sha256": "b0aed0cacf3f3f533b34b0520a577573a348edc76c4441bd784968a2e9dafc0b",
+  "sec": 5.9199375,
+  "speaker": "SSB0539",
+  "condition": "mixed"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390353_clean",
+  "path": "asr/wav/SSB05390353_clean.wav",
+  "ref": "有何不可",
+  "sha256": "9cc214ad4769c2d3c6c22fa3c85e2dd38cb6ef3491ecbdaae124a5b72a4771a9",
+  "sec": 1.5800625,
+  "speaker": "SSB0539",
+  "condition": "clean"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390353_lp3400",
+  "path": "asr/wav/SSB05390353_lp3400.wav",
+  "ref": "有何不可",
+  "sha256": "f40d31fc4180a1b4cb14fa9796010546e1dbb82cd48e5418e03599d25c760cbb",
+  "sec": 1.5800625,
+  "speaker": "SSB0539",
+  "condition": "lp3400"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390353_lp1500",
+  "path": "asr/wav/SSB05390353_lp1500.wav",
+  "ref": "有何不可",
+  "sha256": "981a964d338d44b83da884a0a4bbb629705741e58326e2b6d2937e2236b7703b",
+  "sec": 1.5800625,
+  "speaker": "SSB0539",
+  "condition": "lp1500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390353_lp800",
+  "path": "asr/wav/SSB05390353_lp800.wav",
+  "ref": "有何不可",
+  "sha256": "1d60dfef770350e3f47bc9d6df8bb10193b04eeaa316de57732796a38d459283",
+  "sec": 1.5800625,
+  "speaker": "SSB0539",
+  "condition": "lp800"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390353_noise20",
+  "path": "asr/wav/SSB05390353_noise20.wav",
+  "ref": "有何不可",
+  "sha256": "43faae7be96a9080075ce3e83f5b369eddb41574f110e462a79b6cc075a1ce85",
+  "sec": 1.5800625,
+  "speaker": "SSB0539",
+  "condition": "noise20"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390353_noise10",
+  "path": "asr/wav/SSB05390353_noise10.wav",
+  "ref": "有何不可",
+  "sha256": "0ac7c3371d83b1edaa261642fe1d22b66c1ff53f5f36c96a0491fe5a2d8907b0",
+  "sec": 1.5800625,
+  "speaker": "SSB0539",
+  "condition": "noise10"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390353_noise0",
+  "path": "asr/wav/SSB05390353_noise0.wav",
+  "ref": "有何不可",
+  "sha256": "be2495edb2ae76f9ab4f2181f468d86fb0a8def71f5205b499d7a675d83d2493",
+  "sec": 1.5800625,
+  "speaker": "SSB0539",
+  "condition": "noise0"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390353_gap200",
+  "path": "asr/wav/SSB05390353_gap200.wav",
+  "ref": "有何不可",
+  "sha256": "e7aee55f8f38c280c1c74646e98c4d218ab72b6ed78a98ab69237cf697e51f46",
+  "sec": 1.7800625,
+  "speaker": "SSB0539",
+  "condition": "gap200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390353_gap500",
+  "path": "asr/wav/SSB05390353_gap500.wav",
+  "ref": "有何不可",
+  "sha256": "1cd38da7d174b1b8dbde7eeafcea6af9830eac33520b0c0d4000eb9a526b5bab",
+  "sec": 2.0800625,
+  "speaker": "SSB0539",
+  "condition": "gap500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390353_gap900",
+  "path": "asr/wav/SSB05390353_gap900.wav",
+  "ref": "有何不可",
+  "sha256": "bf7330a4e87f0cffe966073ae27ac783ae925c4e33864bf24839115b0e38de37",
+  "sec": 2.4800625,
+  "speaker": "SSB0539",
+  "condition": "gap900"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390353_drop80",
+  "path": "asr/wav/SSB05390353_drop80.wav",
+  "ref": "有何不可",
+  "sha256": "1e4185f9ca258525206c29902a53a233510b81363e8b777ffc4481928128aeb4",
+  "sec": 1.5800625,
+  "speaker": "SSB0539",
+  "condition": "drop80"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390353_drop200",
+  "path": "asr/wav/SSB05390353_drop200.wav",
+  "ref": "有何不可",
+  "sha256": "64ae84502d64d2663701082629fab889aa22289def2bb2ad978581e883004554",
+  "sec": 1.5800625,
+  "speaker": "SSB0539",
+  "condition": "drop200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390353_multi_gap",
+  "path": "asr/wav/SSB05390353_multi_gap.wav",
+  "ref": "有何不可",
+  "sha256": "aa014a8873056d540f6bd7ceaca45916d29638d45044f8cab469be1b850a2be7",
+  "sec": 2.4800625,
+  "speaker": "SSB0539",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB05390353_mixed",
+  "path": "asr/wav/SSB05390353_mixed.wav",
+  "ref": "有何不可",
+  "sha256": "5d0a6b3431ae61e5ea1167c61a09e612b9c533093d6575d2adb12038198d67a7",
+  "sec": 2.0800625,
+  "speaker": "SSB0539",
+  "condition": "mixed"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970030_clean",
+  "path": "asr/wav/SSB01970030_clean.wav",
+  "ref": "北科大展示羽毛球机器人与新生进行比赛",
+  "sha256": "c57276afdd2b5479ce862db35dc843cfb0aced172475830596c04c1a7715cae2",
+  "sec": 5.001,
+  "speaker": "SSB0197",
+  "condition": "clean"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970030_lp3400",
+  "path": "asr/wav/SSB01970030_lp3400.wav",
+  "ref": "北科大展示羽毛球机器人与新生进行比赛",
+  "sha256": "7ff02fe856dc53762175b287260c02695341d8cd6fe3e1424a92038af41d7b7e",
+  "sec": 5.001,
+  "speaker": "SSB0197",
+  "condition": "lp3400"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970030_lp1500",
+  "path": "asr/wav/SSB01970030_lp1500.wav",
+  "ref": "北科大展示羽毛球机器人与新生进行比赛",
+  "sha256": "372613553965a6f4e01807f28aefb30177ecebfd5e60e5dc57a4f1f9e1b9b585",
+  "sec": 5.001,
+  "speaker": "SSB0197",
+  "condition": "lp1500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970030_lp800",
+  "path": "asr/wav/SSB01970030_lp800.wav",
+  "ref": "北科大展示羽毛球机器人与新生进行比赛",
+  "sha256": "099276a0d1bbf675d64384810f3cce026c281e8ec3af27c38af39f60578ede87",
+  "sec": 5.001,
+  "speaker": "SSB0197",
+  "condition": "lp800"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970030_noise20",
+  "path": "asr/wav/SSB01970030_noise20.wav",
+  "ref": "北科大展示羽毛球机器人与新生进行比赛",
+  "sha256": "9e8b00ace8f23b4ffcab3a00cf7071a6c6f43f15e1b6f0979a9901f51ef321a4",
+  "sec": 5.001,
+  "speaker": "SSB0197",
+  "condition": "noise20"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970030_noise10",
+  "path": "asr/wav/SSB01970030_noise10.wav",
+  "ref": "北科大展示羽毛球机器人与新生进行比赛",
+  "sha256": "f72d799f34a04213d3fe922c8e16100789c5ccb74230b7cabf214bcf8ad20cd8",
+  "sec": 5.001,
+  "speaker": "SSB0197",
+  "condition": "noise10"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970030_noise0",
+  "path": "asr/wav/SSB01970030_noise0.wav",
+  "ref": "北科大展示羽毛球机器人与新生进行比赛",
+  "sha256": "50c1c8dc27e54a620267b98f6e28e65cb17af7c38bb32c72dfcffb668baa4879",
+  "sec": 5.001,
+  "speaker": "SSB0197",
+  "condition": "noise0"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970030_gap200",
+  "path": "asr/wav/SSB01970030_gap200.wav",
+  "ref": "北科大展示羽毛球机器人与新生进行比赛",
+  "sha256": "88d1b669ed17f3821e6f14036f63142342d33f24c2ae318cc906c393ea875dc5",
+  "sec": 5.201,
+  "speaker": "SSB0197",
+  "condition": "gap200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970030_gap500",
+  "path": "asr/wav/SSB01970030_gap500.wav",
+  "ref": "北科大展示羽毛球机器人与新生进行比赛",
+  "sha256": "5204269fb820d9de2f844504e00edb62db4fe1ea414e8094af487b50895df6df",
+  "sec": 5.501,
+  "speaker": "SSB0197",
+  "condition": "gap500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970030_gap900",
+  "path": "asr/wav/SSB01970030_gap900.wav",
+  "ref": "北科大展示羽毛球机器人与新生进行比赛",
+  "sha256": "815792235f3783f328a6bea0032d783c475d75e5acf681c35b87b310dc584bff",
+  "sec": 5.901,
+  "speaker": "SSB0197",
+  "condition": "gap900"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970030_drop80",
+  "path": "asr/wav/SSB01970030_drop80.wav",
+  "ref": "北科大展示羽毛球机器人与新生进行比赛",
+  "sha256": "f1ebf9d6ecb0f9f8ccc235100002c0566c15c110fb09105cd1991f916b76ca38",
+  "sec": 5.001,
+  "speaker": "SSB0197",
+  "condition": "drop80"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970030_drop200",
+  "path": "asr/wav/SSB01970030_drop200.wav",
+  "ref": "北科大展示羽毛球机器人与新生进行比赛",
+  "sha256": "690318757ca2c9e1f263ed33033fa70e51e261e0eebad53a9177c8df7a36ed9d",
+  "sec": 5.001,
+  "speaker": "SSB0197",
+  "condition": "drop200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970030_multi_gap",
+  "path": "asr/wav/SSB01970030_multi_gap.wav",
+  "ref": "北科大展示羽毛球机器人与新生进行比赛",
+  "sha256": "73307f4e56ba3adc220fa7de8f16a918c6df8592d253fe0d5c0648840bc98131",
+  "sec": 5.901,
+  "speaker": "SSB0197",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970030_mixed",
+  "path": "asr/wav/SSB01970030_mixed.wav",
+  "ref": "北科大展示羽毛球机器人与新生进行比赛",
+  "sha256": "16cca57a0b86a013a2e833228915229819fe0151ecf5de742bd1f7a7bf38b505",
+  "sec": 5.501,
+  "speaker": "SSB0197",
+  "condition": "mixed"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970475_clean",
+  "path": "asr/wav/SSB01970475_clean.wav",
+  "ref": "满脸微笑走进新闻发布厅",
+  "sha256": "6a14b1a24857a667c6ee6f72a413706c9fd30c7b32c2d6a39e3c933a77542966",
+  "sec": 3.2029375,
+  "speaker": "SSB0197",
+  "condition": "clean"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970475_lp3400",
+  "path": "asr/wav/SSB01970475_lp3400.wav",
+  "ref": "满脸微笑走进新闻发布厅",
+  "sha256": "f80e2e030851a84b7bfe47ace4c0479bcb4e684d79fbcc6cddda45c54816b975",
+  "sec": 3.2029375,
+  "speaker": "SSB0197",
+  "condition": "lp3400"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970475_lp1500",
+  "path": "asr/wav/SSB01970475_lp1500.wav",
+  "ref": "满脸微笑走进新闻发布厅",
+  "sha256": "bbe0a9b919ffc967f0703f27f69153cb7c9567eedb950a450a2716c38d6a25ff",
+  "sec": 3.2029375,
+  "speaker": "SSB0197",
+  "condition": "lp1500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970475_lp800",
+  "path": "asr/wav/SSB01970475_lp800.wav",
+  "ref": "满脸微笑走进新闻发布厅",
+  "sha256": "e341d9db77a8c1b00c5e49bd138ee578496a715fa4c72c90fb942c99f1727c64",
+  "sec": 3.2029375,
+  "speaker": "SSB0197",
+  "condition": "lp800"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970475_noise20",
+  "path": "asr/wav/SSB01970475_noise20.wav",
+  "ref": "满脸微笑走进新闻发布厅",
+  "sha256": "96b1d094f74da45656e78e67e53e31992acf5c3cd6f3bd28210c71f1d42bba03",
+  "sec": 3.2029375,
+  "speaker": "SSB0197",
+  "condition": "noise20"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970475_noise10",
+  "path": "asr/wav/SSB01970475_noise10.wav",
+  "ref": "满脸微笑走进新闻发布厅",
+  "sha256": "cb731332d4213450056ee5d0b97306bf786aa790b5f5217003fae275cd15d036",
+  "sec": 3.2029375,
+  "speaker": "SSB0197",
+  "condition": "noise10"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970475_noise0",
+  "path": "asr/wav/SSB01970475_noise0.wav",
+  "ref": "满脸微笑走进新闻发布厅",
+  "sha256": "864d99acb2326fc641da3b31849fcfd8b2cd0b98d2f5469a364fca4fe2bea961",
+  "sec": 3.2029375,
+  "speaker": "SSB0197",
+  "condition": "noise0"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970475_gap200",
+  "path": "asr/wav/SSB01970475_gap200.wav",
+  "ref": "满脸微笑走进新闻发布厅",
+  "sha256": "3a3957992cf6481d74aec559411efe20167beb31285262e39d975e9b25786524",
+  "sec": 3.4029375,
+  "speaker": "SSB0197",
+  "condition": "gap200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970475_gap500",
+  "path": "asr/wav/SSB01970475_gap500.wav",
+  "ref": "满脸微笑走进新闻发布厅",
+  "sha256": "6321b0d62a120d3ec1dfc90586af65af0e69df6328e6dbecd5db10c8761c9dcb",
+  "sec": 3.7029375,
+  "speaker": "SSB0197",
+  "condition": "gap500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970475_gap900",
+  "path": "asr/wav/SSB01970475_gap900.wav",
+  "ref": "满脸微笑走进新闻发布厅",
+  "sha256": "09275457f581ae2f6de7eed37c26a2912861e4fae95fe4502e9dfafa395c9048",
+  "sec": 4.1029375,
+  "speaker": "SSB0197",
+  "condition": "gap900"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970475_drop80",
+  "path": "asr/wav/SSB01970475_drop80.wav",
+  "ref": "满脸微笑走进新闻发布厅",
+  "sha256": "9e4f78b46eb9c8c9740390d8ce3c219a2d396dcc45bbdf1119607718ba4dd5f6",
+  "sec": 3.2029375,
+  "speaker": "SSB0197",
+  "condition": "drop80"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970475_drop200",
+  "path": "asr/wav/SSB01970475_drop200.wav",
+  "ref": "满脸微笑走进新闻发布厅",
+  "sha256": "6ca103efe14135f5b1ab3440c9e363a17bd72c2a6e1d9e387aa32ad21831943f",
+  "sec": 3.2029375,
+  "speaker": "SSB0197",
+  "condition": "drop200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970475_multi_gap",
+  "path": "asr/wav/SSB01970475_multi_gap.wav",
+  "ref": "满脸微笑走进新闻发布厅",
+  "sha256": "39443d396dbc3034b8ca65ce7791f63fc9e13d2889307328cc84723d5f6ab85f",
+  "sec": 4.1029375,
+  "speaker": "SSB0197",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB01970475_mixed",
+  "path": "asr/wav/SSB01970475_mixed.wav",
+  "ref": "满脸微笑走进新闻发布厅",
+  "sha256": "9702688d6752b55af8c3afe81de819aaef2d6304b3abf34c7016f7aaadc6edbc",
+  "sec": 3.7029375,
+  "speaker": "SSB0197",
+  "condition": "mixed"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340422_clean",
+  "path": "asr/wav/SSB04340422_clean.wav",
+  "ref": "头发湿漉漉的",
+  "sha256": "22a2c893b9a7a9ebe7a63044444023a360c3f83fa08b8fd0c8181342871b9a3b",
+  "sec": 1.579,
+  "speaker": "SSB0434",
+  "condition": "clean"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340422_lp3400",
+  "path": "asr/wav/SSB04340422_lp3400.wav",
+  "ref": "头发湿漉漉的",
+  "sha256": "55bb5364eebe5993eead29ac177a376ab49dec44d0fa20ee571ffdcaea984a41",
+  "sec": 1.579,
+  "speaker": "SSB0434",
+  "condition": "lp3400"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340422_lp1500",
+  "path": "asr/wav/SSB04340422_lp1500.wav",
+  "ref": "头发湿漉漉的",
+  "sha256": "74bbb6dd74bf073881e129eb20306b992d579fcc0a42ea89f29231fcab5dc8f5",
+  "sec": 1.579,
+  "speaker": "SSB0434",
+  "condition": "lp1500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340422_lp800",
+  "path": "asr/wav/SSB04340422_lp800.wav",
+  "ref": "头发湿漉漉的",
+  "sha256": "4f00bbd6ea3709aafaf6c82afc95c78c456f23edfe364b015c5b5d4feed154f9",
+  "sec": 1.579,
+  "speaker": "SSB0434",
+  "condition": "lp800"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340422_noise20",
+  "path": "asr/wav/SSB04340422_noise20.wav",
+  "ref": "头发湿漉漉的",
+  "sha256": "331ec54e7e38047b002f781291aa898a0ff019e90be6af75101bdb160b6d8960",
+  "sec": 1.579,
+  "speaker": "SSB0434",
+  "condition": "noise20"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340422_noise10",
+  "path": "asr/wav/SSB04340422_noise10.wav",
+  "ref": "头发湿漉漉的",
+  "sha256": "fbba549a1f4995b15aa41e559e2e72ffb372d1ead1eaa1a44ffec1e9790f9666",
+  "sec": 1.579,
+  "speaker": "SSB0434",
+  "condition": "noise10"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340422_noise0",
+  "path": "asr/wav/SSB04340422_noise0.wav",
+  "ref": "头发湿漉漉的",
+  "sha256": "faddd51ea9f6f46d55ce6111382ca760113e1993be4cc9a39c41864d1e1451ec",
+  "sec": 1.579,
+  "speaker": "SSB0434",
+  "condition": "noise0"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340422_gap200",
+  "path": "asr/wav/SSB04340422_gap200.wav",
+  "ref": "头发湿漉漉的",
+  "sha256": "dd1d165ab1c3fd2c972ce4106aea0204cb84d4bf96ad8cb4220ea6ca867780d1",
+  "sec": 1.779,
+  "speaker": "SSB0434",
+  "condition": "gap200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340422_gap500",
+  "path": "asr/wav/SSB04340422_gap500.wav",
+  "ref": "头发湿漉漉的",
+  "sha256": "ce077068733be36c090c8bfb53bacac86098dc3561c3f9cf0ca079b851691ddd",
+  "sec": 2.079,
+  "speaker": "SSB0434",
+  "condition": "gap500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340422_gap900",
+  "path": "asr/wav/SSB04340422_gap900.wav",
+  "ref": "头发湿漉漉的",
+  "sha256": "8877da74a042244bbd9a8e5dd563ad46998223a910269211c9a7232c61ff2ac4",
+  "sec": 2.479,
+  "speaker": "SSB0434",
+  "condition": "gap900"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340422_drop80",
+  "path": "asr/wav/SSB04340422_drop80.wav",
+  "ref": "头发湿漉漉的",
+  "sha256": "d17fd4c253beaf04315e2e8260c7d938d96702269d02d2ba8798f44159246ddf",
+  "sec": 1.579,
+  "speaker": "SSB0434",
+  "condition": "drop80"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340422_drop200",
+  "path": "asr/wav/SSB04340422_drop200.wav",
+  "ref": "头发湿漉漉的",
+  "sha256": "6dad46688fde2ba7611742338c8b2182d7c8d2511db1ddefaff4c21a591d8528",
+  "sec": 1.579,
+  "speaker": "SSB0434",
+  "condition": "drop200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340422_multi_gap",
+  "path": "asr/wav/SSB04340422_multi_gap.wav",
+  "ref": "头发湿漉漉的",
+  "sha256": "5992808273c7cf0d924af584ec0c3672bde7d564ee26618a97c6ddece7db84fc",
+  "sec": 2.479,
+  "speaker": "SSB0434",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340422_mixed",
+  "path": "asr/wav/SSB04340422_mixed.wav",
+  "ref": "头发湿漉漉的",
+  "sha256": "ed260257cc1634f98f57eee3b73406404b10454b8006be8fdf001c431ec48604",
+  "sec": 2.079,
+  "speaker": "SSB0434",
+  "condition": "mixed"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340361_clean",
+  "path": "asr/wav/SSB04340361_clean.wav",
+  "ref": "明天会更好",
+  "sha256": "22eee1921cc911b74d490abe0be1b47e26ad446de44a5424755b68a965c1ed95",
+  "sec": 1.579,
+  "speaker": "SSB0434",
+  "condition": "clean"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340361_lp3400",
+  "path": "asr/wav/SSB04340361_lp3400.wav",
+  "ref": "明天会更好",
+  "sha256": "63b0de1284de73c10581aa756ce5f7f22d6b111988d6e8e570e6e233b5a05f7f",
+  "sec": 1.579,
+  "speaker": "SSB0434",
+  "condition": "lp3400"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340361_lp1500",
+  "path": "asr/wav/SSB04340361_lp1500.wav",
+  "ref": "明天会更好",
+  "sha256": "d0bcadc5b0b6f71ce5ecec135c2e05e8e14ebfdfa175fe8ad728dabdae391087",
+  "sec": 1.579,
+  "speaker": "SSB0434",
+  "condition": "lp1500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340361_lp800",
+  "path": "asr/wav/SSB04340361_lp800.wav",
+  "ref": "明天会更好",
+  "sha256": "2a8c3f6a4c986b2c566f4517f1928cfbf5ce63bc8cf40d3340a3b734c3aa8601",
+  "sec": 1.579,
+  "speaker": "SSB0434",
+  "condition": "lp800"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340361_noise20",
+  "path": "asr/wav/SSB04340361_noise20.wav",
+  "ref": "明天会更好",
+  "sha256": "c40004c47ec6a8afabdb88611a7a1afc8aadae1a5858926b7b5d03dc267bb72c",
+  "sec": 1.579,
+  "speaker": "SSB0434",
+  "condition": "noise20"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340361_noise10",
+  "path": "asr/wav/SSB04340361_noise10.wav",
+  "ref": "明天会更好",
+  "sha256": "4e7b6683414f2cad9db1fd93e677073ad25e0b00724e55441ecdc859f13ebf12",
+  "sec": 1.579,
+  "speaker": "SSB0434",
+  "condition": "noise10"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340361_noise0",
+  "path": "asr/wav/SSB04340361_noise0.wav",
+  "ref": "明天会更好",
+  "sha256": "1c3299ebb12d12551c4a9e17fc7883f57cefecae3b9a61f31c5b372ff85d36b9",
+  "sec": 1.579,
+  "speaker": "SSB0434",
+  "condition": "noise0"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340361_gap200",
+  "path": "asr/wav/SSB04340361_gap200.wav",
+  "ref": "明天会更好",
+  "sha256": "bf6197ba883e95a4b28914800f892e6382bdd4104aec4800dc4ee39d03594920",
+  "sec": 1.779,
+  "speaker": "SSB0434",
+  "condition": "gap200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340361_gap500",
+  "path": "asr/wav/SSB04340361_gap500.wav",
+  "ref": "明天会更好",
+  "sha256": "cd75920f3235833a3e21cff6735fbfe7d4beace1f14709ad44e406835e510866",
+  "sec": 2.079,
+  "speaker": "SSB0434",
+  "condition": "gap500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340361_gap900",
+  "path": "asr/wav/SSB04340361_gap900.wav",
+  "ref": "明天会更好",
+  "sha256": "9402208c2fef6f7ca3706b7dd693e332a46df678f70bc6c23989968fe1eb685b",
+  "sec": 2.479,
+  "speaker": "SSB0434",
+  "condition": "gap900"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340361_drop80",
+  "path": "asr/wav/SSB04340361_drop80.wav",
+  "ref": "明天会更好",
+  "sha256": "a17aa79f5b18d86f1454aa05bb79cab44c2fe562050517cb97ab7448da710faf",
+  "sec": 1.579,
+  "speaker": "SSB0434",
+  "condition": "drop80"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340361_drop200",
+  "path": "asr/wav/SSB04340361_drop200.wav",
+  "ref": "明天会更好",
+  "sha256": "e52f6f00f98886e1089eb5595223207cab1b15d38807f28cbe211ff982923212",
+  "sec": 1.579,
+  "speaker": "SSB0434",
+  "condition": "drop200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340361_multi_gap",
+  "path": "asr/wav/SSB04340361_multi_gap.wav",
+  "ref": "明天会更好",
+  "sha256": "d70a9d8bd034a1514db453047deb0acafdb2b6bb9af524672551e136539896d1",
+  "sec": 2.479,
+  "speaker": "SSB0434",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB04340361_mixed",
+  "path": "asr/wav/SSB04340361_mixed.wav",
+  "ref": "明天会更好",
+  "sha256": "87c74d5f53237b89696b2ae5893750e7fd9bc0105317ada9da2de9ecc5cb42f1",
+  "sec": 2.079,
+  "speaker": "SSB0434",
+  "condition": "mixed"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750348_clean",
+  "path": "asr/wav/SSB03750348_clean.wav",
+  "ref": "别那么看我",
+  "sha256": "ca3241ad1bb788705a76440c4f95a2514aada6529def78ebdc223d7d5aac6f7d",
+  "sec": 1.5090625,
+  "speaker": "SSB0375",
+  "condition": "clean"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750348_lp3400",
+  "path": "asr/wav/SSB03750348_lp3400.wav",
+  "ref": "别那么看我",
+  "sha256": "b0dc1d78628648816338a338ab57276abef538c7b8a55c67d234abed11c6ef62",
+  "sec": 1.5090625,
+  "speaker": "SSB0375",
+  "condition": "lp3400"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750348_lp1500",
+  "path": "asr/wav/SSB03750348_lp1500.wav",
+  "ref": "别那么看我",
+  "sha256": "e9e75be95c2a83fd0d1352c4973b024c1eb6b3fafd563f6108ff9cd50c362e5c",
+  "sec": 1.5090625,
+  "speaker": "SSB0375",
+  "condition": "lp1500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750348_lp800",
+  "path": "asr/wav/SSB03750348_lp800.wav",
+  "ref": "别那么看我",
+  "sha256": "f74e6b1200aab8266fdd3b6a4317da4583874236cc99f6780f915d35be0d957d",
+  "sec": 1.5090625,
+  "speaker": "SSB0375",
+  "condition": "lp800"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750348_noise20",
+  "path": "asr/wav/SSB03750348_noise20.wav",
+  "ref": "别那么看我",
+  "sha256": "98ba7fa1d97870d805e0f90b27050eca6b44e7a01753b47d6f79c635e85c1a3d",
+  "sec": 1.5090625,
+  "speaker": "SSB0375",
+  "condition": "noise20"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750348_noise10",
+  "path": "asr/wav/SSB03750348_noise10.wav",
+  "ref": "别那么看我",
+  "sha256": "0ba0311fc2fd9e66c9f7c67394b086d3b18a55f66a0a889a8ae3aea791ebda78",
+  "sec": 1.5090625,
+  "speaker": "SSB0375",
+  "condition": "noise10"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750348_noise0",
+  "path": "asr/wav/SSB03750348_noise0.wav",
+  "ref": "别那么看我",
+  "sha256": "58ca2edc38909f05541932d06c6f148c9f089b43e673b5a8cd1b50d8daf3e28e",
+  "sec": 1.5090625,
+  "speaker": "SSB0375",
+  "condition": "noise0"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750348_gap200",
+  "path": "asr/wav/SSB03750348_gap200.wav",
+  "ref": "别那么看我",
+  "sha256": "b5d2a55d23bfebd5d4d55b68a23ed71127b7db4fba878f5214de1ba4db146172",
+  "sec": 1.7090625,
+  "speaker": "SSB0375",
+  "condition": "gap200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750348_gap500",
+  "path": "asr/wav/SSB03750348_gap500.wav",
+  "ref": "别那么看我",
+  "sha256": "f2848fdf925f5edf8298e2809030c895a6173b1327200fa55fedeb1ad021ed2f",
+  "sec": 2.0090625,
+  "speaker": "SSB0375",
+  "condition": "gap500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750348_gap900",
+  "path": "asr/wav/SSB03750348_gap900.wav",
+  "ref": "别那么看我",
+  "sha256": "ba2514929ce5742ff10ee89b3d307fe16b3e29d23f52f9e2446621adaa96cfb7",
+  "sec": 2.4090625,
+  "speaker": "SSB0375",
+  "condition": "gap900"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750348_drop80",
+  "path": "asr/wav/SSB03750348_drop80.wav",
+  "ref": "别那么看我",
+  "sha256": "a64d25afbb9004327debc6f804c0e3ed1c084ed7c519fd164e98f0aef285f387",
+  "sec": 1.5090625,
+  "speaker": "SSB0375",
+  "condition": "drop80"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750348_drop200",
+  "path": "asr/wav/SSB03750348_drop200.wav",
+  "ref": "别那么看我",
+  "sha256": "eeba036cc0b8897c673333060e38299505920e0e13873d00a9d6e3e2d73d30d8",
+  "sec": 1.5090625,
+  "speaker": "SSB0375",
+  "condition": "drop200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750348_multi_gap",
+  "path": "asr/wav/SSB03750348_multi_gap.wav",
+  "ref": "别那么看我",
+  "sha256": "ba36f2c39db1e660ee91254ae1f334740ffc4990901be75caa39c6e2e693e80e",
+  "sec": 2.4090625,
+  "speaker": "SSB0375",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750348_mixed",
+  "path": "asr/wav/SSB03750348_mixed.wav",
+  "ref": "别那么看我",
+  "sha256": "d5c7eb9de6b7ba308733f8298c79ce366acb391c77e44f4b11c9431eb7592e01",
+  "sec": 2.0090625,
+  "speaker": "SSB0375",
+  "condition": "mixed"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750104_clean",
+  "path": "asr/wav/SSB03750104_clean.wav",
+  "ref": "天龙决",
+  "sha256": "df164cce10d9fb5f140a97a4b216eb00a1a9c94c38e448f9b888f4cd6088896a",
+  "sec": 1.573,
+  "speaker": "SSB0375",
+  "condition": "clean"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750104_lp3400",
+  "path": "asr/wav/SSB03750104_lp3400.wav",
+  "ref": "天龙决",
+  "sha256": "5c1691f328fbf359af75c373d147e8204c8ab5bdd43b1115c6725ba22fa9246a",
+  "sec": 1.573,
+  "speaker": "SSB0375",
+  "condition": "lp3400"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750104_lp1500",
+  "path": "asr/wav/SSB03750104_lp1500.wav",
+  "ref": "天龙决",
+  "sha256": "c8f73b685de2df264373e805d7fe9650126fa574299ae965048dbbcefe696ae6",
+  "sec": 1.573,
+  "speaker": "SSB0375",
+  "condition": "lp1500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750104_lp800",
+  "path": "asr/wav/SSB03750104_lp800.wav",
+  "ref": "天龙决",
+  "sha256": "be257342b5ce17e0d61fc1fb73b3374cab8b4f772d7428f0d2e66b0b46e79a82",
+  "sec": 1.573,
+  "speaker": "SSB0375",
+  "condition": "lp800"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750104_noise20",
+  "path": "asr/wav/SSB03750104_noise20.wav",
+  "ref": "天龙决",
+  "sha256": "df0236279285023267b0b48978285a5cca4aa087650b89a756e113f0f8370101",
+  "sec": 1.573,
+  "speaker": "SSB0375",
+  "condition": "noise20"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750104_noise10",
+  "path": "asr/wav/SSB03750104_noise10.wav",
+  "ref": "天龙决",
+  "sha256": "163574f71eb005d102bb0b9a76423840de3ca59fa22a3cd2c63287bd12a37639",
+  "sec": 1.573,
+  "speaker": "SSB0375",
+  "condition": "noise10"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750104_noise0",
+  "path": "asr/wav/SSB03750104_noise0.wav",
+  "ref": "天龙决",
+  "sha256": "266719b5f82b5cff929882d5254fc836a8e2f307f582446ac275152b400aea22",
+  "sec": 1.573,
+  "speaker": "SSB0375",
+  "condition": "noise0"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750104_gap200",
+  "path": "asr/wav/SSB03750104_gap200.wav",
+  "ref": "天龙决",
+  "sha256": "02def3f678569711973a7e1764064334d8212c3a2dca1f42b742a049d1a020dd",
+  "sec": 1.773,
+  "speaker": "SSB0375",
+  "condition": "gap200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750104_gap500",
+  "path": "asr/wav/SSB03750104_gap500.wav",
+  "ref": "天龙决",
+  "sha256": "58b7f979830b609f5a40292e991b9e7aa1f234832f57d44684abdf65edb0cacf",
+  "sec": 2.073,
+  "speaker": "SSB0375",
+  "condition": "gap500"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750104_gap900",
+  "path": "asr/wav/SSB03750104_gap900.wav",
+  "ref": "天龙决",
+  "sha256": "1657b29c5be3aace451a92c9d1da73eaf90a3d33a2bd4a07c37a69539552bb92",
+  "sec": 2.473,
+  "speaker": "SSB0375",
+  "condition": "gap900"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750104_drop80",
+  "path": "asr/wav/SSB03750104_drop80.wav",
+  "ref": "天龙决",
+  "sha256": "2fa3e01c4368d234afc7eee2f22eb314ac95f1adc2a594900d0a01029865dd70",
+  "sec": 1.573,
+  "speaker": "SSB0375",
+  "condition": "drop80"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750104_drop200",
+  "path": "asr/wav/SSB03750104_drop200.wav",
+  "ref": "天龙决",
+  "sha256": "f82bf9d057c6e0393bb7d4ddfaa0e80271f68f0d589a796d945db7412ac99e65",
+  "sec": 1.573,
+  "speaker": "SSB0375",
+  "condition": "drop200"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750104_multi_gap",
+  "path": "asr/wav/SSB03750104_multi_gap.wav",
+  "ref": "天龙决",
+  "sha256": "edbee6c749d7ee0507cc83f2ee037a0249cb725eb0b37e6d246f31955a788e9d",
+  "sec": 2.473,
+  "speaker": "SSB0375",
+  "condition": "multi_gap"
+ },
+ {
+  "group": "holdout",
+  "id": "SSB03750104_mixed",
+  "path": "asr/wav/SSB03750104_mixed.wav",
+  "ref": "天龙决",
+  "sha256": "8fae00cdc80abc9f3e8a7e63b4c410ef24d1acdb7b3bcd81d600702e7b8ad363",
+  "sec": 2.073,
+  "speaker": "SSB0375",
+  "condition": "mixed"
+ }
+]

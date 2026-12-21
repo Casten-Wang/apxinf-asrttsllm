@@ -1,0 +1,199 @@
+===== [START] 2026-12-18T19:58:49Z (epoch 1797623929) =====
+  uptime:  03:58:49 up 1 day, 17:04,  0 users,  load average: 0.25, 0.40, 0.42
+  loadavg: 0.25 0.40 0.42 4/417 267785
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2772       10093          57        2777       12427
+    交换：       7821         362        7459
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=306000000 gpu_temp_mC=69187 tj_temp_mC=71281 cpu_temp_mC=71406
+  tegrastats: 12-19-2026 03:58:51 RAM 2907/15644MB (lfb 251x4MB) SWAP 362/7822MB (cached 1MB) CPU [11%@729,5%@729,3%@729,3%@729,4%@1036,3%@1036,5%@1036,6%@1036] GR3D_FREQ 0% cv0@66.312C cpu@70.656C soc2@64.593C soc0@67.312C cv1@67.187C gpu@68.843C tj@70.656C soc1@66.156C cv2@62.875C VDD_IN 6164mW/6317mW VDD_CPU_GPU_CV 1232mW/1309mW VDD_SOC 1695mW/1695mW
+asr before MiB 12425
+asr ready 6.84 MiB 11569
+RUN readback/readback.py --voice runs/wide41B-extra --voice runs/wide41F-extra
+voice:runs/wide41B-extra clean_w00_weather_clean_w00_weather ok 0.0
+voice:runs/wide41B-extra clean_w03_fruits_clean_w03_fruits ok 0.016129032258064516
+voice:runs/wide41B-extra clean_q_f09_clean_q_f09 ok 0.010101010101010102
+voice:runs/wide41B-extra clean_n07_open_trailing_clean_n07_open_trailing ok 0.0
+voice:runs/wide41B-extra noise_white_s20_w00_noise_white_s20_w00 ok 0.0
+voice:runs/wide41B-extra noise_white_s05_w00_noise_white_s05_w00 no_output ['source_error', 'ambiguous_or_missing_reply']
+voice:runs/wide41B-extra noise_white_s00_w00_noise_white_s00_w00 no_output ['source_error', 'ambiguous_or_missing_reply']
+voice:runs/wide41B-extra noise_pink_s20_w00_noise_pink_s20_w00 ok 0.0
+voice:runs/wide41B-extra noise_pink_s10_w00_noise_pink_s10_w00 ok 0.0
+voice:runs/wide41B-extra noise_pink_s05_w00_noise_pink_s05_w00 ok 0.0
+voice:runs/wide41B-extra noise_pink_s00_w00_noise_pink_s00_w00 ok 0.0
+voice:runs/wide41B-extra noise_babble_s20_w00_noise_babble_s20_w00 ok 0.0
+voice:runs/wide41B-extra noise_babble_s10_w00_noise_babble_s10_w00 ok 0.0
+voice:runs/wide41B-extra noise_babble_s05_w00_noise_babble_s05_w00 ok 0.0
+voice:runs/wide41B-extra noise_babble_s00_w00_noise_babble_s00_w00 ok 0.0
+voice:runs/wide41B-extra noise_tv_s20_w00_noise_tv_s20_w00 ok 0.0
+voice:runs/wide41B-extra noise_tv_s10_w00_noise_tv_s10_w00 ok 0.0
+voice:runs/wide41B-extra noise_tv_s00_w00_noise_tv_s00_w00 ok 0.0
+voice:runs/wide41B-extra noise_music_s20_w00_noise_music_s20_w00 ok 0.0
+voice:runs/wide41B-extra noise_music_s10_w00_noise_music_s10_w00 ok 0.0
+voice:runs/wide41B-extra noise_music_s05_w00_noise_music_s05_w00 ok 0.0
+voice:runs/wide41B-extra noise_music_s00_w00_noise_music_s00_w00 ok 0.0
+voice:runs/wide41B-extra noise_white_s10_n01_short_statement_noise_white_s10_n01_short_statement ok 0.0
+voice:runs/wide41B-extra noise_white_s00_n01_short_statement_noise_white_s00_n01_short_statement no_output ['source_error', 'ambiguous_or_missing_reply']
+voice:runs/wide41B-extra noise_babble_s10_n01_short_statement_noise_babble_s10_n01_short_statement ok 0.0
+voice:runs/wide41B-extra noise_babble_s00_n01_short_statement_noise_babble_s00_n01_short_statement ok 0.0
+voice:runs/wide41B-extra noise_white_s10_w03_fruits_noise_white_s10_w03_fruits ok 0.016129032258064516
+voice:runs/wide41B-extra noise_babble_s10_w03_fruits_noise_babble_s10_w03_fruits ok 0.016129032258064516
+voice:runs/wide41B-extra noise_music_s00_w03_fruits_noise_music_s00_w03_fruits ok 0.016129032258064516
+voice:runs/wide41B-extra noise_white_s00_n07_open_trailing_noise_white_s00_n07_open_trailing no_output ['source_error', 'ambiguous_or_missing_reply']
+voice:runs/wide41B-extra noise_babble_s10_n07_open_trailing_noise_babble_s10_n07_open_trailing ok 0.0
+voice:runs/wide41B-extra noise_babble_s00_n07_open_trailing_noise_babble_s00_n07_open_trailing ok 0.0
+voice:runs/wide41B-extra noise_music_s00_n07_open_trailing_noise_music_s00_n07_open_trailing ok 0.0
+voice:runs/wide41B-extra noise_tv_s00_n07_open_trailing_noise_tv_s00_n07_open_trailing ok 0.0
+voice:runs/wide41B-extra noise_babble_s10_n06_open_pause1000_noise_babble_s10_n06_open_pause1000 ok 0.0
+voice:runs/wide41B-extra noise_babble_s00_n06_open_pause1000_noise_babble_s00_n06_open_pause1000 ok 0.0
+voice:runs/wide41B-extra noise_babble_s05_n04_q_pause350_noise_babble_s05_n04_q_pause350 ok 0.0
+voice:runs/wide41B-extra noise_babble_s00_n04_q_pause350_noise_babble_s00_n04_q_pause350 ok 0.0
+voice:runs/wide41B-extra noise_babble_s10_n05_s_pause600_noise_babble_s10_n05_s_pause600 ok 0.0
+voice:runs/wide41B-extra noise_babble_s00_n05_s_pause600_noise_babble_s00_n05_s_pause600 ok 0.4166666666666667
+voice:runs/wide41B-extra noise_babble_s10_w_10s_noise_babble_s10_w_10s ok 0.0
+voice:runs/wide41B-extra noise_babble_s00_w_10s_noise_babble_s00_w_10s ok 0.1282051282051282
+voice:runs/wide41B-extra noise_white_s00_w_10s_noise_white_s00_w_10s no_output ['source_error', 'ambiguous_or_missing_reply']
+voice:runs/wide41B-extra noise_babble_s10_p04_long_pause600_noise_babble_s10_p04_long_pause600 ok 0.0106951871657754
+voice:runs/wide41B-extra noise_babble_s00_p04_long_pause600_noise_babble_s00_p04_long_pause600 ok 0.0106951871657754
+voice:runs/wide41B-extra reverb_rt25_w00_weather_reverb_rt25_w00_weather ok 0.0
+voice:runs/wide41B-extra reverb_rt50_w00_weather_reverb_rt50_w00_weather ok 0.0
+voice:runs/wide41B-extra reverb_rt50_w03_fruits_reverb_rt50_w03_fruits ok 0.016129032258064516
+voice:runs/wide41B-extra reverb_rt50_q_f09_reverb_rt50_q_f09 ok 0.010101010101010102
+voice:runs/wide41B-extra echo_delay60ms_12db_w00_weather_echo_delay60ms_12db_w00_weather ok 0.0
+voice:runs/wide41B-extra echo_delay120ms_06db_w00_weather_echo_delay120ms_06db_w00_weather ok 0.0
+voice:runs/wide41B-extra leakback_m12db_w00_weather_leakback_m12db_w00_weather ok 0.0
+voice:runs/wide41B-extra leakback_m6db_w03_fruits_leakback_m6db_w03_fruits ok 0.016129032258064516
+voice:runs/wide41B-extra leakback_m15db_q_f09_leakback_m15db_q_f09 ok 0.010101010101010102
+voice:runs/wide41B-extra leakback_only_asst_3p5s_leakback_only_asst_3p5s ok 0.0
+voice:runs/wide41B-extra gain_m20db_w00_weather_gain_m20db_w00_weather ok 0.0
+voice:runs/wide41B-extra gain_m30db_w00_weather_gain_m30db_w00_weather ok 0.0
+voice:runs/wide41B-extra gain_m20db_w03_fruits_gain_m20db_w03_fruits ok 0.016129032258064516
+voice:runs/wide41B-extra gain_m20db_n07_open_trailing_gain_m20db_n07_open_trailing ok 0.0
+voice:runs/wide41B-extra clip_hard12db_w00_weather_clip_hard12db_w00_weather ok 0.0
+voice:runs/wide41B-extra clip_soft_tanh12db_w00_weather_clip_soft_tanh12db_w00_weather ok 0.0
+voice:runs/wide41B-extra clip_hard20db_w03_fruits_clip_hard20db_w03_fruits ok 0.016129032258064516
+voice:runs/wide41B-extra band_telephone_w00_weather_band_telephone_w00_weather ok 0.0
+voice:runs/wide41B-extra band_telephone_w03_fruits_band_telephone_w03_fruits ok 0.016129032258064516
+voice:runs/wide41B-extra band_lp4k_8k_w00_weather_band_lp4k_8k_w00_weather ok 0.0
+voice:runs/wide41B-extra dc_offset_0p08_w00_dc_offset_0p08_w00 ok 0.0
+voice:runs/wide41B-extra hum_50hz_m24db_w00_weather_hum_50hz_m24db_w00_weather ok 0.0
+voice:runs/wide41B-extra drop_w00_weather_50ms_drop_w00_weather_50ms ok 0.0
+voice:runs/wide41B-extra drop_w00_weather_100ms_drop_w00_weather_100ms ok 0.0
+voice:runs/wide41B-extra drop_w00_weather_200ms_drop_w00_weather_200ms ok 0.0
+voice:runs/wide41B-extra drop_w03_fruits_150p150ms_drop_w03_fruits_150p150ms ok 0.060240963855421686
+voice:runs/wide41B-extra drop_q_f09_200ms_drop_q_f09_200ms ok 0.0
+voice:runs/wide41B-extra drop_w00_weather_400p300ms_drop_w00_weather_400p300ms ok 0.0
+voice:runs/wide41B-extra gap_400ms_at450ms_w00_weather_gap_400ms_at450ms_w00_weather ok 0.0
+voice:runs/wide41B-extra gap_500ms_at750ms_n01_short_statement_gap_500ms_at750ms_n01_short_statement ok 0.0
+voice:runs/wide41B-extra gap_1000ms_at850ms_w03_fruits_gap_1000ms_at850ms_w03_fruits ok ['interruption_or_mixed_epochs']
+voice:runs/wide41B-extra gap_500ms_at1300ms_n07_open_trailing_gap_500ms_at1300ms_n07_open_trailing ok 0.0
+voice:runs/wide41B-extra pacing_burst_w00_weather_pacing_burst_w00_weather ok 0.0
+voice:runs/wide41B-extra pacing_jitter_random_w00_weather_pacing_jitter_random_w00_weather ok 0.0
+voice:runs/wide41B-extra pacing_stall_w03_fruits_pacing_stall_w03_fruits ok 0.016129032258064516
+voice:runs/wide41B-extra fmt44100_mono_w00_weather_fmt44100_mono_w00_weather ok 0.0
+voice:runs/wide41B-extra fmt48000_mono_w03_fruits_fmt48000_mono_w03_fruits ok 0.016129032258064516
+voice:runs/wide41B-extra fmt16000_stereo_w00_weather_fmt16000_stereo_w00_weather ok 0.0
+voice:runs/wide41B-extra fmt48000_stereo_q_f09_fmt48000_stereo_q_f09 ok 0.010101010101010102
+voice:runs/wide41B-extra fmt44100_stereo_n07_open_trailing_fmt44100_stereo_n07_open_trailing ok 0.0
+voice:runs/wide41B-extra raw48000_mono_w00_weather_raw48000_mono_w00_weather ok 0.0
+voice:runs/wide41B-extra raw16000_stereo_w00_weather_raw16000_stereo_w00_weather ok 0.0
+voice:runs/wide41F-extra clean_w00_weather_clean_w00_weather ok 0.0
+voice:runs/wide41F-extra clean_w03_fruits_clean_w03_fruits ok 0.0
+voice:runs/wide41F-extra clean_q_f09_clean_q_f09 ok 0.010101010101010102
+voice:runs/wide41F-extra clean_n07_open_trailing_clean_n07_open_trailing ok 0.0
+voice:runs/wide41F-extra noise_white_s20_w00_noise_white_s20_w00 ok 0.0
+voice:runs/wide41F-extra noise_white_s05_w00_noise_white_s05_w00 ok 0.0
+voice:runs/wide41F-extra noise_white_s00_w00_noise_white_s00_w00 ok 0.0
+voice:runs/wide41F-extra noise_pink_s20_w00_noise_pink_s20_w00 ok 0.0
+voice:runs/wide41F-extra noise_pink_s10_w00_noise_pink_s10_w00 ok 0.0
+voice:runs/wide41F-extra noise_pink_s05_w00_noise_pink_s05_w00 ok 0.0
+voice:runs/wide41F-extra noise_pink_s00_w00_noise_pink_s00_w00 ok 0.0
+voice:runs/wide41F-extra noise_babble_s20_w00_noise_babble_s20_w00 ok 0.0
+voice:runs/wide41F-extra noise_babble_s10_w00_noise_babble_s10_w00 ok 0.0
+voice:runs/wide41F-extra noise_babble_s05_w00_noise_babble_s05_w00 ok 0.0
+voice:runs/wide41F-extra noise_babble_s00_w00_noise_babble_s00_w00 ok 0.0
+voice:runs/wide41F-extra noise_tv_s20_w00_noise_tv_s20_w00 ok 0.0
+voice:runs/wide41F-extra noise_tv_s10_w00_noise_tv_s10_w00 ok 0.0
+voice:runs/wide41F-extra noise_tv_s00_w00_noise_tv_s00_w00 ok 0.0
+voice:runs/wide41F-extra noise_music_s20_w00_noise_music_s20_w00 ok 0.0
+voice:runs/wide41F-extra noise_music_s10_w00_noise_music_s10_w00 ok 0.0
+voice:runs/wide41F-extra noise_music_s05_w00_noise_music_s05_w00 ok 0.0
+voice:runs/wide41F-extra noise_music_s00_w00_noise_music_s00_w00 ok 0.0
+voice:runs/wide41F-extra noise_white_s10_n01_short_statement_noise_white_s10_n01_short_statement ok 0.0
+voice:runs/wide41F-extra noise_white_s00_n01_short_statement_noise_white_s00_n01_short_statement no_output ['source_error', 'ambiguous_or_missing_reply']
+voice:runs/wide41F-extra noise_babble_s10_n01_short_statement_noise_babble_s10_n01_short_statement ok 0.0
+voice:runs/wide41F-extra noise_babble_s00_n01_short_statement_noise_babble_s00_n01_short_statement ok 0.0
+voice:runs/wide41F-extra noise_white_s10_w03_fruits_noise_white_s10_w03_fruits ok 0.0
+voice:runs/wide41F-extra noise_babble_s10_w03_fruits_noise_babble_s10_w03_fruits ok 0.0
+voice:runs/wide41F-extra noise_music_s00_w03_fruits_noise_music_s00_w03_fruits ok 0.0
+voice:runs/wide41F-extra noise_white_s00_n07_open_trailing_noise_white_s00_n07_open_trailing ok 0.0
+voice:runs/wide41F-extra noise_babble_s10_n07_open_trailing_noise_babble_s10_n07_open_trailing ok 0.0
+voice:runs/wide41F-extra noise_babble_s00_n07_open_trailing_noise_babble_s00_n07_open_trailing ok 0.0
+voice:runs/wide41F-extra noise_music_s00_n07_open_trailing_noise_music_s00_n07_open_trailing ok 0.0
+voice:runs/wide41F-extra noise_tv_s00_n07_open_trailing_noise_tv_s00_n07_open_trailing ok 0.0
+voice:runs/wide41F-extra noise_babble_s10_n06_open_pause1000_noise_babble_s10_n06_open_pause1000 ok 0.0
+voice:runs/wide41F-extra noise_babble_s00_n06_open_pause1000_noise_babble_s00_n06_open_pause1000 ok 0.0
+voice:runs/wide41F-extra noise_babble_s05_n04_q_pause350_noise_babble_s05_n04_q_pause350 ok 0.1016949152542373
+voice:runs/wide41F-extra noise_babble_s00_n04_q_pause350_noise_babble_s00_n04_q_pause350 ok 0.1016949152542373
+voice:runs/wide41F-extra noise_babble_s10_n05_s_pause600_noise_babble_s10_n05_s_pause600 ok 0.0
+voice:runs/wide41F-extra noise_babble_s00_n05_s_pause600_noise_babble_s00_n05_s_pause600 ok 0.0
+voice:runs/wide41F-extra noise_babble_s10_w_10s_noise_babble_s10_w_10s ok 0.0
+voice:runs/wide41F-extra noise_babble_s00_w_10s_noise_babble_s00_w_10s ok 0.09375
+voice:runs/wide41F-extra noise_white_s00_w_10s_noise_white_s00_w_10s ok ['interruption_or_mixed_epochs']
+voice:runs/wide41F-extra noise_babble_s10_p04_long_pause600_noise_babble_s10_p04_long_pause600 ok 0.058823529411764705
+voice:runs/wide41F-extra noise_babble_s00_p04_long_pause600_noise_babble_s00_p04_long_pause600 ok 0.058823529411764705
+voice:runs/wide41F-extra reverb_rt25_w00_weather_reverb_rt25_w00_weather ok 0.0
+voice:runs/wide41F-extra reverb_rt50_w00_weather_reverb_rt50_w00_weather ok 0.0
+voice:runs/wide41F-extra reverb_rt50_w03_fruits_reverb_rt50_w03_fruits ok 0.0
+voice:runs/wide41F-extra reverb_rt50_q_f09_reverb_rt50_q_f09 ok 0.010101010101010102
+voice:runs/wide41F-extra echo_delay60ms_12db_w00_weather_echo_delay60ms_12db_w00_weather ok 0.0
+voice:runs/wide41F-extra echo_delay120ms_06db_w00_weather_echo_delay120ms_06db_w00_weather ok 0.0
+voice:runs/wide41F-extra leakback_m12db_w00_weather_leakback_m12db_w00_weather ok 0.0
+voice:runs/wide41F-extra leakback_m6db_w03_fruits_leakback_m6db_w03_fruits ok 0.0
+voice:runs/wide41F-extra leakback_m15db_q_f09_leakback_m15db_q_f09 ok 0.010101010101010102
+voice:runs/wide41F-extra leakback_only_asst_3p5s_leakback_only_asst_3p5s ok 0.0
+voice:runs/wide41F-extra gain_m20db_w00_weather_gain_m20db_w00_weather ok 0.0
+voice:runs/wide41F-extra gain_m30db_w00_weather_gain_m30db_w00_weather ok 0.0
+voice:runs/wide41F-extra gain_m20db_w03_fruits_gain_m20db_w03_fruits ok 0.0
+voice:runs/wide41F-extra gain_m20db_n07_open_trailing_gain_m20db_n07_open_trailing ok 0.0
+voice:runs/wide41F-extra clip_hard12db_w00_weather_clip_hard12db_w00_weather ok 0.0
+voice:runs/wide41F-extra clip_soft_tanh12db_w00_weather_clip_soft_tanh12db_w00_weather ok 0.0
+voice:runs/wide41F-extra clip_hard20db_w03_fruits_clip_hard20db_w03_fruits ok 0.0
+voice:runs/wide41F-extra band_telephone_w00_weather_band_telephone_w00_weather ok 0.0
+voice:runs/wide41F-extra band_telephone_w03_fruits_band_telephone_w03_fruits ok 0.0
+voice:runs/wide41F-extra band_lp4k_8k_w00_weather_band_lp4k_8k_w00_weather ok 0.0
+voice:runs/wide41F-extra dc_offset_0p08_w00_dc_offset_0p08_w00 ok 0.0
+voice:runs/wide41F-extra hum_50hz_m24db_w00_weather_hum_50hz_m24db_w00_weather ok 0.0
+voice:runs/wide41F-extra drop_w00_weather_50ms_drop_w00_weather_50ms ok 0.0
+voice:runs/wide41F-extra drop_w00_weather_100ms_drop_w00_weather_100ms ok 0.0
+voice:runs/wide41F-extra drop_w00_weather_200ms_drop_w00_weather_200ms ok 0.0
+voice:runs/wide41F-extra drop_w03_fruits_150p150ms_drop_w03_fruits_150p150ms ok 0.047619047619047616
+voice:runs/wide41F-extra drop_q_f09_200ms_drop_q_f09_200ms ok 0.0
+voice:runs/wide41F-extra drop_w00_weather_400p300ms_drop_w00_weather_400p300ms ok 0.0
+voice:runs/wide41F-extra gap_400ms_at450ms_w00_weather_gap_400ms_at450ms_w00_weather ok 0.0
+voice:runs/wide41F-extra gap_500ms_at750ms_n01_short_statement_gap_500ms_at750ms_n01_short_statement ok 0.0
+voice:runs/wide41F-extra gap_1000ms_at850ms_w03_fruits_gap_1000ms_at850ms_w03_fruits ok ['interruption_or_mixed_epochs']
+voice:runs/wide41F-extra gap_500ms_at1300ms_n07_open_trailing_gap_500ms_at1300ms_n07_open_trailing ok 0.0
+voice:runs/wide41F-extra pacing_burst_w00_weather_pacing_burst_w00_weather ok 0.0
+voice:runs/wide41F-extra pacing_jitter_random_w00_weather_pacing_jitter_random_w00_weather ok 0.0
+voice:runs/wide41F-extra pacing_stall_w03_fruits_pacing_stall_w03_fruits ok 0.0
+voice:runs/wide41F-extra fmt44100_mono_w00_weather_fmt44100_mono_w00_weather ok 0.0
+voice:runs/wide41F-extra fmt48000_mono_w03_fruits_fmt48000_mono_w03_fruits ok 0.0
+voice:runs/wide41F-extra fmt16000_stereo_w00_weather_fmt16000_stereo_w00_weather ok 0.0
+voice:runs/wide41F-extra fmt48000_stereo_q_f09_fmt48000_stereo_q_f09 ok 0.010101010101010102
+voice:runs/wide41F-extra fmt44100_stereo_n07_open_trailing_fmt44100_stereo_n07_open_trailing ok 0.0
+voice:runs/wide41F-extra raw48000_mono_w00_weather_raw48000_mono_w00_weather ok 0.0
+voice:runs/wide41F-extra raw16000_stereo_w00_weather_raw16000_stereo_w00_weather ok 0.0
+min MiB 10143 reaped ['asr', 'probe']
+===== [END] 2026-12-18T20:00:35Z (epoch 1797624035) =====
+  uptime:  04:00:35 up 1 day, 17:06,  0 users,  load average: 0.27, 0.35, 0.39
+  loadavg: 0.27 0.35 0.39 2/415 267980
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2767        9079          57        3796       12432
+    交换：       7821         362        7459
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=73437 tj_temp_mC=75656 cpu_temp_mC=75656
+  tegrastats: 12-19-2026 04:00:37 RAM 2899/15644MB (lfb 247x4MB) SWAP 362/7822MB (cached 1MB) CPU [0%@729,0%@729,0%@729,3%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@69.937C cpu@74.093C soc2@68.062C soc0@70.718C cv1@70.5C gpu@72.125C tj@74.093C soc1@69.531C cv2@66.218C VDD_IN 7545mW/8309mW VDD_CPU_GPU_CV 1231mW/1692mW VDD_SOC 2771mW/2923mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T192051Z_263645.log 2026-12-18T20:00:37Z =====

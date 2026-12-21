@@ -1,0 +1,73 @@
+===== [START] 2026-12-18T15:48:51Z (epoch 1797608931) =====
+  uptime:  23:48:51 up 1 day, 12:54,  0 users,  load average: 0.69, 0.60, 0.46
+  loadavg: 0.69 0.60 0.46 3/406 239427
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2756       10271          58        2615       12496
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=67218 tj_temp_mC=69375 cpu_temp_mC=69375
+  tegrastats: 12-18-2026 23:48:52 RAM 2891/15644MB (lfb 314x4MB) SWAP 361/7822MB (cached 1MB) CPU [5%@1651,0%@1651,3%@1651,0%@1651,2%@1804,6%@1804,11%@1804,0%@1804] GR3D_FREQ 0% cv0@64.312C cpu@68.843C soc2@62.718C soc0@65.437C cv1@65.218C gpu@66.843C tj@68.843C soc1@64.062C cv2@61.031C VDD_IN 5858mW/6011mW VDD_CPU_GPU_CV 1079mW/1156mW VDD_SOC 1541mW/1618mW
+llm before MiB 12489
+llm ready 12.16 MiB 10637
+tts before MiB 10637
+tts ready 19.83 MiB 5759
+asr before MiB 5759
+asr ready 5.44 MiB 3407
+gw before MiB 3407
+gw ready 1.03 MiB 3348
+RUN paced14/voice.py s1_t01 s1_t02 s1_t03 s1_t04 s1_t05 s1_t06 s1_t07 s1_t08 s1_t09 s1_t10 s1_t11 s1_t12 s1_t13 s1_t14 s2_t01 s2_t02 s2_t03 s2_t04 s2_t05 s2_t06 s2_t07 s2_t08 s2_t09 s2_t10 s2_t11 s2_t12 s2_t13 s2_t14
+s1_t01_s1_t01 945.27 4355.620000000001 74 None None
+session compromised s1_t01_s1_t01
+s1_t02_s1_t02 971.85 414.58000000000004 8 None None
+session compromised s1_t02_s1_t02
+s1_t03_s1_t03 805.9 3648.35 73 None None
+s1_t04_s1_t04 1085.6100000000001 2497.89 45 None None
+s1_t05_s1_t05 1115.65 3217.2999999999997 58 None None
+s1_t06_s1_t06 1021.28 3293.5 61 None None
+s1_t07_s1_t07 1127.5900000000001 1715.4199999999998 18 None None
+session compromised s1_t07_s1_t07
+s1_t08_s1_t08 1023.18 1800.4900000000002 27 None None
+s1_t09_s1_t09 1119.5900000000001 1869.8299999999995 30 None None
+session compromised s1_t09_s1_t09
+s1_t10_s1_t10 1040.4 4641.349999999999 92 None None
+session compromised s1_t10_s1_t10
+s1_t11_s1_t11 1021.59 1572.0900000000001 13 None None
+session compromised s1_t11_s1_t11
+s1_t12_s1_t12 895.08 3144.3999999999996 60 None None
+s1_t13_s1_t13 1088.79 4133.25 86 None None
+session compromised s1_t13_s1_t13
+s1_t14_s1_t14 1623.74 2615.14 50 None None
+session compromised s1_t14_s1_t14
+s2_t01_s2_t01 986.74 845.98 11 None None
+session compromised s2_t01_s2_t01
+s2_t02_s2_t02 983.33 1565.25 16 None None
+session compromised s2_t02_s2_t02
+s2_t03_s2_t03 960.91 2577.46 45 None None
+s2_t04_s2_t04 1041.9299999999998 2909.82 52 None None
+s2_t05_s2_t05 1074.24 3624.05 62 None None
+session compromised s2_t05_s2_t05
+s2_t06_s2_t06 1014.88 2121.5 33 None None
+s2_t07_s2_t07 1050.15 978.0799999999999 15 None None
+s2_t08_s2_t08 3109.34 2378.89 34 None None
+s2_t09_s2_t09 1619.63 2273.12 36 None None
+session compromised s2_t09_s2_t09
+s2_t10_s2_t10 1150.77 4195.4 90 None None
+s2_t11_s2_t11 1012.77 3321.63 68 None None
+session compromised s2_t11_s2_t11
+s2_t12_s2_t12 956.21 674.6700000000001 10 None None
+s2_t13_s2_t13 1014.51 2170.33 30 None None
+s2_t14_s2_t14 1063.37 1774.5500000000006 19 None None
+session compromised s2_t14_s2_t14
+min MiB 3038 reaped ['llm', 'tts', 'asr', 'gw', 'probe']
+===== [END] 2026-12-18T15:57:13Z (epoch 1797609433) =====
+  uptime:  23:57:13 up 1 day, 13:03,  0 users,  load average: 0.30, 0.28, 0.36
+  loadavg: 0.30 0.28 0.36 2/412 240224
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2759        9742          58        3141       12438
+    交换：       7821         361        7460
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=306000000 gpu_temp_mC=69468 tj_temp_mC=72281 cpu_temp_mC=72281
+  tegrastats: 12-18-2026 23:57:14 RAM 2890/15644MB (lfb 290x4MB) SWAP 361/7822MB (cached 1MB) CPU [1%@729,0%@729,1%@729,2%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@66.531C cpu@71.125C soc2@64.937C soc0@67.843C cv1@67.406C gpu@69.031C tj@71.125C soc1@66.656C cv2@63.343C VDD_IN 5856mW/6317mW VDD_CPU_GPU_CV 1079mW/1310mW VDD_SOC 1695mW/1694mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T151459Z_235674.log 2026-12-18T15:57:14Z =====

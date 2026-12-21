@@ -1,0 +1,3131 @@
+{
+  "method": {
+    "groups": "all includes every row. measured excludes interrupt and the two context setup turns. s1 and s2 include setup. s1_measured and s2_measured exclude setup.",
+    "performance": "Only completed single-epoch non-interrupt rows with one ASR and one reply, audible PCM, no error, early endpoint, barge, failed clause, compromised session or identity conflict.",
+    "clock": "voice_ms is simulated first audible playback from input end. pcm_ms is first packet arrival. ttfa_ms is server timing. stall_ms sums playback underruns. worst_ms is largest underrun. silence_ms is the longest internal quiet span in concatenated PCM. stall_ratio = stall_ms/audio_ms.",
+    "statistics": "Arithmetic median, nearest-rank p90/p95. Missing values omitted per metric. Paired delta is candidate minus baseline, computed per id before aggregation.",
+    "pairing": "Unique id + eos per run, matching catalog group and input SHA256. Each metric requires both values. Interrupts require both source and injection hashes. Echo is never a strict audio pair. Context also requires matching prior id/eos sequence. Legacy injection traces are descriptive only.",
+    "asr": "End-to-end input CER uses concatenated ASR finals (missing counts as full deletion), NFKC, casefold, remove Unicode punctuation and whitespace. Micro-averaged by reference characters. The performance subset is also reported separately.",
+    "context": "Exact literal substrings in the final reply. Every expected group must hit at least one alias, and no forbidden alias may hit. Empty rules do not count. Keywords are diagnostic only. End-to-end pass also requires valid performance eligibility. This is not a semantic entailment test.",
+    "interrupt": "Only active_at_inject=true and no errors are evaluable. p_* should cut, b_*, noise_* and echo should not. cut_ms measures the first barge event after injection. It does not time speaker cutoff. Multiple epochs are expected after a cut. No interrupt contributes to ordinary latency.",
+    "screening": "Review flags for worst_ms >300, silence_ms >300, stall_ms >500, late_ms >16 and clip >0.001 are descriptive checks only. Failures and excluded rows are retained separately."
+  },
+  "sha256": {
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/catalog.json": "8df46384f28351c87e7bc73077d9d0f937e4331506943e13e3b45b4f8c223f2a",
+    "/Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/readback/score.py": "fed61959fa5b2cae78c5680d0664743ff67363564d5cf9be91f0334e60c7109a",
+    "runs/devB/voice.jsonl": "cfd6bd1260fb7248ca23d28fa72ea9ada45c4c40a94ecf0fad1e911d0e51b473"
+  },
+  "runs": {
+    "devB": {
+      "all": {
+        "n": 13,
+        "performance_n": 10,
+        "warmup_n": 2,
+        "failure_rows": 2,
+        "context_misses": 0,
+        "failures": {
+          "false_cut": 2
+        },
+        "flags": {
+          "silence_ms>300": 1,
+          "tts_retry": 3,
+          "worst_ms>300": 3,
+          "stall_ms>500": 3,
+          "replacement_character": 1,
+          "tail_cut": 2
+        },
+        "asr_all": {
+          "n": 10,
+          "chars": 138,
+          "edits": 0,
+          "exact": 10,
+          "cer": 0.0
+        },
+        "asr_performance": {
+          "n": 10,
+          "chars": 138,
+          "edits": 0,
+          "exact": 10,
+          "cer": 0.0
+        },
+        "context": {
+          "n": 1,
+          "alias_hits": 1,
+          "e2e_pass": 1,
+          "eligible": 1,
+          "misses": []
+        },
+        "interrupt": {
+          "evaluable": 3,
+          "positive": 1,
+          "cuts": 1,
+          "negative": 2,
+          "false_cuts": 2,
+          "stale_packets": 0,
+          "protocols": {
+            "legacy": 3
+          },
+          "inject_after_pcm_ms": {
+            "n": 0
+          },
+          "cut_ms": {
+            "n": 1,
+            "min": 135.8461230120156,
+            "mean": 135.8461230120156,
+            "p50": 135.8461230120156,
+            "p90": 135.8461230120156,
+            "p95": 135.8461230120156,
+            "max": 135.8461230120156
+          },
+          "false_cut_ms": {
+            "n": 2,
+            "min": 88.09924000524916,
+            "mean": 104.16680599882966,
+            "p50": 104.16680599882966,
+            "p90": 120.23437199241016,
+            "p95": 120.23437199241016,
+            "max": 120.23437199241016
+          }
+        },
+        "metrics": {
+          "pcm_ms": {
+            "n": 10,
+            "min": 620.33,
+            "mean": 779.633,
+            "p50": 797.73,
+            "p90": 846.64,
+            "p95": 859.18,
+            "max": 859.18
+          },
+          "voice_ms": {
+            "n": 10,
+            "min": 650.33,
+            "mean": 806.633,
+            "p50": 826.68,
+            "p90": 876.64,
+            "p95": 889.18,
+            "max": 889.18
+          },
+          "lead_ms": {
+            "n": 10,
+            "min": 0,
+            "mean": 27,
+            "p50": 30.0,
+            "p90": 30,
+            "p95": 30,
+            "max": 30
+          },
+          "final_ms": {
+            "n": 10,
+            "min": 1207.31,
+            "mean": 9167.639,
+            "p50": 5589.4,
+            "p90": 12075.19,
+            "p95": 35581.67,
+            "max": 35581.67
+          },
+          "play_end_ms": {
+            "n": 10,
+            "min": 1587.9,
+            "mean": 10080.923999999999,
+            "p50": 6372.02,
+            "p90": 13648.03,
+            "p95": 39054.95,
+            "max": 39054.95
+          },
+          "audio_ms": {
+            "n": 10,
+            "min": 790.0,
+            "mean": 8832.5,
+            "p50": 5455.0,
+            "p90": 12610.0,
+            "p95": 38340.0,
+            "max": 38340.0
+          },
+          "active_ms": {
+            "n": 10,
+            "min": 740,
+            "mean": 7654,
+            "p50": 4710.0,
+            "p90": 11070,
+            "p95": 33450,
+            "max": 33450
+          },
+          "stall_ms": {
+            "n": 10,
+            "min": 0,
+            "mean": 468.79100000000005,
+            "p50": 240.0200000000001,
+            "p90": 898.2500000000002,
+            "p95": 1893.7399999999998,
+            "max": 1893.7399999999998
+          },
+          "worst_ms": {
+            "n": 10,
+            "min": 0,
+            "mean": 369.33799999999997,
+            "p50": 176.615,
+            "p90": 775.2999999999997,
+            "p95": 1421.6699999999996,
+            "max": 1421.6699999999996
+          },
+          "silence_ms": {
+            "n": 10,
+            "min": 0,
+            "mean": 162,
+            "p50": 180.0,
+            "p90": 210,
+            "p95": 320,
+            "max": 320
+          },
+          "late_ms": {
+            "n": 10,
+            "min": 1.4242460019886494,
+            "mean": 1.6352543025277555,
+            "p50": 1.5546005015494302,
+            "p90": 1.9603990076575428,
+            "p95": 2.039815008174628,
+            "max": 2.039815008174628
+          },
+          "clip": {
+            "n": 10,
+            "min": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "asr_ms": {
+            "n": 10,
+            "min": 228.52,
+            "mean": 309.178,
+            "p50": 304.32,
+            "p90": 357.41,
+            "p95": 498.49,
+            "max": 498.49
+          },
+          "asr_wait_ms": {
+            "n": 10,
+            "min": 0.52,
+            "mean": 0.981,
+            "p50": 0.755,
+            "p90": 1.7,
+            "p95": 1.72,
+            "max": 1.72
+          },
+          "llm_ttft_ms": {
+            "n": 10,
+            "min": 45.09,
+            "mean": 66.53999999999999,
+            "p50": 65.6,
+            "p90": 84.57,
+            "p95": 86.33,
+            "max": 86.33
+          },
+          "first_clause_ready_ms": {
+            "n": 10,
+            "min": 0.0,
+            "mean": 53.696000000000005,
+            "p50": 0.0,
+            "p90": 146.02,
+            "p95": 177.8,
+            "max": 177.8
+          },
+          "tts_first_ms": {
+            "n": 10,
+            "min": 143.0,
+            "mean": 192.12,
+            "p50": 145.2,
+            "p90": 303.12,
+            "p95": 303.96,
+            "max": 303.96
+          },
+          "ttfa_ms": {
+            "n": 10,
+            "min": 1.33,
+            "mean": 153.037,
+            "p50": 45.46,
+            "p90": 410.97,
+            "p95": 482.3,
+            "max": 482.3
+          },
+          "clauses": {
+            "n": 10,
+            "min": 1,
+            "mean": 5.6,
+            "p50": 3.0,
+            "p90": 7,
+            "p95": 22,
+            "max": 22
+          },
+          "spec_attempted": {
+            "n": 10,
+            "min": 1,
+            "mean": 1,
+            "p50": 1.0,
+            "p90": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "spec_adopt": {
+            "n": 10,
+            "min": 1,
+            "mean": 1,
+            "p50": 1.0,
+            "p90": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "spec_discard": {
+            "n": 10,
+            "min": 0,
+            "mean": 0,
+            "p50": 0.0,
+            "p90": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "asr_final_ms": {
+            "n": 10,
+            "min": 314.25,
+            "mean": 625.729,
+            "p50": 794.72,
+            "p90": 811.64,
+            "p95": 820.17,
+            "max": 820.17
+          },
+          "delta_ms": {
+            "n": 10,
+            "min": 379.63,
+            "mean": 653.487,
+            "p50": 794.98,
+            "p90": 811.92,
+            "p95": 820.47,
+            "max": 820.47
+          },
+          "reply_chars": {
+            "n": 10,
+            "min": 5,
+            "mean": 57.5,
+            "p50": 33.5,
+            "p90": 86,
+            "p95": 243,
+            "max": 243
+          },
+          "stall_ratio": {
+            "n": 10,
+            "min": 0.0,
+            "mean": 0.14275884355933194,
+            "p50": 0.05488683812405455,
+            "p90": 0.12287692307692315,
+            "p95": 0.9863229166666666,
+            "max": 0.9863229166666666
+          },
+          "asr_cer": {
+            "n": 10,
+            "min": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "base": {
+        "n": 7,
+        "performance_n": 7,
+        "warmup_n": 0,
+        "failure_rows": 0,
+        "context_misses": 0,
+        "failures": {},
+        "flags": {
+          "silence_ms>300": 1,
+          "tts_retry": 3,
+          "worst_ms>300": 2,
+          "stall_ms>500": 2,
+          "replacement_character": 1
+        },
+        "asr_all": {
+          "n": 7,
+          "chars": 90,
+          "edits": 0,
+          "exact": 7,
+          "cer": 0.0
+        },
+        "asr_performance": {
+          "n": 7,
+          "chars": 90,
+          "edits": 0,
+          "exact": 7,
+          "cer": 0.0
+        },
+        "context": {
+          "n": 0,
+          "alias_hits": 0,
+          "e2e_pass": 0,
+          "eligible": 0,
+          "misses": []
+        },
+        "interrupt": {
+          "evaluable": 0,
+          "positive": 0,
+          "cuts": 0,
+          "negative": 0,
+          "false_cuts": 0,
+          "stale_packets": 0,
+          "protocols": {},
+          "inject_after_pcm_ms": {
+            "n": 0
+          },
+          "cut_ms": {
+            "n": 0
+          },
+          "false_cut_ms": {
+            "n": 0
+          }
+        },
+        "metrics": {
+          "pcm_ms": {
+            "n": 7,
+            "min": 620.33,
+            "mean": 756.0871428571429,
+            "p50": 795.8,
+            "p90": 822.56,
+            "p95": 822.56,
+            "max": 822.56
+          },
+          "voice_ms": {
+            "n": 7,
+            "min": 650.33,
+            "mean": 781.8014285714286,
+            "p50": 812.34,
+            "p90": 852.56,
+            "p95": 852.56,
+            "max": 852.56
+          },
+          "lead_ms": {
+            "n": 7,
+            "min": 0,
+            "mean": 25.714285714285715,
+            "p50": 30,
+            "p90": 30,
+            "p95": 30,
+            "max": 30
+          },
+          "final_ms": {
+            "n": 7,
+            "min": 2426.46,
+            "mean": 11931.062857142857,
+            "p50": 10378.84,
+            "p90": 35581.67,
+            "p95": 35581.67,
+            "max": 35581.67
+          },
+          "play_end_ms": {
+            "n": 7,
+            "min": 2985.41,
+            "mean": 13224.958571428571,
+            "p50": 11066.689999999999,
+            "p90": 39054.95,
+            "p95": 39054.95,
+            "max": 39054.95
+          },
+          "audio_ms": {
+            "n": 7,
+            "min": 1950.0,
+            "mean": 12080.714285714286,
+            "p50": 9390.0,
+            "p90": 38340.0,
+            "p95": 38340.0,
+            "max": 38340.0
+          },
+          "active_ms": {
+            "n": 7,
+            "min": 1600,
+            "mean": 10452.857142857143,
+            "p50": 7880,
+            "p90": 33450,
+            "p95": 33450,
+            "max": 33450
+          },
+          "stall_ms": {
+            "n": 7,
+            "min": 29.600000000000136,
+            "mean": 388.1571428571429,
+            "p50": 240.43000000000006,
+            "p90": 898.2500000000002,
+            "p95": 898.2500000000002,
+            "max": 898.2500000000002
+          },
+          "worst_ms": {
+            "n": 7,
+            "min": 18.1400000000001,
+            "mean": 315.29428571428576,
+            "p50": 226.45000000000005,
+            "p90": 775.2999999999997,
+            "p95": 775.2999999999997,
+            "max": 775.2999999999997
+          },
+          "silence_ms": {
+            "n": 7,
+            "min": 170,
+            "mean": 202.85714285714286,
+            "p50": 180,
+            "p90": 320,
+            "p95": 320,
+            "max": 320
+          },
+          "late_ms": {
+            "n": 7,
+            "min": 1.4242460019886494,
+            "mean": 1.5912420016580395,
+            "p50": 1.5047060005599633,
+            "p90": 2.039815008174628,
+            "p95": 2.039815008174628,
+            "max": 2.039815008174628
+          },
+          "clip": {
+            "n": 7,
+            "min": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "asr_ms": {
+            "n": 7,
+            "min": 228.52,
+            "mean": 286.12285714285713,
+            "p50": 293.07,
+            "p90": 336.13,
+            "p95": 336.13,
+            "max": 336.13
+          },
+          "asr_wait_ms": {
+            "n": 7,
+            "min": 0.52,
+            "mean": 0.9857142857142858,
+            "p50": 0.73,
+            "p90": 1.72,
+            "p95": 1.72,
+            "max": 1.72
+          },
+          "llm_ttft_ms": {
+            "n": 7,
+            "min": 45.09,
+            "mean": 69.40714285714286,
+            "p50": 68.83,
+            "p90": 86.33,
+            "p95": 86.33,
+            "max": 86.33
+          },
+          "first_clause_ready_ms": {
+            "n": 7,
+            "min": 0.0,
+            "mean": 51.30857142857143,
+            "p50": 0.0,
+            "p90": 146.02,
+            "p95": 146.02,
+            "max": 146.02
+          },
+          "tts_first_ms": {
+            "n": 7,
+            "min": 143.0,
+            "mean": 166.86,
+            "p50": 144.09,
+            "p90": 302.22,
+            "p95": 302.22,
+            "max": 302.22
+          },
+          "ttfa_ms": {
+            "n": 7,
+            "min": 1.33,
+            "mean": 136.7357142857143,
+            "p50": 1.57,
+            "p90": 410.97,
+            "p95": 410.97,
+            "max": 410.97
+          },
+          "clauses": {
+            "n": 7,
+            "min": 2,
+            "mean": 7.142857142857143,
+            "p50": 6,
+            "p90": 22,
+            "p95": 22,
+            "max": 22
+          },
+          "spec_attempted": {
+            "n": 7,
+            "min": 1,
+            "mean": 1,
+            "p50": 1,
+            "p90": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "spec_adopt": {
+            "n": 7,
+            "min": 1,
+            "mean": 1,
+            "p50": 1,
+            "p90": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "spec_discard": {
+            "n": 7,
+            "min": 0,
+            "mean": 0,
+            "p50": 0,
+            "p90": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "asr_final_ms": {
+            "n": 7,
+            "min": 328.88,
+            "mean": 618.6371428571429,
+            "p50": 794.44,
+            "p90": 820.17,
+            "p95": 820.17,
+            "max": 820.17
+          },
+          "delta_ms": {
+            "n": 7,
+            "min": 379.63,
+            "mean": 648.7928571428572,
+            "p50": 794.69,
+            "p90": 820.47,
+            "p95": 820.47,
+            "max": 820.47
+          },
+          "reply_chars": {
+            "n": 7,
+            "min": 13,
+            "mean": 76.28571428571429,
+            "p50": 56,
+            "p90": 243,
+            "p95": 243,
+            "max": 243
+          },
+          "stall_ratio": {
+            "n": 7,
+            "min": 0.0024679186228481974,
+            "mean": 0.0525522169895218,
+            "p50": 0.03637367624810894,
+            "p90": 0.12287692307692315,
+            "p95": 0.12287692307692315,
+            "max": 0.12287692307692315
+          },
+          "asr_cer": {
+            "n": 7,
+            "min": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "measured": {
+        "n": 8,
+        "performance_n": 8,
+        "warmup_n": 0,
+        "failure_rows": 0,
+        "context_misses": 0,
+        "failures": {},
+        "flags": {
+          "silence_ms>300": 1,
+          "tts_retry": 3,
+          "worst_ms>300": 2,
+          "stall_ms>500": 2,
+          "replacement_character": 1
+        },
+        "asr_all": {
+          "n": 8,
+          "chars": 96,
+          "edits": 0,
+          "exact": 8,
+          "cer": 0.0
+        },
+        "asr_performance": {
+          "n": 8,
+          "chars": 96,
+          "edits": 0,
+          "exact": 8,
+          "cer": 0.0
+        },
+        "context": {
+          "n": 1,
+          "alias_hits": 1,
+          "e2e_pass": 1,
+          "eligible": 1,
+          "misses": []
+        },
+        "interrupt": {
+          "evaluable": 0,
+          "positive": 0,
+          "cuts": 0,
+          "negative": 0,
+          "false_cuts": 0,
+          "stale_packets": 0,
+          "protocols": {},
+          "inject_after_pcm_ms": {
+            "n": 0
+          },
+          "cut_ms": {
+            "n": 0
+          },
+          "false_cut_ms": {
+            "n": 0
+          }
+        },
+        "metrics": {
+          "pcm_ms": {
+            "n": 8,
+            "min": 620.33,
+            "mean": 761.31375,
+            "p50": 796.68,
+            "p90": 822.56,
+            "p95": 822.56,
+            "max": 822.56
+          },
+          "voice_ms": {
+            "n": 8,
+            "min": 650.33,
+            "mean": 787.56375,
+            "p50": 819.0699999999999,
+            "p90": 852.56,
+            "p95": 852.56,
+            "max": 852.56
+          },
+          "lead_ms": {
+            "n": 8,
+            "min": 0,
+            "mean": 26.25,
+            "p50": 30.0,
+            "p90": 30,
+            "p95": 30,
+            "max": 30
+          },
+          "final_ms": {
+            "n": 8,
+            "min": 1207.31,
+            "mean": 10590.59375,
+            "p50": 8434.95,
+            "p90": 35581.67,
+            "p95": 35581.67,
+            "max": 35581.67
+          },
+          "play_end_ms": {
+            "n": 8,
+            "min": 1587.9,
+            "mean": 11770.32625,
+            "p50": 9329.285,
+            "p90": 39054.95,
+            "p95": 39054.95,
+            "max": 39054.95
+          },
+          "audio_ms": {
+            "n": 8,
+            "min": 790.0,
+            "mean": 10669.375,
+            "p50": 8000.0,
+            "p90": 38340.0,
+            "p95": 38340.0,
+            "max": 38340.0
+          },
+          "active_ms": {
+            "n": 8,
+            "min": 740,
+            "mean": 9238.75,
+            "p50": 6710.0,
+            "p90": 33450,
+            "p95": 33450,
+            "max": 33450
+          },
+          "stall_ms": {
+            "n": 8,
+            "min": 0,
+            "mean": 339.63750000000005,
+            "p50": 240.0200000000001,
+            "p90": 898.2500000000002,
+            "p95": 898.2500000000002,
+            "max": 898.2500000000002
+          },
+          "worst_ms": {
+            "n": 8,
+            "min": 0,
+            "mean": 275.88250000000005,
+            "p50": 176.615,
+            "p90": 775.2999999999997,
+            "p95": 775.2999999999997,
+            "max": 775.2999999999997
+          },
+          "silence_ms": {
+            "n": 8,
+            "min": 0,
+            "mean": 177.5,
+            "p50": 180.0,
+            "p90": 320,
+            "p95": 320,
+            "max": 320
+          },
+          "late_ms": {
+            "n": 8,
+            "min": 1.4242460019886494,
+            "mean": 1.5864848774072016,
+            "p50": 1.5289455041056499,
+            "p90": 2.039815008174628,
+            "p95": 2.039815008174628,
+            "max": 2.039815008174628
+          },
+          "clip": {
+            "n": 8,
+            "min": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "asr_ms": {
+            "n": 8,
+            "min": 228.52,
+            "mean": 279.485,
+            "p50": 276.105,
+            "p90": 336.13,
+            "p95": 336.13,
+            "max": 336.13
+          },
+          "asr_wait_ms": {
+            "n": 8,
+            "min": 0.52,
+            "mean": 1.0575,
+            "p50": 0.925,
+            "p90": 1.72,
+            "p95": 1.72,
+            "max": 1.72
+          },
+          "llm_ttft_ms": {
+            "n": 8,
+            "min": 45.09,
+            "mean": 68.2925,
+            "p50": 66.255,
+            "p90": 86.33,
+            "p95": 86.33,
+            "max": 86.33
+          },
+          "first_clause_ready_ms": {
+            "n": 8,
+            "min": 0.0,
+            "mean": 67.12,
+            "p50": 52.795,
+            "p90": 177.8,
+            "p95": 177.8,
+            "max": 177.8
+          },
+          "tts_first_ms": {
+            "n": 8,
+            "min": 143.0,
+            "mean": 183.9975,
+            "p50": 144.195,
+            "p90": 303.96,
+            "p95": 303.96,
+            "max": 303.96
+          },
+          "ttfa_ms": {
+            "n": 8,
+            "min": 1.33,
+            "mean": 179.93125,
+            "p50": 125.55499999999999,
+            "p90": 482.3,
+            "p95": 482.3,
+            "max": 482.3
+          },
+          "clauses": {
+            "n": 8,
+            "min": 1,
+            "mean": 6.375,
+            "p50": 4.5,
+            "p90": 22,
+            "p95": 22,
+            "max": 22
+          },
+          "spec_attempted": {
+            "n": 8,
+            "min": 1,
+            "mean": 1,
+            "p50": 1.0,
+            "p90": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "spec_adopt": {
+            "n": 8,
+            "min": 1,
+            "mean": 1,
+            "p50": 1.0,
+            "p90": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "spec_discard": {
+            "n": 8,
+            "min": 0,
+            "mean": 0,
+            "p50": 0.0,
+            "p90": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "asr_final_ms": {
+            "n": 8,
+            "min": 314.25,
+            "mean": 580.58875,
+            "p50": 623.695,
+            "p90": 820.17,
+            "p95": 820.17,
+            "max": 820.17
+          },
+          "delta_ms": {
+            "n": 8,
+            "min": 379.63,
+            "mean": 615.21625,
+            "p50": 661.4100000000001,
+            "p90": 820.47,
+            "p95": 820.47,
+            "max": 820.47
+          },
+          "reply_chars": {
+            "n": 8,
+            "min": 5,
+            "mean": 67.375,
+            "p50": 46.5,
+            "p90": 243,
+            "p95": 243,
+            "max": 243
+          },
+          "stall_ratio": {
+            "n": 8,
+            "min": 0.0,
+            "mean": 0.04598318986583157,
+            "p50": 0.03148818626045416,
+            "p90": 0.12287692307692315,
+            "p95": 0.12287692307692315,
+            "max": 0.12287692307692315
+          },
+          "asr_cer": {
+            "n": 8,
+            "min": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "base_auto": {
+        "n": 7,
+        "performance_n": 7,
+        "warmup_n": 0,
+        "failure_rows": 0,
+        "context_misses": 0,
+        "failures": {},
+        "flags": {
+          "silence_ms>300": 1,
+          "tts_retry": 3,
+          "worst_ms>300": 2,
+          "stall_ms>500": 2,
+          "replacement_character": 1
+        },
+        "asr_all": {
+          "n": 7,
+          "chars": 90,
+          "edits": 0,
+          "exact": 7,
+          "cer": 0.0
+        },
+        "asr_performance": {
+          "n": 7,
+          "chars": 90,
+          "edits": 0,
+          "exact": 7,
+          "cer": 0.0
+        },
+        "context": {
+          "n": 0,
+          "alias_hits": 0,
+          "e2e_pass": 0,
+          "eligible": 0,
+          "misses": []
+        },
+        "interrupt": {
+          "evaluable": 0,
+          "positive": 0,
+          "cuts": 0,
+          "negative": 0,
+          "false_cuts": 0,
+          "stale_packets": 0,
+          "protocols": {},
+          "inject_after_pcm_ms": {
+            "n": 0
+          },
+          "cut_ms": {
+            "n": 0
+          },
+          "false_cut_ms": {
+            "n": 0
+          }
+        },
+        "metrics": {
+          "pcm_ms": {
+            "n": 7,
+            "min": 620.33,
+            "mean": 756.0871428571429,
+            "p50": 795.8,
+            "p90": 822.56,
+            "p95": 822.56,
+            "max": 822.56
+          },
+          "voice_ms": {
+            "n": 7,
+            "min": 650.33,
+            "mean": 781.8014285714286,
+            "p50": 812.34,
+            "p90": 852.56,
+            "p95": 852.56,
+            "max": 852.56
+          },
+          "lead_ms": {
+            "n": 7,
+            "min": 0,
+            "mean": 25.714285714285715,
+            "p50": 30,
+            "p90": 30,
+            "p95": 30,
+            "max": 30
+          },
+          "final_ms": {
+            "n": 7,
+            "min": 2426.46,
+            "mean": 11931.062857142857,
+            "p50": 10378.84,
+            "p90": 35581.67,
+            "p95": 35581.67,
+            "max": 35581.67
+          },
+          "play_end_ms": {
+            "n": 7,
+            "min": 2985.41,
+            "mean": 13224.958571428571,
+            "p50": 11066.689999999999,
+            "p90": 39054.95,
+            "p95": 39054.95,
+            "max": 39054.95
+          },
+          "audio_ms": {
+            "n": 7,
+            "min": 1950.0,
+            "mean": 12080.714285714286,
+            "p50": 9390.0,
+            "p90": 38340.0,
+            "p95": 38340.0,
+            "max": 38340.0
+          },
+          "active_ms": {
+            "n": 7,
+            "min": 1600,
+            "mean": 10452.857142857143,
+            "p50": 7880,
+            "p90": 33450,
+            "p95": 33450,
+            "max": 33450
+          },
+          "stall_ms": {
+            "n": 7,
+            "min": 29.600000000000136,
+            "mean": 388.1571428571429,
+            "p50": 240.43000000000006,
+            "p90": 898.2500000000002,
+            "p95": 898.2500000000002,
+            "max": 898.2500000000002
+          },
+          "worst_ms": {
+            "n": 7,
+            "min": 18.1400000000001,
+            "mean": 315.29428571428576,
+            "p50": 226.45000000000005,
+            "p90": 775.2999999999997,
+            "p95": 775.2999999999997,
+            "max": 775.2999999999997
+          },
+          "silence_ms": {
+            "n": 7,
+            "min": 170,
+            "mean": 202.85714285714286,
+            "p50": 180,
+            "p90": 320,
+            "p95": 320,
+            "max": 320
+          },
+          "late_ms": {
+            "n": 7,
+            "min": 1.4242460019886494,
+            "mean": 1.5912420016580395,
+            "p50": 1.5047060005599633,
+            "p90": 2.039815008174628,
+            "p95": 2.039815008174628,
+            "max": 2.039815008174628
+          },
+          "clip": {
+            "n": 7,
+            "min": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "asr_ms": {
+            "n": 7,
+            "min": 228.52,
+            "mean": 286.12285714285713,
+            "p50": 293.07,
+            "p90": 336.13,
+            "p95": 336.13,
+            "max": 336.13
+          },
+          "asr_wait_ms": {
+            "n": 7,
+            "min": 0.52,
+            "mean": 0.9857142857142858,
+            "p50": 0.73,
+            "p90": 1.72,
+            "p95": 1.72,
+            "max": 1.72
+          },
+          "llm_ttft_ms": {
+            "n": 7,
+            "min": 45.09,
+            "mean": 69.40714285714286,
+            "p50": 68.83,
+            "p90": 86.33,
+            "p95": 86.33,
+            "max": 86.33
+          },
+          "first_clause_ready_ms": {
+            "n": 7,
+            "min": 0.0,
+            "mean": 51.30857142857143,
+            "p50": 0.0,
+            "p90": 146.02,
+            "p95": 146.02,
+            "max": 146.02
+          },
+          "tts_first_ms": {
+            "n": 7,
+            "min": 143.0,
+            "mean": 166.86,
+            "p50": 144.09,
+            "p90": 302.22,
+            "p95": 302.22,
+            "max": 302.22
+          },
+          "ttfa_ms": {
+            "n": 7,
+            "min": 1.33,
+            "mean": 136.7357142857143,
+            "p50": 1.57,
+            "p90": 410.97,
+            "p95": 410.97,
+            "max": 410.97
+          },
+          "clauses": {
+            "n": 7,
+            "min": 2,
+            "mean": 7.142857142857143,
+            "p50": 6,
+            "p90": 22,
+            "p95": 22,
+            "max": 22
+          },
+          "spec_attempted": {
+            "n": 7,
+            "min": 1,
+            "mean": 1,
+            "p50": 1,
+            "p90": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "spec_adopt": {
+            "n": 7,
+            "min": 1,
+            "mean": 1,
+            "p50": 1,
+            "p90": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "spec_discard": {
+            "n": 7,
+            "min": 0,
+            "mean": 0,
+            "p50": 0,
+            "p90": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "asr_final_ms": {
+            "n": 7,
+            "min": 328.88,
+            "mean": 618.6371428571429,
+            "p50": 794.44,
+            "p90": 820.17,
+            "p95": 820.17,
+            "max": 820.17
+          },
+          "delta_ms": {
+            "n": 7,
+            "min": 379.63,
+            "mean": 648.7928571428572,
+            "p50": 794.69,
+            "p90": 820.47,
+            "p95": 820.47,
+            "max": 820.47
+          },
+          "reply_chars": {
+            "n": 7,
+            "min": 13,
+            "mean": 76.28571428571429,
+            "p50": 56,
+            "p90": 243,
+            "p95": 243,
+            "max": 243
+          },
+          "stall_ratio": {
+            "n": 7,
+            "min": 0.0024679186228481974,
+            "mean": 0.0525522169895218,
+            "p50": 0.03637367624810894,
+            "p90": 0.12287692307692315,
+            "p95": 0.12287692307692315,
+            "max": 0.12287692307692315
+          },
+          "asr_cer": {
+            "n": 7,
+            "min": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "s1": {
+        "n": 3,
+        "performance_n": 3,
+        "warmup_n": 2,
+        "failure_rows": 0,
+        "context_misses": 0,
+        "failures": {},
+        "flags": {
+          "worst_ms>300": 1,
+          "stall_ms>500": 1,
+          "tail_cut": 2
+        },
+        "asr_all": {
+          "n": 3,
+          "chars": 48,
+          "edits": 0,
+          "exact": 3,
+          "cer": 0.0
+        },
+        "asr_performance": {
+          "n": 3,
+          "chars": 48,
+          "edits": 0,
+          "exact": 3,
+          "cer": 0.0
+        },
+        "context": {
+          "n": 1,
+          "alias_hits": 1,
+          "e2e_pass": 1,
+          "eligible": 1,
+          "misses": []
+        },
+        "interrupt": {
+          "evaluable": 0,
+          "positive": 0,
+          "cuts": 0,
+          "negative": 0,
+          "false_cuts": 0,
+          "stale_packets": 0,
+          "protocols": {},
+          "inject_after_pcm_ms": {
+            "n": 0
+          },
+          "cut_ms": {
+            "n": 0
+          },
+          "false_cut_ms": {
+            "n": 0
+          }
+        },
+        "metrics": {
+          "pcm_ms": {
+            "n": 3,
+            "min": 797.9,
+            "mean": 834.5733333333333,
+            "p50": 846.64,
+            "p90": 859.18,
+            "p95": 859.18,
+            "max": 859.18
+          },
+          "voice_ms": {
+            "n": 3,
+            "min": 827.9,
+            "mean": 864.5733333333333,
+            "p50": 876.64,
+            "p90": 889.18,
+            "p95": 889.18,
+            "max": 889.18
+          },
+          "lead_ms": {
+            "n": 3,
+            "min": 30,
+            "mean": 30,
+            "p50": 30,
+            "p90": 30,
+            "p95": 30,
+            "max": 30
+          },
+          "final_ms": {
+            "n": 3,
+            "min": 1207.31,
+            "mean": 2719.65,
+            "p50": 2687.1,
+            "p90": 4264.54,
+            "p95": 4264.54,
+            "max": 4264.54
+          },
+          "play_end_ms": {
+            "n": 3,
+            "min": 1587.9,
+            "mean": 2744.8433333333332,
+            "p50": 1986.25,
+            "p90": 4660.38,
+            "p95": 4660.38,
+            "max": 4660.38
+          },
+          "audio_ms": {
+            "n": 3,
+            "min": 790.0,
+            "mean": 1253.3333333333333,
+            "p50": 1050.0,
+            "p90": 1920.0,
+            "p95": 1920.0,
+            "max": 1920.0
+          },
+          "active_ms": {
+            "n": 3,
+            "min": 740,
+            "mean": 1123.3333333333333,
+            "p50": 910,
+            "p90": 1720,
+            "p95": 1720,
+            "max": 1720
+          },
+          "stall_ms": {
+            "n": 3,
+            "min": 0,
+            "mean": 656.9366666666666,
+            "p50": 77.07000000000016,
+            "p90": 1893.7399999999998,
+            "p95": 1893.7399999999998,
+            "max": 1893.7399999999998
+          },
+          "worst_ms": {
+            "n": 3,
+            "min": 0,
+            "mean": 495.4399999999999,
+            "p50": 64.65000000000009,
+            "p90": 1421.6699999999996,
+            "p95": 1421.6699999999996,
+            "max": 1421.6699999999996
+          },
+          "silence_ms": {
+            "n": 3,
+            "min": 0,
+            "mean": 66.66666666666667,
+            "p50": 90,
+            "p90": 110,
+            "p95": 110,
+            "max": 110
+          },
+          "late_ms": {
+            "n": 3,
+            "min": 1.5531850076513365,
+            "mean": 1.7379496712237597,
+            "p50": 1.7002649983623996,
+            "p90": 1.9603990076575428,
+            "p95": 1.9603990076575428,
+            "max": 1.9603990076575428
+          },
+          "clip": {
+            "n": 3,
+            "min": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "asr_ms": {
+            "n": 3,
+            "min": 233.02,
+            "mean": 362.97333333333336,
+            "p50": 357.41,
+            "p90": 498.49,
+            "p95": 498.49,
+            "max": 498.49
+          },
+          "asr_wait_ms": {
+            "n": 3,
+            "min": 0.57,
+            "mean": 0.97,
+            "p50": 0.78,
+            "p90": 1.56,
+            "p95": 1.56,
+            "max": 1.56
+          },
+          "llm_ttft_ms": {
+            "n": 3,
+            "min": 51.54,
+            "mean": 59.85,
+            "p50": 60.49,
+            "p90": 67.52,
+            "p95": 67.52,
+            "max": 67.52
+          },
+          "first_clause_ready_ms": {
+            "n": 3,
+            "min": 0.0,
+            "mean": 59.26666666666667,
+            "p50": 0.0,
+            "p90": 177.8,
+            "p95": 177.8,
+            "max": 177.8
+          },
+          "tts_first_ms": {
+            "n": 3,
+            "min": 146.1,
+            "mean": 251.06,
+            "p50": 303.12,
+            "p90": 303.96,
+            "p95": 303.96,
+            "max": 303.96
+          },
+          "ttfa_ms": {
+            "n": 3,
+            "min": 35.08,
+            "mean": 191.07333333333332,
+            "p50": 55.84,
+            "p90": 482.3,
+            "p95": 482.3,
+            "max": 482.3
+          },
+          "clauses": {
+            "n": 3,
+            "min": 1,
+            "mean": 2,
+            "p50": 2,
+            "p90": 3,
+            "p95": 3,
+            "max": 3
+          },
+          "spec_attempted": {
+            "n": 3,
+            "min": 1,
+            "mean": 1,
+            "p50": 1,
+            "p90": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "spec_adopt": {
+            "n": 3,
+            "min": 1,
+            "mean": 1,
+            "p50": 1,
+            "p90": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "spec_discard": {
+            "n": 3,
+            "min": 0,
+            "mean": 0,
+            "p50": 0,
+            "p90": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "asr_final_ms": {
+            "n": 3,
+            "min": 314.25,
+            "mean": 642.2766666666666,
+            "p50": 800.94,
+            "p90": 811.64,
+            "p95": 811.64,
+            "max": 811.64
+          },
+          "delta_ms": {
+            "n": 3,
+            "min": 380.18,
+            "mean": 664.44,
+            "p50": 801.22,
+            "p90": 811.92,
+            "p95": 811.92,
+            "max": 811.92
+          },
+          "reply_chars": {
+            "n": 3,
+            "min": 5,
+            "mean": 13.666666666666666,
+            "p50": 16,
+            "p90": 20,
+            "p95": 20,
+            "max": 20
+          },
+          "stall_ratio": {
+            "n": 3,
+            "min": 0.0,
+            "mean": 0.3532409722222223,
+            "p50": 0.07340000000000016,
+            "p90": 0.9863229166666666,
+            "p95": 0.9863229166666666,
+            "max": 0.9863229166666666
+          },
+          "asr_cer": {
+            "n": 3,
+            "min": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "s1_auto": {
+        "n": 3,
+        "performance_n": 3,
+        "warmup_n": 2,
+        "failure_rows": 0,
+        "context_misses": 0,
+        "failures": {},
+        "flags": {
+          "worst_ms>300": 1,
+          "stall_ms>500": 1,
+          "tail_cut": 2
+        },
+        "asr_all": {
+          "n": 3,
+          "chars": 48,
+          "edits": 0,
+          "exact": 3,
+          "cer": 0.0
+        },
+        "asr_performance": {
+          "n": 3,
+          "chars": 48,
+          "edits": 0,
+          "exact": 3,
+          "cer": 0.0
+        },
+        "context": {
+          "n": 1,
+          "alias_hits": 1,
+          "e2e_pass": 1,
+          "eligible": 1,
+          "misses": []
+        },
+        "interrupt": {
+          "evaluable": 0,
+          "positive": 0,
+          "cuts": 0,
+          "negative": 0,
+          "false_cuts": 0,
+          "stale_packets": 0,
+          "protocols": {},
+          "inject_after_pcm_ms": {
+            "n": 0
+          },
+          "cut_ms": {
+            "n": 0
+          },
+          "false_cut_ms": {
+            "n": 0
+          }
+        },
+        "metrics": {
+          "pcm_ms": {
+            "n": 3,
+            "min": 797.9,
+            "mean": 834.5733333333333,
+            "p50": 846.64,
+            "p90": 859.18,
+            "p95": 859.18,
+            "max": 859.18
+          },
+          "voice_ms": {
+            "n": 3,
+            "min": 827.9,
+            "mean": 864.5733333333333,
+            "p50": 876.64,
+            "p90": 889.18,
+            "p95": 889.18,
+            "max": 889.18
+          },
+          "lead_ms": {
+            "n": 3,
+            "min": 30,
+            "mean": 30,
+            "p50": 30,
+            "p90": 30,
+            "p95": 30,
+            "max": 30
+          },
+          "final_ms": {
+            "n": 3,
+            "min": 1207.31,
+            "mean": 2719.65,
+            "p50": 2687.1,
+            "p90": 4264.54,
+            "p95": 4264.54,
+            "max": 4264.54
+          },
+          "play_end_ms": {
+            "n": 3,
+            "min": 1587.9,
+            "mean": 2744.8433333333332,
+            "p50": 1986.25,
+            "p90": 4660.38,
+            "p95": 4660.38,
+            "max": 4660.38
+          },
+          "audio_ms": {
+            "n": 3,
+            "min": 790.0,
+            "mean": 1253.3333333333333,
+            "p50": 1050.0,
+            "p90": 1920.0,
+            "p95": 1920.0,
+            "max": 1920.0
+          },
+          "active_ms": {
+            "n": 3,
+            "min": 740,
+            "mean": 1123.3333333333333,
+            "p50": 910,
+            "p90": 1720,
+            "p95": 1720,
+            "max": 1720
+          },
+          "stall_ms": {
+            "n": 3,
+            "min": 0,
+            "mean": 656.9366666666666,
+            "p50": 77.07000000000016,
+            "p90": 1893.7399999999998,
+            "p95": 1893.7399999999998,
+            "max": 1893.7399999999998
+          },
+          "worst_ms": {
+            "n": 3,
+            "min": 0,
+            "mean": 495.4399999999999,
+            "p50": 64.65000000000009,
+            "p90": 1421.6699999999996,
+            "p95": 1421.6699999999996,
+            "max": 1421.6699999999996
+          },
+          "silence_ms": {
+            "n": 3,
+            "min": 0,
+            "mean": 66.66666666666667,
+            "p50": 90,
+            "p90": 110,
+            "p95": 110,
+            "max": 110
+          },
+          "late_ms": {
+            "n": 3,
+            "min": 1.5531850076513365,
+            "mean": 1.7379496712237597,
+            "p50": 1.7002649983623996,
+            "p90": 1.9603990076575428,
+            "p95": 1.9603990076575428,
+            "max": 1.9603990076575428
+          },
+          "clip": {
+            "n": 3,
+            "min": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "asr_ms": {
+            "n": 3,
+            "min": 233.02,
+            "mean": 362.97333333333336,
+            "p50": 357.41,
+            "p90": 498.49,
+            "p95": 498.49,
+            "max": 498.49
+          },
+          "asr_wait_ms": {
+            "n": 3,
+            "min": 0.57,
+            "mean": 0.97,
+            "p50": 0.78,
+            "p90": 1.56,
+            "p95": 1.56,
+            "max": 1.56
+          },
+          "llm_ttft_ms": {
+            "n": 3,
+            "min": 51.54,
+            "mean": 59.85,
+            "p50": 60.49,
+            "p90": 67.52,
+            "p95": 67.52,
+            "max": 67.52
+          },
+          "first_clause_ready_ms": {
+            "n": 3,
+            "min": 0.0,
+            "mean": 59.26666666666667,
+            "p50": 0.0,
+            "p90": 177.8,
+            "p95": 177.8,
+            "max": 177.8
+          },
+          "tts_first_ms": {
+            "n": 3,
+            "min": 146.1,
+            "mean": 251.06,
+            "p50": 303.12,
+            "p90": 303.96,
+            "p95": 303.96,
+            "max": 303.96
+          },
+          "ttfa_ms": {
+            "n": 3,
+            "min": 35.08,
+            "mean": 191.07333333333332,
+            "p50": 55.84,
+            "p90": 482.3,
+            "p95": 482.3,
+            "max": 482.3
+          },
+          "clauses": {
+            "n": 3,
+            "min": 1,
+            "mean": 2,
+            "p50": 2,
+            "p90": 3,
+            "p95": 3,
+            "max": 3
+          },
+          "spec_attempted": {
+            "n": 3,
+            "min": 1,
+            "mean": 1,
+            "p50": 1,
+            "p90": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "spec_adopt": {
+            "n": 3,
+            "min": 1,
+            "mean": 1,
+            "p50": 1,
+            "p90": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "spec_discard": {
+            "n": 3,
+            "min": 0,
+            "mean": 0,
+            "p50": 0,
+            "p90": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "asr_final_ms": {
+            "n": 3,
+            "min": 314.25,
+            "mean": 642.2766666666666,
+            "p50": 800.94,
+            "p90": 811.64,
+            "p95": 811.64,
+            "max": 811.64
+          },
+          "delta_ms": {
+            "n": 3,
+            "min": 380.18,
+            "mean": 664.44,
+            "p50": 801.22,
+            "p90": 811.92,
+            "p95": 811.92,
+            "max": 811.92
+          },
+          "reply_chars": {
+            "n": 3,
+            "min": 5,
+            "mean": 13.666666666666666,
+            "p50": 16,
+            "p90": 20,
+            "p95": 20,
+            "max": 20
+          },
+          "stall_ratio": {
+            "n": 3,
+            "min": 0.0,
+            "mean": 0.3532409722222223,
+            "p50": 0.07340000000000016,
+            "p90": 0.9863229166666666,
+            "p95": 0.9863229166666666,
+            "max": 0.9863229166666666
+          },
+          "asr_cer": {
+            "n": 3,
+            "min": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "context_measured": {
+        "n": 1,
+        "performance_n": 1,
+        "warmup_n": 0,
+        "failure_rows": 0,
+        "context_misses": 0,
+        "failures": {},
+        "flags": {},
+        "asr_all": {
+          "n": 1,
+          "chars": 6,
+          "edits": 0,
+          "exact": 1,
+          "cer": 0.0
+        },
+        "asr_performance": {
+          "n": 1,
+          "chars": 6,
+          "edits": 0,
+          "exact": 1,
+          "cer": 0.0
+        },
+        "context": {
+          "n": 1,
+          "alias_hits": 1,
+          "e2e_pass": 1,
+          "eligible": 1,
+          "misses": []
+        },
+        "interrupt": {
+          "evaluable": 0,
+          "positive": 0,
+          "cuts": 0,
+          "negative": 0,
+          "false_cuts": 0,
+          "stale_packets": 0,
+          "protocols": {},
+          "inject_after_pcm_ms": {
+            "n": 0
+          },
+          "cut_ms": {
+            "n": 0
+          },
+          "false_cut_ms": {
+            "n": 0
+          }
+        },
+        "metrics": {
+          "pcm_ms": {
+            "n": 1,
+            "min": 797.9,
+            "mean": 797.9,
+            "p50": 797.9,
+            "p90": 797.9,
+            "p95": 797.9,
+            "max": 797.9
+          },
+          "voice_ms": {
+            "n": 1,
+            "min": 827.9,
+            "mean": 827.9,
+            "p50": 827.9,
+            "p90": 827.9,
+            "p95": 827.9,
+            "max": 827.9
+          },
+          "lead_ms": {
+            "n": 1,
+            "min": 30,
+            "mean": 30,
+            "p50": 30,
+            "p90": 30,
+            "p95": 30,
+            "max": 30
+          },
+          "final_ms": {
+            "n": 1,
+            "min": 1207.31,
+            "mean": 1207.31,
+            "p50": 1207.31,
+            "p90": 1207.31,
+            "p95": 1207.31,
+            "max": 1207.31
+          },
+          "play_end_ms": {
+            "n": 1,
+            "min": 1587.9,
+            "mean": 1587.9,
+            "p50": 1587.9,
+            "p90": 1587.9,
+            "p95": 1587.9,
+            "max": 1587.9
+          },
+          "audio_ms": {
+            "n": 1,
+            "min": 790.0,
+            "mean": 790.0,
+            "p50": 790.0,
+            "p90": 790.0,
+            "p95": 790.0,
+            "max": 790.0
+          },
+          "active_ms": {
+            "n": 1,
+            "min": 740,
+            "mean": 740,
+            "p50": 740,
+            "p90": 740,
+            "p95": 740,
+            "max": 740
+          },
+          "stall_ms": {
+            "n": 1,
+            "min": 0,
+            "mean": 0,
+            "p50": 0,
+            "p90": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "worst_ms": {
+            "n": 1,
+            "min": 0,
+            "mean": 0,
+            "p50": 0,
+            "p90": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "silence_ms": {
+            "n": 1,
+            "min": 0,
+            "mean": 0,
+            "p50": 0,
+            "p90": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "late_ms": {
+            "n": 1,
+            "min": 1.5531850076513365,
+            "mean": 1.5531850076513365,
+            "p50": 1.5531850076513365,
+            "p90": 1.5531850076513365,
+            "p95": 1.5531850076513365,
+            "max": 1.5531850076513365
+          },
+          "clip": {
+            "n": 1,
+            "min": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "asr_ms": {
+            "n": 1,
+            "min": 233.02,
+            "mean": 233.02,
+            "p50": 233.02,
+            "p90": 233.02,
+            "p95": 233.02,
+            "max": 233.02
+          },
+          "asr_wait_ms": {
+            "n": 1,
+            "min": 1.56,
+            "mean": 1.56,
+            "p50": 1.56,
+            "p90": 1.56,
+            "p95": 1.56,
+            "max": 1.56
+          },
+          "llm_ttft_ms": {
+            "n": 1,
+            "min": 60.49,
+            "mean": 60.49,
+            "p50": 60.49,
+            "p90": 60.49,
+            "p95": 60.49,
+            "max": 60.49
+          },
+          "first_clause_ready_ms": {
+            "n": 1,
+            "min": 177.8,
+            "mean": 177.8,
+            "p50": 177.8,
+            "p90": 177.8,
+            "p95": 177.8,
+            "max": 177.8
+          },
+          "tts_first_ms": {
+            "n": 1,
+            "min": 303.96,
+            "mean": 303.96,
+            "p50": 303.96,
+            "p90": 303.96,
+            "p95": 303.96,
+            "max": 303.96
+          },
+          "ttfa_ms": {
+            "n": 1,
+            "min": 482.3,
+            "mean": 482.3,
+            "p50": 482.3,
+            "p90": 482.3,
+            "p95": 482.3,
+            "max": 482.3
+          },
+          "clauses": {
+            "n": 1,
+            "min": 1,
+            "mean": 1,
+            "p50": 1,
+            "p90": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "spec_attempted": {
+            "n": 1,
+            "min": 1,
+            "mean": 1,
+            "p50": 1,
+            "p90": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "spec_adopt": {
+            "n": 1,
+            "min": 1,
+            "mean": 1,
+            "p50": 1,
+            "p90": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "spec_discard": {
+            "n": 1,
+            "min": 0,
+            "mean": 0,
+            "p50": 0,
+            "p90": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "asr_final_ms": {
+            "n": 1,
+            "min": 314.25,
+            "mean": 314.25,
+            "p50": 314.25,
+            "p90": 314.25,
+            "p95": 314.25,
+            "max": 314.25
+          },
+          "delta_ms": {
+            "n": 1,
+            "min": 380.18,
+            "mean": 380.18,
+            "p50": 380.18,
+            "p90": 380.18,
+            "p95": 380.18,
+            "max": 380.18
+          },
+          "reply_chars": {
+            "n": 1,
+            "min": 5,
+            "mean": 5,
+            "p50": 5,
+            "p90": 5,
+            "p95": 5,
+            "max": 5
+          },
+          "stall_ratio": {
+            "n": 1,
+            "min": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "asr_cer": {
+            "n": 1,
+            "min": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "s1_measured": {
+        "n": 1,
+        "performance_n": 1,
+        "warmup_n": 0,
+        "failure_rows": 0,
+        "context_misses": 0,
+        "failures": {},
+        "flags": {},
+        "asr_all": {
+          "n": 1,
+          "chars": 6,
+          "edits": 0,
+          "exact": 1,
+          "cer": 0.0
+        },
+        "asr_performance": {
+          "n": 1,
+          "chars": 6,
+          "edits": 0,
+          "exact": 1,
+          "cer": 0.0
+        },
+        "context": {
+          "n": 1,
+          "alias_hits": 1,
+          "e2e_pass": 1,
+          "eligible": 1,
+          "misses": []
+        },
+        "interrupt": {
+          "evaluable": 0,
+          "positive": 0,
+          "cuts": 0,
+          "negative": 0,
+          "false_cuts": 0,
+          "stale_packets": 0,
+          "protocols": {},
+          "inject_after_pcm_ms": {
+            "n": 0
+          },
+          "cut_ms": {
+            "n": 0
+          },
+          "false_cut_ms": {
+            "n": 0
+          }
+        },
+        "metrics": {
+          "pcm_ms": {
+            "n": 1,
+            "min": 797.9,
+            "mean": 797.9,
+            "p50": 797.9,
+            "p90": 797.9,
+            "p95": 797.9,
+            "max": 797.9
+          },
+          "voice_ms": {
+            "n": 1,
+            "min": 827.9,
+            "mean": 827.9,
+            "p50": 827.9,
+            "p90": 827.9,
+            "p95": 827.9,
+            "max": 827.9
+          },
+          "lead_ms": {
+            "n": 1,
+            "min": 30,
+            "mean": 30,
+            "p50": 30,
+            "p90": 30,
+            "p95": 30,
+            "max": 30
+          },
+          "final_ms": {
+            "n": 1,
+            "min": 1207.31,
+            "mean": 1207.31,
+            "p50": 1207.31,
+            "p90": 1207.31,
+            "p95": 1207.31,
+            "max": 1207.31
+          },
+          "play_end_ms": {
+            "n": 1,
+            "min": 1587.9,
+            "mean": 1587.9,
+            "p50": 1587.9,
+            "p90": 1587.9,
+            "p95": 1587.9,
+            "max": 1587.9
+          },
+          "audio_ms": {
+            "n": 1,
+            "min": 790.0,
+            "mean": 790.0,
+            "p50": 790.0,
+            "p90": 790.0,
+            "p95": 790.0,
+            "max": 790.0
+          },
+          "active_ms": {
+            "n": 1,
+            "min": 740,
+            "mean": 740,
+            "p50": 740,
+            "p90": 740,
+            "p95": 740,
+            "max": 740
+          },
+          "stall_ms": {
+            "n": 1,
+            "min": 0,
+            "mean": 0,
+            "p50": 0,
+            "p90": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "worst_ms": {
+            "n": 1,
+            "min": 0,
+            "mean": 0,
+            "p50": 0,
+            "p90": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "silence_ms": {
+            "n": 1,
+            "min": 0,
+            "mean": 0,
+            "p50": 0,
+            "p90": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "late_ms": {
+            "n": 1,
+            "min": 1.5531850076513365,
+            "mean": 1.5531850076513365,
+            "p50": 1.5531850076513365,
+            "p90": 1.5531850076513365,
+            "p95": 1.5531850076513365,
+            "max": 1.5531850076513365
+          },
+          "clip": {
+            "n": 1,
+            "min": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "asr_ms": {
+            "n": 1,
+            "min": 233.02,
+            "mean": 233.02,
+            "p50": 233.02,
+            "p90": 233.02,
+            "p95": 233.02,
+            "max": 233.02
+          },
+          "asr_wait_ms": {
+            "n": 1,
+            "min": 1.56,
+            "mean": 1.56,
+            "p50": 1.56,
+            "p90": 1.56,
+            "p95": 1.56,
+            "max": 1.56
+          },
+          "llm_ttft_ms": {
+            "n": 1,
+            "min": 60.49,
+            "mean": 60.49,
+            "p50": 60.49,
+            "p90": 60.49,
+            "p95": 60.49,
+            "max": 60.49
+          },
+          "first_clause_ready_ms": {
+            "n": 1,
+            "min": 177.8,
+            "mean": 177.8,
+            "p50": 177.8,
+            "p90": 177.8,
+            "p95": 177.8,
+            "max": 177.8
+          },
+          "tts_first_ms": {
+            "n": 1,
+            "min": 303.96,
+            "mean": 303.96,
+            "p50": 303.96,
+            "p90": 303.96,
+            "p95": 303.96,
+            "max": 303.96
+          },
+          "ttfa_ms": {
+            "n": 1,
+            "min": 482.3,
+            "mean": 482.3,
+            "p50": 482.3,
+            "p90": 482.3,
+            "p95": 482.3,
+            "max": 482.3
+          },
+          "clauses": {
+            "n": 1,
+            "min": 1,
+            "mean": 1,
+            "p50": 1,
+            "p90": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "spec_attempted": {
+            "n": 1,
+            "min": 1,
+            "mean": 1,
+            "p50": 1,
+            "p90": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "spec_adopt": {
+            "n": 1,
+            "min": 1,
+            "mean": 1,
+            "p50": 1,
+            "p90": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "spec_discard": {
+            "n": 1,
+            "min": 0,
+            "mean": 0,
+            "p50": 0,
+            "p90": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "asr_final_ms": {
+            "n": 1,
+            "min": 314.25,
+            "mean": 314.25,
+            "p50": 314.25,
+            "p90": 314.25,
+            "p95": 314.25,
+            "max": 314.25
+          },
+          "delta_ms": {
+            "n": 1,
+            "min": 380.18,
+            "mean": 380.18,
+            "p50": 380.18,
+            "p90": 380.18,
+            "p95": 380.18,
+            "max": 380.18
+          },
+          "reply_chars": {
+            "n": 1,
+            "min": 5,
+            "mean": 5,
+            "p50": 5,
+            "p90": 5,
+            "p95": 5,
+            "max": 5
+          },
+          "stall_ratio": {
+            "n": 1,
+            "min": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "asr_cer": {
+            "n": 1,
+            "min": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "interrupt": {
+        "n": 3,
+        "performance_n": 0,
+        "warmup_n": 0,
+        "failure_rows": 2,
+        "context_misses": 0,
+        "failures": {
+          "false_cut": 2
+        },
+        "flags": {},
+        "asr_all": {
+          "n": 0,
+          "chars": 0,
+          "edits": 0,
+          "exact": 0,
+          "cer": null
+        },
+        "asr_performance": {
+          "n": 0,
+          "chars": 0,
+          "edits": 0,
+          "exact": 0,
+          "cer": null
+        },
+        "context": {
+          "n": 0,
+          "alias_hits": 0,
+          "e2e_pass": 0,
+          "eligible": 0,
+          "misses": []
+        },
+        "interrupt": {
+          "evaluable": 3,
+          "positive": 1,
+          "cuts": 1,
+          "negative": 2,
+          "false_cuts": 2,
+          "stale_packets": 0,
+          "protocols": {
+            "legacy": 3
+          },
+          "inject_after_pcm_ms": {
+            "n": 0
+          },
+          "cut_ms": {
+            "n": 1,
+            "min": 135.8461230120156,
+            "mean": 135.8461230120156,
+            "p50": 135.8461230120156,
+            "p90": 135.8461230120156,
+            "p95": 135.8461230120156,
+            "max": 135.8461230120156
+          },
+          "false_cut_ms": {
+            "n": 2,
+            "min": 88.09924000524916,
+            "mean": 104.16680599882966,
+            "p50": 104.16680599882966,
+            "p90": 120.23437199241016,
+            "p95": 120.23437199241016,
+            "max": 120.23437199241016
+          }
+        },
+        "metrics": {
+          "pcm_ms": {
+            "n": 0
+          },
+          "voice_ms": {
+            "n": 0
+          },
+          "lead_ms": {
+            "n": 0
+          },
+          "final_ms": {
+            "n": 0
+          },
+          "play_end_ms": {
+            "n": 0
+          },
+          "audio_ms": {
+            "n": 0
+          },
+          "active_ms": {
+            "n": 0
+          },
+          "stall_ms": {
+            "n": 0
+          },
+          "worst_ms": {
+            "n": 0
+          },
+          "silence_ms": {
+            "n": 0
+          },
+          "late_ms": {
+            "n": 0
+          },
+          "clip": {
+            "n": 0
+          },
+          "asr_ms": {
+            "n": 0
+          },
+          "asr_wait_ms": {
+            "n": 0
+          },
+          "llm_ttft_ms": {
+            "n": 0
+          },
+          "first_clause_ready_ms": {
+            "n": 0
+          },
+          "tts_first_ms": {
+            "n": 0
+          },
+          "ttfa_ms": {
+            "n": 0
+          },
+          "clauses": {
+            "n": 0
+          },
+          "spec_attempted": {
+            "n": 0
+          },
+          "spec_adopt": {
+            "n": 0
+          },
+          "spec_discard": {
+            "n": 0
+          },
+          "asr_final_ms": {
+            "n": 0
+          },
+          "delta_ms": {
+            "n": 0
+          },
+          "reply_chars": {
+            "n": 0
+          },
+          "stall_ratio": {
+            "n": 0
+          },
+          "asr_cer": {
+            "n": 0
+          }
+        }
+      },
+      "interrupt_backchannel": {
+        "n": 1,
+        "performance_n": 0,
+        "warmup_n": 0,
+        "failure_rows": 1,
+        "context_misses": 0,
+        "failures": {
+          "false_cut": 1
+        },
+        "flags": {},
+        "asr_all": {
+          "n": 0,
+          "chars": 0,
+          "edits": 0,
+          "exact": 0,
+          "cer": null
+        },
+        "asr_performance": {
+          "n": 0,
+          "chars": 0,
+          "edits": 0,
+          "exact": 0,
+          "cer": null
+        },
+        "context": {
+          "n": 0,
+          "alias_hits": 0,
+          "e2e_pass": 0,
+          "eligible": 0,
+          "misses": []
+        },
+        "interrupt": {
+          "evaluable": 1,
+          "positive": 0,
+          "cuts": 0,
+          "negative": 1,
+          "false_cuts": 1,
+          "stale_packets": 0,
+          "protocols": {
+            "legacy": 1
+          },
+          "inject_after_pcm_ms": {
+            "n": 0
+          },
+          "cut_ms": {
+            "n": 0
+          },
+          "false_cut_ms": {
+            "n": 1,
+            "min": 88.09924000524916,
+            "mean": 88.09924000524916,
+            "p50": 88.09924000524916,
+            "p90": 88.09924000524916,
+            "p95": 88.09924000524916,
+            "max": 88.09924000524916
+          }
+        },
+        "metrics": {
+          "pcm_ms": {
+            "n": 0
+          },
+          "voice_ms": {
+            "n": 0
+          },
+          "lead_ms": {
+            "n": 0
+          },
+          "final_ms": {
+            "n": 0
+          },
+          "play_end_ms": {
+            "n": 0
+          },
+          "audio_ms": {
+            "n": 0
+          },
+          "active_ms": {
+            "n": 0
+          },
+          "stall_ms": {
+            "n": 0
+          },
+          "worst_ms": {
+            "n": 0
+          },
+          "silence_ms": {
+            "n": 0
+          },
+          "late_ms": {
+            "n": 0
+          },
+          "clip": {
+            "n": 0
+          },
+          "asr_ms": {
+            "n": 0
+          },
+          "asr_wait_ms": {
+            "n": 0
+          },
+          "llm_ttft_ms": {
+            "n": 0
+          },
+          "first_clause_ready_ms": {
+            "n": 0
+          },
+          "tts_first_ms": {
+            "n": 0
+          },
+          "ttfa_ms": {
+            "n": 0
+          },
+          "clauses": {
+            "n": 0
+          },
+          "spec_attempted": {
+            "n": 0
+          },
+          "spec_adopt": {
+            "n": 0
+          },
+          "spec_discard": {
+            "n": 0
+          },
+          "asr_final_ms": {
+            "n": 0
+          },
+          "delta_ms": {
+            "n": 0
+          },
+          "reply_chars": {
+            "n": 0
+          },
+          "stall_ratio": {
+            "n": 0
+          },
+          "asr_cer": {
+            "n": 0
+          }
+        }
+      },
+      "interrupt_auto": {
+        "n": 3,
+        "performance_n": 0,
+        "warmup_n": 0,
+        "failure_rows": 2,
+        "context_misses": 0,
+        "failures": {
+          "false_cut": 2
+        },
+        "flags": {},
+        "asr_all": {
+          "n": 0,
+          "chars": 0,
+          "edits": 0,
+          "exact": 0,
+          "cer": null
+        },
+        "asr_performance": {
+          "n": 0,
+          "chars": 0,
+          "edits": 0,
+          "exact": 0,
+          "cer": null
+        },
+        "context": {
+          "n": 0,
+          "alias_hits": 0,
+          "e2e_pass": 0,
+          "eligible": 0,
+          "misses": []
+        },
+        "interrupt": {
+          "evaluable": 3,
+          "positive": 1,
+          "cuts": 1,
+          "negative": 2,
+          "false_cuts": 2,
+          "stale_packets": 0,
+          "protocols": {
+            "legacy": 3
+          },
+          "inject_after_pcm_ms": {
+            "n": 0
+          },
+          "cut_ms": {
+            "n": 1,
+            "min": 135.8461230120156,
+            "mean": 135.8461230120156,
+            "p50": 135.8461230120156,
+            "p90": 135.8461230120156,
+            "p95": 135.8461230120156,
+            "max": 135.8461230120156
+          },
+          "false_cut_ms": {
+            "n": 2,
+            "min": 88.09924000524916,
+            "mean": 104.16680599882966,
+            "p50": 104.16680599882966,
+            "p90": 120.23437199241016,
+            "p95": 120.23437199241016,
+            "max": 120.23437199241016
+          }
+        },
+        "metrics": {
+          "pcm_ms": {
+            "n": 0
+          },
+          "voice_ms": {
+            "n": 0
+          },
+          "lead_ms": {
+            "n": 0
+          },
+          "final_ms": {
+            "n": 0
+          },
+          "play_end_ms": {
+            "n": 0
+          },
+          "audio_ms": {
+            "n": 0
+          },
+          "active_ms": {
+            "n": 0
+          },
+          "stall_ms": {
+            "n": 0
+          },
+          "worst_ms": {
+            "n": 0
+          },
+          "silence_ms": {
+            "n": 0
+          },
+          "late_ms": {
+            "n": 0
+          },
+          "clip": {
+            "n": 0
+          },
+          "asr_ms": {
+            "n": 0
+          },
+          "asr_wait_ms": {
+            "n": 0
+          },
+          "llm_ttft_ms": {
+            "n": 0
+          },
+          "first_clause_ready_ms": {
+            "n": 0
+          },
+          "tts_first_ms": {
+            "n": 0
+          },
+          "ttfa_ms": {
+            "n": 0
+          },
+          "clauses": {
+            "n": 0
+          },
+          "spec_attempted": {
+            "n": 0
+          },
+          "spec_adopt": {
+            "n": 0
+          },
+          "spec_discard": {
+            "n": 0
+          },
+          "asr_final_ms": {
+            "n": 0
+          },
+          "delta_ms": {
+            "n": 0
+          },
+          "reply_chars": {
+            "n": 0
+          },
+          "stall_ratio": {
+            "n": 0
+          },
+          "asr_cer": {
+            "n": 0
+          }
+        }
+      },
+      "interrupt_true": {
+        "n": 1,
+        "performance_n": 0,
+        "warmup_n": 0,
+        "failure_rows": 0,
+        "context_misses": 0,
+        "failures": {},
+        "flags": {},
+        "asr_all": {
+          "n": 0,
+          "chars": 0,
+          "edits": 0,
+          "exact": 0,
+          "cer": null
+        },
+        "asr_performance": {
+          "n": 0,
+          "chars": 0,
+          "edits": 0,
+          "exact": 0,
+          "cer": null
+        },
+        "context": {
+          "n": 0,
+          "alias_hits": 0,
+          "e2e_pass": 0,
+          "eligible": 0,
+          "misses": []
+        },
+        "interrupt": {
+          "evaluable": 1,
+          "positive": 1,
+          "cuts": 1,
+          "negative": 0,
+          "false_cuts": 0,
+          "stale_packets": 0,
+          "protocols": {
+            "legacy": 1
+          },
+          "inject_after_pcm_ms": {
+            "n": 0
+          },
+          "cut_ms": {
+            "n": 1,
+            "min": 135.8461230120156,
+            "mean": 135.8461230120156,
+            "p50": 135.8461230120156,
+            "p90": 135.8461230120156,
+            "p95": 135.8461230120156,
+            "max": 135.8461230120156
+          },
+          "false_cut_ms": {
+            "n": 0
+          }
+        },
+        "metrics": {
+          "pcm_ms": {
+            "n": 0
+          },
+          "voice_ms": {
+            "n": 0
+          },
+          "lead_ms": {
+            "n": 0
+          },
+          "final_ms": {
+            "n": 0
+          },
+          "play_end_ms": {
+            "n": 0
+          },
+          "audio_ms": {
+            "n": 0
+          },
+          "active_ms": {
+            "n": 0
+          },
+          "stall_ms": {
+            "n": 0
+          },
+          "worst_ms": {
+            "n": 0
+          },
+          "silence_ms": {
+            "n": 0
+          },
+          "late_ms": {
+            "n": 0
+          },
+          "clip": {
+            "n": 0
+          },
+          "asr_ms": {
+            "n": 0
+          },
+          "asr_wait_ms": {
+            "n": 0
+          },
+          "llm_ttft_ms": {
+            "n": 0
+          },
+          "first_clause_ready_ms": {
+            "n": 0
+          },
+          "tts_first_ms": {
+            "n": 0
+          },
+          "ttfa_ms": {
+            "n": 0
+          },
+          "clauses": {
+            "n": 0
+          },
+          "spec_attempted": {
+            "n": 0
+          },
+          "spec_adopt": {
+            "n": 0
+          },
+          "spec_discard": {
+            "n": 0
+          },
+          "asr_final_ms": {
+            "n": 0
+          },
+          "delta_ms": {
+            "n": 0
+          },
+          "reply_chars": {
+            "n": 0
+          },
+          "stall_ratio": {
+            "n": 0
+          },
+          "asr_cer": {
+            "n": 0
+          }
+        }
+      },
+      "interrupt_echo": {
+        "n": 1,
+        "performance_n": 0,
+        "warmup_n": 0,
+        "failure_rows": 1,
+        "context_misses": 0,
+        "failures": {
+          "false_cut": 1
+        },
+        "flags": {},
+        "asr_all": {
+          "n": 0,
+          "chars": 0,
+          "edits": 0,
+          "exact": 0,
+          "cer": null
+        },
+        "asr_performance": {
+          "n": 0,
+          "chars": 0,
+          "edits": 0,
+          "exact": 0,
+          "cer": null
+        },
+        "context": {
+          "n": 0,
+          "alias_hits": 0,
+          "e2e_pass": 0,
+          "eligible": 0,
+          "misses": []
+        },
+        "interrupt": {
+          "evaluable": 1,
+          "positive": 0,
+          "cuts": 0,
+          "negative": 1,
+          "false_cuts": 1,
+          "stale_packets": 0,
+          "protocols": {
+            "legacy": 1
+          },
+          "inject_after_pcm_ms": {
+            "n": 0
+          },
+          "cut_ms": {
+            "n": 0
+          },
+          "false_cut_ms": {
+            "n": 1,
+            "min": 120.23437199241016,
+            "mean": 120.23437199241016,
+            "p50": 120.23437199241016,
+            "p90": 120.23437199241016,
+            "p95": 120.23437199241016,
+            "max": 120.23437199241016
+          }
+        },
+        "metrics": {
+          "pcm_ms": {
+            "n": 0
+          },
+          "voice_ms": {
+            "n": 0
+          },
+          "lead_ms": {
+            "n": 0
+          },
+          "final_ms": {
+            "n": 0
+          },
+          "play_end_ms": {
+            "n": 0
+          },
+          "audio_ms": {
+            "n": 0
+          },
+          "active_ms": {
+            "n": 0
+          },
+          "stall_ms": {
+            "n": 0
+          },
+          "worst_ms": {
+            "n": 0
+          },
+          "silence_ms": {
+            "n": 0
+          },
+          "late_ms": {
+            "n": 0
+          },
+          "clip": {
+            "n": 0
+          },
+          "asr_ms": {
+            "n": 0
+          },
+          "asr_wait_ms": {
+            "n": 0
+          },
+          "llm_ttft_ms": {
+            "n": 0
+          },
+          "first_clause_ready_ms": {
+            "n": 0
+          },
+          "tts_first_ms": {
+            "n": 0
+          },
+          "ttfa_ms": {
+            "n": 0
+          },
+          "clauses": {
+            "n": 0
+          },
+          "spec_attempted": {
+            "n": 0
+          },
+          "spec_adopt": {
+            "n": 0
+          },
+          "spec_discard": {
+            "n": 0
+          },
+          "asr_final_ms": {
+            "n": 0
+          },
+          "delta_ms": {
+            "n": 0
+          },
+          "reply_chars": {
+            "n": 0
+          },
+          "stall_ratio": {
+            "n": 0
+          },
+          "asr_cer": {
+            "n": 0
+          }
+        }
+      }
+    }
+  },
+  "pairs": {}
+}

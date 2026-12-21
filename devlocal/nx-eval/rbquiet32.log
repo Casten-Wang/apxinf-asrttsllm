@@ -1,0 +1,73 @@
+===== [START] 2026-12-18T17:47:31Z (epoch 1797616051) =====
+  uptime:  01:47:31 up 1 day, 14:53,  0 users,  load average: 0.39, 0.50, 0.45
+  loadavg: 0.39 0.50 0.45 5/414 254051
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2767        9894          57        2981       12447
+    交换：       7821         362        7459
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=67468 tj_temp_mC=69343 cpu_temp_mC=69343
+  tegrastats: 12-19-2026 01:47:32 RAM 2864/15644MB (lfb 243x4MB) SWAP 362/7822MB (cached 1MB) CPU [2%@729,6%@729,6%@729,6%@729,5%@729,7%@729,1%@729,1%@729] GR3D_FREQ 0% cv0@64.343C cpu@68.593C soc2@62.718C soc0@65.531C cv1@65.25C gpu@66.906C tj@68.593C soc1@64.093C cv2@61.093C VDD_IN 5856mW/6010mW VDD_CPU_GPU_CV 1078mW/1155mW VDD_SOC 1695mW/1695mW
+asr before MiB 12445
+asr ready 13.38 MiB 11616
+RUN readback/readback.py --tts runs/quiet32Q17
+tts:runs/quiet32Q17 h_daily01_0 ok 0.0
+tts:runs/quiet32Q17 h_short01_0 ok 0.0
+tts:runs/quiet32Q17 h_story01_0 ok 0.02702702702702703
+tts:runs/quiet32Q17 h_pause01_0 ok 0.0625
+tts:runs/quiet32Q17 h_neg01_0 ok 0.0
+tts:runs/quiet32Q17 h_num01_0 ok 0.4117647058823529
+tts:runs/quiet32Q17 h_entity01_0 ok 0.0
+tts:runs/quiet32Q17 h_mix01_0 ok 0.0
+tts:runs/quiet32Q17 h_daily02_0 ok 0.0
+tts:runs/quiet32Q17 h_short02_0 ok 0.0
+tts:runs/quiet32Q17 h_story02_0 ok 0.0
+tts:runs/quiet32Q17 h_pause02_0 ok 0.0
+tts:runs/quiet32Q17 h_neg02_0 ok 0.0
+tts:runs/quiet32Q17 h_num02_0 ok 0.5833333333333334
+tts:runs/quiet32Q17 h_entity02_0 ok 0.0
+tts:runs/quiet32Q17 h_mix02_0 ok 0.0
+tts:runs/quiet32Q17 h_daily03_0 ok 0.0
+tts:runs/quiet32Q17 h_short03_0 ok 0.0
+tts:runs/quiet32Q17 h_story03_0 ok 0.0
+tts:runs/quiet32Q17 h_pause03_0 ok 0.0
+tts:runs/quiet32Q17 h_neg03_0 ok 0.0
+tts:runs/quiet32Q17 h_num03_0 ok 0.46153846153846156
+tts:runs/quiet32Q17 h_entity03_0 ok 0.0
+tts:runs/quiet32Q17 h_mix03_0 ok 0.05263157894736842
+tts:runs/quiet32Q17 h_daily04_0 ok 0.0
+tts:runs/quiet32Q17 h_short04_0 ok 0.0
+tts:runs/quiet32Q17 h_story04_0 ok 0.0
+tts:runs/quiet32Q17 h_pause04_0 ok 0.0
+tts:runs/quiet32Q17 h_neg04_0 ok 0.11764705882352941
+tts:runs/quiet32Q17 h_num04_0 ok 0.5
+tts:runs/quiet32Q17 h_entity04_0 ok 0.07142857142857142
+tts:runs/quiet32Q17 h_mix04_0 ok 0.0
+tts:runs/quiet32Q17 h_daily05_0 ok 0.0
+tts:runs/quiet32Q17 h_short05_0 ok 0.0
+tts:runs/quiet32Q17 h_story05_0 ok 0.0
+tts:runs/quiet32Q17 h_pause05_0 ok 0.0
+tts:runs/quiet32Q17 h_neg05_0 ok 0.0
+tts:runs/quiet32Q17 h_num05_0 ok 0.5
+tts:runs/quiet32Q17 h_entity05_0 ok 0.2857142857142857
+tts:runs/quiet32Q17 h_mix05_0 ok 0.14285714285714285
+tts:runs/quiet32Q17 h_daily06_0 ok 0.3333333333333333
+tts:runs/quiet32Q17 h_short06_0 ok 0.0
+tts:runs/quiet32Q17 h_story06_0 ok 0.07692307692307693
+tts:runs/quiet32Q17 h_pause06_0 ok 0.0
+tts:runs/quiet32Q17 h_neg06_0 ok 0.0
+tts:runs/quiet32Q17 h_num06_0 ok 0.4666666666666667
+tts:runs/quiet32Q17 h_entity06_0 ok 0.15384615384615385
+tts:runs/quiet32Q17 h_mix06_0 ok 0.0
+min MiB 10197 reaped ['asr', 'probe']
+===== [END] 2026-12-18T17:48:02Z (epoch 1797616082) =====
+  uptime:  01:48:02 up 1 day, 14:53,  0 users,  load average: 0.68, 0.56, 0.47
+  loadavg: 0.68 0.56 0.47 2/416 254186
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2776        9540          57        3326       12438
+    交换：       7821         362        7459
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=68375 tj_temp_mC=70125 cpu_temp_mC=70125
+  tegrastats: 12-19-2026 01:48:03 RAM 2868/15644MB (lfb 243x4MB) SWAP 362/7822MB (cached 1MB) CPU [0%@729,1%@729,1%@729,0%@729,0%@729,0%@729,0%@729,2%@729] GR3D_FREQ 0% cv0@64.406C cpu@68.906C soc2@62.875C soc0@65.531C cv1@65.312C gpu@67.375C tj@68.906C soc1@64.093C cv2@61.093C VDD_IN 6775mW/7694mW VDD_CPU_GPU_CV 1077mW/1538mW VDD_SOC 2309mW/2615mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261218T170526Z_248720.log 2026-12-18T17:48:04Z =====

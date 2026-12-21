@@ -32,8 +32,23 @@ experiment/
 # see configs/tuning/README.md.
 configs/tuning/**/*.recipe
 !configs/tuning/amd/**/*.recipe
-# Local development artifacts (see AGENTS.md)
-/devlocal/
+# Local development artifacts (see AGENTS.md). In this consolidated sync repo,
+# curated devlocal/nx-eval configs/apps and selected evidence runs are tracked;
+# heavy historical artifacts remain ignored.
+devlocal/nx-eval/reports/
+devlocal/nx-eval/delivery*/
+devlocal/nx-eval/binaries*/
+devlocal/nx-eval/asr/
+devlocal/nx-eval/inputs15/
+devlocal/nx-eval/final46/
+devlocal/nx-eval/final47/
+devlocal/nx-eval/runs/*
+!devlocal/nx-eval/runs/t12-orig3/
+!devlocal/nx-eval/runs/t12-r2/
+!devlocal/nx-eval/runs/t12-j65/
+!devlocal/nx-eval/runs/t12-j66/
+!devlocal/nx-eval/runs/t12-j67/
+!devlocal/nx-eval/runs/eos_precision/
 crates/.gemm-pilot-link.lock
 target-gemm-pilot/
 target-p92i/

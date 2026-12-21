@@ -1,0 +1,254 @@
+--- a/gateway/clause_splitter.py
++++ b/gateway/clause_splitter.py
+@@ -3,6 +3,74 @@
+ import os
+ import re
+ from typing import List
++
++
++# Match the original text, before Markdown stripping and punctuation cleanup.
++# Require the whole phrase on both sides. A hard cut is not a word boundary.
++_END = r"[，。！？；!?;]"
++_TIME = re.compile(r"(?:[01]?[0-9]|2[0-3])[:：][0-5][0-9]")
++_TEMP = re.compile(r"[-−](?:[1-9][0-9]?|0)(?:\.[0-9]{1,2})?(?:度|℃)")
++_NUMBER = re.compile(rf"(?:{_TIME.pattern}|{_TEMP.pattern})")
++_DAY = r"(?:(?:今天|明天|后天|每天)?(?:上午|下午|凌晨|早上|晚上|中午)|明早|今晚|明晚)"
++_WHEN = re.compile(rf"(?:(?:现在(?:时间)?|当前时间|北京时间)(?:是|为|[:：])?|(?:出发|到达|开会)时间(?:是|为|[:：])?|{_DAY})")
++_AT = re.compile(rf"(?:请在|定在|在)?(?:今天|明天|后天|{_DAY})?")
++_ACTIONS = ("出发", "到达", "开会", "见", "见面", "集合", "起床", "开车", "发车", "上课", "下课", "上班", "下班")
++_WEATHER = re.compile(r"(?:今天|明天|今晚|现在|当前|室外|当地)?(?:最低|最高)?(?:气温|温度)(?:大约|约)?(?:是|为|[:：]|降至|降到)?")
++
++
++def _speech_text(left, raw, right, end, cardinal):
++    """Return a speech-only substitution, or None for bounded lookahead."""
++    if not re.search(r"[0-9]", raw):
++        return raw
++    text = left + raw
++    limit = len(text)
++    text += right[:8]
++    edits = []
++    for match in _NUMBER.finditer(text, len(left)):
++        start, stop = match.span()
++        # The existing numeric guard may cut directly before a Chinese unit.
++        # Leave that unit to the following clause, with its exact original UI.
++        split_unit = stop == limit + 1 and match[0].endswith('度')
++        if stop > limit and not split_unit:
++            continue
++        prefix = re.split(_END, text[:start])[-1].strip(' ')
++        word = match[0]
++        if word.endswith(('度', '℃')):
++            if not (_WEATHER.fullmatch(prefix) or (word.endswith('℃') and not text[:start].strip(' '))):
++                continue
++            integral, _, fraction = word[1:-1].partition('.')
++            if not int(integral + fraction):
++                continue
++            spoken = '零下' + cardinal(int(integral))
++            if fraction:
++                spoken += '点' + ''.join(cardinal(int(d)) for d in fraction)
++            if not split_unit:
++                spoken += '度'
++            tails = ('', '左右')
++        else:
++            if _WHEN.fullmatch(prefix):
++                tails = ('',) + _ACTIONS
++            elif prefix and _AT.fullmatch(prefix):
++                tails = _ACTIONS
++            else:
++                continue
++            hour, minute = int(word[:-3]), int(word[-2:])
++            spoken = cardinal(hour) + '点'
++            if minute:
++                spoken += ('零' if minute < 10 else '') + cardinal(minute) + '分'
++            else:
++                spoken += '整'
++        parts = re.split(_END, text[stop:], maxsplit=1)
++        tail = parts[0].strip(' ')
++        if len(parts) == 1 and not (end and len(right) <= 8):
++            if len(right) < 8 and any(t.startswith(tail) for t in tails):
++                return None
++            continue
++        if tail in tails:
++            edits.append((start - len(left), min(stop, limit) - len(left), spoken))
++    for start, stop, spoken in reversed(edits):
++        raw = raw[:start] + spoken + raw[stop:]
++    return raw
+ 
+ 
+ class Clause(str):
+@@ -35,6 +103,7 @@
+         punct_only: bool = False,
+         hard_extra: int = 8,
+         avoid_dangling: bool = True,
++        cardinal=None,
+     ) -> None:
+         self.first_min_chars = first_min_chars
+         self.first_max_chars = first_max_chars
+@@ -69,6 +138,11 @@
+         self._in_url = False
+         self._url_parens = 0
+         self._pending_cut = 0
++        # The numeric guard keeps tokens intact and preserves signs on retries.
++        self._cardinal = (cardinal if os.getenv("TTS_SPEAK_CONTEXT") == "1"
++                          and os.getenv("TTS_PROTECT_NUMBERS") == "1" else None)
++        self._speech_left = ""
++        self._speech_cut = 0
+         # Optional: allow subsequent clauses to split at SOFT_PUNCT once the
+         # clause reaches this many chars (0 = disabled, legacy behavior).
+         try:
+@@ -158,6 +232,9 @@
+             out.extend(self._feed_text(text[pos:match.start()]))
+             # Keep the notice intact even at first_max_chars < 6. Combine a
+             # short unspoken lead-in with it to avoid a tiny standalone clause.
++            if self._cardinal:
++                self._cardinal = None
++                out.extend(self._feed_text("", end=True))
+             lead = self.flush().rstrip("，,、:：;；（(<")
+             pause = "，" if lead and lead[-1] not in self.STRONG_PUNCT else ""
+             out.append(Clause(lead + pause + "链接请看屏幕。"))
+@@ -167,12 +244,24 @@
+             pos = match.end()
+         return out
+ 
+-    def _feed_text(self, delta: str) -> List[str]:
+-        if not delta:
++    def _spoken(self, raw: str, right: str, end: bool):
++        # Once markup or a URL intervenes, decline further changes in this turn.
++        if re.search(r"[*_`#~|\[\]<>\\]|https?://", raw, re.I):
++            self._cardinal = None
++            return raw
++        spoken = _speech_text(self._speech_left, raw, right, end, self._cardinal)
++        if spoken is not None:
++            left = self._speech_left + raw
++            self._speech_left = left if len(left) <= 40 else "…" + left[-39:]
++        return spoken
++
++    def _feed_text(self, delta: str, end: bool = False) -> List[str]:
++        if not delta and not (end and self._speech_cut):
+             return []
+         self.buf += delta
+         # Offsets are relative to the remaining text after each split.
+-        self.boundaries.append(len(self.buf))
++        if delta:
++            self.boundaries.append(len(self.buf))
+         out: List[str] = []
+ 
+         while True:
+@@ -232,11 +321,23 @@
+             if split_idx == -1:
+                 break
+ 
+-            if os.getenv("TTS_PROTECT_NUMBERS") == "1":
++            if self._speech_cut:
++                # Replay the original cut even if new punctuation has arrived.
++                split_idx, self._speech_cut = self._speech_cut, 0
++            elif os.getenv("TTS_PROTECT_NUMBERS") == "1":
+                 split_idx = self._safe_cut(split_idx, min_c)
+                 if split_idx <= 0:
+                     break
+             raw_chunk = self.buf[:split_idx]
++            spoken = raw_chunk
++            if self._cardinal:
++                right = self.buf[split_idx:split_idx + 9]
++                if end:
++                    right += self._url_pending
++                spoken = self._spoken(raw_chunk, right, end)
++                if spoken is None:
++                    self._speech_cut = split_idx
++                    break
+             chunk = self._clean(raw_chunk)
+             self.buf = self.buf[split_idx:]
+             self.boundaries = [b - split_idx for b in self.boundaries if b > split_idx]
+@@ -245,22 +346,40 @@
+                 while tail and tail[-1] in "\u201d\u2019\u300d\u300f\uff09)\u3011]\u300b":
+                     tail = tail[:-1]
+                 ends_punct = tail[-1:] in (self.STRONG_PUNCT | self.SOFT_PUNCT | {".", "\u2026"})
+-                out.append(Clause(chunk, needs_continuation=not ends_punct))
++                clause = Clause(chunk, needs_continuation=not ends_punct)
++                if spoken != raw_chunk:
++                    clause.spoken = self._clean(spoken)
++                out.append(clause)
+                 self.first_emitted = True
+                 self._emitted_count += 1
+ 
+         return out
+ 
++    def finish(self) -> List[str]:
++        # Resolve a pending boundary at EOF before flushing the original tail.
++        out = self._feed_text("", end=True) if self._speech_cut else []
++        tail = self.flush()
++        if tail:
++            out.append(tail)
++        return out
++
+     def flush(self) -> str:
+         # Incomplete protocol prefixes without a host remain ordinary text.
+-        chunk = self._clean(self.buf + self._url_pending)
++        raw = self.buf + self._url_pending
++        chunk = Clause(self._clean(raw), needs_continuation=False)
++        if self._cardinal:
++            spoken = self._spoken(raw, "", True)
++            if spoken != raw:
++                chunk.spoken = self._clean(spoken)
++        self._speech_left = ""
++        self._speech_cut = 0
+         self._url_pending = ""
+         self._in_url = False
+         self._url_parens = 0
+         self.buf = ""
+         self.boundaries.clear()
+         self._pending_cut = 0
+-        return Clause(chunk, needs_continuation=False)
++        return chunk
+ 
+     @staticmethod
+     def _clean(text: str) -> str:
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -686,6 +686,7 @@
+ 
+     def _make_clause_splitter(self) -> AdaptiveClauseSplitter:
+         return AdaptiveClauseSplitter(
++            cardinal=_calc_spoken,
+             first_min_chars=int(os.environ.get("CLAUSE_FIRST_MIN_CHARS", "3")),
+             first_max_chars=int(os.environ.get("CLAUSE_FIRST_MAX_CHARS", "5")),
+             next_min_chars=int(os.environ.get("CLAUSE_NEXT_MIN_CHARS", "18")),
+@@ -1951,8 +1952,7 @@
+                     raise RuntimeError("LLM stream ended before [DONE]")
+             if not self._spec_alive(spec):
+                 return
+-            rem = spec.splitter.flush()
+-            if rem:
++            for rem in spec.splitter.finish():
+                 spec.clause_q.put_nowait(rem)
+             spec.clause_q.put_nowait(None)
+             full_reply = "".join(spec.assistant_chunks).strip()
+@@ -3148,6 +3148,8 @@
+ 
+     def _tts_clause_base(self, clause: str) -> str:
+         raw = str(clause)
++        if os.getenv("TTS_SPEAK_CONTEXT") == "1" and os.getenv("TTS_PROTECT_NUMBERS") == "1":
++            raw = getattr(clause, "spoken", raw)
+         text = raw
+         if os.environ.get("TTS_TEXT_SAFE", "0") == "1":
+             text = self._tts_sanitize_text(raw) or raw.strip()
+@@ -3901,6 +3903,7 @@
+ 
+         clause_q: asyncio.Queue[Optional[str]] = asyncio.Queue()
+         splitter = AdaptiveClauseSplitter(
++            cardinal=_calc_spoken,
+             first_min_chars=int(os.environ.get("CLAUSE_FIRST_MIN_CHARS", "3")),
+             first_max_chars=int(os.environ.get("CLAUSE_FIRST_MAX_CHARS", "5")),
+             next_min_chars=int(os.environ.get("CLAUSE_NEXT_MIN_CHARS", "18")),
+@@ -4271,9 +4274,9 @@
+             else:
+                 await generate_model_reply()
+ 
+-            rem = splitter.flush()
+-            if rem and epoch == self.epoch:
+-                await clause_q.put(rem)
++            for rem in splitter.finish():
++                if epoch == self.epoch:
++                    await clause_q.put(rem)
+             await clause_q.put(None)
+             await tts_task
+ 

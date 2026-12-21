@@ -1,0 +1,346 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -186,6 +186,18 @@
+         )
+         self._clause_before_delta = os.environ.get("GW_CLAUSE_BEFORE_DELTA", "0") == "1"
+         self._llm_stop_only_first = os.environ.get("LLM_STOP_ONLY_FIRST", "0") == "1"
++        # Hold the LLM paused for the WHOLE clause synthesis (serialize
++        # LLM decode and TTS on the shared GPU) instead of resuming at the
++        # first PCM chunk.  Default OFF keeps the legacy behavior.
++        self._llm_stop_hold_clause = (
++            os.environ.get("LLM_STOP_HOLD_CLAUSE", "0") == "1"
++        )
++        try:
++            self._llm_stop_watchdog_s = max(
++                0.5, float(os.environ.get("LLM_STOP_WATCHDOG_S", "2.0") or "2.0")
++            )
++        except Exception:
++            self._llm_stop_watchdog_s = 2.0
+         self._gw_llm_temperature = float(os.environ.get("GW_LLM_TEMPERATURE", "0.7"))
+         self._gw_llm_top_k = int(os.environ.get("GW_LLM_TOP_K", "20"))
+         self._gw_llm_top_p = float(os.environ.get("GW_LLM_TOP_P", "0.8"))
+@@ -220,6 +232,8 @@
+         self.llm_stop_path = os.environ.get("LLM_PID_FILE", "").strip()
+         if os.environ.get("LLM_STOP_DURING_TTS", "0") != "1":
+             self.llm_stop_path = ""
++        if self._llm_stop_hold_clause and self.llm_stop_path:
++            print("[gw] LLM_STOP_HOLD_CLAUSE=1", flush=True)
+         self._llm_paused = False
+         self._llm_paused_pid: Optional[int] = None
+         self._llm_watchdog: Any = None
+@@ -512,11 +526,34 @@
+                 self._trc("llm_sigstop", pid=pid)
+             # Watchdog: never leave the LLM stopped if the clause dies early.
+             self._llm_watchdog = asyncio.get_running_loop().call_later(
+-                2.0, self._resume_llm
++                self._llm_stop_watchdog_s, self._resume_llm
+             )
+             return True
+         except Exception:
+             return False
++
++    def _refresh_llm_watchdog(self) -> None:
++        if not self._llm_paused:
++            return
++        try:
++            if self._llm_watchdog is not None:
++                self._llm_watchdog.cancel()
++            self._llm_watchdog = asyncio.get_running_loop().call_later(
++                self._llm_stop_watchdog_s, self._resume_llm
++            )
++        except Exception:
++            pass
++
++    async def _llm_watchdog_keepalive(self) -> None:
++        interval = max(0.25, min(1.0, self._llm_stop_watchdog_s * 0.25))
++        try:
++            while True:
++                await asyncio.sleep(interval)
++                if not self._llm_paused:
++                    return
++                self._refresh_llm_watchdog()
++        except asyncio.CancelledError:
++            raise
+ 
+     def _resume_llm(self) -> None:
+         if self._llm_watchdog is not None:
+@@ -948,99 +985,117 @@
+                 await self._wait_tts_idle()
+                 if not self._spec_alive(spec):
+                     return
+-                t_tts0 = time.perf_counter()
+-                if clause_idx == 0:
+-                    spec.tts_start0_ts = t_tts0
+-                sr = self.tts_stream_sr
+-                first_ms: Optional[float] = None
+-                audio_parts: List[bytes] = []
+-                if self.tts_stream_addr:
++                held = False
++                keepalive_task: Optional[asyncio.Task[Any]] = None
++                if self._llm_stop_hold_clause and self.llm_stop_path:
++                    held = self._pause_llm()
++                    if held:
++                        keepalive_task = asyncio.create_task(
++                            self._llm_watchdog_keepalive()
++                        )
++                try:
++                    t_tts0 = time.perf_counter()
++                    if clause_idx == 0:
++                        spec.tts_start0_ts = t_tts0
+                     sr = self.tts_stream_sr
+-                    pcm_gen = self._tts_stream_clause(clause, spec.epoch, clause_idx)
+-                    try:
+-                        async for pcm in pcm_gen:
++                    first_ms: Optional[float] = None
++                    audio_parts: List[bytes] = []
++                    if self.tts_stream_addr:
++                        sr = self.tts_stream_sr
++                        pcm_gen = self._tts_stream_clause(clause, spec.epoch, clause_idx)
++                        try:
++                            async for pcm in pcm_gen:
++                                if not self._spec_alive(spec):
++                                    return
++                                is_first = first_ms is None
++                                if is_first:
++                                    now_pcm = time.perf_counter()
++                                    first_ms = (now_pcm - t_tts0) * 1000.0
++                                    spec.first_pcm_ts = now_pcm
++                                    if clause_idx == 0:
++                                        spec.tts_first_ms = round(first_ms, 2)
++                                audio_parts.append(pcm)
++                                if spec.live:
++                                    await spec.out_q.put(("pcm", pcm, clause_idx, sr))
++                                elif not spec.overflow:
++                                    if (
++                                        self._spec_pcm_max_bytes > 0
++                                        and spec.pcm_bytes + len(pcm)
++                                        <= self._spec_pcm_max_bytes
++                                    ):
++                                        spec.pcm_buf.append((pcm, clause_idx, sr))
++                                        spec.pcm_bytes += len(pcm)
++                                        if spec.state == SPEC_S1_RUNNING:
++                                            spec.state = SPEC_S2_READY
++                                    else:
++                                        # Cap exceeded: keep draining the socket so
++                                        # the single-request worker is never blocked;
++                                        # overflow makes the spec non-adoptable so
++                                        # adopted audio remains byte-exact.
++                                        spec.overflow = True
++                        finally:
++                            await pcm_gen.aclose()
++                        if first_ms is None:
++                            raise RuntimeError("tts stream produced no audio")
++                        tts_ms = (time.perf_counter() - t_tts0) * 1000.0
++                        audio_bytes = b"".join(audio_parts)
++                    else:
++                        self._tts_inc()
++                        try:
++                            tts_resp = await self._client.post(
++                                f"{self.tts_url}/synthesize",
++                                json={"text": self._tts_clause_text(clause), "text_lang": "zh", "format": "pcm"},
++                            )
++                            tts_resp.raise_for_status()
+                             if not self._spec_alive(spec):
+                                 return
+-                            is_first = first_ms is None
+-                            if is_first:
+-                                now_pcm = time.perf_counter()
+-                                first_ms = (now_pcm - t_tts0) * 1000.0
+-                                spec.first_pcm_ts = now_pcm
+-                                if clause_idx == 0:
+-                                    spec.tts_first_ms = round(first_ms, 2)
+-                            audio_parts.append(pcm)
+-                            if spec.live:
+-                                await spec.out_q.put(("pcm", pcm, clause_idx, sr))
+-                            elif not spec.overflow:
+-                                if (
+-                                    self._spec_pcm_max_bytes > 0
+-                                    and spec.pcm_bytes + len(pcm)
+-                                    <= self._spec_pcm_max_bytes
+-                                ):
+-                                    spec.pcm_buf.append((pcm, clause_idx, sr))
+-                                    spec.pcm_bytes += len(pcm)
+-                                    if spec.state == SPEC_S1_RUNNING:
+-                                        spec.state = SPEC_S2_READY
+-                                else:
+-                                    # Cap exceeded: keep draining the socket so
+-                                    # the single-request worker is never blocked;
+-                                    # overflow makes the spec non-adoptable so
+-                                    # adopted audio remains byte-exact.
+-                                    spec.overflow = True
+-                    finally:
+-                        await pcm_gen.aclose()
+-                    if first_ms is None:
+-                        raise RuntimeError("tts stream produced no audio")
+-                    tts_ms = (time.perf_counter() - t_tts0) * 1000.0
+-                    audio_bytes = b"".join(audio_parts)
+-                else:
+-                    self._tts_inc()
+-                    try:
+-                        tts_resp = await self._client.post(
+-                            f"{self.tts_url}/synthesize",
+-                            json={"text": self._tts_clause_text(clause), "text_lang": "zh", "format": "pcm"},
+-                        )
+-                        tts_resp.raise_for_status()
+-                        if not self._spec_alive(spec):
+-                            return
+-                        sr = int(tts_resp.headers.get("X-Sample-Rate", "48000"))
+-                        tts_ms = (time.perf_counter() - t_tts0) * 1000.0
+-                        first_ms = tts_ms
+-                        spec.first_pcm_ts = time.perf_counter()
+-                        if clause_idx == 0:
+-                            spec.tts_first_ms = round(tts_ms, 2)
+-                        audio_bytes = tts_resp.content
+-                        audio_parts = [audio_bytes]
+-                        if audio_bytes:
+-                            if spec.live:
+-                                await spec.out_q.put(("pcm", audio_bytes, clause_idx, sr))
+-                            elif not spec.overflow:
+-                                if (
+-                                    self._spec_pcm_max_bytes > 0
+-                                    and spec.pcm_bytes + len(audio_bytes)
+-                                    <= self._spec_pcm_max_bytes
+-                                ):
+-                                    spec.pcm_buf.append((audio_bytes, clause_idx, sr))
+-                                    spec.pcm_bytes += len(audio_bytes)
+-                                    if spec.state == SPEC_S1_RUNNING:
+-                                        spec.state = SPEC_S2_READY
+-                                else:
+-                                    spec.overflow = True
+-                    finally:
+-                        self._tts_dec()
+-                done_ev = (
+-                    "clause_done",
+-                    clause_idx,
+-                    clause,
+-                    round(tts_ms, 2),
+-                    sr,
+-                    round(len(audio_bytes) / 2.0 / sr * 1000.0, 1),
+-                    round(first_ms, 2),
+-                )
+-                if spec.live:
+-                    await spec.out_q.put(done_ev)
+-                else:
+-                    spec.clause_dones.append(done_ev)
++                            sr = int(tts_resp.headers.get("X-Sample-Rate", "48000"))
++                            tts_ms = (time.perf_counter() - t_tts0) * 1000.0
++                            first_ms = tts_ms
++                            spec.first_pcm_ts = time.perf_counter()
++                            if clause_idx == 0:
++                                spec.tts_first_ms = round(tts_ms, 2)
++                            audio_bytes = tts_resp.content
++                            audio_parts = [audio_bytes]
++                            if audio_bytes:
++                                if spec.live:
++                                    await spec.out_q.put(("pcm", audio_bytes, clause_idx, sr))
++                                elif not spec.overflow:
++                                    if (
++                                        self._spec_pcm_max_bytes > 0
++                                        and spec.pcm_bytes + len(audio_bytes)
++                                        <= self._spec_pcm_max_bytes
++                                    ):
++                                        spec.pcm_buf.append((audio_bytes, clause_idx, sr))
++                                        spec.pcm_bytes += len(audio_bytes)
++                                        if spec.state == SPEC_S1_RUNNING:
++                                            spec.state = SPEC_S2_READY
++                                    else:
++                                        spec.overflow = True
++                        finally:
++                            self._tts_dec()
++                    done_ev = (
++                        "clause_done",
++                        clause_idx,
++                        clause,
++                        round(tts_ms, 2),
++                        sr,
++                        round(len(audio_bytes) / 2.0 / sr * 1000.0, 1),
++                        round(first_ms, 2),
++                    )
++                    if spec.live:
++                        await spec.out_q.put(done_ev)
++                    else:
++                        spec.clause_dones.append(done_ev)
++                finally:
++                    if keepalive_task is not None:
++                        keepalive_task.cancel()
++                        try:
++                            await keepalive_task
++                        except asyncio.CancelledError:
++                            pass
++                    if held:
++                        self._resume_llm()
+                 clause_idx += 1
+             if not self._spec_alive(spec):
+                 return
+@@ -1964,11 +2019,17 @@
+                 if epoch != self.epoch:
+                     break
+                 t_tts0 = time.perf_counter()
+-                held = (
+-                    self._pause_llm()
+-                    if (not self._llm_stop_only_first or clause_idx == 0)
+-                    else False
+-                )
++                held = False
++                if not self._llm_stop_only_first or clause_idx == 0:
++                    held = self._pause_llm() or self._llm_paused
++                elif self._llm_paused:
++                    self._resume_llm()
++                hold_whole = bool(held and self._llm_stop_hold_clause)
++                keepalive_task: Optional[asyncio.Task[Any]] = None
++                if hold_whole:
++                    keepalive_task = asyncio.create_task(
++                        self._llm_watchdog_keepalive()
++                    )
+                 try:
+                     if self.tts_stream_addr:
+                         sr = self.tts_stream_sr
+@@ -1982,7 +2043,7 @@
+                                 first_pcm = first_ms is None
+                                 if first_pcm:
+                                     first_ms = (time.perf_counter() - t_tts0) * 1000.0
+-                                    if held:
++                                    if held and not hold_whole:
+                                         self._resume_llm()
+                                         held = False
+                                     if clause_idx == 0:
+@@ -2001,6 +2062,8 @@
+                                             ),
+                                         )
+                                 audio_parts.append(pcm)
++                                if hold_whole and self._llm_paused:
++                                    self._refresh_llm_watchdog()
+                                 # Audio first, metrics/log second: the client
+                                 # gets the first PCM without waiting for a JSON
+                                 # serialization/WS frame ahead of it.
+@@ -2063,7 +2126,7 @@
+                                 break
+                             sr = int(tts_resp.headers.get("X-Sample-Rate", "48000"))
+                             tts_ms = (time.perf_counter() - t_tts0) * 1000.0
+-                            if held:
++                            if held and not hold_whole:
+                                 self._resume_llm()
+                                 held = False
+                             if clause_idx == 0:
+@@ -2075,8 +2138,20 @@
+                         finally:
+                             self._tts_dec()
+                 finally:
++                    if keepalive_task is not None:
++                        keepalive_task.cancel()
++                        try:
++                            await keepalive_task
++                        except asyncio.CancelledError:
++                            pass
+                     if held:
+-                        self._resume_llm()
++                        keep_paused = bool(
++                            hold_whole
++                            and epoch == self.epoch
++                            and not clause_q.empty()
++                        )
++                        if not keep_paused:
++                            self._resume_llm()
+ 
+                 await self.send_json(
+                     {

@@ -1,0 +1,11 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -170,6 +170,8 @@
+                 "记住用户在本次对话中提供的信息，以最新更正为准。"
+                 "没有工具执行结果时，不要声称已操作设备或已完成现实任务。"
+             )
++        if system_prompt == DEFAULT_SYSTEM_PROMPT:
++            system_prompt = os.environ.get("GW_DIALOGUE_PROMPT") or system_prompt
+         if os.environ.get("GW_SPEECH_STYLE") == "1" and system_prompt == DEFAULT_SYSTEM_PROMPT:
+             system_prompt = (
+                 "你是中文语音助手。直接用口语回答，通常一句话，不加客套或追问。"

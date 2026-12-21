@@ -1,0 +1,26 @@
+===== [START] 2026-12-21T02:10:54Z (epoch 1797819054) =====
+  uptime:  10:10:54 up 3 days, 23:16,  0 users,  load average: 0.21, 0.21, 0.09
+  loadavg: 0.21 0.21 0.09 1/384 436095
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        6672         548          96        8423        8597
+    交换：       7821         247        7574
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=51906 tj_temp_mC=53875 cpu_temp_mC=53968
+  tegrastats: 12-21-2026 10:10:55 RAM 6782/15644MB (lfb 1x4MB) SWAP 247/7822MB (cached 1MB) CPU [0%@729,3%@729,1%@729,0%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@49.906C cpu@53.25C soc2@47.437C soc0@50.125C cv1@50.031C gpu@51.625C tj@53.25C soc1@50.25C cv2@45.875C VDD_IN 5391mW/5544mW VDD_CPU_GPU_CV 770mW/847mW VDD_SOC 1540mW/1540mW
+min MiB 8589 reaped []
+Traceback (most recent call last):
+  File "/home/wwxq/apxopt/results/nx_eval_953de4/guard.py", line 53, in <module>
+    if check()<11500:raise RuntimeError('insufficient initial headroom')
+RuntimeError: insufficient initial headroom
+===== [END] 2026-12-21T02:10:56Z (epoch 1797819056) =====
+  uptime:  10:10:56 up 3 days, 23:16,  0 users,  load average: 0.27, 0.22, 0.10
+  loadavg: 0.27 0.22 0.10 1/384 436122
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        6673         590          96        8379        8596
+    交换：       7821         247        7574
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=51968 tj_temp_mC=54000 cpu_temp_mC=54000
+  tegrastats: 12-21-2026 10:10:57 RAM 6789/15644MB (lfb 1x4MB) SWAP 247/7822MB (cached 1MB) CPU [0%@729,0%@729,0%@729,1%@729,0%@729,0%@729,1%@729,0%@729] GR3D_FREQ 0% cv0@49.843C cpu@53.625C soc2@47.375C soc0@50.312C cv1@49.875C gpu@51.406C tj@53.281C soc1@50.156C cv2@45.843C VDD_IN 5391mW/5544mW VDD_CPU_GPU_CV 770mW/847mW VDD_SOC 1540mW/1540mW
+===== [EXIT] exit_code=1 log=/home/wwxq/apxopt/logs/nx_locked_20261221T021054Z_436086.log 2026-12-21T02:10:57Z =====

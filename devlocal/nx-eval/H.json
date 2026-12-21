@@ -1,0 +1,23 @@
+{
+  "APXINF_TTS_I8_GRID": "32",
+  "APXINF_TTS_BF16_GRID": "8",
+  "ASR_RAW_PCM": "1",
+  "VAD_TEXT_REQUEST_FRAMES": "40",
+  "VAD_TEXT_NEUTRAL_FRAMES": "46",
+  "VAD_BARGE_MIN_FRAMES": "29",
+  "TTS_RETRY_ABORT_MS": "640",
+  "QWEN3_TTS_REUSE_PCM": "1",
+  "APP_VARIANT": "H",
+  "TTS_STOP_SILENCE": "1",
+  "LLM_RESUME_AUDIO_MS": "125",
+  "TTS_STREAM_QUIET": "1",
+  "TTS_INNER_PAUSE": "1",
+  "GW_HISTORY_TURNS": "16",
+  "LLM_BIN": "/home/wwxq/apxopt/results/nx_eval_953de4/builds/kv/utf8/apxinf-llm-server",
+  "GW_VOICE_BRIEF": "1",
+  "ASR_NATIVE_TOKENIZER": "1",
+  "VAD_BARGE_INTENT": "1",
+  "CLAUSE_FIRST_MAX_CHARS": "7",
+  "CLAUSE_NEXT_SOFT_MIN_CHARS": "9",
+  "EDGE_TTS_PREBUFFER_MS": "100"
+}

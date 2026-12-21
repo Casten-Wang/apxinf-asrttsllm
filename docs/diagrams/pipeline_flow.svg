@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="700" viewBox="0 0 1160 700" font-family="-apple-system, 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="1160" height="700" fill="#ffffff"/>
+
+  <!-- header -->
+  <text x="48" y="52" font-size="24" font-weight="600" fill="#111827">本地语音助手 · 全链路流程（orin1，优化后）</text>
+  <text x="48" y="78" font-size="14" fill="#6b7280">输入 bench/input_zh_weather.wav（1.04 s）｜同机同口径｜主指标 TTFA = 收句时刻 → 首帧 PCM</text>
+
+  <!-- phase 1 label -->
+  <text x="48" y="120" font-size="13" font-weight="600" fill="#9ca3af">① 用户说话期 — 不计入 TTFA，但属于用户真实等待</text>
+
+  <!-- box A -->
+  <rect x="48" y="136" width="286" height="86" rx="10" fill="#f3f4f6" stroke="#d1d5db"/>
+  <text x="66" y="164" font-size="14" font-weight="600" fill="#111827">客户端推流</text>
+  <text x="66" y="186" font-size="12" fill="#4b5563">1.04 s 音频，512 样本/32 ms</text>
+  <text x="66" y="206" font-size="12" fill="#4b5563">之后 500 ms 尾静音</text>
+
+  <path d="M334 179 L376 179" stroke="#9ca3af" stroke-width="1.5" fill="none"/>
+  <path d="M376 179 l-9 -4 v8 z" fill="#9ca3af"/>
+
+  <!-- box B -->
+  <rect x="380" y="136" width="286" height="86" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="398" y="164" font-size="14" font-weight="600" fill="#312e81">VAD 静音判定</text>
+  <text x="398" y="186" font-size="12" fill="#4338ca">12 帧 × 16 ms = 192 ms</text>
+  <text x="398" y="206" font-size="12" fill="#4338ca">实测 8 帧更差（ASR 来不及）</text>
+
+  <path d="M666 179 L708 179" stroke="#9ca3af" stroke-width="1.5" fill="none"/>
+  <path d="M708 179 l-9 -4 v8 z" fill="#9ca3af"/>
+
+  <!-- box C -->
+  <rect x="712" y="136" width="400" height="86" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="730" y="164" font-size="14" font-weight="600" fill="#065f46">speculative ASR（静音 2 帧即发起）</text>
+  <text x="730" y="186" font-size="12" fill="#047857">Qwen3-ASR-1.7B：147 ms（模型）+ HTTP ≈ 165 ms</text>
+  <text x="730" y="206" font-size="12" fill="#047857">与 hangover 重叠 → 收句后仅等 0.5 ms</text>
+
+  <!-- phase 2 label -->
+  <text x="48" y="272" font-size="13" font-weight="600" fill="#9ca3af">② TTFA 计时窗口 — 361.7 ms（p50，标准差 0.3 ms）</text>
+
+  <!-- timeline axis -->
+  <line x1="48" y1="330" x2="1112" y2="330" stroke="#e5e7eb" stroke-width="1"/>
+  <g font-size="11" fill="#9ca3af">
+    <text x="48" y="322">0</text>
+    <text x="230" y="322">70</text>
+    <text x="690" y="322">243</text>
+    <text x="1100" y="322">361.7 ms</text>
+  </g>
+  <g stroke="#e5e7eb">
+    <line x1="48" y1="330" x2="48" y2="338"/>
+    <line x1="235" y1="330" x2="235" y2="338"/>
+    <line x1="694" y1="330" x2="694" y2="338"/>
+    <line x1="1108" y1="330" x2="1108" y2="338"/>
+  </g>
+
+  <!-- segment 1: LLM TTFT -->
+  <rect x="48" y="348" width="186" height="54" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="141" y="372" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle">LLM 首 token</text>
+  <text x="141" y="392" font-size="12" fill="#1e40af" text-anchor="middle">70.2 ms · 19%</text>
+
+  <!-- segment 2: clause assembly -->
+  <rect x="235" y="348" width="459" height="54" rx="8" fill="#fef3c7" stroke="#fcd34d"/>
+  <text x="464" y="372" font-size="13" font-weight="600" fill="#78350f" text-anchor="middle">等第一个逗号：LLM 继续吐 13 个字</text>
+  <text x="464" y="392" font-size="12" fill="#92400e" text-anchor="middle">173 ms · 48% · ≈13.3 ms/字（当前最大单项）</text>
+
+  <!-- segment 3: TTS -->
+  <rect x="694" y="348" width="313" height="54" rx="8" fill="#ede9fe" stroke="#c4b5fd"/>
+  <text x="850" y="372" font-size="13" font-weight="600" fill="#4c1d95" text-anchor="middle">TTS 首包（2 帧 = 72 ms 音频）</text>
+  <text x="850" y="392" font-size="12" fill="#5b21b6" text-anchor="middle">117.8 ms · 33% · LLM 已 SIGSTOP</text>
+
+  <!-- output marker -->
+  <path d="M1007 430 L1007 452" stroke="#10b981" stroke-width="2" fill="none"/>
+  <path d="M1007 458 l-5 -10 h10 z" fill="#10b981"/>
+  <text x="1020" y="450" font-size="12" font-weight="600" fill="#047857">首帧 PCM → 客户端播放</text>
+
+  <!-- breakdown of TTS -->
+  <text x="48" y="486" font-size="13" font-weight="600" fill="#9ca3af">③ TTS 首包 117.8 ms 的内部构成（单体，空闲 GPU）</text>
+  <g font-size="12" fill="#374151">
+    <rect x="48" y="500" width="150" height="42" rx="6" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <text x="123" y="526" text-anchor="middle">prompt 7 ms</text>
+    <rect x="206" y="500" width="170" height="42" rx="6" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <text x="291" y="519" text-anchor="middle">prefill 26 ms</text>
+    <text x="291" y="534" text-anchor="middle" font-size="10" fill="#6b7280">2.83 GB 权重一遍</text>
+    <rect x="384" y="500" width="230" height="42" rx="6" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <text x="499" y="519" text-anchor="middle">首 2 帧 AR 36 ms</text>
+    <text x="499" y="534" text-anchor="middle" font-size="10" fill="#6b7280">pred 18 + talker 18，189 GB/s</text>
+    <rect x="622" y="500" width="190" height="42" rx="6" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <text x="717" y="519" text-anchor="middle">codec 首窗口 8 ms</text>
+    <text x="717" y="534" text-anchor="middle" font-size="10" fill="#6b7280">bucket 4 帧图 replay</text>
+    <rect x="820" y="500" width="180" height="42" rx="6" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <text x="910" y="519" text-anchor="middle">其余开销 ~40 ms</text>
+    <text x="910" y="534" text-anchor="middle" font-size="10" fill="#6b7280">D2H / 打包 / socket</text>
+  </g>
+
+  <!-- KPI footer -->
+  <rect x="48" y="576" width="1064" height="90" rx="10" fill="#f9fafb" stroke="#e5e7eb"/>
+  <g font-size="12" fill="#374151">
+    <text x="76" y="604" font-size="13" font-weight="600" fill="#111827">对比基线（同机 / 同音频 / 同计时点）</text>
+    <text x="76" y="630">TTFA p50：1977.0 → <tspan font-weight="700" fill="#047857">361.7 ms</tspan>（−81.7%）</text>
+    <text x="76" y="650">整轮 turn：9307.6 → 3748.7 ms（−59.7%）　TTS 首包：1741.6 → 117.8 ms</text>
+    <text x="640" y="630">TTS RTF 1.55 → 0.54　一站式首包窗口 8 → 4 → 2 帧</text>
+    <text x="640" y="650">剩余空间：首句 8 字切 ≈ −65 ms（牺牲断句）；再往下须动模型精度</text>
+  </g>
+</svg>

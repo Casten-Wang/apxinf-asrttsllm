@@ -1,0 +1,25 @@
+--- a/gateway/session_orchestrator.py
++++ b/gateway/session_orchestrator.py
+@@ -3174,6 +3174,8 @@
+                 # Preserve the original PCM, including weak initial consonants.
+                 pending_onset = []
+                 onset_windows = []
++                weak_windows = []
++                weak_onset = os.getenv("TTS_CONFIRM_WEAK") == "1"
+                 checked_windows = 0
+                 confirmed = False
+                 confirm_onset = os.getenv("TTS_CONFIRM_ONSET") == "1"
+@@ -3298,6 +3300,13 @@
+                                 if len(onset_windows) > 10:
+                                     onset_windows.pop(0)
+                                 confirmed = sum(onset_windows) >= 4
++                                if weak_onset and not confirmed:
++                                    # Require a normal-level anchor in the same 50 ms.
++                                    # A weak onset needs 30 ms, an ordinary one needs 20 ms.
++                                    weak_windows.append(float(rms[wi]) > 0.5 * threshold)
++                                    if len(weak_windows) > 10:
++                                        weak_windows.pop(0)
++                                    confirmed = any(onset_windows) and sum(weak_windows) >= 6
+                             if trimming:
+                                 if not act:
+                                     lead_ms += win_ms

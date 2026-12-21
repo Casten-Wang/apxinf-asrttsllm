@@ -1,0 +1,94 @@
+--- a/gateway/clause_splitter.py
++++ b/gateway/clause_splitter.py
+@@ -65,6 +65,7 @@
+         except ValueError:
+             self._second_soft_min = 0
+         self._quote_first = os.getenv("CLAUSE_QUOTE_FIRST") == "1"
++        self._list_labels = os.getenv("CLAUSE_LIST_LABELS") == "1"
+         self._url_notice = os.getenv("TTS_URL_NOTICE") == "1"
+         self._url_pending = ""
+         self._in_url = False
+@@ -168,6 +169,42 @@
+             pos = match.end()
+         return out
+ 
++    # Chinese numbered list labels at the start of a line. Quantifiers are
++    # bounded so lookahead never grows with the stream.
++    _LIST_LABEL = re.compile(
++        r"第[一二三四五六七八九十百千万零〇两0-9０-９]{1,4}"
++        r"(?:部分|步骤|阶段|步|点|项|条|个|章|节)?[ \t]{0,4}[：:]"
++    )
++
++    def _list_label_state(self, start: int) -> int:
++        # 1: label followed by content; 0: no label or no content;
++        # -1: buffer ends inside the bounded lookahead.
++        match = self._LIST_LABEL.match(self.buf, start)
++        if not match:
++            return 0
++        rest = self.buf[match.end():match.end() + 8]
++        skip = 0
++        while skip < len(rest) and skip < 4 and rest[skip] in " \t":
++            skip += 1
++        if skip == len(rest):
++            return -1
++        ch = rest[skip]
++        if ch in " \t\r" or ch in self.STRONG_PUNCT or ch in self.SOFT_PUNCT:
++            return 0
++        return 1
++
++    def _list_label_colon(self, idx: int) -> bool:
++        nl = self.buf.rfind("\n", 0, idx)
++        if nl >= 0:
++            start = nl + 1
++        elif self.first_emitted:
++            start = 0
++        else:
++            return False
++        if not self._LIST_LABEL.fullmatch(self.buf, start, idx + 1):
++            return False
++        return self._list_label_state(start) != 0
++
+     def _feed_text(self, delta: str) -> List[str]:
+         if not delta:
+             return []
+@@ -188,12 +225,22 @@
+                 break
+ 
+             split_idx = -1
++            label_cut = False
+             for idx, ch in enumerate(self.buf):
+                 pos = idx + 1
++                if (self._list_labels and ch == "\n" and idx > 0
++                        and self._clean(self.buf[:idx])
++                        and self._list_label_state(idx + 1) == 1):
++                    split_idx = idx
++                    label_cut = True
++                    break
+                 if ch in self.STRONG_PUNCT and pos >= min_c:
+                     split_idx = pos
+                     break
+                 if ch in self.SOFT_PUNCT:
++                    if (self._list_labels and ch in "：:"
++                            and self._list_label_colon(idx)):
++                        continue
+                     if not self.first_emitted and pos >= min_c:
+                         split_idx = pos
+                         break
+@@ -246,9 +293,14 @@
+                 break
+ 
+             if os.getenv("TTS_PROTECT_NUMBERS") == "1":
+-                split_idx = self._safe_cut(split_idx, min_c)
+-                if split_idx <= 0:
+-                    break
++                if label_cut:
++                    # A newline boundary cannot split a numeric token. Drop any
++                    # earlier pending hard cut (it is inside this chunk).
++                    self._pending_cut = 0
++                else:
++                    split_idx = self._safe_cut(split_idx, min_c)
++                    if split_idx <= 0:
++                        break
+             raw_chunk = self.buf[:split_idx]
+             chunk = self._clean(raw_chunk)
+             self.buf = self.buf[split_idx:]

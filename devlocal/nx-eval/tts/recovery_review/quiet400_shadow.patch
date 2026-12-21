@@ -1,0 +1,50 @@
+--- a/workers/qwen3_tts_server.py
++++ b/workers/qwen3_tts_server.py
+@@ -102,6 +102,26 @@
+                 self.quiet_ms += 5
+                 if self.quiet_ms >= (self.stall_ms if self.voiced else self.abort_ms):
+                     raise GatewayCut("stall" if self.voiced else "no-onset")
++
++
++class QuietPrefixShadow(SilenceLimit):
++    """Observe two exact 24 kHz packets without changing any stop decision."""
++    def __init__(self, *args):
++        super().__init__(*args)
++        self.packets = 0
++        self.peak = 0
++        self.at400 = None
++
++    def observe(self, pcm):
++        self.packets += 1
++        if self.packets <= 2:
++            if pcm.size != (3840, 5760)[self.packets - 1]:
++                self.peak = 32768  # different packetization, outside the experiment
++            else:
++                self.peak = max(self.peak, abs(int(pcm.min())), abs(int(pcm.max())))
++            if self.packets == 2 and self.peak <= 16:
++                self.at400 = time.perf_counter()
++        super().observe(pcm)
+ 
+ 
+ def read_request(conn: socket.socket):
+@@ -126,6 +146,9 @@
+         limit = SilenceLimit(*options)
+     completion = (os.environ.get("TTS_COMPLETION_V1") == "1"
+                   and request.get("completion_v1") is True)
++    if (completion and limit is not None and options == [0.01, 640, 1200]
++            and os.environ.get("TTS_QUIET400_SHADOW") == "1"):
++        limit = QuietPrefixShadow(*options)
+     return request["text"].strip(), limit, completion
+ 
+ 
+@@ -181,6 +204,10 @@
+             raise
+         print(f"[q3tts] request failed: {error!r}", flush=True)
+         return b"Q1ER"
++    if isinstance(limit, QuietPrefixShadow) and limit.at400 is not None:
++        delta = (time.perf_counter() - limit.at400) * 1000
++        print(f"[quiet400] peak={limit.peak} chunks={limit.packets} "
++              f"later_strong={int(limit.voiced)} status={status!r} rest_ms={delta:.1f}", flush=True)
+     return status if completion else b""
+ 
+ 

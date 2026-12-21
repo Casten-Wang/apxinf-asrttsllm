@@ -1,0 +1,291 @@
+"""Qwen3-TTS streaming server (ApxInf native `cuda_qwen3_tts`).
+
+One JSON request line per connection, then raw 24 kHz mono int16 PCM frames:
+
+    client -> {"text": "..."}\n
+    server -> [u32 len][int16 pcm] * n     (len == 0 closes the utterance)
+
+Only when TTS_COMPLETION_V1=1 and the client requests completion_v1=true,
+the final zero has a four-byte trailer: Q1OK (EOS), Q1NO (no EOS), Q1ER
+(error) or Q1ST (silence stop). A negotiated memo41 request appends one additional
+source byte after that status (H/M/B). Plain clients keep their old format.
+
+Frames are written from the synthesis thread itself, so audio leaves the box
+while the talker is still generating: the first frame is the earliest audio a
+listener can get.
+
+Plain blocking sockets, one request at a time, on purpose: the ApxInf
+`SpeechRunner` is a PyO3 unsendable object that must stay on the thread that
+created it, and a GIL-starved synthesis thread cannot drive an asyncio loop
+anyway. A single-user voice assistant does not need concurrent TTS requests.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import socket
+import struct
+import sys
+import time
+
+import numpy as np
+from memo41 import Memo, Attempt
+
+LIB_DIR = os.environ.get("QWEN3_TTS_LIB_DIR", "/tmp/q3t")
+MODEL_DIR = os.environ.get(
+    "APXINF_TTS_MODEL_DIR",
+    os.environ.get(
+        "QWEN3_TTS_MODEL_DIR",
+        "/home/wwxq/Projects/users/wangchaofan/qwen3-tts/models/Qwen3-TTS-12Hz-1.7B-Base",
+    ),
+)
+HOST = os.environ.get("QWEN3_TTS_HOST", "127.0.0.1")
+PORT = int(os.environ.get("QWEN3_TTS_PORT", "8104"))
+MAX_SECONDS = float(os.environ.get("QWEN3_TTS_MAX_SECONDS", "20.0"))
+
+
+def load():
+    if LIB_DIR and LIB_DIR not in sys.path:
+        sys.path.insert(0, LIB_DIR)
+    import apxinf_py
+
+    t0 = time.perf_counter()
+    runner = apxinf_py.SpeechRunner.from_pretrained(
+        MODEL_DIR, device="cuda:0", model_name="cuda_qwen3_tts"
+    )
+    # One warm pass through the *streaming* path: resident weights, decoder
+    # DRAM, talker/predictor graphs, and the {4,16,48} codec graph buckets the
+    # server actually replays. The old warmup used non-streaming `speak`,
+    # which captures the 96-frame codec bucket with a private ~1.25 GB arena
+    # that is never used in production and is evicted only by the first real
+    # request. The warmup text is long enough to cross the 30-frame window
+    # that lands in the 48-frame bucket with STREAM_FRAMES=2 / MAX_WINDOW=16.
+    runner.speak_stream(
+        "你好，我是你的语音助手，很高兴为你提供帮助。",
+        lambda _chunk: None,
+        max_seconds=budget_seconds("你好，我是你的语音助手，很高兴为你提供帮助。"),
+    )
+    print(
+        f"[q3tts] ready in {time.perf_counter() - t0:.2f}s sr={runner.sample_rate}",
+        flush=True,
+    )
+    return runner
+
+
+class GatewayCut(Exception):
+    """PyO3 propagates a sink exception and stops synthesizing the request."""
+
+
+class SilenceLimit:
+    """Mirror the robust gateway's ordered 5 ms tests on the exact sent PCM."""
+
+    def __init__(self, threshold, abort_ms, stall_ms):
+        self.threshold = threshold
+        self.abort_ms = abort_ms
+        self.stall_ms = stall_ms
+        self.voiced = False
+        self.quiet_ms = 0
+        self.rem = np.empty(0, dtype="<i2")
+
+    def observe(self, pcm):
+        if self.rem.size:
+            pcm = np.concatenate((self.rem, pcm))
+        end = pcm.size // 120 * 120
+        self.rem = pcm[end:].copy()  # writer may reuse its buffer
+        if not end:
+            return
+        arr = pcm[:end].astype(np.float32).reshape(-1, 120) * (1.0 / 32768.0)
+        for level in np.sqrt(np.mean(arr * arr, axis=1)):
+            if float(level) > self.threshold:
+                self.voiced = True
+                self.quiet_ms = 0
+            else:
+                self.quiet_ms += 5
+                if self.quiet_ms >= (self.stall_ms if self.voiced else self.abort_ms):
+                    raise GatewayCut("stall" if self.voiced else "no-onset")
+
+
+def read_request(conn: socket.socket):
+    buf = b""
+    while b"\n" not in buf and len(buf) < 1 << 20:
+        chunk = conn.recv(4096)
+        if not chunk:
+            break
+        buf += chunk
+    try:
+        request = json.loads(buf.split(b"\n", 1)[0] or b"{}")
+    except ValueError:
+        return "", None, False, {}
+    if not isinstance(request, dict) or not isinstance(request.get("text"), str):
+        return "", None, False, {}
+    options = request.get("stop_silence_v1")
+    limit = None
+    if (os.environ.get("TTS_STOP_SILENCE") == "1"
+            and isinstance(options, list) and len(options) == 3
+            and all(type(n) in (int, float) and 0 < n <= 120000 for n in options)
+            and options[0] < 1):
+        limit = SilenceLimit(*options)
+    completion = (os.environ.get("TTS_COMPLETION_V1") == "1"
+                  and request.get("completion_v1") is True)
+    return request["text"].strip(), limit, completion, request
+
+
+def budget_seconds(text: str) -> float:
+    """Upper bound on audio for one clause.
+
+    Found on orin1: the talker sometimes misses EOS on certain short fragments
+    ('抱歉' and '抱歉，' are reproducible) and streams ~19 s of chatter for a
+    2-char input, i.e. ~9.6 s of audio per character against a normal 0.15-0.22.
+    The gateway then keeps playing that garbage and the turn never ends.
+
+    A hard `MAX_SECONDS` cap does not help because 19 s < 20 s. Bound it by the
+    expected speaking time instead: Mandarin runs ~0.2 s/char, so 0.6 s/char is
+    3x headroom, plus 1 s for prosody. Clauses long enough to matter (>=20 chars)
+    are unaffected because they hit MAX_SECONDS first.
+    """
+    chars = len(text.strip())
+    return min(MAX_SECONDS, 1.0 + 0.6 * chars)
+
+
+class PcmWriter:
+    """One reusable packet buffer per synchronous worker. sendall finishes before reuse."""
+
+    def __init__(self, samples=3 * 1920):
+        self._reserve(samples)
+
+    def _reserve(self, samples):
+        self.scratch = np.empty(samples, dtype=np.float32)
+        self.packet = bytearray(4 + 2 * samples)
+        self.payload = np.frombuffer(self.packet, dtype="<i2", offset=4)
+
+    def send(self, conn, arr):
+        values = np.asarray(arr, dtype=np.float32).reshape(-1)
+        n = values.size
+        if n > self.scratch.size:
+            self._reserve(n)
+        clipped = self.scratch[:n]
+        np.clip(values, -1.0, 1.0, out=clipped)
+        np.multiply(clipped, np.float32(32767.0), out=self.payload[:n], casting="unsafe")
+        struct.pack_into("<I", self.packet, 0, 2 * n)
+        conn.sendall(memoryview(self.packet)[:4 + 2 * n])
+        return self.payload[:n]
+
+
+def handle(runner, conn, writer, memo):
+    txn = Attempt(memo) if memo is not None else None
+    status, completion, limit = b"Q1ER", False, None
+    try:
+        text, limit, completion, request = read_request(conn)
+        if txn is not None:
+            txn.begin(request, runner, limit, completion, budget_seconds(text))
+        if text:
+            if txn is not None and txn.hit is not None:
+                try:
+                    status = txn.replay(conn, limit)
+                except GatewayCut:
+                    status = b"Q1ST"
+            else:
+                status = synthesize(runner, conn, writer, text, limit, txn)
+    except Exception as error:
+        print(f"[q3tts] request failed: {type(error).__name__}", flush=True)
+    trailer = status + (txn.marker if txn else b"") if completion else b""
+    trailer_sent = False
+    try:
+        conn.sendall(struct.pack("<I", 0) + trailer)
+        trailer_sent = True
+    except OSError:
+        pass
+    if txn is not None:
+        txn.finish(status, trailer_sent, limit)
+
+
+def synthesize(runner, conn, writer, text, limit, txn=None) -> bytes:
+    stamps = []
+    t0 = time.perf_counter()
+
+    def sink(arr):
+        if writer is not None:
+            sent = writer.send(conn, arr)
+        else:
+            pcm = np.clip(np.asarray(arr, dtype=np.float32), -1.0, 1.0)
+            data = (pcm * 32767.0).astype(np.int16).tobytes()
+            conn.sendall(struct.pack("<I", len(data)) + data)
+            if limit is not None:
+                sent = np.frombuffer(data, dtype="<i2")
+        stamps.append(time.perf_counter() - t0)
+        if limit is not None:
+            # Send the complete triggering packet first. The gateway independently
+            # applies its own normal retry / tail-cut policy to that same packet.
+            limit.observe(sent)
+            if txn is not None:
+                txn.observe(sent, arr)
+
+    budget = budget_seconds(text)
+    try:
+        audio = runner.speak_stream(text, sink, max_seconds=budget)
+    except GatewayCut as exc:
+        elapsed = (time.perf_counter() - t0) * 1000
+        print(f"[q3tts] gateway stop={exc} chunks={len(stamps)} total={elapsed:.1f}ms", flush=True)
+        return b"Q1ST"
+    total = time.perf_counter() - t0
+    if txn is not None and audio.get("complete") is not True:
+        txn.key = None
+    if not audio.get("complete"):
+        print(
+            "[q3tts] WARNING no EOS: chars=%d budget=%.1fs audio=%.2fs "
+            "-> truncated (runaway guard)" % (len(text), budget, total),
+            flush=True,
+        )
+    print(
+        "[q3tts] chunks=%d first=%.1fms total=%.1fms complete=%s"
+        % (
+            len(stamps),
+            stamps[0] * 1e3 if stamps else float("nan"),
+            total * 1e3,
+            bool(audio.get("complete")),
+        ),
+        flush=True,
+    )
+    return b"Q1OK" if audio.get("complete") else b"Q1NO"
+
+
+def main() -> None:
+    writer = PcmWriter() if os.environ.get("QWEN3_TTS_REUSE_PCM") == "1" else None
+    runner = load()
+    memo = Memo(runner) if os.getenv("TTS_MEMO41") == "1" else None
+    srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    srv.bind((HOST, PORT))
+    srv.listen(8)
+    print(f"[q3tts] listening on {HOST}:{PORT}", flush=True)
+    if memo is not None:
+        srv.settimeout(5.0)
+    while True:
+        if memo is not None:
+            memo.expire()
+        try:
+            conn, _ = srv.accept()
+        except socket.timeout:
+            continue
+        # Frames are small (one codec window) and written back-to-back from the
+        # synthesis thread; keep Nagle/delayed-ACK from adding up to ~40 ms to
+        # the first (and every small) PCM frame.
+        try:
+            conn.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+        except OSError:
+            pass
+        conn.settimeout(120.0)
+        try:
+            handle(runner, conn, writer, memo)
+        except Exception as error:
+            print(f"[q3tts] handler failed: {type(error).__name__}", flush=True)
+        finally:
+            try:
+                conn.close()
+            except OSError:
+                pass
+
+
+if __name__ == "__main__":
+    main()
