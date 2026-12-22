@@ -24,8 +24,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 BAD_ENV = ("GW_LOCAL_CALC", "GW_NO_TOOL_REPLY")
-ACTIVE_NAMES = tuple(f"J{n}" for n in range(65, 82))
-ACTIVE_PREFIXES = tuple(f"Joint{n}" for n in range(65, 82))
+ACTIVE_NAMES = tuple(f"J{n}" for n in range(65, 82)) + ("R4",)
+ACTIVE_PREFIXES = tuple(f"Joint{n}" for n in range(65, 82)) + ("Round4",)
 BARGE_ACTIONS = ("stop", "wait")
 BARGE_ACK_TEXTS = ("好的。", "好的")
 errors: list[str] = []

@@ -1,0 +1,523 @@
+diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_asr/model/decoder.rs /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_sota/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_asr/model/decoder.rs
+--- /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_asr/model/decoder.rs	2026-12-18 21:42:52.651040749 +0800
++++ /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_sota/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_asr/model/decoder.rs	2026-12-22 19:12:48.499871658 +0800
+@@ -360,6 +360,16 @@
+         .map_err(|e| Error::Other(format!("decoder view_rows as_tensor: {e}")))
+ }
+ 
++/// Prefix view `[count]` of a contiguous I32 `[cap]` tensor.
++pub(crate) fn view_i32(tensor: &Tensor, count: usize) -> Result<Tensor> {
++    let buffer = CudaBuffer::from_tensor(tensor).map_err(Error::Cuda)?;
++    let view = buffer
++        .view(0, count * 4)
++        .map_err(|e| Error::Other(format!("decoder view_i32: {e}")))?;
++    view.as_tensor(Shape::new(vec![count]), DType::I32)
++        .map_err(|e| Error::Other(format!("decoder view_i32 as_tensor: {e}")))
++}
++
+ /// Per-layer KV cache rows `[KV_CAPACITY, kv_heads * head_dim]`.
+ pub struct KvCaches {
+     pub(crate) keys: Vec<Tensor>,
+@@ -627,13 +637,20 @@
+ /// caller-owned and live across transcriptions, while `allocate_output` inside
+ /// a session sub-allocates from that session's deterministic arena (see the
+ /// model's `StageSession`).
++const MIN_PREFILL_WS_CAP: usize = 256;
++
+ pub(crate) fn ensure_prefill_workspace(
+     ctx: &Context,
+     ws: &mut Option<PrefillWorkspace>,
+     tokens: usize,
+ ) -> Result<()> {
+-    if ws.as_ref().map_or(true, |w| w.tokens != tokens) {
+-        *ws = Some(PrefillWorkspace::alloc(ctx, tokens)?);
++    if ws.as_ref().map_or(true, |w| tokens > w.tokens) {
++        let cap = tokens.max(MIN_PREFILL_WS_CAP).min(KV_CAPACITY);
++        let cap = ws
++            .as_ref()
++            .map_or(cap, |w| cap.max((w.tokens * 2).min(KV_CAPACITY)));
++        *ws = None;
++        *ws = Some(PrefillWorkspace::alloc(ctx, cap)?);
+     }
+     Ok(())
+ }
+@@ -672,9 +689,9 @@
+     /// Host rewrite of the ids buffer (H2D ordered on the context stream,
+     /// called between transcriptions only, never during capture).
+     pub(crate) fn set_ids(&mut self, ctx: &Context, ids: &[i32]) -> Result<()> {
+-        if ids.len() != self.tokens {
++        if ids.len() > self.tokens {
+             return Err(Error::Other(format!(
+-                "prefill ids len {} does not match workspace signature {}",
++                "prefill ids len {} exceeds workspace capacity {}",
+                 ids.len(),
+                 self.tokens
+             )));
+@@ -690,9 +707,9 @@
+     /// Host rewrite of the positions buffer to `[kv_offset, kv_offset + tokens)`,
+     /// ordered on the context stream (see [`Self::set_ids`]).
+     pub(crate) fn set_positions(&mut self, ctx: &Context, kv_offset: usize, tokens: usize) -> Result<()> {
+-        if tokens != self.tokens {
++        if tokens > self.tokens {
+             return Err(Error::Other(format!(
+-                "prefill positions len {tokens} does not match workspace signature {}",
++                "prefill positions len {tokens} exceeds workspace capacity {}",
+                 self.tokens
+             )));
+         }
+@@ -760,12 +777,13 @@
+     /// recur in the execution cache; the caller drops and rebuilds the
+     /// workspace when the signature T changes. The KV cache write path is
+     /// unchanged.
+-    pub(crate) fn prefill(
++    pub fn prefill_fast(
+         &self,
+         ctx: &Context,
+         weights: &mut Weights,
+         caches: &mut KvCaches,
+         prefill_ws: &mut Option<PrefillWorkspace>,
++        readback: &HostMappedBuffer,
+         ids: &[i32],
+         audio_embeds: &Tensor,
+         audio_offset: usize,
+@@ -788,9 +806,7 @@
+         // A different shape signature (prompt length T) drops and rebuilds the
+         // workspace, which keeps any input up to 30 s correct; equal lengths
+         // rebuild nothing and keep every address.
+-        if prefill_ws.as_ref().map_or(true, |w| w.tokens != tokens) {
+-            *prefill_ws = Some(PrefillWorkspace::alloc(ctx, tokens)?);
+-        }
++        ensure_prefill_workspace(ctx, prefill_ws, tokens)?;
+         let ws = prefill_ws.as_mut().expect("allocated above");
+ 
+         self.embed_into(ctx, weights, ids, ws)?;
+@@ -799,16 +815,17 @@
+         copy_cuda_to_cuda(ctx, audio_embeds, &dest)
+             .map_err(|e| Error::Other(format!("audio splice: {e}")))?;
+ 
+-        self.layers_staged(ctx, weights, caches, ws, 0, true, None)?;
++        self.layers_staged_len(ctx, weights, caches, ws, tokens, 0, true, None)?;
+         // Last row -> logits -> argmax, all into persistent buffers (prefill
+         // computes logits for the last row's view only).
+-        self.logits_argmax_into(
++        self.logits_argmax_into_fast(
+             ctx,
+             weights,
+             &ws.final_norm,
+             tokens - 1,
+             &mut ws.logits,
+             &ws.index,
++            Some(readback),
+         )
+     }
+ 
+@@ -824,7 +841,9 @@
+     ) -> Result<()> {
+         let table = weights.embedding_table(ctx)?;
+         ws.set_ids(ctx, ids)?;
+-        weights.embed(ctx, &table, &ws.ids, &ws.hidden[0])
++        let ids_view = view_i32(&ws.ids, ids.len())?;
++        let out_view = view_rows(&ws.hidden[0], 0, ids.len(), TXT_HIDDEN)?;
++        weights.embed(ctx, &table, &ids_view, &out_view)
+             .map_err(|e| Error::Other("embedding_gather: ".to_owned() + &e.to_string()))?;
+         Ok(())
+     }
+@@ -848,9 +867,23 @@
+         ws: &mut PrefillWorkspace,
+         kv_offset: usize,
+         causal: bool,
+-        mut stages: Option<&mut DecoderStages>,
++        stages: Option<&mut DecoderStages>,
+     ) -> Result<()> {
+         let tokens = ws.tokens;
++        self.layers_staged_len(ctx, weights, caches, ws, tokens, kv_offset, causal, stages)
++    }
++
++    pub(crate) fn layers_staged_len(
++        &self,
++        ctx: &Context,
++        weights: &mut Weights,
++        caches: &mut KvCaches,
++        ws: &mut PrefillWorkspace,
++        tokens: usize,
++        kv_offset: usize,
++        causal: bool,
++        mut stages: Option<&mut DecoderStages>,
++    ) -> Result<()> {
+         let kv_len = kv_offset + tokens;
+         if kv_len > KV_CAPACITY {
+             return Err(Error::Other(format!(
+@@ -858,6 +891,24 @@
+             )));
+         }
+         ws.set_positions(ctx, kv_offset, tokens)?;
++        let mut hidden_v = [
++            view_rows(&ws.hidden[0], 0, tokens, TXT_HIDDEN)?,
++            view_rows(&ws.hidden[1], 0, tokens, TXT_HIDDEN)?,
++        ];
++        let mut normed_v = view_rows(&ws.normed, 0, tokens, TXT_HIDDEN)?;
++        let mut q_v = view_rows(&ws.q, 0, tokens, TXT_HEADS * TXT_HEAD_DIM)?;
++        let mut k_v = view_rows(&ws.k, 0, tokens, TXT_KV_HEADS * TXT_HEAD_DIM)?;
++        let mut v_v = view_rows(&ws.v, 0, tokens, TXT_KV_HEADS * TXT_HEAD_DIM)?;
++        let mut q_normed_v = view_rows(&ws.q_normed, 0, tokens * TXT_HEADS, TXT_HEAD_DIM)?;
++        let mut k_normed_v = view_rows(&ws.k_normed, 0, tokens * TXT_KV_HEADS, TXT_HEAD_DIM)?;
++        let attn_out_v = view_rows(&ws.attn_out, 0, tokens, TXT_HEADS * TXT_HEAD_DIM)?;
++        let mut attn_proj_v = view_rows(&ws.attn_proj, 0, tokens, TXT_HIDDEN)?;
++        let mut normed2_v = view_rows(&ws.normed2, 0, tokens, TXT_HIDDEN)?;
++        let mut fused_v = view_rows(&ws.fused, 0, tokens, 2 * TXT_INTER)?;
++        let inner_v = view_rows(&ws.inner, 0, tokens, TXT_INTER)?;
++        let mut outer_v = view_rows(&ws.outer, 0, tokens, TXT_HIDDEN)?;
++        let mut final_norm_v = view_rows(&ws.final_norm, 0, tokens, TXT_HIDDEN)?;
++        let positions_v = view_i32(&ws.positions, tokens)?;
+         let fused_qk_kv = fused_qk_kv_enabled();
+         if fused_qk_kv {
+             ops::qk_norm_rope_init_table(ctx, ROPE_THETA, TXT_HEAD_DIM)
+@@ -870,13 +921,13 @@
+             // The residual is a shallow clone of the current slot (shared
+             // storage); this layer's add writes the other slot, which keeps the
+             // snapshot safe - the same rotation as the decode steps.
+-            let residual = ws.hidden[cur].clone();
++            let residual = hidden_v[cur].clone();
+             if layer == 0 || !fused_norm {
+                 let iln_w = weights.get(ctx, &format!("{p}.input_layernorm.w"))?;
+-                rms_norm_into(ctx, &ws.hidden[cur], &iln_w, &mut ws.normed)?;
++                rms_norm_into(ctx, &hidden_v[cur], &iln_w, &mut normed_v)?;
+                 if layer == 0 {
+                     if let Some(st) = stages.as_deref_mut() {
+-                        st.normed0 = deep_clone(ctx, &ws.normed)?;
++                        st.normed0 = deep_clone(ctx, &normed_v)?;
+                     }
+                 }
+             }
+@@ -885,14 +936,14 @@
+             let qw = weights.get(ctx, &format!("{p}.self_attn.q.w"))?;
+             let kw = weights.get(ctx, &format!("{p}.self_attn.k.w"))?;
+             let vw = weights.get(ctx, &format!("{p}.self_attn.v.w"))?;
+-            gemm_into(ctx, &ws.normed, &qw, &mut ws.q)?; // [T, 2048]
+-            gemm_into(ctx, &ws.normed, &kw, &mut ws.k)?; // [T, 1024]
+-            gemm_into(ctx, &ws.normed, &vw, &mut ws.v)?; // [T, 1024]
++            gemm_into(ctx, &normed_v, &qw, &mut q_v)?; // [T, 2048]
++            gemm_into(ctx, &normed_v, &kw, &mut k_v)?; // [T, 1024]
++            gemm_into(ctx, &normed_v, &vw, &mut v_v)?; // [T, 1024]
+             if layer == 0 {
+                 if let Some(st) = stages.as_deref_mut() {
+-                    st.q0 = deep_clone(ctx, &ws.q)?;
+-                    st.k0 = deep_clone(ctx, &ws.k)?;
+-                    st.v0 = deep_clone(ctx, &ws.v)?;
++                    st.q0 = deep_clone(ctx, &q_v)?;
++                    st.k0 = deep_clone(ctx, &k_v)?;
++                    st.v0 = deep_clone(ctx, &v_v)?;
+                 }
+             }
+ 
+@@ -900,13 +951,11 @@
+             // directly (plain-weight semantics), so the rank-2 RMSNorm over
+             // the flattened heads applies here. The numerical path matches
+             // the fresh-allocation version: rank-2
+-            // q/k views -> rms_norm into ws.q_normed/k_normed -> reshape to
++            // q/k views -> rms_norm into q_normed_v/k_normed -> reshape to
+             // [T, H, D].
+-            let q_flat = ws
+-                .q
++            let q_flat = q_v
+                 .reshape(Shape::new(vec![tokens * TXT_HEADS, TXT_HEAD_DIM]))?;
+-            let k_flat = ws
+-                .k
++            let k_flat = k_v
+                 .reshape(Shape::new(vec![tokens * TXT_KV_HEADS, TXT_HEAD_DIM]))?;
+             let q_norm_w = weights.get(ctx, &format!("{p}.self_attn.q_norm.w"))?;
+             let k_norm_w = weights.get(ctx, &format!("{p}.self_attn.k_norm.w"))?;
+@@ -920,10 +969,10 @@
+                     &k_flat,
+                     &q_norm_w,
+                     &k_norm_w,
+-                    &ws.positions,
+-                    &ws.v,
+-                    &mut ws.q_normed,
+-                    &mut ws.k_normed,
++                    &positions_v,
++                    &v_v,
++                    &mut q_normed_v,
++                    &mut k_normed_v,
+                     &caches.keys[layer],
+                     &caches.values[layer],
+                     TXT_HEADS,
+@@ -940,8 +989,8 @@
+                     ctx,
+                     &q_flat,
+                     &q_norm_w,
+-                    &mut ws.q_normed,
+-                    &ws.positions,
++                    &mut q_normed_v,
++                    &positions_v,
+                     TXT_HEADS,
+                     TXT_HEAD_DIM,
+                     TXT_HEAD_DIM,
+@@ -953,8 +1002,8 @@
+                     ctx,
+                     &k_flat,
+                     &k_norm_w,
+-                    &mut ws.k_normed,
+-                    &ws.positions,
++                    &mut k_normed_v,
++                    &positions_v,
+                     TXT_KV_HEADS,
+                     TXT_HEAD_DIM,
+                     TXT_HEAD_DIM,
+@@ -967,11 +1016,9 @@
+             // Heads views are taken AFTER the fused kernel has written
+             // q_normed/k_normed: a view built before the write could hand the
+             // deep_clone/attention/cache stage stale pre-norm data.
+-            let q_heads = ws
+-                .q_normed
++            let q_heads = q_normed_v
+                 .reshape(Shape::new(vec![tokens, TXT_HEADS, TXT_HEAD_DIM]))?;
+-            let k_heads = ws
+-                .k_normed
++            let k_heads = k_normed_v
+                 .reshape(Shape::new(vec![tokens, TXT_KV_HEADS, TXT_HEAD_DIM]))?;
+             if layer == 0 {
+                 if let Some(st) = stages.as_deref_mut() {
+@@ -987,7 +1034,7 @@
+                     k_heads.reshape(Shape::new(vec![1, tokens, TXT_KV_HEADS, TXT_HEAD_DIM]))?;
+                 let v_src = {
+                     let v_rows =
+-                        ws.v.reshape(Shape::new(vec![tokens, TXT_KV_HEADS, TXT_HEAD_DIM]))?;
++                        v_v.reshape(Shape::new(vec![tokens, TXT_KV_HEADS, TXT_HEAD_DIM]))?;
+                     v_rows.reshape(Shape::new(vec![1, tokens, TXT_KV_HEADS, TXT_HEAD_DIM]))?
+                 };
+                 let k_dst = caches.key_view(layer, kv_offset, tokens)?;
+@@ -998,13 +1045,12 @@
+                     .map_err(|e| Error::Other(format!("layer {layer} v cache write: {e}")))?;
+             }
+ 
+-            // Attention over the whole cached range, writing ws.attn_out.
++            // Attention over the whole cached range, writing attn_out_v.
+             let k_cache = caches.key_view(layer, 0, kv_len)?;
+             let v_cache = caches.value_view(layer, 0, kv_len)?;
+             let q_attn = q_heads.reshape(Shape::new(vec![1, tokens, TXT_HEADS, TXT_HEAD_DIM]))?;
+             {
+-                let mut out_heads = ws
+-                    .attn_out
++                let mut out_heads = attn_out_v
+                     .reshape(Shape::new(vec![1, tokens, TXT_HEADS, TXT_HEAD_DIM]))?;
+                 let mut args = AttentionArgs::new(&q_attn, &k_cache, &v_cache, &mut out_heads);
+                 if causal && tokens > 1 {
+@@ -1016,14 +1062,14 @@
+             }
+             if layer == 0 {
+                 if let Some(st) = stages.as_deref_mut() {
+-                    st.attn0 = deep_clone(ctx, &ws.attn_out)?;
++                    st.attn0 = deep_clone(ctx, &attn_out_v)?;
+                 }
+             }
+             let ow = weights.get(ctx, &format!("{p}.self_attn.o.w"))?;
+-            gemm_into(ctx, &ws.attn_out, &ow, &mut ws.attn_proj)?;
++            gemm_into(ctx, &attn_out_v, &ow, &mut attn_proj_v)?;
+             if layer == 0 {
+                 if let Some(st) = stages.as_deref_mut() {
+-                    st.o_proj0 = deep_clone(ctx, &ws.attn_proj)?;
++                    st.o_proj0 = deep_clone(ctx, &attn_proj_v)?;
+                 }
+             }
+             if fused_norm {
+@@ -1031,41 +1077,41 @@
+                 add_rms_norm_into(
+                     ctx,
+                     &residual,
+-                    &ws.attn_proj,
++                    &attn_proj_v,
+                     &pln_w,
+-                    &mut ws.hidden[(cur + 1) % 2],
+-                    &mut ws.normed2,
++                    &mut hidden_v[(cur + 1) % 2],
++                    &mut normed2_v,
+                 )?;
+             } else {
+-                add_into(ctx, &residual, &ws.attn_proj, &mut ws.hidden[(cur + 1) % 2])?;
++                add_into(ctx, &residual, &attn_proj_v, &mut hidden_v[(cur + 1) % 2])?;
+                 let pln_w = weights.get(ctx, &format!("{p}.post_attention_layernorm.w"))?;
+-                rms_norm_into(ctx, &ws.hidden[(cur + 1) % 2], &pln_w, &mut ws.normed2)?;
++                rms_norm_into(ctx, &hidden_v[(cur + 1) % 2], &pln_w, &mut normed2_v)?;
+             }
+             cur = (cur + 1) % 2;
+             if layer == 0 {
+                 if let Some(st) = stages.as_deref_mut() {
+-                    st.normed2_0 = deep_clone(ctx, &ws.normed2)?;
++                    st.normed2_0 = deep_clone(ctx, &normed2_v)?;
+                 }
+             }
+ 
+             // MLP: fused gate+up -> SwiGLU -> down, all persistent buffers.
+-            let residual2 = ws.hidden[cur].clone();
++            let residual2 = hidden_v[cur].clone();
+             let guw = weights.get(ctx, &format!("{p}.mlp.gate_up.w"))?;
+             let dw = weights.get(ctx, &format!("{p}.mlp.down.w"))?;
+-            gemm_into(ctx, &ws.normed2, &guw, &mut ws.fused)?; // [T, 12288]
++            gemm_into(ctx, &normed2_v, &guw, &mut fused_v)?; // [T, 12288]
+             if layer == 0 {
+                 if let Some(st) = stages.as_deref_mut() {
+-                    st.gate_up0 = deep_clone(ctx, &ws.fused)?;
++                    st.gate_up0 = deep_clone(ctx, &fused_v)?;
+                 }
+             }
+-            ops::swiglu_into(ctx, &ws.fused, &ws.inner)
++            ops::swiglu_into(ctx, &fused_v, &inner_v)
+                 .map_err(|e| Error::Other(format!("layer {layer} swiglu: {e}")))?;
+             if layer == 0 {
+                 if let Some(st) = stages.as_deref_mut() {
+-                    st.inner0 = deep_clone(ctx, &ws.inner)?;
++                    st.inner0 = deep_clone(ctx, &inner_v)?;
+                 }
+             }
+-            gemm_into(ctx, &ws.inner, &dw, &mut ws.outer)?;
++            gemm_into(ctx, &inner_v, &dw, &mut outer_v)?;
+             if fused_norm {
+                 if layer + 1 < TXT_LAYERS {
+                     let next_p = format!("text.layers.{}", layer + 1);
+@@ -1073,42 +1119,42 @@
+                     add_rms_norm_into(
+                         ctx,
+                         &residual2,
+-                        &ws.outer,
++                        &outer_v,
+                         &next_iln_w,
+-                        &mut ws.hidden[(cur + 1) % 2],
+-                        &mut ws.normed,
++                        &mut hidden_v[(cur + 1) % 2],
++                        &mut normed_v,
+                     )?;
+                 } else {
+                     let norm_w = weights.get(ctx, "text.norm.w")?;
+                     add_rms_norm_into(
+                         ctx,
+                         &residual2,
+-                        &ws.outer,
++                        &outer_v,
+                         &norm_w,
+-                        &mut ws.hidden[(cur + 1) % 2],
+-                        &mut ws.final_norm,
++                        &mut hidden_v[(cur + 1) % 2],
++                        &mut final_norm_v,
+                     )?;
+                 }
+             } else {
+-                add_into(ctx, &residual2, &ws.outer, &mut ws.hidden[(cur + 1) % 2])?;
++                add_into(ctx, &residual2, &outer_v, &mut hidden_v[(cur + 1) % 2])?;
+             }
+             cur = (cur + 1) % 2;
+             if let Some(st) = stages.as_deref_mut() {
+                 if layer == 0 {
+-                    st.layer0 = deep_clone(ctx, &ws.hidden[cur])?;
++                    st.layer0 = deep_clone(ctx, &hidden_v[cur])?;
+                 }
+                 if layer == TXT_LAYERS - 1 {
+-                    st.layer27 = deep_clone(ctx, &ws.hidden[cur])?;
++                    st.layer27 = deep_clone(ctx, &hidden_v[cur])?;
+                 }
+             }
+         }
+ 
+         if !fused_norm {
+             let norm_w = weights.get(ctx, "text.norm.w")?;
+-            rms_norm_into(ctx, &ws.hidden[cur], &norm_w, &mut ws.final_norm)?;
++            rms_norm_into(ctx, &hidden_v[cur], &norm_w, &mut final_norm_v)?;
+         }
+         if let Some(st) = stages.as_deref_mut() {
+-            st.final_norm = deep_clone(ctx, &ws.final_norm)?;
++            st.final_norm = deep_clone(ctx, &final_norm_v)?;
+         }
+         Ok(())
+     }
+@@ -1125,6 +1171,19 @@
+         logits: &mut Tensor,
+         index: &Tensor,
+     ) -> Result<i32> {
++        self.logits_argmax_into_fast(ctx, weights, final_hidden, row, logits, index, None)
++    }
++
++    pub(crate) fn logits_argmax_into_fast(
++        &self,
++        ctx: &Context,
++        weights: &mut Weights,
++        final_hidden: &Tensor,
++        row: usize,
++        logits: &mut Tensor,
++        index: &Tensor,
++        readback: Option<&HostMappedBuffer>,
++    ) -> Result<i32> {
+         let last = view_rows(final_hidden, row, 1, TXT_HIDDEN)?;
+         if crate::cuda_qwen3_asr::weights::single_lm_head() {
+             let (lm_head, packed) = weights.get_decode(ctx, "text.lm_head.w", false)?;
+@@ -1140,6 +1199,10 @@
+         }
+         ops::argmax(ctx, ArgmaxArgs::new(logits, index))
+             .map_err(|e| Error::Other(format!("argmax: {e}")))?;
+-        id_to_host(ctx, index)
++        if let Some(rb) = readback {
++            id_to_host_step(ctx, index, rb)
++        } else {
++            id_to_host(ctx, index)
++        }
+     }
+ }
+diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_asr/model/mod.rs /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_sota/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_asr/model/mod.rs
+--- /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_asr/model/mod.rs	2026-12-22 15:56:44.508831871 +0800
++++ /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_sota/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_asr/model/mod.rs	2026-12-22 19:12:48.499871658 +0800
+@@ -104,7 +104,12 @@
+             Shape::new(vec![FRAMES, MEL_BINS]),
+             DTYPE,
+         )?);
++        let wave_host_init = vec![0.0f32; SAMPLES];
+         let wave_dev = ctx.allocate_output(Shape::new(vec![SAMPLES]), DType::F32)?;
++        {
++            let host = Tensor::from_f32(vec![SAMPLES], &wave_host_init)?;
++            apxinf_cuda_new::transfers::copy_cpu_to_cuda_on(&ctx, &host, &wave_dev)?;
++        }
+         Ok(Self {
+             ctx: Arc::new(ctx),
+             frontend,
+@@ -112,8 +117,8 @@
+             decode_state,
+             encode_ws: RefCell::new(None),
+             mel,
+-            wave_host: RefCell::new(vec![0.0f32; SAMPLES]),
+-            wave_dirty: Cell::new(SAMPLES),
++            wave_host: RefCell::new(wave_host_init),
++            wave_dirty: Cell::new(0),
+             wave_dev,
+             stage: RefCell::new(None),
+         })
+@@ -158,9 +163,15 @@
+                 wh[samples..clear_end].fill(0.0);
+             }
+             self.wave_dirty.set(samples);
+-            let host = Tensor::from_f32(vec![SAMPLES], &wh)?;
+-            // Stream-ordered upload into fixed device address.
+-            apxinf_cuda_new::transfers::copy_cpu_to_cuda_on(&self.ctx, &host, &self.wave_dev)?;
++            if clear_end > 0 {
++                let bytes = unsafe {
++                    std::slice::from_raw_parts(wh.as_ptr() as *const u8, clear_end * 4)
++                };
++                let dst = apxinf_cuda_new::CudaBuffer::from_tensor(&self.wave_dev)
++                    .map_err(Error::Cuda)?;
++                dst.copy_from_host_on(bytes, self.ctx.stream())
++                    .map_err(|e| Error::Other(format!("qwen3-asr waveform upload: {e}")))?;
++            }
+         }
+         let wave_dev = &self.wave_dev;
+         if wave_dev.device() != Device::Cuda(self.ctx.device_id()) {
+@@ -340,11 +351,12 @@
+         let mut state = self.decode_state.borrow_mut();
+         let state_ref = &mut *state;
+         let t_prefill = std::time::Instant::now();
+-        let next = decoder.prefill(
++        let next = decoder.prefill_fast(
+             &self.ctx,
+             &mut weights,
+             &mut state_ref.caches,
+             &mut state_ref.prefill_ws,
++            &state_ref.ws.readback_host,
+             &prompt,
+             &encoded.projected,
+             audio_offset,

@@ -41,6 +41,9 @@ devlocal/nx-eval/binaries*/
 devlocal/nx-eval/asr/*
 !devlocal/nx-eval/asr/build_r4.sh
 !devlocal/nx-eval/asr/asr_r4.patch
+!devlocal/nx-eval/asr/build_sota.sh
+!devlocal/nx-eval/asr/bench_asr_sota.py
+!devlocal/nx-eval/asr/asr_sota.patch
 devlocal/nx-eval/inputs15/
 devlocal/nx-eval/final46/
 devlocal/nx-eval/final47/
@@ -79,6 +82,12 @@ devlocal/nx-eval/runs/*
 !devlocal/nx-eval/runs/probe-actual-sch3/
 !devlocal/nx-eval/runs/probe-actual-sch5/
 !devlocal/nx-eval/runs/probe-actual-sch7/
+!devlocal/nx-eval/runs/sota_asr/
+!devlocal/nx-eval/runs/sota_llm/
+!devlocal/nx-eval/runs/sota_tts/
+!devlocal/nx-eval/runs/r4b/
+!devlocal/nx-eval/runs/r4c/
+!devlocal/nx-eval/runs/r4barge/
 crates/.gemm-pilot-link.lock
 target-gemm-pilot/
 target-p92i/

@@ -1,0 +1,127 @@
+[qwen3-tts] INT8 talker projections: 196 channel-scale vectors from /home/wwxq/models/Qwen3-TTS-12Hz-1.7B-int8/model.scales.safetensors (2.394135ms)
+[qwen3-tts] weights load: read=1.133618492s convert=2.013965706s
+[switches] qkv_pack=0 qk_pack=0 qk_norm_rope=1 qk_rope_pair=1 loaded_bytes=2426360320 loaded_tensors=371
+[qwen3-tts] talker weights loaded: 2426360320 bytes, 371 tensors (consumed 404 HF keys, skipped 76)
+[qwen3-tts] pre-uploaded 371 weights
+[qwen3-tts] INT8: 168 projections, 0 on the canonical layout (extra packed device copy)
+[qwen3-tts] code2wav weights load: read=250.782514ms convert=178.033071ms
+[qwen3-tts] code2wav weights loaded: 228056450 bytes in 253 tensors (269 HF keys consumed, 2 skipped)
+[qwen3-tts] voice pack: /home/wwxq/.nx16g/vp_17 (fixed_zh, 67 reference frames)
+[qwen3-tts] prefill graph bucket=112 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=439
+[qwen3-tts] predictor graph captured: 734 nodes, workspace 0/4194304 bytes (0%)
+[qwen3-tts] predictor first frame (sampled): [1026, 520, 66, 1757, 536, 522, 221, 296, 1124, 1736, 1906, 1407, 1334, 37, 1865]
+[qwen3-tts] frame0 codes: [439, 1026, 520, 66, 1757, 536, 522, 221, 296, 1124, 1736, 1906, 1407, 1334, 37, 1865]
+[qwen3-tts] codec graph 4 frames captured: 267 nodes, workspace 47795968/394264576 bytes
+[qwen3-tts] decode graph captured: 341 nodes, workspace 0/4194304 bytes
+[qwen3-tts] codec graph 16 frames captured: 265 nodes, workspace 190441216/394264576 bytes
+[qwen3-tts] codec graph 28 frames captured: 249 nodes, workspace 333086464/394264576 bytes
+[qwen3-tts] prompt=95.58ms prefill=140.97ms decode=3566.86ms codec=2271.57ms frames=23 rows=107 samples=0 first_chunk=1248.151253ms first_frame=1317.654158ms pred=847.55ms embed=1.21ms talker=472.62ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 183, 1913, 1357, 940, 1220, 125, 1407, 627, 989, 1563, 1668, 1491, 883]
+[qwen3-tts] prompt=4.03ms prefill=25.79ms decode=698.81ms codec=89.50ms frames=13 rows=105 samples=0 first_chunk=68.471137ms first_frame=89.14904999999999ms pred=400.80ms embed=0.64ms talker=222.29ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 1026, 520, 1858, 846, 1357, 151, 1584, 993, 491, 18, 870, 1563, 617, 760, 356]
+[qwen3-tts] prompt=2.27ms prefill=25.48ms decode=1249.13ms codec=172.70ms frames=23 rows=105 samples=0 first_chunk=66.588694ms first_frame=84.18157699999999ms pred=708.99ms embed=1.21ms talker=392.17ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 185, 522, 906, 424, 1111, 1823, 425, 491, 1853, 961, 1014, 300, 780, 883]
+[qwen3-tts] prompt=4.05ms prefill=25.15ms decode=1325.09ms codec=172.63ms frames=24 rows=105 samples=0 first_chunk=68.108377ms first_frame=85.397061ms pred=740.15ms embed=1.26ms talker=409.39ms stream=3
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 1691, 813, 161, 975, 548, 73, 558, 2035, 747, 1343, 905, 949, 1812, 348]
+[qwen3-tts] prompt=4.30ms prefill=25.10ms decode=1372.53ms codec=200.09ms frames=25 rows=108 samples=0 first_chunk=68.03263ms first_frame=85.251873ms pred=770.29ms embed=1.30ms talker=426.85ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 666, 183, 1913, 1357, 151, 1220, 1106, 1164, 1060, 731, 575, 1459, 1652, 1735]
+[qwen3-tts] prompt=4.36ms prefill=25.11ms decode=1372.70ms codec=200.04ms frames=25 rows=107 samples=0 first_chunk=68.138905ms first_frame=85.382884ms pred=770.44ms embed=1.32ms talker=426.85ms stream=3
+[qwen3-tts] prefill code=1911
+[qwen3-tts] frame0 codes: [1911, 1142, 520, 1302, 667, 352, 1671, 1115, 125, 491, 1313, 1343, 236, 62, 707, 1972]
+[qwen3-tts] prompt=2.66ms prefill=25.20ms decode=858.29ms codec=108.19ms frames=16 rows=106 samples=0 first_chunk=66.652119ms first_frame=84.010501ms pred=493.28ms embed=0.85ms talker=273.27ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 694, 770, 1278, 1357, 191, 1252, 696, 1124, 2013, 930, 1872, 558, 1874, 1486]
+[qwen3-tts] prompt=4.18ms prefill=25.07ms decode=1029.27ms codec=145.00ms frames=19 rows=106 samples=0 first_chunk=67.885971ms first_frame=85.110078ms pred=585.67ms embed=1.00ms talker=323.94ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 185, 522, 906, 424, 1111, 1823, 425, 491, 1853, 961, 1014, 300, 780, 883]
+[qwen3-tts] prompt=4.16ms prefill=25.08ms decode=904.54ms codec=117.12ms frames=17 rows=104 samples=0 first_chunk=67.90642ms first_frame=85.146079ms pred=523.67ms embed=0.91ms talker=289.33ms stream=3
+[qwen3-tts] prefill code=154
+[qwen3-tts] frame0 codes: [154, 2025, 633, 193, 768, 304, 1416, 1723, 267, 1123, 747, 1880, 764, 1542, 1887, 1522]
+[qwen3-tts] prompt=3.05ms prefill=24.96ms decode=647.58ms codec=71.27ms frames=12 rows=106 samples=0 first_chunk=67.04188699999999ms first_frame=84.48446299999999ms pred=370.08ms embed=0.62ms talker=204.59ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 694, 770, 1278, 1357, 191, 1252, 696, 1164, 1401, 307, 1872, 1792, 1470, 356]
+[qwen3-tts] prompt=4.03ms prefill=25.12ms decode=1199.87ms codec=172.56ms frames=22 rows=105 samples=0 first_chunk=67.895379ms first_frame=85.253025ms pred=677.69ms embed=1.15ms talker=374.66ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 1637, 193, 161, 1357, 1047, 1220, 1165, 598, 203, 870, 742, 312, 1588, 388]
+[qwen3-tts] prompt=3.05ms prefill=24.96ms decode=1420.35ms codec=200.08ms frames=26 rows=106 samples=0 first_chunk=66.64255ms first_frame=83.89676899999999ms pred=801.29ms embed=1.39ms talker=443.63ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 666, 183, 1913, 1357, 1671, 1220, 425, 2033, 717, 216, 1090, 575, 1588, 1698]
+[qwen3-tts] prompt=4.40ms prefill=25.15ms decode=1671.14ms codec=227.91ms frames=30 rows=111 samples=0 first_chunk=68.211962ms first_frame=85.52935000000001ms pred=924.88ms embed=1.59ms talker=514.79ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 1637, 183, 1913, 1357, 1047, 1838, 125, 1736, 667, 989, 1288, 120, 1588, 353]
+[qwen3-tts] prompt=3.14ms prefill=24.95ms decode=1029.20ms codec=144.96ms frames=19 rows=104 samples=0 first_chunk=66.731928ms first_frame=84.154535ms pred=585.64ms embed=1.00ms talker=323.95ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 183, 846, 1357, 940, 1584, 125, 1736, 1143, 711, 1555, 932, 1846, 108]
+[qwen3-tts] prompt=4.10ms prefill=25.11ms decode=1028.85ms codec=144.95ms frames=19 rows=105 samples=0 first_chunk=67.837809ms first_frame=85.0831ms pred=585.57ms embed=1.00ms talker=323.76ms stream=3
+[qwen3-tts] prefill code=154
+[qwen3-tts] frame0 codes: [154, 2025, 1781, 770, 1913, 178, 1416, 1945, 862, 289, 1416, 1912, 6, 1570, 516, 233]
+[qwen3-tts] prompt=4.12ms prefill=25.10ms decode=1029.62ms codec=145.20ms frames=19 rows=105 samples=0 first_chunk=67.86869ms first_frame=85.129629ms pred=585.65ms embed=1.00ms talker=324.25ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 1185, 59, 1818, 1730, 221, 425, 1124, 1844, 878, 1563, 122, 1293, 472]
+[qwen3-tts] prompt=4.06ms prefill=25.52ms decode=1673.48ms codec=228.01ms frames=30 rows=107 samples=0 first_chunk=68.258331ms first_frame=85.517223ms pred=926.65ms embed=1.57ms talker=515.34ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 1221, 1799, 183, 1913, 1746, 87, 1122, 425, 43, 124, 1256, 843, 1507, 658, 1799]
+[qwen3-tts] prompt=3.22ms prefill=25.34ms decode=907.40ms codec=117.34ms frames=17 rows=106 samples=0 first_chunk=67.39136699999999ms first_frame=84.708979ms pred=525.20ms embed=0.89ms talker=290.42ms stream=3
+[qwen3-tts] prefill code=154
+[qwen3-tts] frame0 codes: [154, 2025, 1815, 1427, 103, 536, 902, 1973, 1382, 1278, 428, 213, 6, 1101, 1490, 1584]
+[qwen3-tts] prompt=4.04ms prefill=25.10ms decode=695.28ms codec=89.67ms frames=13 rows=104 samples=0 first_chunk=67.89029000000001ms first_frame=85.190942ms pred=400.90ms embed=0.69ms talker=221.73ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 1221, 1799, 183, 1913, 1587, 553, 780, 425, 120, 606, 216, 1655, 1570, 287, 1615]
+[qwen3-tts] prompt=3.35ms prefill=24.94ms decode=1327.79ms codec=173.15ms frames=24 rows=107 samples=0 first_chunk=66.994878ms first_frame=84.305098ms pred=740.85ms embed=1.26ms talker=410.91ms stream=3
+[qwen3-tts] prefill code=154
+[qwen3-tts] frame0 codes: [154, 2025, 1613, 403, 2007, 424, 1416, 1552, 731, 43, 722, 1282, 1061, 881, 1341, 840]
+[qwen3-tts] prompt=4.14ms prefill=25.11ms decode=1252.03ms codec=173.17ms frames=23 rows=108 samples=0 first_chunk=67.833873ms first_frame=85.07894ms pred=709.87ms embed=1.19ms talker=394.04ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 1026, 1799, 29, 103, 1245, 1047, 284, 1019, 2033, 203, 870, 1488, 148, 269, 98]
+[qwen3-tts] prompt=4.19ms prefill=25.10ms decode=1498.02ms codec=200.33ms frames=27 rows=108 samples=0 first_chunk=67.959187ms first_frame=85.275328ms pred=832.50ms embed=1.42ms talker=462.06ms stream=3
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 666, 686, 846, 1396, 1302, 705, 469, 1124, 1177, 878, 92, 860, 37, 472]
+[qwen3-tts] prompt=3.13ms prefill=25.24ms decode=811.70ms codec=89.93ms frames=15 rows=105 samples=0 first_chunk=67.02595ms first_frame=84.251881ms pred=463.09ms embed=0.81ms talker=256.63ms stream=3
+[qwen3-tts] prefill code=154
+[qwen3-tts] frame0 codes: [154, 2025, 1815, 1427, 103, 536, 902, 1973, 1382, 1278, 332, 213, 466, 133, 1490, 1925]
+[qwen3-tts] prompt=4.11ms prefill=25.10ms decode=859.82ms codec=108.79ms frames=16 rows=105 samples=0 first_chunk=68.26607399999999ms first_frame=85.709066ms pred=493.98ms embed=0.85ms talker=273.76ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 1637, 522, 1120, 729, 522, 0, 1788, 26, 1981, 989, 1667, 610, 135, 2045]
+[qwen3-tts] prompt=4.17ms prefill=25.11ms decode=811.89ms codec=89.59ms frames=15 rows=104 samples=0 first_chunk=67.93973100000001ms first_frame=85.25631899999999ms pred=463.37ms embed=0.82ms talker=256.87ms stream=3
+[qwen3-tts] prefill code=1911
+[qwen3-tts] frame0 codes: [1911, 1649, 1466, 183, 1913, 1746, 1730, 534, 514, 51, 773, 870, 1831, 361, 406, 452]
+[qwen3-tts] prompt=3.09ms prefill=24.98ms decode=648.93ms codec=71.22ms frames=12 rows=105 samples=0 first_chunk=66.682358ms first_frame=83.94957ms pred=370.81ms embed=0.63ms talker=205.25ms stream=3
+[qwen3-tts] prefill code=1911
+[qwen3-tts] frame0 codes: [1911, 1649, 1466, 1630, 728, 748, 1730, 1575, 125, 1072, 773, 1880, 1914, 1101, 1875, 1203]
+[qwen3-tts] prompt=3.99ms prefill=25.27ms decode=581.26ms codec=71.24ms frames=11 rows=105 samples=0 first_chunk=67.89944200000001ms first_frame=85.19171ms pred=339.30ms embed=0.58ms talker=187.88ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 183, 846, 1357, 940, 1584, 125, 1736, 1143, 711, 279, 62, 1981, 1638]
+[qwen3-tts] prompt=3.96ms prefill=25.10ms decode=857.66ms codec=108.29ms frames=16 rows=104 samples=0 first_chunk=67.727406ms first_frame=85.09074799999999ms pred=493.09ms embed=0.85ms talker=272.90ms stream=3
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 1323, 686, 846, 1396, 1302, 705, 1061, 624, 704, 1049, 887, 949, 1728, 860]
+[qwen3-tts] prompt=3.99ms prefill=25.08ms decode=648.80ms codec=71.15ms frames=12 rows=104 samples=0 first_chunk=67.840304ms first_frame=85.074651ms pred=370.87ms embed=0.64ms talker=205.12ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 479, 183, 846, 1357, 1047, 297, 425, 1124, 220, 705, 364, 75, 1490, 460]
+[qwen3-tts] prompt=2.66ms prefill=25.14ms decode=1326.04ms codec=172.61ms frames=24 rows=105 samples=0 first_chunk=66.427313ms first_frame=83.722461ms pred=740.80ms embed=1.30ms talker=409.72ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 666, 183, 1913, 1357, 151, 1081, 425, 1124, 156, 705, 717, 1125, 1652, 883]
+[qwen3-tts] prompt=4.31ms prefill=25.13ms decode=2579.50ms codec=393.98ms frames=46 rows=109 samples=0 first_chunk=68.708101ms first_frame=85.94062299999999ms pred=1418.43ms embed=2.43ms talker=789.55ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 666, 183, 1913, 1357, 151, 1220, 1106, 1164, 1060, 803, 575, 930, 278, 353]
+[qwen3-tts] prompt=4.10ms prefill=25.33ms decode=981.97ms codec=117.33ms frames=18 rows=104 samples=0 first_chunk=68.173401ms first_frame=85.427204ms pred=554.92ms embed=0.96ms talker=307.22ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 479, 193, 59, 536, 1047, 861, 1165, 450, 719, 1880, 1201, 165, 1588, 1231]
+[qwen3-tts] prompt=3.48ms prefill=25.13ms decode=1076.69ms codec=144.87ms frames=20 rows=104 samples=0 first_chunk=67.27018ms first_frame=84.66373ms pred=616.42ms embed=1.05ms talker=340.73ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 183, 846, 1357, 940, 1584, 125, 1736, 1143, 711, 279, 932, 317, 356]
+[qwen3-tts] prompt=4.24ms prefill=25.09ms decode=1200.39ms codec=172.54ms frames=22 rows=108 samples=0 first_chunk=67.955379ms first_frame=85.19059ms pred=677.88ms embed=1.14ms talker=375.06ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 1185, 59, 1818, 1730, 221, 1198, 17, 1844, 1880, 2046, 1029, 7, 1203]
+[qwen3-tts] prompt=3.45ms prefill=25.26ms decode=810.42ms codec=89.90ms frames=15 rows=102 samples=0 first_chunk=67.48308ms first_frame=84.72613ms pred=462.60ms embed=0.79ms talker=256.01ms stream=3
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 666, 183, 1913, 1357, 151, 848, 1008, 2033, 203, 1245, 849, 833, 162, 755]
+[qwen3-tts] prompt=3.50ms prefill=25.36ms decode=535.35ms codec=71.50ms frames=10 rows=103 samples=0 first_chunk=67.501897ms first_frame=84.83170199999999ms pred=309.26ms embed=0.52ms talker=171.84ms stream=3
+[qwen3-tts] prefill code=1911
+[qwen3-tts] frame0 codes: [1911, 698, 520, 770, 59, 1587, 1047, 221, 307, 491, 220, 878, 1947, 62, 771, 1036]
+[qwen3-tts] prompt=3.45ms prefill=25.10ms decode=322.06ms codec=33.67ms frames=6 rows=102 samples=0 first_chunk=67.152097ms first_frame=84.576751ms pred=184.92ms embed=0.32ms talker=102.50ms stream=3

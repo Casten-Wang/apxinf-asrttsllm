@@ -1,0 +1,510 @@
+{
+  "label": "tts_r4_vp17_base",
+  "mode": "j81e",
+  "sr": 24000,
+  "load_s": 13.19,
+  "vmhwm_mib": 6119.9,
+  "eos_rate": "0/36",
+  "eos_pct": 0.0,
+  "first_chunk_mean_ms": 67.4,
+  "first_chunk_p50_ms": 67.1,
+  "total_audio_s": 58.0,
+  "total_wall_s": 39.85,
+  "overall_rtf": 0.6871,
+  "overall_rtfx": 1.46,
+  "turns": [
+    {
+      "q": "q00",
+      "ref_text": "今天天气晴朗。公园里空气清新，是个很好的散步时机。建议带上水壶和防晒用品，注意保持水分和防晒哦！",
+      "audio_s": 9.12,
+      "wall_ms": 6268.4,
+      "rtf": 0.6873,
+      "clauses": [
+        {
+          "text": "今天天气晴朗。",
+          "wall_ms": 747.9,
+          "first_chunk_ms": 71.6,
+          "audio_s": 1.04,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "公园里空气清新，",
+          "wall_ms": 1305.1,
+          "first_chunk_ms": 66.7,
+          "audio_s": 1.84,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "是个很好的散步时机。",
+          "wall_ms": 1354.8,
+          "first_chunk_ms": 68.3,
+          "audio_s": 1.92,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "建议带上水壶和防晒用品，",
+          "wall_ms": 1430.1,
+          "first_chunk_ms": 68.1,
+          "audio_s": 2.0,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "注意保持水分和防晒哦！",
+          "wall_ms": 1430.4,
+          "first_chunk_ms": 68.3,
+          "audio_s": 2.0,
+          "eos": false,
+          "stopped_reason": ""
+        }
+      ]
+    },
+    {
+      "q": "q01",
+      "ref_text": "推荐《小王子》。这本书能让人平静下来，适合睡前阅读。",
+      "audio_s": 4.32,
+      "wall_ms": 2954.2,
+      "rtf": 0.6838,
+      "clauses": [
+        {
+          "text": "推荐《小王子》。",
+          "wall_ms": 905.3,
+          "first_chunk_ms": 66.7,
+          "audio_s": 1.28,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "这本书能让人平静下来，",
+          "wall_ms": 1086.8,
+          "first_chunk_ms": 68.0,
+          "audio_s": 1.52,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "适合睡前阅读。",
+          "wall_ms": 962.1,
+          "first_chunk_ms": 68.0,
+          "audio_s": 1.36,
+          "eos": false,
+          "stopped_reason": ""
+        }
+      ]
+    },
+    {
+      "q": "q02",
+      "ref_text": "一加一等于二，这是数学的基本规则。",
+      "audio_s": 2.8,
+      "wall_ms": 1933.3,
+      "rtf": 0.6905,
+      "clauses": [
+        {
+          "text": "一加一等于二，",
+          "wall_ms": 676.0,
+          "first_chunk_ms": 67.2,
+          "audio_s": 0.96,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "这是数学的基本规则。",
+          "wall_ms": 1257.3,
+          "first_chunk_ms": 68.0,
+          "audio_s": 1.76,
+          "eos": false,
+          "stopped_reason": ""
+        }
+      ]
+    },
+    {
+      "q": "q03",
+      "ref_text": "杭州有很多好玩的景点，比如西湖、灵隐寺和龙井村。",
+      "audio_s": 4.56,
+      "wall_ms": 3177.8,
+      "rtf": 0.6969,
+      "clauses": [
+        {
+          "text": "杭州有很多好玩的景点，",
+          "wall_ms": 1476.7,
+          "first_chunk_ms": 66.8,
+          "audio_s": 2.08,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "比如西湖、灵隐寺和龙井村。",
+          "wall_ms": 1701.1,
+          "first_chunk_ms": 68.3,
+          "audio_s": 2.4,
+          "eos": false,
+          "stopped_reason": ""
+        }
+      ]
+    },
+    {
+      "q": "q04",
+      "ref_text": "保持规律作息、减少睡前屏幕时间、营造舒适睡眠环境，这些方法有助于改善睡眠质量。",
+      "audio_s": 7.2,
+      "wall_ms": 4962.7,
+      "rtf": 0.6893,
+      "clauses": [
+        {
+          "text": "保持规律作息、",
+          "wall_ms": 1085.6,
+          "first_chunk_ms": 66.8,
+          "audio_s": 1.52,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "减少睡前屏幕时间、",
+          "wall_ms": 1086.3,
+          "first_chunk_ms": 67.9,
+          "audio_s": 1.52,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "营造舒适睡眠环境，",
+          "wall_ms": 1087.3,
+          "first_chunk_ms": 68.0,
+          "audio_s": 1.52,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "这些方法有助于改善睡眠质量。",
+          "wall_ms": 1703.5,
+          "first_chunk_ms": 68.4,
+          "audio_s": 2.4,
+          "eos": false,
+          "stopped_reason": ""
+        }
+      ]
+    },
+    {
+      "q": "q05",
+      "ref_text": "为什么小鸟飞不起来？因为它没有翅膀。",
+      "audio_s": 2.48,
+      "wall_ms": 1708.0,
+      "rtf": 0.6887,
+      "clauses": [
+        {
+          "text": "为什么小鸟飞不起来？",
+          "wall_ms": 964.2,
+          "first_chunk_ms": 67.5,
+          "audio_s": 1.36,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "因为它没有翅膀。",
+          "wall_ms": 743.7,
+          "first_chunk_ms": 68.0,
+          "audio_s": 1.04,
+          "eos": false,
+          "stopped_reason": ""
+        }
+      ]
+    },
+    {
+      "q": "q06",
+      "ref_text": "我是MiniCPM系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发。",
+      "audio_s": 6.08,
+      "wall_ms": 4193.8,
+      "rtf": 0.6898,
+      "clauses": [
+        {
+          "text": "我是MiniCPM系列模型，",
+          "wall_ms": 1356.5,
+          "first_chunk_ms": 67.1,
+          "audio_s": 1.92,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "由面壁智能（ModelBest）",
+          "wall_ms": 1309.5,
+          "first_chunk_ms": 67.9,
+          "audio_s": 1.84,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "和OpenBMB开源社区开发。",
+          "wall_ms": 1527.8,
+          "first_chunk_ms": 68.1,
+          "audio_s": 2.16,
+          "eos": false,
+          "stopped_reason": ""
+        }
+      ]
+    },
+    {
+      "q": "q07",
+      "ref_text": "夏天吃西瓜最好，因为它清凉解暑，还能补充水分。",
+      "audio_s": 3.84,
+      "wall_ms": 2590.5,
+      "rtf": 0.6746,
+      "clauses": [
+        {
+          "text": "夏天吃西瓜最好，",
+          "wall_ms": 840.5,
+          "first_chunk_ms": 67.1,
+          "audio_s": 1.2,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "因为它清凉解暑，",
+          "wall_ms": 908.4,
+          "first_chunk_ms": 68.4,
+          "audio_s": 1.28,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "还能补充水分。",
+          "wall_ms": 841.6,
+          "first_chunk_ms": 68.1,
+          "audio_s": 1.2,
+          "eos": false,
+          "stopped_reason": ""
+        }
+      ]
+    },
+    {
+      "q": "q08",
+      "ref_text": "多听多说，多读多写，坚持每天练习，效果会更好。",
+      "audio_s": 4.32,
+      "wall_ms": 2891.5,
+      "rtf": 0.6693,
+      "clauses": [
+        {
+          "text": "多听多说，",
+          "wall_ms": 677.4,
+          "first_chunk_ms": 66.8,
+          "audio_s": 0.96,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "多读多写，",
+          "wall_ms": 629.8,
+          "first_chunk_ms": 68.0,
+          "audio_s": 0.88,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "坚持每天练习，",
+          "wall_ms": 906.0,
+          "first_chunk_ms": 67.8,
+          "audio_s": 1.28,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "效果会更好。",
+          "wall_ms": 678.4,
+          "first_chunk_ms": 67.9,
+          "audio_s": 0.96,
+          "eos": false,
+          "stopped_reason": ""
+        }
+      ]
+    },
+    {
+      "q": "q09",
+      "ref_text": "周末在家可以看书、看电影、做家务或者学习新技能，保持生活充实。",
+      "audio_s": 7.2,
+      "wall_ms": 5003.4,
+      "rtf": 0.6949,
+      "clauses": [
+        {
+          "text": "周末在家可以看书、",
+          "wall_ms": 1354.3,
+          "first_chunk_ms": 66.5,
+          "audio_s": 1.92,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "看电影、做家务或者学习新技能，",
+          "wall_ms": 2637.3,
+          "first_chunk_ms": 68.8,
+          "audio_s": 3.68,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "保持生活充实。",
+          "wall_ms": 1011.9,
+          "first_chunk_ms": 68.3,
+          "audio_s": 1.44,
+          "eos": false,
+          "stopped_reason": ""
+        }
+      ]
+    },
+    {
+      "q": "q10",
+      "ref_text": "您刚才问的是“今天适合去公园散步吗？”这个问题。",
+      "audio_s": 4.72,
+      "wall_ms": 3231.2,
+      "rtf": 0.6846,
+      "clauses": [
+        {
+          "text": "您刚才问的是",
+          "wall_ms": 1133.6,
+          "first_chunk_ms": 67.4,
+          "audio_s": 1.6,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "“今天适合去公园散步吗？”",
+          "wall_ms": 1258.1,
+          "first_chunk_ms": 68.1,
+          "audio_s": 1.76,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "这个问题。",
+          "wall_ms": 839.6,
+          "first_chunk_ms": 67.6,
+          "audio_s": 1.2,
+          "eos": false,
+          "stopped_reason": ""
+        }
+      ]
+    },
+    {
+      "q": "q11",
+      "ref_text": "不客气，再见！",
+      "audio_s": 1.36,
+      "wall_ms": 934.6,
+      "rtf": 0.6872,
+      "clauses": [
+        {
+          "text": "不客气，",
+          "wall_ms": 583.5,
+          "first_chunk_ms": 67.6,
+          "audio_s": 0.8,
+          "eos": false,
+          "stopped_reason": ""
+        },
+        {
+          "text": "再见！",
+          "wall_ms": 351.0,
+          "first_chunk_ms": 67.3,
+          "audio_s": 0.48,
+          "eos": false,
+          "stopped_reason": ""
+        }
+      ]
+    }
+  ],
+  "frame_timing": {
+    "clauses_parsed": 36,
+    "total_frames": 701,
+    "talker_ms_per_frame": 17.09,
+    "predictor_ms_per_frame": 30.84,
+    "codec_ms_per_frame": 7.28,
+    "total_decode_ms_per_frame": 54.56,
+    "first_chunk_mean_ms_rust": 67.62
+  },
+  "asr_cer": 0.0,
+  "asr_ed_total": "0/283",
+  "asr_per_q": [
+    {
+      "q": "q00",
+      "ref": "今天天气晴朗。公园里空气清新，是个很好的散步时机。建议带上水壶和防晒用品，注意保持水分和防晒哦！",
+      "hyp": "今天天气晴朗，公园里空气清新，是个很好的散步时机。建议带上水壶和防晒用品，注意保持水分和防晒哦。",
+      "ed": 0,
+      "ref_len": 43
+    },
+    {
+      "q": "q01",
+      "ref": "推荐《小王子》。这本书能让人平静下来，适合睡前阅读。",
+      "hyp": "推荐《小王子》这本书，能让人平静下来，适合睡前阅读。",
+      "ed": 0,
+      "ref_len": 21
+    },
+    {
+      "q": "q02",
+      "ref": "一加一等于二，这是数学的基本规则。",
+      "hyp": "一加一等于二，这是数学的基本规则。",
+      "ed": 0,
+      "ref_len": 15
+    },
+    {
+      "q": "q03",
+      "ref": "杭州有很多好玩的景点，比如西湖、灵隐寺和龙井村。",
+      "hyp": "杭州有很多好玩的景点，比如西湖、灵隐寺和龙井村。",
+      "ed": 0,
+      "ref_len": 21
+    },
+    {
+      "q": "q04",
+      "ref": "保持规律作息、减少睡前屏幕时间、营造舒适睡眠环境，这些方法有助于改善睡眠质量。",
+      "hyp": "保持规律作息，减少睡前屏幕时间，营造舒适睡眠环境。这些方法有助于改善睡眠质量。",
+      "ed": 0,
+      "ref_len": 35
+    },
+    {
+      "q": "q05",
+      "ref": "为什么小鸟飞不起来？因为它没有翅膀。",
+      "hyp": "为什么小鸟飞不起来？因为它没有翅膀。",
+      "ed": 0,
+      "ref_len": 16
+    },
+    {
+      "q": "q06",
+      "ref": "我是MiniCPM系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发。",
+      "hyp": "我是Mini CPM系列模型，由面壁智能Model Best和Open BMB开源社区开发。",
+      "ed": 0,
+      "ref_len": 41
+    },
+    {
+      "q": "q07",
+      "ref": "夏天吃西瓜最好，因为它清凉解暑，还能补充水分。",
+      "hyp": "夏天吃西瓜最好，因为它清凉解暑，还能补充水分。",
+      "ed": 0,
+      "ref_len": 20
+    },
+    {
+      "q": "q08",
+      "ref": "多听多说，多读多写，坚持每天练习，效果会更好。",
+      "hyp": "多听多说，多读多写，坚持每天练习，效果会更好。",
+      "ed": 0,
+      "ref_len": 19
+    },
+    {
+      "q": "q09",
+      "ref": "周末在家可以看书、看电影、做家务或者学习新技能，保持生活充实。",
+      "hyp": "周末在家可以看书、看电影、做家务，或者学习新技能，保持生活充实。",
+      "ed": 0,
+      "ref_len": 27
+    },
+    {
+      "q": "q10",
+      "ref": "您刚才问的是“今天适合去公园散步吗？”这个问题。",
+      "hyp": "您刚才问的是：“今天适合去公园散步吗？”这个问题。",
+      "ed": 0,
+      "ref_len": 20
+    },
+    {
+      "q": "q11",
+      "ref": "不客气，再见！",
+      "hyp": "不客气。再见。",
+      "ed": 0,
+      "ref_len": 5
+    }
+  ]
+}

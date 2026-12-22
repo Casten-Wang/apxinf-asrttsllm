@@ -1,0 +1,223 @@
+ASR tied embedding verified, packed=true
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[qwen3_asr] frontend=52.747484ms encode=301.592761ms stage=667.768146ms
+[qwen3-asr] samples=1600 stage=670.720187ms decode=1.312µs total=670.721659ms
+[qwen3_asr] frontend=183.045µs encode=4.200648ms stage=54.150912ms
+[qwen3-asr] samples=1600 stage=54.283042ms decode=1.216µs total=54.284514ms
+[qwen3_asr] frontend=158.116µs encode=4.224265ms stage=37.435329ms
+[qwen3-asr] samples=1600 stage=37.632773ms decode=1.088µs total=37.634277ms
+[qwen3_asr] frontend=6.473825ms encode=35.113255ms stage=91.042514ms
+[qwen3-asr] decode graph captured: workspace 0/4194304 bytes
+[qwen3-asr] samples=53120 stage=93.895097ms decode=189.522141ms total=283.417526ms
+[qwen3_asr] frontend=286.439µs encode=39.870109ms stage=85.067006ms
+[qwen3-asr] samples=1600 stage=85.85749ms decode=1.312µs total=85.859058ms
+[qwen3_asr] frontend=258.695µs encode=4.990139ms stage=59.76721ms
+[qwen3-asr] samples=53120 stage=60.376857ms decode=120.391754ms total=180.768899ms
+[qwen3_asr] frontend=265.478µs encode=8.307182ms stage=62.301417ms
+[qwen3-asr] samples=1600 stage=63.119549ms decode=1.248µs total=63.121149ms
+[qwen3_asr] frontend=951.352µs encode=33.48851ms stage=69.740706ms
+[qwen3-asr] samples=41600 stage=70.397362ms decode=132.949409ms total=203.347123ms
+[qwen3_asr] frontend=281.159µs encode=8.670199ms stage=61.840286ms
+[qwen3-asr] samples=1600 stage=62.706675ms decode=1.216µs total=62.708211ms
+[qwen3_asr] frontend=953.751µs encode=30.902975ms stage=68.466049ms
+[qwen3-asr] samples=21120 stage=69.132786ms decode=84.161863ms total=153.295001ms
+[qwen3_asr] frontend=263.27µs encode=8.158923ms stage=59.430882ms
+[qwen3-asr] samples=1600 stage=60.25311ms decode=1.056µs total=60.254486ms
+[qwen3_asr] frontend=1.321313ms encode=28.05164ms stage=65.88333ms
+[qwen3-asr] samples=37120 stage=67.650253ms decode=69.186964ms total=136.837505ms
+[qwen3_asr] frontend=312.552µs encode=8.366927ms stage=59.533764ms
+[qwen3-asr] samples=1600 stage=60.321911ms decode=896ns total=60.323063ms
+[qwen3_asr] frontend=211.237µs encode=5.148671ms stage=49.504395ms
+[qwen3-asr] samples=21120 stage=50.090202ms decode=97.514993ms total=147.605515ms
+[qwen3_asr] frontend=262.535µs encode=8.018535ms stage=59.399617ms
+[qwen3-asr] samples=1600 stage=60.482779ms decode=832ns total=60.483931ms
+[qwen3_asr] frontend=796.468µs encode=26.586867ms stage=65.304979ms
+[qwen3-asr] samples=30080 stage=65.959587ms decode=112.523078ms total=178.482985ms
+[qwen3_asr] frontend=167.204µs encode=6.882763ms stage=61.329008ms
+[qwen3-asr] samples=1600 stage=61.797917ms decode=1.024µs total=61.799325ms
+[qwen3_asr] frontend=781.427µs encode=27.500234ms stage=68.465602ms
+[qwen3-asr] samples=44160 stage=69.10421ms decode=66.998621ms total=136.103183ms
+[qwen3_asr] frontend=321.288µs encode=8.556596ms stage=59.528676ms
+[qwen3-asr] samples=1600 stage=60.299799ms decode=1.088µs total=60.301079ms
+[qwen3_asr] frontend=745.01µs encode=26.547827ms stage=63.905904ms
+[qwen3-asr] samples=49920 stage=64.483007ms decode=66.627444ms total=131.110707ms
+[qwen3_asr] frontend=259.718µs encode=8.351151ms stage=58.976054ms
+[qwen3-asr] samples=1600 stage=59.810283ms decode=960ns total=59.811435ms
+[qwen3_asr] frontend=798.036µs encode=25.929251ms stage=63.311138ms
+[qwen3-asr] samples=40320 stage=64.812423ms decode=79.859676ms total=144.672387ms
+[qwen3_asr] frontend=260.23µs encode=8.363344ms stage=59.668263ms
+[qwen3-asr] samples=1600 stage=60.465979ms decode=1.184µs total=60.467451ms
+[qwen3_asr] frontend=270.407µs encode=5.213281ms stage=50.276542ms
+[qwen3-asr] samples=37120 stage=50.860941ms decode=80.280902ms total=131.142163ms
+[qwen3_asr] frontend=264.839µs encode=8.416592ms stage=60.362328ms
+[qwen3-asr] samples=1600 stage=61.127595ms decode=1.152µs total=61.129067ms
+[qwen3_asr] frontend=782.259µs encode=27.921172ms stage=65.480023ms
+[qwen3-asr] samples=48640 stage=66.068454ms decode=93.6244ms total=159.693174ms
+[qwen3_asr] frontend=278.151µs encode=8.364752ms stage=61.159181ms
+[qwen3-asr] samples=1600 stage=62.104675ms decode=1.408µs total=62.106435ms
+[qwen3_asr] frontend=821.972µs encode=27.365767ms stage=65.517688ms
+[qwen3-asr] samples=32640 stage=67.030077ms decode=53.709972ms total=120.740337ms
+[qwen3_asr] frontend=296.935µs encode=6.140536ms stage=57.919868ms
+[qwen3-asr] samples=53120 stage=59.596165ms decode=106.302763ms total=165.89928ms
+[qwen3_asr] frontend=357.065µs encode=7.455481ms stage=28.192539ms
+[qwen3-asr] samples=53120 stage=28.349695ms decode=106.542929ms total=134.893008ms
+[qwen3_asr] frontend=324.456µs encode=7.331062ms stage=28.256765ms
+[qwen3-asr] samples=53120 stage=28.428929ms decode=105.995939ms total=134.425316ms
+[qwen3_asr] frontend=330.664µs encode=7.232755ms stage=27.838161ms
+[qwen3-asr] samples=53120 stage=27.968469ms decode=106.037189ms total=134.006074ms
+[qwen3_asr] frontend=352.233µs encode=7.034958ms stage=64.641826ms
+[qwen3-asr] samples=41600 stage=67.77272ms decode=119.242603ms total=187.015707ms
+[qwen3_asr] frontend=350.153µs encode=7.053102ms stage=27.140897ms
+[qwen3-asr] samples=41600 stage=27.29434ms decode=119.782009ms total=147.076733ms
+[qwen3_asr] frontend=338.76µs encode=7.014158ms stage=26.701494ms
+[qwen3-asr] samples=41600 stage=26.913179ms decode=119.337486ms total=146.251081ms
+[qwen3_asr] frontend=355.081µs encode=6.873354ms stage=26.624084ms
+[qwen3-asr] samples=41600 stage=26.775319ms decode=119.244972ms total=146.020707ms
+[qwen3_asr] frontend=284.519µs encode=6.861034ms stage=63.411555ms
+[qwen3-asr] samples=21120 stage=64.308154ms decode=79.496594ms total=143.805068ms
+[qwen3_asr] frontend=323.784µs encode=7.472825ms stage=25.469911ms
+[qwen3-asr] samples=21120 stage=25.643451ms decode=79.504691ms total=105.148526ms
+[qwen3_asr] frontend=307.272µs encode=7.414743ms stage=25.346132ms
+[qwen3-asr] samples=21120 stage=25.480215ms decode=79.521139ms total=105.001738ms
+[qwen3_asr] frontend=293.864µs encode=7.273172ms stage=25.280339ms
+[qwen3-asr] samples=21120 stage=25.451095ms decode=80.031743ms total=105.483222ms
+[qwen3_asr] frontend=363.657µs encode=7.08216ms stage=63.281088ms
+[qwen3-asr] samples=37120 stage=65.351284ms decode=66.612722ms total=131.964294ms
+[qwen3_asr] frontend=414.187µs encode=7.219603ms stage=27.147681ms
+[qwen3-asr] samples=37120 stage=27.307301ms decode=66.250793ms total=93.558478ms
+[qwen3_asr] frontend=366.601µs encode=7.133392ms stage=27.138144ms
+[qwen3-asr] samples=37120 stage=27.316357ms decode=66.357805ms total=93.674514ms
+[qwen3_asr] frontend=389.034µs encode=7.242035ms stage=26.561682ms
+[qwen3-asr] samples=37120 stage=26.717558ms decode=66.480847ms total=93.198789ms
+[qwen3_asr] frontend=312.776µs encode=7.211187ms stage=61.752186ms
+[qwen3-asr] samples=21120 stage=63.798925ms decode=92.807132ms total=156.606409ms
+[qwen3_asr] frontend=326.504µs encode=6.971117ms stage=25.788799ms
+[qwen3-asr] samples=21120 stage=25.942018ms decode=93.308969ms total=119.251307ms
+[qwen3_asr] frontend=318.6µs encode=6.949069ms stage=25.31074ms
+[qwen3-asr] samples=21120 stage=25.494936ms decode=92.706681ms total=118.202001ms
+[qwen3_asr] frontend=297.511µs encode=7.084848ms stage=24.919049ms
+[qwen3-asr] samples=21120 stage=25.039212ms decode=92.776858ms total=117.816358ms
+[qwen3_asr] frontend=301.48µs encode=6.966828ms stage=64.646882ms
+[qwen3-asr] samples=30080 stage=66.733877ms decode=105.986242ms total=172.720535ms
+[qwen3_asr] frontend=311.463µs encode=7.077968ms stage=25.922946ms
+[qwen3-asr] samples=30080 stage=26.116039ms decode=106.825207ms total=132.941694ms
+[qwen3_asr] frontend=301.511µs encode=6.976621ms stage=25.925666ms
+[qwen3-asr] samples=30080 stage=26.043014ms decode=106.166374ms total=132.2099ms
+[qwen3_asr] frontend=307.911µs encode=6.789736ms stage=25.74691ms
+[qwen3-asr] samples=30080 stage=25.880705ms decode=106.328586ms total=132.209643ms
+[qwen3_asr] frontend=326.664µs encode=6.95374ms stage=63.894351ms
+[qwen3-asr] samples=44160 stage=65.878464ms decode=66.294731ms total=132.173579ms
+[qwen3_asr] frontend=347.753µs encode=7.314965ms stage=27.139392ms
+[qwen3-asr] samples=44160 stage=27.268675ms decode=66.921466ms total=94.190557ms
+[qwen3_asr] frontend=337.8µs encode=7.304341ms stage=26.960923ms
+[qwen3-asr] samples=44160 stage=27.11568ms decode=66.347339ms total=93.463436ms
+[qwen3_asr] frontend=344.041µs encode=7.195186ms stage=26.851257ms
+[qwen3-asr] samples=44160 stage=27.031198ms decode=67.147967ms total=94.179581ms
+[qwen3_asr] frontend=351.561µs encode=7.10136ms stage=63.228799ms
+[qwen3-asr] samples=49920 stage=66.355819ms decode=66.313067ms total=132.669398ms
+[qwen3_asr] frontend=225.093µs encode=5.017341ms stage=27.762511ms
+[qwen3-asr] samples=49920 stage=27.954996ms decode=66.297002ms total=94.252414ms
+[qwen3_asr] frontend=352.073µs encode=6.893514ms stage=28.072119ms
+[qwen3-asr] samples=49920 stage=28.210715ms decode=66.313386ms total=94.524517ms
+[qwen3_asr] frontend=343.497µs encode=6.970252ms stage=27.62782ms
+[qwen3-asr] samples=49920 stage=27.77736ms decode=66.259305ms total=94.037209ms
+[qwen3_asr] frontend=364.041µs encode=6.845994ms stage=69.003469ms
+[qwen3-asr] samples=40320 stage=70.998591ms decode=79.490449ms total=150.489392ms
+[qwen3_asr] frontend=383.754µs encode=6.970252ms stage=26.980284ms
+[qwen3-asr] samples=40320 stage=27.134912ms decode=79.528658ms total=106.664018ms
+[qwen3_asr] frontend=372.202µs encode=6.813384ms stage=26.961372ms
+[qwen3-asr] samples=40320 stage=27.103648ms decode=79.490801ms total=106.594865ms
+[qwen3_asr] frontend=358.376µs encode=6.910188ms stage=26.499056ms
+[qwen3-asr] samples=40320 stage=26.620052ms decode=79.537777ms total=106.158213ms
+[qwen3_asr] frontend=357.32µs encode=7.00859ms stage=61.502899ms
+[qwen3-asr] samples=37120 stage=63.516389ms decode=80.038783ms total=143.555524ms
+[qwen3_asr] frontend=369.353µs encode=7.297653ms stage=27.136128ms
+[qwen3-asr] samples=37120 stage=27.275204ms decode=79.606132ms total=106.88172ms
+[qwen3_asr] frontend=309.096µs encode=5.447047ms stage=27.131488ms
+[qwen3-asr] samples=37120 stage=27.21325ms decode=79.449071ms total=106.662577ms
+[qwen3_asr] frontend=370.505µs encode=7.281684ms stage=26.525169ms
+[qwen3-asr] samples=37120 stage=26.652596ms decode=79.561619ms total=106.214663ms
+[qwen3_asr] frontend=379.209µs encode=6.720231ms stage=64.110516ms
+[qwen3-asr] samples=48640 stage=66.147654ms decode=92.77033ms total=158.918272ms
+[qwen3_asr] frontend=376.074µs encode=7.183857ms stage=28.055287ms
+[qwen3-asr] samples=48640 stage=28.227995ms decode=92.737785ms total=120.966132ms
+[qwen3_asr] frontend=340.104µs encode=7.245716ms stage=27.975157ms
+[qwen3-asr] samples=48640 stage=28.131449ms decode=92.75897ms total=120.890835ms
+[qwen3_asr] frontend=326.536µs encode=7.419544ms stage=27.664493ms
+[qwen3-asr] samples=48640 stage=27.850961ms decode=92.801146ms total=120.652587ms
+[qwen3_asr] frontend=313.448µs encode=6.991917ms stage=62.763186ms
+[qwen3-asr] samples=32640 stage=64.835461ms decode=53.026049ms total=117.86183ms
+[qwen3_asr] frontend=373.386µs encode=6.933547ms stage=26.547474ms
+[qwen3-asr] samples=32640 stage=26.698389ms decode=53.019681ms total=79.718454ms
+[qwen3_asr] frontend=298.695µs encode=7.012206ms stage=26.923099ms
+[qwen3-asr] samples=32640 stage=27.099135ms decode=53.750547ms total=80.850066ms
+[qwen3_asr] frontend=293.159µs encode=7.011086ms stage=26.234473ms
+[qwen3-asr] samples=32640 stage=26.349229ms decode=53.007585ms total=79.357294ms
+[qwen3_asr] frontend=1.114075ms encode=36.244802ms stage=79.419982ms
+[qwen3-asr] samples=16000 stage=80.377414ms decode=26.526449ms total=106.904247ms
+[qwen3_asr] frontend=271.239µs encode=5.823504ms stage=24.63309ms
+[qwen3-asr] samples=16000 stage=24.780934ms decode=26.527249ms total=51.308567ms
+[qwen3_asr] frontend=362.825µs encode=7.634813ms stage=25.084557ms
+[qwen3-asr] samples=16000 stage=25.207152ms decode=26.539921ms total=51.747425ms
+[qwen3_asr] frontend=305.767µs encode=7.759648ms stage=24.510207ms
+[qwen3-asr] samples=16000 stage=24.667299ms decode=26.913019ms total=51.580702ms
+[qwen3_asr] frontend=1.094843ms encode=33.355994ms stage=75.267432ms
+[qwen3-asr] samples=32000 stage=77.384029ms decode=66.290057ms total=143.67447ms
+[qwen3_asr] frontend=310.056µs encode=7.233299ms stage=25.765086ms
+[qwen3-asr] samples=32000 stage=25.95341ms decode=66.261161ms total=92.214955ms
+[qwen3_asr] frontend=293.511µs encode=7.142097ms stage=25.455734ms
+[qwen3-asr] samples=32000 stage=25.574554ms decode=66.227431ms total=91.802337ms
+[qwen3_asr] frontend=291.271µs encode=7.170322ms stage=25.68534ms
+[qwen3-asr] samples=32000 stage=25.80739ms decode=66.334666ms total=92.142377ms
+[qwen3_asr] frontend=1.192958ms encode=34.04017ms stage=80.199266ms
+[qwen3-asr] samples=48000 stage=82.189299ms decode=106.001856ms total=188.191411ms
+[qwen3_asr] frontend=384.266µs encode=7.014254ms stage=26.873722ms
+[qwen3-asr] samples=48000 stage=27.000797ms decode=107.184669ms total=134.18585ms
+[qwen3_asr] frontend=337.609µs encode=7.172369ms stage=27.262531ms
+[qwen3-asr] samples=48000 stage=27.40215ms decode=107.666154ms total=135.068688ms
+[qwen3_asr] frontend=369.578µs encode=7.060014ms stage=27.679694ms
+[qwen3-asr] samples=48000 stage=27.830609ms decode=107.408163ms total=135.23922ms
+[qwen3_asr] frontend=1.38429ms encode=43.634488ms stage=80.155904ms
+[qwen3-asr] samples=80000 stage=99.279226ms decode=186.911379ms total=286.190861ms
+[qwen3_asr] frontend=361.993µs encode=7.244915ms stage=38.399447ms
+[qwen3-asr] samples=80000 stage=38.559514ms decode=187.442752ms total=226.002714ms
+[qwen3_asr] frontend=365.225µs encode=7.181426ms stage=38.174033ms
+[qwen3-asr] samples=80000 stage=38.332565ms decode=187.432896ms total=225.765909ms
+[qwen3_asr] frontend=340.84µs encode=7.233555ms stage=38.488664ms
+[qwen3-asr] samples=80000 stage=38.68227ms decode=186.743183ms total=225.425869ms
+[qwen3_asr] frontend=1.172477ms encode=54.483141ms stage=98.589769ms
+[qwen3-asr] decode replay 16 cumulative=213.101ms
+[qwen3-asr] samples=160000 stage=131.705372ms decode=414.434961ms total=546.140621ms
+[qwen3_asr] frontend=346.217µs encode=7.334901ms stage=58.748398ms
+[qwen3-asr] decode replay 16 cumulative=214.116ms
+[qwen3-asr] samples=160000 stage=58.924466ms decode=416.724682ms total=475.649532ms
+[qwen3_asr] frontend=379.754µs encode=7.539226ms stage=58.718894ms
+[qwen3-asr] decode replay 16 cumulative=214.245ms
+[qwen3-asr] samples=160000 stage=58.861265ms decode=414.322381ms total=473.183998ms
+[qwen3_asr] frontend=374.217µs encode=7.737152ms stage=58.554665ms
+[qwen3-asr] decode replay 16 cumulative=213.595ms
+[qwen3-asr] samples=160000 stage=58.760238ms decode=416.030103ms total=474.790725ms
+[qwen3_asr] frontend=1.102811ms encode=83.404048ms stage=166.160207ms
+[qwen3-asr] decode replay 16 cumulative=220.22ms
+[qwen3-asr] decode replay 32 cumulative=440.732ms
+[qwen3-asr] decode replay 48 cumulative=662.134ms
+[qwen3-asr] decode replay 64 cumulative=883.76ms
+[qwen3-asr] samples=480000 stage=224.684472ms decode=1.0913158s total=1.316000688s
+[qwen3_asr] frontend=406.154µs encode=8.665367ms stage=118.199212ms
+[qwen3-asr] decode replay 16 cumulative=220.038ms
+[qwen3-asr] decode replay 32 cumulative=441.446ms
+[qwen3-asr] decode replay 48 cumulative=662.946ms
+[qwen3-asr] decode replay 64 cumulative=883.599ms
+[qwen3-asr] samples=480000 stage=118.328431ms decode=1.091916801s total=1.210245648s
+[qwen3_asr] frontend=401.098µs encode=8.510835ms stage=117.767617ms
+[qwen3-asr] decode replay 16 cumulative=221.129ms
+[qwen3-asr] decode replay 32 cumulative=441.449ms
+[qwen3-asr] decode replay 48 cumulative=662.114ms
+[qwen3-asr] decode replay 64 cumulative=882.796ms
+[qwen3-asr] samples=480000 stage=117.894724ms decode=1.090997957s total=1.208893097s
+[qwen3_asr] frontend=406.922µs encode=8.578452ms stage=117.869251ms
+[qwen3-asr] decode replay 16 cumulative=221.676ms
+[qwen3-asr] decode replay 32 cumulative=442.009ms
+[qwen3-asr] decode replay 48 cumulative=663.926ms
+[qwen3-asr] decode replay 64 cumulative=884.73ms
+[qwen3-asr] samples=480000 stage=117.999526ms decode=1.093726594s total=1.211726504s

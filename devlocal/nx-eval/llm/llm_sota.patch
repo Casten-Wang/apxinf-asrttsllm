@@ -1,0 +1,561 @@
+--- a/apxinf-unified/crates/apxinf-cuda-new/native/kernels/custom/gemv.h
++++ b/apxinf-unified/crates/apxinf-cuda-new/native/kernels/custom/gemv.h
+@@ -14,6 +14,9 @@
+ int i8_gemv(const void* weight, const void* weight_scale,
+             const void* activation, void* output, int n, int k, float alpha,
+             cudaStream_t stream);
++int i8_w8a16_gemv(const void* weight, const void* weight_scale,
++                   const void* activation, void* output, int n, int k,
++                   float alpha, cudaStream_t stream);
+ int i8_row_channel_gemv(const void* weight, const void* weight_scale,
+               const void* activation, void* output, int n, int k, float alpha,
+               cudaStream_t stream);
+--- a/apxinf-unified/crates/apxinf-cuda-new/native/kernels/custom/gemv.cu
++++ b/apxinf-unified/crates/apxinf-cuda-new/native/kernels/custom/gemv.cu
+@@ -1690,4 +1690,109 @@
+   }
+ }
+ 
++
++// Per-output-row W8A16 streaming GEMV for physical NK [N, K] INT8 weights.
++// Activations remain unquantized BF16 -> FP32 in shared memory; zero host
++// alloc/sync so safe inside CUDA Graph capture.
++template <int WARPS>
++__device__ __forceinline__ void w8a16_activation_prelude(
++    const __nv_bfloat16* __restrict__ activation, int k, float* shared_a) {
++  constexpr int kThreads = WARPS * 32;
++  for (int col = threadIdx.x; col < k; col += kThreads) {
++    shared_a[col] = __bfloat162float(activation[col]);
++  }
++  __syncthreads();
++}
++
++__device__ __forceinline__ float w8a16_s8(int word, int shift) {
++  return static_cast<float>(static_cast<int8_t>((word >> shift) & 0xff));
++}
++
++__device__ __forceinline__ float w8a16_dot16(int4 w, const float* a) {
++  float acc = 0.0f;
++  acc = fmaf(w8a16_s8(w.x, 0), a[0], acc);
++  acc = fmaf(w8a16_s8(w.x, 8), a[1], acc);
++  acc = fmaf(w8a16_s8(w.x, 16), a[2], acc);
++  acc = fmaf(w8a16_s8(w.x, 24), a[3], acc);
++  acc = fmaf(w8a16_s8(w.y, 0), a[4], acc);
++  acc = fmaf(w8a16_s8(w.y, 8), a[5], acc);
++  acc = fmaf(w8a16_s8(w.y, 16), a[6], acc);
++  acc = fmaf(w8a16_s8(w.y, 24), a[7], acc);
++  acc = fmaf(w8a16_s8(w.z, 0), a[8], acc);
++  acc = fmaf(w8a16_s8(w.z, 8), a[9], acc);
++  acc = fmaf(w8a16_s8(w.z, 16), a[10], acc);
++  acc = fmaf(w8a16_s8(w.z, 24), a[11], acc);
++  acc = fmaf(w8a16_s8(w.w, 0), a[12], acc);
++  acc = fmaf(w8a16_s8(w.w, 8), a[13], acc);
++  acc = fmaf(w8a16_s8(w.w, 16), a[14], acc);
++  acc = fmaf(w8a16_s8(w.w, 24), a[15], acc);
++  return acc;
++}
++
++__device__ __forceinline__ float w8a16_warp_reduce(float value) {
++#pragma unroll
++  for (int offset = 16; offset > 0; offset >>= 1) {
++    value += __shfl_down_sync(0xffffffffu, value, offset);
++  }
++  return value;
++}
++
++__device__ __forceinline__ float w8a16_row_dot(
++    const int8_t* __restrict__ weight_row,
++    const float* __restrict__ shared_a, int k_vectors, int lane) {
++  const int4* weight_vectors = reinterpret_cast<const int4*>(weight_row);
++  float acc = 0.0f;
++  for (int index = lane; index < k_vectors; index += 32) {
++    const int4 w = weight_vectors[index];
++    acc += w8a16_dot16(w, shared_a + index * 16);
++  }
++  return acc;
++}
++
++template <int WARPS>
++__global__ void i8_w8a16_gemv_nk_kernel(
++    const int8_t* __restrict__ weight, const float* __restrict__ weight_scale,
++    const __nv_bfloat16* __restrict__ activation,
++    __nv_bfloat16* __restrict__ output, int n, int k, float alpha) {
++  extern __shared__ float shared_a[];
++  w8a16_activation_prelude<WARPS>(activation, k, shared_a);
++  const int lane = threadIdx.x & 31;
++  const int warp = threadIdx.x >> 5;
++  const int k_vectors = k / 16;
++  for (int row = blockIdx.x * WARPS + warp; row < n;
++       row += gridDim.x * WARPS) {
++    float acc =
++        w8a16_row_dot(weight + static_cast<long long>(row) * k, shared_a,
++                      k_vectors, lane);
++    acc = w8a16_warp_reduce(acc);
++    if (lane == 0) {
++      output[row] = __float2bfloat16_rn(acc * weight_scale[row] * alpha);
++    }
++  }
++}
++
++int i8_w8a16_gemv(const void* weight, const void* weight_scale,
++                  const void* activation, void* output, int n, int k,
++                  float alpha, cudaStream_t stream) {
++  if (n <= 0 || k <= 0) return -1;
++  if ((reinterpret_cast<uintptr_t>(weight) % 16) != 0 ||
++      (reinterpret_cast<uintptr_t>(weight_scale) % 4) != 0 ||
++      (reinterpret_cast<uintptr_t>(activation) % 2) != 0 ||
++      (reinterpret_cast<uintptr_t>(output) % 2) != 0)
++    return -4;
++  if (k % 16 != 0) return -2;
++  const size_t smem = static_cast<size_t>(k) * sizeof(float);
++  if (smem > 48 * 1024) return -2;
++  constexpr int kWarps = 8;
++  int blocks = (n + kWarps - 1) / kWarps;
++  if (blocks > 256) blocks = 256;
++  if (blocks < 1) blocks = 1;
++  i8_w8a16_gemv_nk_kernel<kWarps><<<blocks, kWarps * 32, smem, stream>>>(
++      static_cast<const int8_t*>(weight),
++      static_cast<const float*>(weight_scale),
++      static_cast<const __nv_bfloat16*>(activation),
++      static_cast<__nv_bfloat16*>(output), n, k, alpha);
++  return cudaGetLastError() == cudaSuccess ? 0 : -3;
++}
++
+ }  // namespace apxinf::cuda_new::gemm
+--- a/apxinf-unified/crates/apxinf-cuda-new/native/include/apxinf_cuda/gemm.h
++++ b/apxinf-unified/crates/apxinf-cuda-new/native/include/apxinf_cuda/gemm.h
+@@ -19,6 +19,10 @@
+     const void* weight, const void* weight_scale, const void* activation,
+     void* output, int64_t n, int64_t k, float alpha,
+     apxinf_cuda_stream_t stream);
++apxinf_status_t apxinf_gemm_i8_w8a16_gemv(
++    const void* weight, const void* weight_scale, const void* activation,
++    void* output, int64_t n, int64_t k, float alpha,
++    apxinf_cuda_stream_t stream);
+ apxinf_status_t apxinf_gemm_i8_row_channel_gemv(
+     const void* weight, const void* weight_scale, const void* activation,
+     void* output, int64_t n, int64_t k, float alpha,
+--- a/apxinf-unified/crates/apxinf-cuda-new/native/adapters/gemm/gemv.cpp
++++ b/apxinf-unified/crates/apxinf-cuda-new/native/adapters/gemm/gemv.cpp
+@@ -82,6 +82,22 @@
+   });
+ }
+ 
++extern "C" apxinf_status_t apxinf_gemm_i8_w8a16_gemv(
++    const void* weight, const void* weight_scale, const void* activation,
++    void* output, int64_t n, int64_t k, float alpha,
++    apxinf_cuda_stream_t stream) {
++  return abi_boundary([&] {
++    if (weight == nullptr || weight_scale == nullptr || activation == nullptr ||
++        output == nullptr || !extent(n) || !extent(k))
++      throw Failure(APXINF_STATUS_INVALID_ARGUMENT,
++                    "invalid W8A16 GEMV arguments");
++    check(apxinf::cuda_new::gemm::i8_w8a16_gemv(
++              weight, weight_scale, activation, output, static_cast<int>(n),
++              static_cast<int>(k), alpha, static_cast<cudaStream_t>(stream)),
++          "W8A16 GEMV");
++  });
++}
++
+ extern "C" apxinf_status_t apxinf_gemm_i8_row_channel_gemv(
+     const void* weight, const void* weight_scale, const void* activation,
+     void* output, int64_t n, int64_t k, float alpha,
+--- a/apxinf-unified/crates/apxinf-cuda-new/src/ffi/abi/gemm.rs
++++ b/apxinf-unified/crates/apxinf-cuda-new/src/ffi/abi/gemm.rs
+@@ -106,6 +106,16 @@
+         alpha: f32,
+         stream: CudaStream,
+     ) -> i32;
++    pub(crate) fn apxinf_gemm_i8_w8a16_gemv(
++        weight: *const c_void,
++        weight_scale: *const c_void,
++        activation: *const c_void,
++        output: *mut c_void,
++        n: i64,
++        k: i64,
++        alpha: f32,
++        stream: CudaStream,
++    ) -> i32;
+     pub(crate) fn apxinf_gemm_i8_row_channel_gemv(
+         weight: *const c_void,
+         weight_scale: *const c_void,
+--- a/apxinf-unified/crates/apxinf-cuda-new/src/ops/gemm/gemv.rs
++++ b/apxinf-unified/crates/apxinf-cuda-new/src/ops/gemm/gemv.rs
+@@ -834,3 +834,62 @@
+         ))
+     }
+ }
++
++/// Single-row INT8 W8A16 projection in physical NK `[N, K]` layout with
++/// per-output-row FP32 scales and unquantized BF16 activations (FP32 accum).
++pub fn gemv_i8_w8a16(
++    ctx: &CudaContext,
++    weight: &Tensor,
++    weight_scale: &Tensor,
++    activation: &Tensor,
++    output: &Tensor,
++    alpha: f32,
++) -> Result<()> {
++    let weight_dims = weight.shape().dims().to_vec();
++    if weight_dims.len() != 2 || weight_dims.contains(&0) {
++        return Err(invalid("W8A16 GEMV weight must be [K, N]"));
++    }
++    let (k, n) = (weight_dims[0], weight_dims[1]);
++    let flat = |tensor: &Tensor,
++                dtype: DType,
++                elements: usize,
++                what: &str|
++     -> Result<CudaBuffer> {
++        if tensor.device() != Device::Cuda(ctx.device_id()) || tensor.dtype() != dtype {
++            return Err(invalid(format!(
++                "W8A16 GEMV {what} must be {dtype} on CUDA{}",
++                ctx.device_id()
++            )));
++        }
++        let count = tensor.shape().dims().iter().product::<usize>();
++        if count != elements {
++            return Err(invalid(format!(
++                "W8A16 GEMV {what} must hold {elements} elements, got {count}"
++            )));
++        }
++        let required = elements
++            .checked_mul(dtype.size_in_bytes())
++            .ok_or_else(|| invalid("W8A16 GEMV byte size overflow"))?;
++        let buffer = CudaBuffer::from_tensor(tensor).map_err(Error::Cuda)?;
++        if buffer.len() < required {
++            return Err(invalid("W8A16 GEMV storage is too small"));
++        }
++        Ok(buffer)
++    };
++    let weight_buffer = flat(weight, DType::I8, k * n, "weight")?;
++    let scale_buffer = flat(weight_scale, DType::F32, n, "weight scale")?;
++    let activation_buffer = flat(activation, DType::BF16, k, "activation")?;
++    let output_buffer = flat(output, DType::BF16, n, "output")?;
++    unsafe {
++        status::check(abi::apxinf_gemm_i8_w8a16_gemv(
++            weight_buffer.ptr(),
++            scale_buffer.ptr(),
++            activation_buffer.ptr(),
++            output_buffer.ptr(),
++            n as i64,
++            k as i64,
++            alpha,
++            ctx.stream().handle(),
++        ))
++    }
++}
+--- a/apxinf-unified/crates/apxinf-cuda-new/src/ops/gemm/mod.rs
++++ b/apxinf-unified/crates/apxinf-cuda-new/src/ops/gemm/mod.rs
+@@ -26,7 +26,7 @@
+     gemm_swiglu, pack_swiglu_weight_host, BlockQuantizedSwiGluArgs, GemmSwiGluArgs,
+ };
+ pub use gemv::{
+-    gemm_i8_gate_up_swiglu_bf16, gemm_i8_residual_add_bf16, gemv, gemv_bias, gemv_i8_row_channel,
++    gemm_i8_gate_up_swiglu_bf16, gemm_i8_residual_add_bf16, gemv, gemv_bias, gemv_i8_row_channel, gemv_i8_w8a16,
+     gemv_i8_row_channel_bf16, gemv_i8_row_channel_gate_up_swiglu_bf16,
+     gemv_i8_row_channel_prequant, gemv_i8_row_channel_qkv_rope_bf16, gemv_stream,
+     gemv_stream_pair, gemv_stream_quantized, GemvArgs, GemvBiasArgs, GemvBlockScales,
+--- a/apxinf-unified/crates/apxinf-cuda-new/src/ops/mod.rs
++++ b/apxinf-unified/crates/apxinf-cuda-new/src/ops/mod.rs
+@@ -72,7 +72,7 @@
+ };
+ pub use gemm::{
+     gemm, gemm_bias, gemm_bias_gelu, gemm_bias_residual, gemm_geglu, gemm_gelu_exact, gemm_swiglu,
+-    gemv, gemv_stream, gemv_stream_pair, gemv_bias, gemv_stream_quantized, gemv_i8_row_channel, pack_swiglu_weight_host, BlockQuantizedSwiGluArgs, GemmArgs, GemmBiasArgs,
++    gemv, gemv_stream, gemv_stream_pair, gemv_bias, gemv_stream_quantized, gemv_i8_row_channel, gemv_i8_w8a16, pack_swiglu_weight_host, BlockQuantizedSwiGluArgs, GemmArgs, GemmBiasArgs,
+     GemmBiasGeluArgs, GemmBiasResidualArgs, GemmGegluArgs, GemmNumerics, GemmPolicy,
+     GemmQuantization, GemmSwiGluArgs, GemmWeightLayout, GemvArgs, GemvBiasArgs, GemvBlockScales,
+     RepackedWeight, WeightVersion,
+--- a/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/int8.rs
++++ b/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/int8.rs
+@@ -856,3 +856,34 @@
+         assert!(concat_output(&[]).is_err());
+     }
+ }
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum LmHeadInt8Mode {
++    W8A16,
++    W8A8,
++}
++
++/// Opt-in INT8 lm_head (`APXINF_MINICPM5_LM_HEAD_INT8=w8a16|w8a8`), default OFF.
++/// Quantizes each vocab row `[hidden]` independently with symmetric per-row FP32
++/// scale in native NK `[vocab, hidden]` layout (zero 4-bit, zero transpose).
++pub(super) fn lm_head_int8_mode() -> Option<LmHeadInt8Mode> {
++    use std::sync::OnceLock;
++    static MODE: OnceLock<Option<LmHeadInt8Mode>> = OnceLock::new();
++    *MODE.get_or_init(|| match std::env::var("APXINF_MINICPM5_LM_HEAD_INT8") {
++        Ok(raw) => {
++            let v = raw.trim().to_ascii_lowercase();
++            match v.as_str() {
++                "w8a16" | "1" | "true" | "on" => Some(LmHeadInt8Mode::W8A16),
++                "w8a8" => Some(LmHeadInt8Mode::W8A8),
++                "" | "0" | "false" | "off" => None,
++                other => {
++                    eprintln!(
++                        "[apxinf] ignoring unknown APXINF_MINICPM5_LM_HEAD_INT8={other:?} (use w8a16|w8a8|0)"
++                    );
++                    None
++                }
++            }
++        }
++        Err(_) => None,
++    })
++}
+--- a/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/weights.rs
++++ b/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/weights.rs
+@@ -16,11 +16,20 @@
+ 
+ use super::config::Config;
+ 
++pub struct QuantizedLmHead {
++    /// Logical `[hidden, vocab]` shape, physical `[vocab, hidden]` row-major INT8.
++    pub q: Tensor,
++    /// Per-vocab-row FP32 scales `[vocab]`.
++    pub scale: Tensor,
++    pub mode: super::int8::LmHeadInt8Mode,
++}
++
+ pub struct Weights {
+     pub token_embedding: Tensor,
+     pub layers: Vec<LayerWeights>,
+     pub output_norm_weight: Tensor,
+     pub output_weight: Tensor,
++    pub output_weight_i8: Option<QuantizedLmHead>,
+ }
+ 
+ pub struct LayerWeights {
+@@ -99,7 +108,46 @@
+             });
+         }
+ 
+-        let output_weight = take_matrix(&mut tensors, "lm_head.weight", vocab, hidden)?;
++        let (output_weight, output_weight_i8) = if let Some(mode) = super::int8::lm_head_int8_mode() {
++            let raw = tensors
++                .remove("lm_head.weight")
++                .ok_or_else(|| Error::Other("missing MiniCPM5 weight lm_head.weight".into()))?;
++            if raw.dtype() != DType::BF16 || raw.shape().dims() != [vocab, hidden] {
++                return Err(Error::Other(format!(
++                    "MiniCPM5 weight lm_head.weight: expected BF16 [{vocab}, {hidden}], got {} {:?}",
++                    raw.dtype(),
++                    raw.shape().dims()
++                )));
++            }
++            let vals = raw.as_bf16()?;
++            let mut q = vec![0i8; vocab * hidden];
++            let mut scales = vec![0f32; vocab];
++            for v in 0..vocab {
++                let row = &vals[v * hidden..(v + 1) * hidden];
++                let mut absmax = 0.0f32;
++                for &x in row {
++                    let ax = x.to_f32().abs();
++                    if ax > absmax {
++                        absmax = ax;
++                    }
++                }
++                let scale = if absmax > 0.0 { absmax / 127.0 } else { 1.0 };
++                let inv = 1.0 / scale;
++                scales[v] = scale;
++                let dst = &mut q[v * hidden..(v + 1) * hidden];
++                for k in 0..hidden {
++                    let r = (row[k].to_f32() * inv).round();
++                    dst[k] = r.clamp(-127.0, 127.0) as i8;
++                }
++            }
++            let q_t = Tensor::from_i8(apxinf_core::Shape::new(vec![hidden, vocab]), &q)?;
++            let s_t = Tensor::from_f32(apxinf_core::Shape::new(vec![vocab]), &scales)?;
++            drop(raw);
++            let dummy = Tensor::from_bf16(vec![1], &[half::bf16::from_f32(0.0)])?;
++            (dummy, Some(QuantizedLmHead { q: q_t, scale: s_t, mode }))
++        } else {
++            (take_matrix(&mut tensors, "lm_head.weight", vocab, hidden)?, None)
++        };
+         // Embedding gather is row lookup on the checkpoint [vocab, hidden] table.
+         let token_embedding =
+             take_vector_2d(&mut tensors, "model.embed_tokens.weight", vocab, hidden)?;
+@@ -108,6 +156,7 @@
+             layers,
+             output_norm_weight: take_vector(&mut tensors, "model.norm.weight", hidden)?,
+             output_weight,
++            output_weight_i8,
+         })
+     }
+ }
+--- a/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/model.rs
++++ b/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/model.rs
+@@ -12,7 +12,7 @@
+ use super::decode_graph::{DecodeGraph, DecodeGraphConfig, DecodeGraphWeights, DecodeLayerWeights};
+ use super::int8::ModelInt8;
+ use super::prefill::PrefillWorkspace;
+-use super::weights::{LayerWeights, Weights};
++use super::weights::{LayerWeights, QuantizedLmHead, Weights};
+ use crate::accelerator::downcast_cuda_new as cuda_backend;
+ use crate::llm_trait::{LlmInput, LlmTrait};
+ 
+@@ -100,6 +100,17 @@
+                 int8.canonical_layout_count()
+             );
+         }
++        if let Some(lm) = weights.output_weight_i8.as_ref() {
++            let dims = lm.q.shape().dims();
++            eprintln!(
++                "[apxinf] MiniCPM5 lm_head INT8 ({:?}): {}x{}, {:.1} MiB INT8 + {:.2} MiB scales (BF16 510.0 MiB freed)",
++                lm.mode,
++                dims[1],
++                dims[0],
++                (dims[0] * dims[1]) as f64 / (1024.0 * 1024.0),
++                (dims[1] * 4) as f64 / (1024.0 * 1024.0)
++            );
++        }
+         let decode_cfg = decode_cfg(&config, weights.token_embedding.dtype(), kv_capacity);
+         let cb = cuda_backend(&*backend)
+             .ok_or_else(|| Error::Contract("MiniCPM5 CUDA requires the cuda-new backend"))?;
+@@ -146,6 +157,7 @@
+                 .collect(),
+             output_norm_weight: &weights.output_norm_weight,
+             output_weight: &weights.output_weight,
++            output_weight_i8: weights.output_weight_i8.as_ref(),
+         }
+     }
+ 
+@@ -396,6 +408,7 @@
+         layers,
+         output_norm_weight,
+         output_weight,
++        output_weight_i8,
+     } = weights;
+ 
+     let mut device_layers = Vec::with_capacity(layers.len());
+@@ -431,11 +444,20 @@
+         });
+     }
+ 
++    let device_lm_i8 = match output_weight_i8 {
++        Some(lm) => Some(QuantizedLmHead {
++            q: upload(lm.q, backend)?,
++            scale: upload(lm.scale, backend)?,
++            mode: lm.mode,
++        }),
++        None => None,
++    };
+     Ok(Weights {
+         token_embedding: upload(token_embedding, backend)?,
+         layers: device_layers,
+         output_norm_weight: upload(output_norm_weight, backend)?,
+         output_weight: upload(output_weight, backend)?,
++        output_weight_i8: device_lm_i8,
+     })
+ }
+ 
+--- a/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/decode_graph.rs
++++ b/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/decode_graph.rs
+@@ -87,6 +87,7 @@
+     pub layers: Vec<DecodeLayerWeights<'a>>,
+     pub output_norm_weight: &'a Tensor,
+     pub output_weight: &'a Tensor,
++    pub output_weight_i8: Option<&'a super::weights::QuantizedLmHead>,
+ }
+ 
+ /// Weights for one transformer layer (Llama-style: RMSNorm + GQA attention + SwiGLU MLP).
+@@ -1182,7 +1183,23 @@
+     // lm_head stays M=1: padding it to 8 rows would reread the 267M vocab
+     // weights eight times (~4.3 GB/tok).
+     let no_view = row0(&ws.norm_out, hidden, dtype)?;
+-    if lmhead_gemv_enabled() && is_bf16 {
++    if let Some(lm) = weights.output_weight_i8 {
++        let act = no_view
++            .as_tensor(Shape::new(vec![1, hidden]), dtype)
++            .map_err(Error::Cuda)?;
++        let logits = ws
++            .logits
++            .as_tensor(Shape::new(vec![1, vocab]), dtype)
++            .map_err(Error::Cuda)?;
++        match lm.mode {
++            super::int8::LmHeadInt8Mode::W8A16 => {
++                ops::gemv_i8_w8a16(ctx, &lm.q, &lm.scale, &act, &logits, 1.0)?;
++            }
++            super::int8::LmHeadInt8Mode::W8A8 => {
++                ops::gemv_i8_row_channel(ctx, &lm.q, &lm.scale, &act, &logits, 1.0)?;
++            }
++        }
++    } else if lmhead_gemv_enabled() && is_bf16 {
+         let act = no_view
+             .as_tensor(Shape::new(vec![1, hidden]), dtype)
+             .map_err(Error::Cuda)?;
+--- a/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/prefill.rs
++++ b/apxinf-unified/crates/apxinf-model/src/cuda_minicpm5/prefill.rs
+@@ -1210,7 +1210,6 @@
+                 cfg.rms_norm_eps,
+             )?;
+         }
+-        let ow = weight_view(weights.output_weight, ctx.device_id())?;
+         let head_timeline = profiler::timeline_active();
+         if head_timeline {
+             profiler::timeline_begin(ctx)?;
+@@ -1221,7 +1220,29 @@
+                 0,
+                 seq * vocab * elem,
+             )?;
+-            ops::gemm::write(ctx, dtype, seq, vocab, hidden, 1.0, &norm, &ow, 0.0, &logits)?;
++            if let Some(lm) = weights.output_weight_i8 {
++                for r in 0..seq {
++                    let row_buf = view(&norm, r * hidden * elem, hidden * elem)?;
++                    let out_buf = view(&logits, r * vocab * elem, vocab * elem)?;
++                    let act = row_buf
++                        .as_tensor(Shape::new(vec![1, hidden]), dtype)
++                        .map_err(Error::Cuda)?;
++                    let dst = out_buf
++                        .as_tensor(Shape::new(vec![1, vocab]), dtype)
++                        .map_err(Error::Cuda)?;
++                    match lm.mode {
++                        super::int8::LmHeadInt8Mode::W8A16 => {
++                            ops::gemv_i8_w8a16(ctx, &lm.q, &lm.scale, &act, &dst, 1.0)?;
++                        }
++                        super::int8::LmHeadInt8Mode::W8A8 => {
++                            ops::gemv_i8_row_channel(ctx, &lm.q, &lm.scale, &act, &dst, 1.0)?;
++                        }
++                    }
++                }
++            } else {
++                let ow = weight_view(weights.output_weight, ctx.device_id())?;
++                ops::gemm::write(ctx, dtype, seq, vocab, hidden, 1.0, &norm, &ow, 0.0, &logits)?;
++            }
+             if head_timeline {
+                 profiler::timeline_mark(ctx, "lm_head_gemm")?;
+             }
+@@ -1229,7 +1250,25 @@
+         } else {
+             let last = view(&norm, (seq - 1) * hidden * elem, hidden * elem)?;
+             let logits = self.logits.as_ref().unwrap();
+-            if lmhead_gemv_enabled() && dtype == DType::BF16 {
++            if let Some(lm) = weights.output_weight_i8 {
++                let act = last
++                    .as_tensor(Shape::new(vec![1, hidden]), dtype)
++                    .map_err(Error::Cuda)?;
++                let logits_t = logits
++                    .as_tensor(Shape::new(vec![1, vocab]), dtype)
++                    .map_err(Error::Cuda)?;
++                match lm.mode {
++                    super::int8::LmHeadInt8Mode::W8A16 => {
++                        ops::gemv_i8_w8a16(ctx, &lm.q, &lm.scale, &act, &logits_t, 1.0)?;
++                    }
++                    super::int8::LmHeadInt8Mode::W8A8 => {
++                        ops::gemv_i8_row_channel(ctx, &lm.q, &lm.scale, &act, &logits_t, 1.0)?;
++                    }
++                }
++                if head_timeline {
++                    profiler::timeline_mark(ctx, "lm_head_i8_gemv")?;
++                }
++            } else if lmhead_gemv_enabled() && dtype == DType::BF16 {
+                 let act = last
+                     .as_tensor(Shape::new(vec![1, hidden]), dtype)
+                     .map_err(Error::Cuda)?;
+@@ -1241,6 +1280,7 @@
+                     profiler::timeline_mark(ctx, "lm_head_gemv")?;
+                 }
+             } else {
++                let ow = weight_view(weights.output_weight, ctx.device_id())?;
+                 ops::gemm::write(ctx, dtype, 1, vocab, hidden, 1.0, &last, &ow, 0.0, logits)?;
+                 if head_timeline {
+                     profiler::timeline_mark(ctx, "lm_head_gemm")?;

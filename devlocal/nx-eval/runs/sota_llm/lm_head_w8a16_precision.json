@@ -1,0 +1,20 @@
+{
+  "shape": [
+    130560,
+    2048
+  ],
+  "weight_bf16_mib": 510.0,
+  "weight_int8_mib": 255.0,
+  "scales_f32_mib": 0.498,
+  "net_ram_saved_mib": 254.5,
+  "weight_global_sqnr_db": 39.19,
+  "weight_cosine": 0.99994,
+  "weight_row_sqnr_mean_db": 39.63,
+  "weight_row_sqnr_p10_db": 37.19,
+  "weight_row_sqnr_min_db": 30.24,
+  "logit_sqnr_mean_db": 39.07,
+  "logit_cosine_mean": 0.999938,
+  "logit_max_abs_err_mean": 0.0553,
+  "top1_agreement": "16/16",
+  "top5_recall": "16/16"
+}

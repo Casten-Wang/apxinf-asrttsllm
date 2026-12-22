@@ -1,0 +1,495 @@
+{
+  "label": "asr_sota",
+  "lib_dir": "/home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_sota/lib",
+  "load_ms": 11765.9,
+  "vmhwm_mib": 3170.3,
+  "interleaved_warmup_ms": {
+    "mean": 27.75,
+    "p50": 24.64,
+    "p90": 25.1,
+    "max": 62.69,
+    "min": 24.02
+  },
+  "interleaved_warmup_list": [
+    62.69,
+    24.59,
+    24.71,
+    25.1,
+    24.37,
+    24.02,
+    24.53,
+    24.7,
+    24.08,
+    24.65,
+    24.64,
+    24.92
+  ],
+  "e2e_pattern_ms": {
+    "mean": 149.34,
+    "p50": 143.56,
+    "p90": 181.42,
+    "max": 206.43,
+    "min": 106.67
+  },
+  "e2e_pattern_rtf_mean": 0.0677,
+  "warm_steady_ms": {
+    "mean": 111.14,
+    "p50": 106.37,
+    "p90": 135.52,
+    "max": 146.96,
+    "min": 79.82
+  },
+  "turns": [
+    {
+      "name": "tts_q00.wav",
+      "audio_s": 3.32,
+      "wall_ms": 145.13,
+      "rtf": 0.0437,
+      "rtfx": 22.88,
+      "n_tokens": 9,
+      "token_ids": [
+        109194,
+        100644,
+        100231,
+        85336,
+        102077,
+        111261,
+        101037,
+        11319,
+        151645
+      ],
+      "text": "请问今天适合去公园散步吗？",
+      "stage_ms": 38.04,
+      "decode_ms": 106.47,
+      "total_ms_rust": 144.51,
+      "tpot_ms": 13.31,
+      "mbu_pct_102p4": 87.5
+    },
+    {
+      "name": "tts_q01.wav",
+      "audio_s": 2.6,
+      "wall_ms": 206.43,
+      "rtf": 0.0794,
+      "rtfx": 12.59,
+      "n_tokens": 10,
+      "token_ids": [
+        104169,
+        101914,
+        105663,
+        100231,
+        115273,
+        57553,
+        9370,
+        90286,
+        1773,
+        151645
+      ],
+      "text": "给我推荐一本适合睡前读的书。",
+      "stage_ms": 81.27,
+      "decode_ms": 124.68,
+      "total_ms_rust": 205.94,
+      "tpot_ms": 13.85,
+      "mbu_pct_102p4": 84.0
+    },
+    {
+      "name": "tts_q02.wav",
+      "audio_s": 1.32,
+      "wall_ms": 160.23,
+      "rtf": 0.1214,
+      "rtfx": 8.24,
+      "n_tokens": 7,
+      "token_ids": [
+        14777,
+        20929,
+        14777,
+        107106,
+        99195,
+        11319,
+        151645
+      ],
+      "text": "一加一等于几？",
+      "stage_ms": 78.48,
+      "decode_ms": 81.27,
+      "total_ms_rust": 159.75,
+      "tpot_ms": 13.54,
+      "mbu_pct_102p4": 85.9
+    },
+    {
+      "name": "tts_q03.wav",
+      "audio_s": 2.32,
+      "wall_ms": 141.72,
+      "rtf": 0.0611,
+      "rtfx": 16.37,
+      "n_tokens": 6,
+      "token_ids": [
+        104130,
+        104139,
+        108257,
+        103958,
+        11319,
+        151645
+      ],
+      "text": "杭州有什么好玩的地方？",
+      "stage_ms": 74.69,
+      "decode_ms": 66.54,
+      "total_ms_rust": 141.23,
+      "tpot_ms": 13.31,
+      "mbu_pct_102p4": 87.5
+    },
+    {
+      "name": "tts_q04.wav",
+      "audio_s": 1.32,
+      "wall_ms": 117.93,
+      "rtf": 0.0893,
+      "rtfx": 11.19,
+      "n_tokens": 8,
+      "token_ids": [
+        99494,
+        101901,
+        100425,
+        18947,
+        52801,
+        99353,
+        11319,
+        151645
+      ],
+      "text": "怎么才能睡个好觉？",
+      "stage_ms": 24.65,
+      "decode_ms": 92.84,
+      "total_ms_rust": 117.49,
+      "tpot_ms": 13.26,
+      "mbu_pct_102p4": 87.8
+    },
+    {
+      "name": "tts_q05.wav",
+      "audio_s": 1.88,
+      "wall_ms": 181.42,
+      "rtf": 0.0965,
+      "rtfx": 10.36,
+      "n_tokens": 9,
+      "token_ids": [
+        99526,
+        46944,
+        99165,
+        99534,
+        9370,
+        109959,
+        100003,
+        1773,
+        151645
+      ],
+      "text": "讲一个很短的笑话吧。",
+      "stage_ms": 74.85,
+      "decode_ms": 106.06,
+      "total_ms_rust": 180.92,
+      "tpot_ms": 13.26,
+      "mbu_pct_102p4": 87.8
+    },
+    {
+      "name": "tts_q06.wav",
+      "audio_s": 2.76,
+      "wall_ms": 142.0,
+      "rtf": 0.0514,
+      "rtfx": 19.44,
+      "n_tokens": 6,
+      "token_ids": [
+        11622,
+        105321,
+        109432,
+        107828,
+        1773,
+        151645
+      ],
+      "text": "用一句话介绍一下你自己。",
+      "stage_ms": 74.35,
+      "decode_ms": 67.16,
+      "total_ms_rust": 141.51,
+      "tpot_ms": 13.43,
+      "mbu_pct_102p4": 86.7
+    },
+    {
+      "name": "tts_q07.wav",
+      "audio_s": 3.12,
+      "wall_ms": 141.28,
+      "rtf": 0.0453,
+      "rtfx": 22.08,
+      "n_tokens": 6,
+      "token_ids": [
+        104797,
+        114725,
+        104618,
+        106784,
+        11319,
+        151645
+      ],
+      "text": "夏天吃什么水果比较好？",
+      "stage_ms": 74.1,
+      "decode_ms": 66.69,
+      "total_ms_rust": 140.79,
+      "tpot_ms": 13.34,
+      "mbu_pct_102p4": 87.3
+    },
+    {
+      "name": "tts_q08.wav",
+      "audio_s": 2.52,
+      "wall_ms": 152.12,
+      "rtf": 0.0604,
+      "rtfx": 16.57,
+      "n_tokens": 7,
+      "token_ids": [
+        100134,
+        104105,
+        104139,
+        52801,
+        39907,
+        11319,
+        151645
+      ],
+      "text": "学习英语有什么好方法？",
+      "stage_ms": 72.12,
+      "decode_ms": 79.57,
+      "total_ms_rust": 151.69,
+      "tpot_ms": 13.26,
+      "mbu_pct_102p4": 87.8
+    },
+    {
+      "name": "tts_q09.wav",
+      "audio_s": 2.32,
+      "wall_ms": 106.67,
+      "rtf": 0.046,
+      "rtfx": 21.75,
+      "n_tokens": 7,
+      "token_ids": [
+        105648,
+        105904,
+        73670,
+        99190,
+        109565,
+        11319,
+        151645
+      ],
+      "text": "周末在家可以做些什么？",
+      "stage_ms": 26.26,
+      "decode_ms": 79.98,
+      "total_ms_rust": 106.24,
+      "tpot_ms": 13.33,
+      "mbu_pct_102p4": 87.3
+    },
+    {
+      "name": "tts_q10.wav",
+      "audio_s": 3.04,
+      "wall_ms": 169.65,
+      "rtf": 0.0558,
+      "rtfx": 17.92,
+      "n_tokens": 8,
+      "token_ids": [
+        105189,
+        35946,
+        56007,
+        111597,
+        86119,
+        102021,
+        11319,
+        151645
+      ],
+      "text": "刚才我问的第一个问题是什么？",
+      "stage_ms": 76.32,
+      "decode_ms": 92.84,
+      "total_ms_rust": 169.15,
+      "tpot_ms": 13.26,
+      "mbu_pct_102p4": 87.8
+    },
+    {
+      "name": "tts_q11.wav",
+      "audio_s": 2.04,
+      "wall_ms": 127.55,
+      "rtf": 0.0625,
+      "rtfx": 15.99,
+      "n_tokens": 5,
+      "token_ids": [
+        116642,
+        3837,
+        111811,
+        1773,
+        151645
+      ],
+      "text": "谢谢你，再见。",
+      "stage_ms": 73.99,
+      "decode_ms": 53.11,
+      "total_ms_rust": 127.1,
+      "tpot_ms": 13.28,
+      "mbu_pct_102p4": 87.7
+    }
+  ],
+  "warm_repeats": [
+    {
+      "name": "tts_q00.wav",
+      "audio_s": 3.32,
+      "ms_list": [
+        135.87,
+        135.44,
+        135.52
+      ],
+      "med_ms": 135.52
+    },
+    {
+      "name": "tts_q01.wav",
+      "audio_s": 2.6,
+      "ms_list": [
+        147.87,
+        146.96,
+        146.24
+      ],
+      "med_ms": 146.96
+    },
+    {
+      "name": "tts_q02.wav",
+      "audio_s": 1.32,
+      "ms_list": [
+        105.62,
+        105.95,
+        105.08
+      ],
+      "med_ms": 105.62
+    },
+    {
+      "name": "tts_q03.wav",
+      "audio_s": 2.32,
+      "ms_list": [
+        92.95,
+        92.84,
+        93.5
+      ],
+      "med_ms": 92.95
+    },
+    {
+      "name": "tts_q04.wav",
+      "audio_s": 1.32,
+      "ms_list": [
+        119.42,
+        119.28,
+        117.99
+      ],
+      "med_ms": 119.28
+    },
+    {
+      "name": "tts_q05.wav",
+      "audio_s": 1.88,
+      "ms_list": [
+        132.21,
+        132.24,
+        131.67
+      ],
+      "med_ms": 132.21
+    },
+    {
+      "name": "tts_q06.wav",
+      "audio_s": 2.76,
+      "ms_list": [
+        93.27,
+        93.13,
+        93.16
+      ],
+      "med_ms": 93.16
+    },
+    {
+      "name": "tts_q07.wav",
+      "audio_s": 3.12,
+      "ms_list": [
+        94.59,
+        94.23,
+        94.17
+      ],
+      "med_ms": 94.23
+    },
+    {
+      "name": "tts_q08.wav",
+      "audio_s": 2.52,
+      "ms_list": [
+        106.36,
+        106.27,
+        106.56
+      ],
+      "med_ms": 106.36
+    },
+    {
+      "name": "tts_q09.wav",
+      "audio_s": 2.32,
+      "ms_list": [
+        106.82,
+        106.15,
+        106.38
+      ],
+      "med_ms": 106.38
+    },
+    {
+      "name": "tts_q10.wav",
+      "audio_s": 3.04,
+      "ms_list": [
+        120.64,
+        121.18,
+        121.82
+      ],
+      "med_ms": 121.18
+    },
+    {
+      "name": "tts_q11.wav",
+      "audio_s": 2.04,
+      "ms_list": [
+        79.51,
+        80.25,
+        79.82
+      ],
+      "med_ms": 79.82
+    }
+  ],
+  "duration_sweep": [
+    {
+      "dur_s": 1.0,
+      "med_ms": 51.1,
+      "rtf": 0.0511,
+      "rtfx": 19.57,
+      "n_tokens": 3
+    },
+    {
+      "dur_s": 2.0,
+      "med_ms": 93.06,
+      "rtf": 0.0465,
+      "rtfx": 21.49,
+      "n_tokens": 6
+    },
+    {
+      "dur_s": 3.0,
+      "med_ms": 133.17,
+      "rtf": 0.0444,
+      "rtfx": 22.53,
+      "n_tokens": 9
+    },
+    {
+      "dur_s": 5.0,
+      "med_ms": 223.97,
+      "rtf": 0.0448,
+      "rtfx": 22.32,
+      "n_tokens": 15
+    },
+    {
+      "dur_s": 10.0,
+      "med_ms": 472.99,
+      "rtf": 0.0473,
+      "rtfx": 21.14,
+      "n_tokens": 32
+    },
+    {
+      "dur_s": 30.0,
+      "med_ms": 1208.79,
+      "rtf": 0.0403,
+      "rtfx": 24.82,
+      "n_tokens": 80
+    }
+  ],
+  "e2e_stage_mean_ms": 64.09,
+  "e2e_decode_mean_ms": 84.77,
+  "decode_tpot_mean_ms": 13.37,
+  "decode_bw_gbs": 89.15,
+  "decode_mbu_pct_102p4": 87.1
+}

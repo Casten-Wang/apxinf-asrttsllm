@@ -1,4 +1,4 @@
-# Sync Notes (2026-12-22, updated with Round 4 Final Joint81)
+# Sync Notes (2026-12-22, updated with 第四轮优化 Round4 SOTA)
 
 This private repository consolidates the **ApxInf ASR/TTS/LLM voice pipeline**
 source snapshot, maintained reports, and targeted NX evaluation evidence.
@@ -17,7 +17,11 @@ source snapshot, maintained reports, and targeted NX evaluation evidence.
 - Full tracked ApxInf source tree from the commit above (`crates/`, `python/`,
   `scripts/`, `doc/`, `tests/`, `configs/`, etc.).
 - `docs/`: maintained voice-pipeline reports, including:
-  - `REPORT-2026-1222-NX-FEISHU12-J81.md` (Round 4 final Joint81: conventional TTFA 709.5/971.5 ms, 0/0 stalls, 4.16 s total synth, ASR 210.7 ms / 149.8 ms isolated warm, LLM TTFT 48.6 ms kv 11/11, 3.24 GiB MemAvail, 33/33 native+gateway TTS complete, max_pad_jmp=0 int16, precision & Orin NX roofline audit)
+  - `REPORT-2026-1222-NX-R4-E2E-FINAL.md` (**第四轮优化 / Round4 final**: conventional TTFA **648.8/823.6 ms** (`r4c`: **641.5/826.0 ms**), 0/0 stalls, 3.67 s total synth, ASR 192.0/186.7 ms, LLM TTFT 54.2/53.8 ms (kv 10/11 hit mean 44.8/45.4 ms), 3.65/3.69 GiB MemAvail, 31/31 native+gateway TTS complete, clips=0, actual zero-run padjmp=2, dF0max=40.5 Hz, 12/12 byte-identical WAVs across `r4b`/`r4c`, 12/12 direct ear-listening verified, zero 4-bit, 100% LLM-only)
+  - `REPORT-2026-1222-NX-R4-ASR-SOTA.md` (`Qwen3-ASR-0.6B` 100% BF16, 12/12 exact parity `CER=0.0000`, interleaved `/warmup_stage` 66.48 → 27.75 ms, 89.15 GB/s = 87.1% of 102.4 GB/s)
+  - `REPORT-2026-1222-NX-R4-LLM-SOTA.md` (`MiniCPM5-2B-int8` opt-in `lm_head` W8A16 `-254.5 MiB`, SQNR 39.19 dB, 38.60 tok/s `+6.0%`, 84.9% of 102.4 GB/s)
+  - `REPORT-2026-1222-NX-R4-TTS-SOTA.md` (`Qwen3-TTS-12Hz-1.7B` `vp_f02_nat` + deterministic Predictor argmax + opt-in 5L W8A16, `CER=0.0000`, Pred 30.84 → 26.49 ms/f `-14.1%`, RTF 0.6632)
+  - `REPORT-2026-1222-NX-FEISHU12-J81.md` (prior Round 4 candidate Joint81: conventional TTFA 709.5/971.5 ms, 0/0 stalls, 4.16 s total synth, ASR 210.7 ms, LLM TTFT 48.6 ms kv 11/11, 3.24 GiB MemAvail)
   - `REPORT-2026-1222-NX-FEISHU12-J79.md` (prior Round 3 final Joint79 candidate: natural clause/punctuation fix, zero playout stalls, LLM-only and TTS precision evidence)
   - `REPORT-2026-1221-NX-FEISHU12-J77.md` (prior Joint77 final-candidate report)
   - `REPORT-2026-1221-NX-FEISHU12-ABC.md` (updated with Joint77/Joint79 pointers and numbers)
@@ -25,11 +29,15 @@ source snapshot, maintained reports, and targeted NX evaluation evidence.
   - `REPORT-2026-1218-NX-tts-single-model.md` and related reports/diagrams/patches
   - `docs/workspace/`: earlier handover/ledger notes and small ASR probe artifacts
 - `devlocal/nx-eval/`: maintained eval configs, scripts, apps (including
-  `Joint65`–`Joint81`; final `J81.json` / `apps/Joint81`), `inputs12`,
-  `catalog12.json`, `final77/test_j77.py`–`final81/{test_j81,parity_gate,analyze_j81}.py`,
-  `asr/{build_r4.sh,asr_r4.patch}`, `tts/{build_r4.sh,tts_r4.patch}`,
-  `build_r4.log`, `parity_gate_r4.log`, `parity_gate_tts_r4.log`,
+  `Joint65`–`Joint81` and final **`Round4` / `R4.json`**), `inputs12`,
+  `catalog12.json`, `final77/test_j77.py`–`final81/{test_j81,test_r4,parity_gate,analyze_j81}.py`,
+  `asr/{build_r4.sh,asr_r4.patch,build_sota.sh,bench_asr_sota.py,asr_sota.patch}`,
+  `llm/{build_sota.sh,bench_llm_sota.py,bench_llm_voice_kv.py,eval_lmhead_w8a16_precision.py,llm_sota.patch}`,
+  `tts/{build_r4.sh,tts_r4.patch,build_sota.sh,bench_tts_sota.py,audit_voice_quality.py,tts_sota.patch,vp_f02_nat/}`,
+  `listen_r4_sota.html`, `build_r4.log`, `parity_gate_r4.log`, `parity_gate_tts_r4.log`,
   `check_llm_only.py`, and selected evidence:
+  - **`runs/sota_asr`, `runs/sota_llm`, `runs/sota_tts`** (single-model SOTA benchmarks & WAV evidence)
+  - **`runs/r4b`** (**第四轮优化 final primary**, incl. stitched `r4b_full_conversation.wav` / `r4b_replies_only.wav`), **`runs/r4c`** (repeatability, 12/12 byte-identical WAVs), **`runs/r4barge`** (10-case interrupt regression)
   - `runs/t12-orig3`, `runs/t12-r2`, `runs/t12-j65`, `runs/t12-j66`, `runs/t12-j67`, `runs/t12-j74`
   - `runs/j77b`, `runs/j77c`, `runs/j77d` (prior final), `runs/j77barge` (interrupt regression)
   - `runs/j78d` (intermediate), `runs/j79a`, `runs/j79b`, `runs/j79c` (prior natural baseline), `runs/j79barge` (interrupt regression)
