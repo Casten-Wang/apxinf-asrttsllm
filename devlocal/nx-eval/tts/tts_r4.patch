@@ -1,0 +1,39 @@
+--- /tmp/tts_r4_mod.rs.orig	2026-12-21 20:44:53.582369177 +0800
++++ /home/wwxq/apxopt/src/tts/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_tts/model_runner/mod.rs	2026-12-22 16:17:09.975060752 +0800
+@@ -141,6 +141,27 @@
+     })
+ }
+ 
++/// Per-request emit-window schedule override (`APXINF_QWEN3TTS_REQ_WINDOW_SCHEDULE`).
++/// Set to `"default"` or empty to force the legacy byte-exact first-window +
++/// doubling schedule for this request (e.g. follow-up clauses). When unset,
++/// falls back to process-wide `window_schedule()`.
++fn effective_window_schedule() -> Vec<usize> {
++    if let Ok(spec) = std::env::var("APXINF_QWEN3TTS_REQ_WINDOW_SCHEDULE") {
++        let trimmed = spec.trim();
++        if trimmed.is_empty() || trimmed.eq_ignore_ascii_case("default") {
++            return Vec::new();
++        }
++        let cap = max_emit_window();
++        return trimmed
++            .split(',')
++            .filter_map(|part| part.trim().parse::<usize>().ok())
++            .filter(|frames| *frames > 0)
++            .map(|frames| frames.min(cap))
++            .collect();
++    }
++    window_schedule().to_vec()
++}
++
+ fn timing_enabled() -> bool {
+     std::env::var_os("APXINF_QWEN3TTS_TIMING").is_some()
+ }
+@@ -269,7 +290,7 @@
+         let overlap_horizon = codec_overlap_horizon();
+         // Clamp the very first window too: a large APXINF_QWEN3TTS_STREAM_FRAMES
+         // would otherwise pick a bucket above the configured cap.
+-        let window_plan = window_schedule();
++        let window_plan = effective_window_schedule();
+         let mut schedule_idx = 0usize;
+         let mut emit_window = window_plan
+             .first()

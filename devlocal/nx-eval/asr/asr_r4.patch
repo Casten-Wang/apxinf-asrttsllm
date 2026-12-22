@@ -1,0 +1,127 @@
+--- /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_tied/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_asr/model/mod.rs	2026-12-18 21:42:52.647040637 +0800
++++ /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_asr/model/mod.rs	2026-12-22 15:56:44.508831871 +0800
+@@ -1,11 +1,11 @@
+ //! qwen3-asr model runtime: waveform -> mel -> audio tower -> Qwen3 decode,
+ //! and the eager stage orchestration shared by both decode strategies.
+ 
+-use std::cell::RefCell;
++use std::cell::{Cell, RefCell};
+ use std::path::Path;
+ use std::sync::Arc;
+ 
+-use apxinf_core::{Device, Error, Result, Shape, Tensor};
++use apxinf_core::{DType, Device, Error, Result, Shape, Tensor};
+ 
+ use crate::asr_trait::{AsrStopReason, AsrTranscription};
+ use crate::cuda_qwen3_asr::config::*;
+@@ -67,6 +67,11 @@
+     /// transcriptions; a fresh per-call allocation would miss the cache and
+     /// abort the stage session's replay.
+     mel: RefCell<Tensor>,
++    /// Persistent host zero-padded 30 s waveform buffer + dirty tail watermark.
++    wave_host: RefCell<Vec<f32>>,
++    wave_dirty: Cell<usize>,
++    /// Persistent `[SAMPLES]` F32 device waveform buffer (fixed pointer across calls).
++    wave_dev: Tensor,
+     /// Frontend + audio tower + prefill session, see [`StageSession`].
+     stage: RefCell<Option<StageSession>>,
+ }
+@@ -99,6 +104,7 @@
+             Shape::new(vec![FRAMES, MEL_BINS]),
+             DTYPE,
+         )?);
++        let wave_dev = ctx.allocate_output(Shape::new(vec![SAMPLES]), DType::F32)?;
+         Ok(Self {
+             ctx: Arc::new(ctx),
+             frontend,
+@@ -106,6 +112,9 @@
+             decode_state,
+             encode_ws: RefCell::new(None),
+             mel,
++            wave_host: RefCell::new(vec![0.0f32; SAMPLES]),
++            wave_dirty: Cell::new(SAMPLES),
++            wave_dev,
+             stage: RefCell::new(None),
+         })
+     }
+@@ -139,14 +148,21 @@
+             )));
+         }
+ 
+-        // Canonical window: zero-pad to 30 s on the host, upload once.
+-        let mut wave = vec![0.0f32; SAMPLES];
+-        wave[..samples].copy_from_slice(&waveform[..samples]);
+-        let host = Tensor::from_f32(vec![SAMPLES], &wave)?;
+-        // Stream-ordered upload: the frontend launches on the context's
+-        // non-blocking stream, which a legacy default-stream copy is not
+-        // ordered against.
+-        let wave_dev = apxinf_cuda_new::transfers::to_cuda_on(&self.ctx, &host)?;
++        // Canonical window: reuse persistent 30 s host/device waveform buffers.
++        // Zero only the dirty tail left by the previous longer utterance.
++        {
++            let mut wh = self.wave_host.borrow_mut();
++            wh[..samples].copy_from_slice(&waveform[..samples]);
++            let clear_end = self.wave_dirty.get().max(samples).min(SAMPLES);
++            if samples < clear_end {
++                wh[samples..clear_end].fill(0.0);
++            }
++            self.wave_dirty.set(samples);
++            let host = Tensor::from_f32(vec![SAMPLES], &wh)?;
++            // Stream-ordered upload into fixed device address.
++            apxinf_cuda_new::transfers::copy_cpu_to_cuda_on(&self.ctx, &host, &self.wave_dev)?;
++        }
++        let wave_dev = &self.wave_dev;
+         if wave_dev.device() != Device::Cuda(self.ctx.device_id()) {
+             return Err(Error::Other("qwen3-asr waveform upload failed".into()));
+         }
+@@ -192,25 +208,31 @@
+         // traversal for real, so only the miss case runs the stage once.
+         let (first_token, prompt_len) = {
+             let mut slot = self.stage.borrow_mut();
+-            let reuse = matches!(slot.as_ref(), Some(existing) if existing.valid_frames == valid);
+-            if reuse {
+-                let session = slot
+-                    .as_ref()
+-                    .map(|existing| existing.session.clone())
+-                    .ok_or_else(|| Error::Other("qwen3-asr stage session disappeared".into()))?;
+-                session.run(|| self.run_stage(&wave_dev, valid, &suffix))?
+-            } else {
+-                *slot = None;
+-                let session = ExecutionSession::with_capacity(
+-                    STAGE_WORKSPACE_BYTES,
+-                    self.ctx.device_id(),
+-                )?;
+-                let prepared = session.prepare(|| self.run_stage(&wave_dev, valid, &suffix))?;
+-                *slot = Some(StageSession {
+-                    valid_frames: valid,
+-                    session,
+-                });
+-                prepared
++            match slot.as_mut() {
++                Some(existing) if existing.valid_frames == valid => {
++                    let session = existing.session.clone();
++                    session.run(|| self.run_stage(wave_dev, valid, &suffix))?
++                }
++                Some(existing) => {
++                    // Reuse the existing ExecutionSession so ProviderWorkspace
++                    // and cached Conv2d/GEMM/Attention plans survive variable lengths.
++                    let session = existing.session.clone();
++                    let prepared = session.prepare(|| self.run_stage(wave_dev, valid, &suffix))?;
++                    existing.valid_frames = valid;
++                    prepared
++                }
++                None => {
++                    let session = ExecutionSession::with_capacity(
++                        STAGE_WORKSPACE_BYTES,
++                        self.ctx.device_id(),
++                    )?;
++                    let prepared = session.prepare(|| self.run_stage(wave_dev, valid, &suffix))?;
++                    *slot = Some(StageSession {
++                        valid_frames: valid,
++                        session,
++                    });
++                    prepared
++                }
+             }
+         };
+         let t_stage = t0.elapsed();

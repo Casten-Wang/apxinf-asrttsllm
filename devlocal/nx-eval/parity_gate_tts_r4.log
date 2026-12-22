@@ -1,0 +1,47 @@
+===== [START] 2026-12-22T08:20:42Z (epoch 1797927642) =====
+  uptime:  16:20:42 up 5 days,  5:26,  0 users,  load average: 0.91, 1.54, 1.47
+  loadavg: 0.91 1.54 1.47 3/375 569364
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2820        5266         131        7557       12253
+    交换：       7821         259        7562
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=306000000 gpu_temp_mC=62656 tj_temp_mC=65531 cpu_temp_mC=65531
+  tegrastats: 12-22-2026 16:20:43 RAM 3031/15644MB (lfb 135x4MB) SWAP 259/7822MB (cached 1MB) CPU [5%@1984,1%@1984,0%@1984,0%@1984,0%@729,13%@729,0%@729,1%@729] GR3D_FREQ 0% cv0@59.812C cpu@64.343C soc2@58.531C soc0@61.062C cv1@60.937C gpu@62.625C tj@64.343C soc1@60.031C cv2@56.781C VDD_IN 5856mW/6240mW VDD_CPU_GPU_CV 1078mW/1386mW VDD_SOC 1541mW/1540mW
+[qwen3-tts] INT8 talker projections: 196 channel-scale vectors from /home/wwxq/models/Qwen3-TTS-12Hz-1.7B-int8/model.scales.safetensors (2.335997ms)
+[switches] qkv_pack=0 qk_pack=0 qk_norm_rope=1 qk_rope_pair=1 loaded_bytes=2426360320 loaded_tensors=371
+[qwen3-tts] talker weights loaded: 2426360320 bytes, 371 tensors (consumed 404 HF keys, skipped 76)
+[qwen3-tts] pre-uploaded 371 weights
+[qwen3-tts] INT8: 168 projections, 0 on the canonical layout (extra packed device copy)
+[qwen3-tts] code2wav weights loaded: 228056450 bytes in 253 tensors (269 HF keys consumed, 2 skipped)
+[qwen3-tts] voice pack: /home/wwxq/.nx16g/vp_17 (fixed_zh, 67 reference frames)
+[qwen3-tts] prefill graph bucket=112 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] predictor graph captured: 734 nodes, workspace 0/4194304 bytes (0%)
+[qwen3-tts] predictor first frame (sampled): [698, 666, 183, 1913, 729, 151, 55, 1106, 1124, 156, 870, 108, 1125, 815, 761]
+[qwen3-tts] codec graph 4 frames captured: 267 nodes, workspace 47795968/394264576 bytes
+[qwen3-tts] codec graph 16 frames captured: 265 nodes, workspace 190441216/394264576 bytes
+[qwen3-tts] codec graph 28 frames captured: 249 nodes, workspace 333086464/394264576 bytes
+[tts_r4] loaded in 14.06s
+[tts_r4 sch5] idx= 0 complete=True exact_sha=True chunks0..4=[(68.6, 80), (124.3, 160), (179.9, 240), (235.4, 320), (350.0, 480)] wall=762.2ms
+[tts_r4 sch5] idx= 1 complete=True exact_sha=True chunks0..4=[(67.1, 80), (122.8, 160), (178.4, 240), (234.0, 320), (348.6, 480)] wall=1273.6ms
+[tts_r4 sch5] idx=12 complete=True exact_sha=True chunks0..4=[(67.7, 80), (123.3, 160), (179.1, 240), (234.9, 320), (349.6, 480)] wall=978.7ms
+[tts_r4 sch5] idx=26 complete=True exact_sha=True chunks0..4=[(67.2, 80), (123.0, 160), (178.6, 240), (234.1, 320), (348.9, 480)] wall=1149.5ms
+[tts_r4 sch5] idx=29 complete=True exact_sha=True chunks0..4=[(68.6, 80), (124.9, 160), (180.6, 240), (236.3, 320), (350.9, 480)] wall=2311.4ms
+[tts_r4 sch5] exact_sha=5/5
+[tts_r4 default] idx= 0 complete=True exact_sha=True chunks0..4=[(67.2, 80), (170.6, 240), (333.4, 480), (496.0, 720), (658.8, 960)] wall=742.9ms
+[tts_r4 default] idx= 1 complete=True exact_sha=True chunks0..4=[(67.2, 80), (170.6, 240), (333.1, 480), (495.7, 720), (658.1, 960)] wall=1256.1ms
+[tts_r4 default] idx=12 complete=True exact_sha=True chunks0..4=[(66.9, 80), (170.3, 240), (332.9, 480), (495.3, 720), (658.0, 960)] wall=961.0ms
+[tts_r4 default] idx=26 complete=True exact_sha=True chunks0..4=[(67.2, 80), (170.5, 240), (332.8, 480), (495.0, 720), (657.2, 960)] wall=1132.8ms
+[tts_r4 default] idx=29 complete=True exact_sha=True chunks0..4=[(66.5, 80), (170.6, 240), (332.9, 480), (495.6, 720), (658.0, 960)] wall=2289.8ms
+[tts_r4 default] exact_sha=5/5
+===== [END] 2026-12-22T08:21:11Z (epoch 1797927671) =====
+  uptime:  16:21:11 up 5 days,  5:26,  0 users,  load average: 0.72, 1.44, 1.44
+  loadavg: 0.72 1.44 1.44 1/378 569423
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2820        5415         131        7408       12408
+    交换：       7821         259        7562
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=510000000 gpu_temp_mC=67375 tj_temp_mC=69593 cpu_temp_mC=69593
+  tegrastats: 12-22-2026 16:21:12 RAM 3029/15644MB (lfb 148x4MB) SWAP 259/7822MB (cached 1MB) CPU [3%@729,0%@729,1%@729,1%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@63.218C cpu@68.156C soc2@61.937C soc0@64.562C cv1@64.375C gpu@66.312C tj@68.156C soc1@63.031C cv2@60.156C VDD_IN 7083mW/7771mW VDD_CPU_GPU_CV 1077mW/1538mW VDD_SOC 2617mW/2770mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261222T082042Z_569355.log 2026-12-22T08:21:12Z =====

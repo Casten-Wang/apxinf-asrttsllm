@@ -1,0 +1,43 @@
+===== [START] 2026-12-22T08:45:57Z (epoch 1797929157) =====
+  uptime:  16:45:57 up 5 days,  5:51,  0 users,  load average: 0.47, 0.60, 0.72
+  loadavg: 0.47 0.60 0.72 2/375 571914
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2758        9574         124        3310       12371
+    交换：       7821         354        7467
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=65687 tj_temp_mC=68687 cpu_temp_mC=68812
+  tegrastats: 12-22-2026 16:45:58 RAM 2864/15644MB (lfb 310x4MB) SWAP 355/7822MB (cached 1MB) CPU [0%@729,0%@729,26%@729,1%@729,0%@729,0%@729,1%@729,0%@729] GR3D_FREQ 0% cv0@62.937C cpu@67.531C soc2@61.625C soc0@64.218C cv1@64.031C gpu@65.593C tj@67.531C soc1@63.093C cv2@59.906C VDD_IN 6010mW/6316mW VDD_CPU_GPU_CV 1078mW/1386mW VDD_SOC 1541mW/1540mW
+llm before MiB 12365
+llm ready 12.88 MiB 10760
+tts before MiB 10760
+tts ready 20.22 MiB 5862
+asr before MiB 5862
+asr ready 16.27 MiB 3676
+gw before MiB 3676
+gw ready 1.13 MiB 3620
+RUN voice12.py turns12
+turns12_q00 366.17 0 48 None None
+turns12_q01 502.3 0 26 None None
+turns12_q02 445.2 0 17 None None
+turns12_q03 423.17 0 24 None None
+turns12_q04 734.28 0 39 None None
+turns12_q05 572.75 0 18 None None
+turns12_q06 335.25 0 45 None None
+turns12_q07 247.1 0 23 None None
+turns12_q08 407.0 0 23 None None
+turns12_q09 673.76 0 31 None None
+turns12_q10 791.48 0 24 None None
+turns12_q11 106.0 0 7 None None
+min MiB 3313 reaped ['llm', 'tts', 'asr', 'gw', 'probe']
+===== [END] 2026-12-22T08:48:21Z (epoch 1797929301) =====
+  uptime:  16:48:21 up 5 days,  5:54,  0 users,  load average: 0.39, 0.59, 0.71
+  loadavg: 0.39 0.59 0.71 2/378 572100
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2758        9663         123        3221       12373
+    交换：       7821         371        7450
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=69187 tj_temp_mC=71937 cpu_temp_mC=71937
+  tegrastats: 12-22-2026 16:48:23 RAM 2867/15644MB (lfb 312x4MB) SWAP 371/7822MB (cached 1MB) CPU [1%@729,1%@729,20%@729,0%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@66.156C cpu@70.375C soc2@64.531C soc0@67.218C cv1@67.062C gpu@68.812C tj@70.375C soc1@66C cv2@62.812C VDD_IN 6010mW/6470mW VDD_CPU_GPU_CV 1079mW/1464mW VDD_SOC 1695mW/1694mW
+===== [EXIT] exit_code=0 log=/home/wwxq/apxopt/logs/nx_locked_20261222T084557Z_571905.log 2026-12-22T08:48:23Z =====

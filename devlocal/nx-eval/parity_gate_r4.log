@@ -1,0 +1,65 @@
+===== [START] 2026-12-22T08:19:39Z (epoch 1797927579) =====
+  uptime:  16:19:39 up 5 days,  5:25,  0 users,  load average: 1.39, 1.72, 1.52
+  loadavg: 1.39 1.72 1.52 1/372 569197
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643         865        8696         131        6081       14363
+    交换：       7821         259        7562
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=306000000 gpu_temp_mC=61468 tj_temp_mC=63531 cpu_temp_mC=63718
+  tegrastats: 12-22-2026 16:19:40 RAM 1072/15644MB (lfb 194x4MB) SWAP 259/7822MB (cached 1MB) CPU [1%@729,0%@729,0%@729,1%@729,0%@729,0%@729,0%@729,1%@729] GR3D_FREQ 0% cv0@58.531C cpu@63.031C soc2@57.156C soc0@59.875C cv1@59.625C gpu@61.25C tj@63.031C soc1@58.906C cv2@55.593C VDD_IN 5548mW/5625mW VDD_CPU_GPU_CV 770mW/847mW VDD_SOC 1541mW/1541mW
+ASR tied embedding verified, packed=true
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[asr_r4] loaded in 16.59s
+[asr_r4 p1] exact=12/12 mean_ms=172.8
+[asr_r4 p2] q00  174.5ms ok=True got='请问今天适合去公园散步吗？'
+[asr_r4 p2] q01  185.6ms ok=True got='给我推荐一本适合睡前读的书。'
+[asr_r4 p2] q02  143.4ms ok=True got='一加一等于几？'
+[asr_r4 p2] q03  132.2ms ok=True got='杭州有什么好玩的地方？'
+[asr_r4 p2] q04  156.1ms ok=True got='怎么才能睡个好觉？'
+[asr_r4 p2] q05  171.4ms ok=True got='讲一个很短的笑话吧。'
+[asr_r4 p2] q06  132.6ms ok=True got='用一句话介绍一下你自己。'
+[asr_r4 p2] q07  133.7ms ok=True got='夏天吃什么水果比较好？'
+[asr_r4 p2] q08  144.8ms ok=True got='学习英语有什么好方法？'
+[asr_r4 p2] q09  145.1ms ok=True got='周末在家可以做些什么？'
+[asr_r4 p2] q10  159.5ms ok=True got='刚才我问的第一个问题是什么？'
+[asr_r4 p2] q11  119.3ms ok=True got='谢谢你，再见。'
+[asr_r4 p2] exact=12/12 mean_ms=149.8
+[qwen3-tts] INT8 talker projections: 196 channel-scale vectors from /home/wwxq/models/Qwen3-TTS-12Hz-1.7B-int8/model.scales.safetensors (2.292763ms)
+[switches] qkv_pack=0 qk_pack=0 qk_norm_rope=1 qk_rope_pair=1 loaded_bytes=2426360320 loaded_tensors=371
+[qwen3-tts] talker weights loaded: 2426360320 bytes, 371 tensors (consumed 404 HF keys, skipped 76)
+[qwen3-tts] pre-uploaded 371 weights
+[qwen3-tts] INT8: 168 projections, 0 on the canonical layout (extra packed device copy)
+[qwen3-tts] code2wav weights loaded: 228056450 bytes in 253 tensors (269 HF keys consumed, 2 skipped)
+[qwen3-tts] voice pack: /home/wwxq/models/Qwen3-TTS-12Hz-1.7B-int8/voicepack/fixed_zh (fixed_zh, 67 reference frames)
+[qwen3-tts] prefill graph bucket=128 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] predictor graph captured: 734 nodes, workspace 0/4194304 bytes (0%)
+[qwen3-tts] predictor first frame (sampled): [698, 479, 193, 59, 729, 1047, 59, 1863, 1003, 704, 1916, 1584, 1017, 1805, 1231]
+[qwen3-tts] codec graph 16 frames captured: 265 nodes, workspace 190441216/645922816 bytes
+[qwen3-tts] codec graph 48 frames captured: 249 nodes, workspace 570828544/645922816 bytes
+[tts_r4] loaded in 14.45s
+[qwen3-tts] codec graph 4 frames captured: 267 nodes, workspace 47795968/645922816 bytes
+[tts_r4 sch5] idx= 0 complete=True exact_sha=False chunks0..4=[(461.6, 80), (518.8, 160), (574.8, 240), (631.2, 320), (747.3, 480)] wall=1190.4ms
+[tts_r4 sch5] idx= 1 complete=True exact_sha=False chunks0..4=[(68.9, 80), (125.0, 160), (181.3, 240), (237.2, 320), (352.7, 480)] wall=1280.5ms
+[tts_r4 sch5] idx=12 complete=True exact_sha=False chunks0..4=[(68.4, 80), (124.7, 160), (181.0, 240), (237.3, 320), (353.1, 480)] wall=990.2ms
+[tts_r4 sch5] idx=26 complete=True exact_sha=False chunks0..4=[(68.3, 80), (124.6, 160), (180.6, 240), (236.6, 320), (352.3, 480)] wall=992.3ms
+[tts_r4 sch5] idx=29 complete=True exact_sha=False chunks0..4=[(68.3, 80), (124.2, 160), (180.0, 240), (235.9, 320), (351.0, 480)] wall=2541.8ms
+[tts_r4 sch5] exact_sha=0/5
+Traceback (most recent call last):
+  File "/home/wwxq/apxopt/results/nx_eval_953de4/final81/parity_gate.py", line 121, in <module>
+    main()
+  File "/home/wwxq/apxopt/results/nx_eval_953de4/final81/parity_gate.py", line 117, in main
+    assert exact == len(test_indices), f"TTS {label} sha mismatch ({exact}/{len(test_indices)})"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: TTS sch5 sha mismatch (0/5)
+===== [END] 2026-12-22T08:20:24Z (epoch 1797927624) =====
+  uptime:  16:20:24 up 5 days,  5:26,  0 users,  load average: 1.06, 1.60, 1.49
+  loadavg: 1.06 1.60 1.49 2/373 569280
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2812        5274         131        7557       12261
+    交换：       7821         259        7562
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=65750 tj_temp_mC=67562 cpu_temp_mC=67562
+  tegrastats: 12-22-2026 16:20:25 RAM 3020/15644MB (lfb 135x4MB) SWAP 259/7822MB (cached 1MB) CPU [2%@729,0%@729,5%@729,0%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@61.562C cpu@66.312C soc2@60.468C soc0@62.968C cv1@62.781C gpu@64.781C tj@66.312C soc1@61.562C cv2@58.531C VDD_IN 6929mW/7617mW VDD_CPU_GPU_CV 1077mW/1462mW VDD_SOC 2463mW/2616mW
+===== [EXIT] exit_code=1 log=/home/wwxq/apxopt/logs/nx_locked_20261222T081939Z_569188.log 2026-12-22T08:20:25Z =====

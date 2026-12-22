@@ -1,0 +1,147 @@
+/home/wwxq/apxopt/results/nx_eval_953de4/apps/Joint81/workers/asr_worker.py:192: DeprecationWarning: 
+        on_event is deprecated, use lifespan dependencies instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Dependencies](https://fastapi.tiangolo.com/advanced/lifespan/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [571224]
+INFO:     Waiting for application startup.
+ASR tied embedding verified, packed=true
+[apxinf-asr] Qwen3AsrEngine loaded & warmed in 15.38s
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18401 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57466 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57466 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57466 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57466 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57466 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57466 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57466 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57466 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57466 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57466 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47906 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47906 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47906 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47906 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47906 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47906 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47906 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47906 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47906 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47906 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60792 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60792 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60792 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60792 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60792 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60792 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60792 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60792 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60792 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60792 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54624 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54624 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54624 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54624 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54624 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54624 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54624 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54624 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54624 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54624 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54624 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54624 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54624 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54624 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54624 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54624 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54624 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54624 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54624 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54624 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42754 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42754 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42754 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42754 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42754 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42754 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42754 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42754 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42754 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56408 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56408 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56408 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56408 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56408 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56408 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56408 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56408 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56408 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56408 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56408 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56408 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56408 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56408 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56408 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51620 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51620 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51620 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51620 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51620 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51620 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51620 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51620 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51620 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51620 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51620 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51620 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51636 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51636 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51636 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51636 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51636 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51636 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51636 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51636 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51636 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51636 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51636 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51636 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51636 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51636 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51636 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51636 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51636 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51636 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51636 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51636 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44918 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44918 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44918 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44918 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44918 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44918 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44918 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44918 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44918 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44918 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44918 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44918 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44918 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44918 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44918 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53108 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53108 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53108 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53108 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53108 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53108 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53108 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53108 - "POST /warmup_stage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53108 - "POST /transcribe_pcm?sample_rate=16000&format=s16le HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [571224]

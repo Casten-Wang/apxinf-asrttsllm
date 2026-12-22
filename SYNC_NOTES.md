@@ -1,4 +1,4 @@
-# Sync Notes (2026-12-22, updated with Joint79 final and Joint80 WIP)
+# Sync Notes (2026-12-22, updated with Round 4 Final Joint81)
 
 This private repository consolidates the **ApxInf ASR/TTS/LLM voice pipeline**
 source snapshot, maintained reports, and targeted NX evaluation evidence.
@@ -17,22 +17,25 @@ source snapshot, maintained reports, and targeted NX evaluation evidence.
 - Full tracked ApxInf source tree from the commit above (`crates/`, `python/`,
   `scripts/`, `doc/`, `tests/`, `configs/`, etc.).
 - `docs/`: maintained voice-pipeline reports, including:
-  - `REPORT-2026-1222-NX-FEISHU12-J79.md` (final Joint79 candidate: natural clause/punctuation fix, zero playout stalls, LLM-only and TTS precision evidence)
+  - `REPORT-2026-1222-NX-FEISHU12-J81.md` (Round 4 final Joint81: conventional TTFA 709.5/971.5 ms, 0/0 stalls, 4.16 s total synth, ASR 210.7 ms / 149.8 ms isolated warm, LLM TTFT 48.6 ms kv 11/11, 3.24 GiB MemAvail, 33/33 native+gateway TTS complete, max_pad_jmp=0 int16, precision & Orin NX roofline audit)
+  - `REPORT-2026-1222-NX-FEISHU12-J79.md` (prior Round 3 final Joint79 candidate: natural clause/punctuation fix, zero playout stalls, LLM-only and TTS precision evidence)
   - `REPORT-2026-1221-NX-FEISHU12-J77.md` (prior Joint77 final-candidate report)
   - `REPORT-2026-1221-NX-FEISHU12-ABC.md` (updated with Joint77/Joint79 pointers and numbers)
   - `QA-2026-1221-FEISHU12-ABC.md` (12-case question/answer QA and LLM-only notes)
   - `REPORT-2026-1218-NX-tts-single-model.md` and related reports/diagrams/patches
   - `docs/workspace/`: earlier handover/ledger notes and small ASR probe artifacts
 - `devlocal/nx-eval/`: maintained eval configs, scripts, apps (including
-  `Joint65`–`Joint80`; final `J79.json` / `apps/Joint79`; `J80.json` /
-  `apps/Joint80` is an in-progress early-window TTS candidate), `inputs12`,
-  `catalog12.json`, `final77/test_j77.py`–`final80/test_j80.py`,
+  `Joint65`–`Joint81`; final `J81.json` / `apps/Joint81`), `inputs12`,
+  `catalog12.json`, `final77/test_j77.py`–`final81/{test_j81,parity_gate,analyze_j81}.py`,
+  `asr/{build_r4.sh,asr_r4.patch}`, `tts/{build_r4.sh,tts_r4.patch}`,
+  `build_r4.log`, `parity_gate_r4.log`, `parity_gate_tts_r4.log`,
   `check_llm_only.py`, and selected evidence:
   - `runs/t12-orig3`, `runs/t12-r2`, `runs/t12-j65`, `runs/t12-j66`, `runs/t12-j67`, `runs/t12-j74`
   - `runs/j77b`, `runs/j77c`, `runs/j77d` (prior final), `runs/j77barge` (interrupt regression)
-  - `runs/j78d` (intermediate), `runs/j79a`, `runs/j79b`, `runs/j79c` (final), `runs/j79barge` (interrupt regression)
-  - `runs/j80b` (in-progress J80 early-window schedule experiment; not a final candidate)
-  - Probe summaries/logs only (raw PCM excluded): `runs/probe_q10`, `runs/probe-natural1`–`probe-natural5`, `runs/probe-actual-base3`, `runs/probe-actual-sch2`, `runs/probe-actual-sch3`, `runs/probe-actual-sch5`
+  - `runs/j78d` (intermediate), `runs/j79a`, `runs/j79b`, `runs/j79c` (prior natural baseline), `runs/j79barge` (interrupt regression)
+  - `runs/j80b` (prior WIP early-window schedule experiment)
+  - `runs/j81b`, `runs/j81c`, `runs/j81d` (repeatability), `runs/j81e` (Round 4 final primary), `runs/j81barge`, `runs/j81dbarge` (interrupt regression)
+  - Probe summaries/logs only (raw PCM excluded): `runs/probe_q10`, `runs/probe-natural1`–`probe-natural5`, `runs/probe-actual-base3`, `runs/probe-actual-sch2`, `runs/probe-actual-sch3`, `runs/probe-actual-sch5`, `runs/probe-actual-sch7`
   - `runs/eos_precision/{int8,bf16deq}.{json,log}`
   - TTS precision/sampling evidence under `devlocal/tts_sampling_orin1/`, `devlocal/tts_sampling_nx/`
 - **Work-in-progress note (Joint80):** `J80.json` currently carries the
