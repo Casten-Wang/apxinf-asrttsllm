@@ -1,0 +1,102 @@
+[qwen3-tts] INT8 talker projections: 196 channel-scale vectors from /home/wwxq/models/Qwen3-TTS-12Hz-1.7B-int8/model.scales.safetensors (6.048531ms)
+[qwen3-tts] weights load: read=2.682921676s convert=2.762005096s
+[switches] qkv_pack=0 qk_pack=0 qk_norm_rope=1 qk_rope_pair=1 loaded_bytes=2426360320 loaded_tensors=371
+[qwen3-tts] talker weights loaded: 2426360320 bytes, 371 tensors (consumed 404 HF keys, skipped 76)
+[qwen3-tts] pre-uploaded 371 weights
+[qwen3-tts] INT8: 168 projections, 0 on the canonical layout (extra packed device copy)
+[qwen3-tts] code2wav weights load: read=1.22984669s convert=358.943146ms
+[qwen3-tts] code2wav weights loaded: 228056450 bytes in 253 tensors (269 HF keys consumed, 2 skipped)
+[qwen3-tts] voice pack: /home/wwxq/.nx16g/vp_17 (fixed_zh, 67 reference frames)
+[qwen3-tts] prefill graph bucket=112 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=439
+[qwen3-tts] predictor graph captured: 734 nodes, workspace 0/4194304 bytes (0%)
+[qwen3-tts] predictor first frame (sampled): [698, 666, 183, 1913, 729, 151, 55, 1106, 1124, 156, 870, 108, 1125, 815, 761]
+[qwen3-tts] frame0 codes: [439, 698, 666, 183, 1913, 729, 151, 55, 1106, 1124, 156, 870, 108, 1125, 815, 761]
+[qwen3-tts] codec graph 4 frames captured: 267 nodes, workspace 47795968/394264576 bytes
+[qwen3-tts] decode graph captured: 341 nodes, workspace 0/4194304 bytes
+[qwen3-tts] codec graph 16 frames captured: 265 nodes, workspace 190441216/394264576 bytes
+[qwen3-tts] codec graph 28 frames captured: 249 nodes, workspace 333086464/394264576 bytes
+[qwen3-tts] prompt=126.07ms prefill=118.21ms decode=5026.19ms codec=2565.46ms frames=47 rows=112 samples=0 first_chunk=1298.9170219999999ms first_frame=1365.930528ms pred=1601.10ms embed=2.43ms talker=883.86ms stream=3
+[q3tts] ready in 18.58s sr=24000
+[q3tts] listening on 127.0.0.1:18417
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 183, 1913, 1357, 940, 1220, 125, 1407, 627, 989, 1563, 1668, 1491, 883]
+[qwen3-tts] prompt=5.20ms prefill=25.88ms decode=697.16ms codec=89.82ms frames=13 rows=105 samples=0 first_chunk=69.759774ms first_frame=87.481731ms pred=401.69ms embed=0.72ms talker=221.59ms stream=3
+[q3tts] text='今天天气晴朗。' chunks=6 first=70.4ms total=748.0ms complete=True
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 666, 686, 634, 1878, 548, 961, 489, 1185, 84, 989, 1287, 62, 1216, 47]
+[qwen3-tts] prompt=3.05ms prefill=25.23ms decode=745.57ms codec=89.97ms frames=14 rows=106 samples=0 first_chunk=67.05043500000001ms first_frame=84.512156ms pred=432.83ms embed=0.75ms talker=238.86ms stream=3
+[q3tts] text='今天天气晴朗。，。' chunks=6 first=67.4ms total=793.7ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 1026, 520, 1858, 846, 1357, 151, 1584, 125, 1124, 533, 677, 589, 652, 278, 233]
+[qwen3-tts] prompt=3.36ms prefill=25.37ms decode=1204.38ms codec=173.67ms frames=22 rows=105 samples=0 first_chunk=67.44830999999999ms first_frame=84.91819100000001ms pred=679.96ms embed=1.18ms talker=374.81ms stream=3
+[q3tts] text='公园里空气清新。' chunks=9 first=67.9ms total=1262.0ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 1026, 520, 1858, 846, 1357, 151, 1584, 125, 1124, 533, 677, 589, 949, 278, 772]
+[qwen3-tts] prompt=5.25ms prefill=25.65ms decode=2366.94ms codec=341.09ms frames=42 rows=110 samples=0 first_chunk=69.592343ms first_frame=87.097041ms pred=1297.90ms embed=2.25ms talker=721.20ms stream=3
+[q3tts] text='公园里空气清新，是个很好的散步时机。' chunks=15 first=70.1ms total=2398.7ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 185, 522, 906, 424, 1111, 1823, 425, 491, 1853, 961, 1014, 300, 780, 883]
+[qwen3-tts] prompt=5.15ms prefill=25.76ms decode=1329.06ms codec=173.78ms frames=24 rows=105 samples=0 first_chunk=69.675962ms first_frame=87.12789ms pred=741.86ms embed=1.24ms talker=409.15ms stream=3
+[q3tts] text='是个很好的散步时机。' chunks=9 first=70.1ms total=1360.8ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 183, 1913, 1357, 940, 1220, 125, 1407, 627, 989, 231, 1668, 1588, 98]
+[qwen3-tts] prompt=5.36ms prefill=25.62ms decode=1602.24ms codec=229.98ms frames=29 rows=108 samples=0 first_chunk=70.048203ms first_frame=87.70705299999999ms pred=897.03ms embed=1.59ms talker=498.18ms stream=3
+[q3tts] text='建议带上水壶和防晒用品。' chunks=11 first=70.5ms total=1662.3ms complete=True
+[qwen3-tts] prefill code=956
+[qwen3-tts] frame0 codes: [956, 2006, 1691, 813, 846, 964, 548, 297, 1106, 2035, 747, 1049, 849, 1101, 780, 1503]
+[qwen3-tts] prompt=5.16ms prefill=25.64ms decode=1380.83ms codec=202.16ms frames=25 rows=108 samples=0 first_chunk=69.520595ms first_frame=87.08648ms pred=773.15ms embed=1.34ms talker=429.07ms stream=3
+[q3tts] text='建议带上水壶和防晒用品！' chunks=10 first=69.9ms total=1440.6ms complete=True
+[qwen3-tts] prefill graph bucket=128 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 183, 846, 1357, 940, 1584, 125, 1736, 1143, 711, 279, 62, 1981, 1797]
+[qwen3-tts] prompt=6.52ms prefill=49.93ms decode=2892.80ms codec=425.66ms frames=51 rows=115 samples=0 first_chunk=95.30563599999999ms first_frame=112.97831ms pred=1577.09ms embed=2.70ms talker=881.01ms stream=3
+[q3tts] text='建议带上水壶和防晒用品，注意保持水分和防晒哦！' chunks=18 first=95.8ms total=2950.1ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 666, 183, 1913, 1357, 151, 1220, 1106, 1164, 1060, 731, 575, 1459, 1652, 1735]
+[qwen3-tts] prompt=5.32ms prefill=25.79ms decode=1381.04ms codec=201.02ms frames=25 rows=107 samples=0 first_chunk=69.827392ms first_frame=87.34402700000001ms pred=773.84ms embed=1.41ms talker=429.09ms stream=3
+[q3tts] text='注意保持水分和防晒哦！' chunks=10 first=70.2ms total=1441.2ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 1637, 29, 103, 1357, 1047, 221, 1629, 1802, 815, 1163, 1229, 1833, 778, 1925]
+[qwen3-tts] prompt=4.83ms prefill=25.36ms decode=1159.52ms codec=145.82ms frames=21 rows=108 samples=0 first_chunk=68.918135ms first_frame=86.28714699999999ms pred=649.87ms embed=0.99ms talker=359.66ms stream=3
+[q3tts] text='注意保持水分和防晒哦！。' chunks=8 first=69.3ms total=1190.5ms complete=True
+[qwen3-tts] prefill graph bucket=144 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 183, 1913, 1357, 940, 1220, 125, 475, 1531, 280, 917, 372, 1588, 924]
+[qwen3-tts] prompt=6.71ms prefill=80.56ms decode=5754.37ms codec=893.08ms frames=101 rows=130 samples=0 first_chunk=126.165628ms first_frame=144.081129ms pred=3123.36ms embed=5.48ms talker=1748.87ms stream=3
+[q3tts] text='今天天气晴朗，公园里空气清新，是个很好的散步时机' chunks=35 first=126.7ms total=5870.5ms complete=True
+[qwen3-tts] prefill graph bucket=112 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 666, 183, 1913, 1357, 151, 848, 1106, 2033, 1309, 803, 1728, 365, 746, 1785]
+[qwen3-tts] prompt=4.83ms prefill=44.20ms decode=419.76ms codec=52.86ms frames=8 rows=103 samples=0 first_chunk=87.86168099999999ms first_frame=105.435311ms pred=247.35ms embed=0.42ms talker=136.73ms stream=3
+[q3tts] text='不客气。' chunks=4 first=88.3ms total=488.7ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 666, 183, 1913, 1357, 151, 848, 1106, 2033, 1309, 803, 1728, 365, 746, 1785]
+[qwen3-tts] prompt=4.83ms prefill=26.10ms decode=419.50ms codec=52.31ms frames=8 rows=103 samples=0 first_chunk=69.672696ms first_frame=87.105551ms pred=247.34ms embed=0.44ms talker=136.88ms stream=3
+[q3tts] text='不客气！' chunks=4 first=70.1ms total=470.2ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 666, 183, 1913, 1357, 151, 848, 1008, 2033, 203, 1245, 849, 833, 162, 755]
+[qwen3-tts] prompt=4.95ms prefill=25.81ms decode=534.90ms codec=71.21ms frames=10 rows=103 samples=0 first_chunk=69.629206ms first_frame=87.179154ms pred=309.42ms embed=0.54ms talker=171.08ms stream=3
+[q3tts] text='不客气，' chunks=5 first=70.0ms total=585.5ms complete=True
+[qwen3-tts] prefill code=1911
+[qwen3-tts] frame0 codes: [1911, 698, 520, 770, 59, 1587, 1047, 221, 307, 491, 220, 878, 1947, 62, 771, 1036]
+[qwen3-tts] prompt=4.94ms prefill=25.76ms decode=323.92ms codec=33.77ms frames=6 rows=102 samples=0 first_chunk=69.457358ms first_frame=86.993449ms pred=185.53ms embed=0.30ms talker=103.13ms stream=3
+[q3tts] text='再见！' chunks=3 first=69.8ms total=355.4ms complete=True
+[qwen3-tts] prefill code=1911
+[qwen3-tts] frame0 codes: [1911, 698, 520, 770, 59, 1587, 1047, 221, 307, 491, 220, 878, 1947, 62, 771, 1036]
+[qwen3-tts] prompt=5.01ms prefill=25.70ms decode=323.67ms codec=33.75ms frames=6 rows=103 samples=0 first_chunk=69.445838ms first_frame=87.074893ms pred=185.64ms embed=0.30ms talker=102.76ms stream=3
+[q3tts] text='再见！。' chunks=3 first=69.9ms total=355.2ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 666, 183, 1913, 1357, 151, 1220, 1008, 2033, 203, 1343, 1742, 930, 278, 735]
+[qwen3-tts] prompt=5.14ms prefill=25.67ms decode=747.77ms codec=89.72ms frames=14 rows=105 samples=0 first_chunk=69.604629ms first_frame=87.23186ms pred=433.71ms embed=0.73ms talker=240.31ms stream=3
+[q3tts] text='不客气，再见！' chunks=6 first=70.0ms total=798.5ms complete=True
+[qwen3-tts] prefill graph bucket=128 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 1637, 193, 161, 1357, 1047, 898, 1106, 461, 1557, 870, 905, 1857, 162, 1715]
+[qwen3-tts] prompt=6.32ms prefill=57.20ms decode=5409.97ms codec=837.91ms frames=95 rows=125 samples=0 first_chunk=102.323649ms first_frame=119.958625ms pred=2937.76ms embed=5.17ms talker=1645.40ms stream=3
+[q3tts] text='公园里空气清新，是个很好的散步时机。建议带上水壶' chunks=33 first=102.8ms total=5502.4ms complete=True
+[qwen3-tts] prefill graph bucket=112 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 183, 1913, 1357, 940, 1220, 125, 1407, 627, 989, 1563, 1668, 1491, 883]
+[qwen3-tts] prompt=4.82ms prefill=43.98ms decode=697.89ms codec=90.01ms frames=13 rows=105 samples=0 first_chunk=87.655495ms first_frame=105.17369699999999ms pred=401.87ms embed=0.70ms talker=221.97ms stream=3
+[q3tts] text='今天天气晴朗。' chunks=6 first=88.1ms total=766.5ms complete=True

@@ -1,0 +1,66 @@
+[qwen3-tts] INT8 talker projections: 196 channel-scale vectors from /home/wwxq/models/Qwen3-TTS-12Hz-1.7B-int8/model.scales.safetensors (5.881176ms)
+[qwen3-tts] weights load: read=2.506681835s convert=2.0666613s
+[switches] qkv_pack=0 qk_pack=0 qk_norm_rope=1 qk_rope_pair=1 loaded_bytes=2426360320 loaded_tensors=371
+[qwen3-tts] talker weights loaded: 2426360320 bytes, 371 tensors (consumed 404 HF keys, skipped 76)
+[qwen3-tts] pre-uploaded 371 weights
+[qwen3-tts] INT8: 168 projections, 0 on the canonical layout (extra packed device copy)
+[qwen3-tts] code2wav weights load: read=733.726272ms convert=358.740615ms
+[qwen3-tts] code2wav weights loaded: 228056450 bytes in 253 tensors (269 HF keys consumed, 2 skipped)
+[qwen3-tts] voice pack: /home/wwxq/.nx16g/vp_17 (fixed_zh, 67 reference frames)
+[qwen3-tts] prefill graph bucket=112 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=439
+[qwen3-tts] predictor graph captured: 734 nodes, workspace 0/4194304 bytes (0%)
+[qwen3-tts] predictor first frame (sampled): [698, 666, 183, 1913, 729, 151, 55, 1106, 1124, 156, 870, 108, 1125, 815, 761]
+[qwen3-tts] frame0 codes: [439, 698, 666, 183, 1913, 729, 151, 55, 1106, 1124, 156, 870, 108, 1125, 815, 761]
+[qwen3-tts] codec graph 4 frames captured: 267 nodes, workspace 47795968/394264576 bytes
+[qwen3-tts] decode graph captured: 341 nodes, workspace 0/4194304 bytes
+[qwen3-tts] codec graph 16 frames captured: 265 nodes, workspace 190441216/394264576 bytes
+[qwen3-tts] codec graph 28 frames captured: 249 nodes, workspace 333086464/394264576 bytes
+[qwen3-tts] prompt=128.27ms prefill=141.53ms decode=5033.72ms codec=2575.17ms frames=47 rows=112 samples=0 first_chunk=1341.269033ms first_frame=1401.277288ms pred=1604.94ms embed=2.47ms talker=877.74ms stream=3
+[q3tts] ready in 16.85s sr=24000
+[q3tts] listening on 127.0.0.1:18417
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 694, 770, 1278, 1357, 191, 1252, 696, 1164, 1401, 1377, 1555, 652, 722, 452]
+[qwen3-tts] prompt=6.55ms prefill=26.81ms decode=2249.77ms codec=342.00ms frames=40 rows=111 samples=0 first_chunk=72.358744ms first_frame=90.21661ms pred=1234.94ms embed=2.16ms talker=693.31ms stream=3
+[q3tts] text='您刚才问的是今天适合去公园散步吗？' chunks=15 first=73.0ms total=2312.2ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 1185, 59, 485, 151, 848, 125, 491, 203, 961, 1947, 421, 1437, 931]
+[qwen3-tts] prompt=5.27ms prefill=25.74ms decode=1254.69ms codec=173.95ms frames=23 rows=105 samples=0 first_chunk=69.762066ms first_frame=87.375001ms pred=709.33ms embed=1.24ms talker=394.88ms stream=3
+[q3tts] text='您刚才问的是。' chunks=9 first=70.2ms total=1314.9ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 479, 193, 59, 536, 1047, 861, 1165, 305, 719, 711, 1872, 60, 815, 1596]
+[qwen3-tts] prompt=5.18ms prefill=25.60ms decode=1081.59ms codec=145.94ms frames=20 rows=105 samples=0 first_chunk=69.51339ms first_frame=87.298424ms pred=616.80ms embed=1.08ms talker=343.13ms stream=3
+[q3tts] text='您刚才问的是，' chunks=8 first=69.9ms total=1141.4ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 479, 193, 59, 536, 1047, 861, 1165, 305, 719, 711, 466, 969, 7, 1802]
+[qwen3-tts] prompt=5.13ms prefill=25.75ms decode=1033.39ms codec=145.93ms frames=19 rows=105 samples=0 first_chunk=69.606447ms first_frame=87.161461ms pred=585.97ms embed=1.03ms talker=325.91ms stream=3
+[q3tts] text='您刚才问的是：' chunks=8 first=70.0ms total=1093.3ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 479, 193, 59, 536, 1047, 861, 1165, 450, 719, 1880, 1201, 165, 1588, 1231]
+[qwen3-tts] prompt=5.25ms prefill=25.67ms decode=1081.83ms codec=146.10ms frames=20 rows=104 samples=0 first_chunk=69.55131ms first_frame=87.079284ms pred=617.09ms embed=1.08ms talker=343.14ms stream=3
+[q3tts] text='您刚才问的是' chunks=8 first=69.9ms total=1141.8ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 694, 770, 1757, 1357, 2029, 1252, 1728, 2033, 2013, 989, 1872, 1668, 987, 755]
+[qwen3-tts] prompt=5.49ms prefill=25.88ms decode=2121.51ms codec=313.64ms frames=38 rows=110 samples=0 first_chunk=70.31733799999999ms first_frame=88.00541000000001ms pred=1172.29ms embed=2.09ms talker=656.44ms stream=3
+[q3tts] text='您刚才问的是今天适合去公园散步吗' chunks=14 first=70.8ms total=2182.0ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 183, 846, 1357, 940, 1584, 125, 1736, 1143, 711, 279, 62, 1981, 1797]
+[qwen3-tts] prompt=5.35ms prefill=25.63ms decode=1259.80ms codec=175.08ms frames=23 rows=107 samples=0 first_chunk=69.604496ms first_frame=87.25211900000001ms pred=711.43ms embed=1.24ms talker=397.33ms stream=3
+[q3tts] text='今天适合去公园散步吗？' chunks=9 first=70.0ms total=1320.0ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 520, 1185, 59, 1818, 1730, 221, 1198, 17, 1844, 1880, 2046, 1029, 7, 1203]
+[qwen3-tts] prompt=5.43ms prefill=25.87ms decode=814.59ms codec=90.20ms frames=15 rows=102 samples=0 first_chunk=70.064055ms first_frame=87.63689299999999ms pred=463.52ms embed=0.80ms talker=257.85ms stream=3
+[q3tts] text='这个问题。' chunks=6 first=70.5ms total=846.7ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 694, 770, 1757, 1357, 2029, 1252, 1728, 2033, 18, 989, 1555, 1668, 1588, 1362]
+[qwen3-tts] prompt=6.49ms prefill=25.63ms decode=2072.92ms codec=313.71ms frames=37 rows=112 samples=0 first_chunk=71.11658299999999ms first_frame=88.628044ms pred=1141.56ms embed=2.01ms talker=639.28ms stream=3
+[q3tts] text='您刚才问的是“今天适合去公园散步吗？' chunks=14 first=71.5ms total=2134.1ms complete=True
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 479, 193, 59, 536, 1047, 526, 125, 1471, 1844, 29, 1, 1017, 707, 1078]
+[qwen3-tts] prompt=6.40ms prefill=25.61ms decode=2197.07ms codec=313.71ms frames=39 rows=112 samples=0 first_chunk=70.80176200000001ms first_frame=88.474026ms pred=1202.57ms embed=2.10ms talker=673.85ms stream=3
+[q3tts] text='您刚才问的是“今天适合去公园散步吗？”' chunks=14 first=71.2ms total=2230.0ms complete=True
+[qwen3-tts] prefill graph bucket=128 captured: 534 nodes, workspace 0/67108864 bytes (0%)
+[qwen3-tts] prefill code=439
+[qwen3-tts] frame0 codes: [439, 698, 694, 770, 1757, 1357, 2029, 1252, 1728, 2033, 2013, 989, 1872, 1668, 1588, 1362]
+[qwen3-tts] prompt=6.75ms prefill=50.51ms decode=3337.69ms codec=511.16ms frames=59 rows=114 samples=0 first_chunk=96.038236ms first_frame=113.773317ms pred=1822.25ms embed=3.15ms talker=1022.54ms stream=3
+[q3tts] text='您刚才问的是，今天适合去公园散步吗？这个问题。' chunks=21 first=96.5ms total=3424.3ms complete=True

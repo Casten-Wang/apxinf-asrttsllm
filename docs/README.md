@@ -3,15 +3,19 @@
 This directory holds maintained reports, QA captures, diagrams, patches, and
 selected artifacts for the Jetson Orin NX voice pipeline.
 
-## Latest Feishu 12-case comparison (2026-12-21)
+## Latest Feishu 12-case comparison (2026-12-22)
 
-- [Final report: Joint77 最终候选实测、TTS 精度与端到端复核](REPORT-2026-1221-NX-FEISHU12-J77.md)
+- [Final report: Joint79 最终候选实测、TTS 精度与端到端复核](REPORT-2026-1222-NX-FEISHU12-J79.md)
+- [Prior report: Joint77 最终候选实测、TTS 精度与端到端复核](REPORT-2026-1221-NX-FEISHU12-J77.md)
 - [Report: 原始版本 / 第二轮版本 / 第三轮版本 实测与优化复核](REPORT-2026-1221-NX-FEISHU12-ABC.md)
 - [QA: 12 条问题与实际回答对照](QA-2026-1221-FEISHU12-ABC.md)
 - Raw eval configs/apps/selected runs live under `devlocal/nx-eval/`:
-  - `J65.json`–`J77.json` and `apps/Joint65`–`Joint77` (final candidate: `J77.json` / `apps/Joint77`)
+  - `J65.json`–`J80.json` and `apps/Joint65`–`apps/Joint80` (current final candidate: `J79.json` / `apps/Joint79`; `J80.json` / `apps/Joint80` is an in-progress early-window TTS candidate)
   - `runs/t12-orig3`, `runs/t12-r2`, `runs/t12-j65`, `runs/t12-j66`, `runs/t12-j67`, `runs/t12-j74`
-  - `runs/j77b`, `runs/j77c`, `runs/j77d` (final), `runs/j77barge` (interrupt regression)
+  - `runs/j77b`, `runs/j77c`, `runs/j77d` (prior final), `runs/j77barge` (interrupt regression)
+  - `runs/j78d` (intermediate), `runs/j79a`, `runs/j79b`, `runs/j79c` (final), `runs/j79barge` (interrupt regression)
+  - `runs/j80b` (in-progress J80 early-window schedule experiment; not a final candidate)
+  - Probe summaries/logs: `runs/probe_q10`, `runs/probe-natural1`–`probe-natural5`, `runs/probe-actual-*`
   - TTS EOS/precision probe: `runs/eos_precision/{int8,bf16deq}.{json,log}`
   - TTS precision/sampling evidence: `devlocal/tts_sampling_orin1/`, `devlocal/tts_sampling_nx/`
 

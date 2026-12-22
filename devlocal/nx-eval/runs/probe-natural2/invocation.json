@@ -1,0 +1,9 @@
+{
+  "arm": "J77",
+  "parts": "probe",
+  "commands": [
+    "probe_window_schedule.py --texts-file natural2_texts.json --outdir /home/wwxq/apxopt/results/nx_eval_953de4/probe_natural2"
+  ],
+  "app": "/home/wwxq/apxopt/results/nx_eval_953de4/apps/Joint77",
+  "kernel": "5.15.185-tegra"
+}

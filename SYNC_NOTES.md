@@ -1,4 +1,4 @@
-# Sync Notes (2026-12-21, updated with Joint77 final evidence)
+# Sync Notes (2026-12-22, updated with Joint79 final and Joint80 WIP)
 
 This private repository consolidates the **ApxInf ASR/TTS/LLM voice pipeline**
 source snapshot, maintained reports, and targeted NX evaluation evidence.
@@ -17,18 +17,31 @@ source snapshot, maintained reports, and targeted NX evaluation evidence.
 - Full tracked ApxInf source tree from the commit above (`crates/`, `python/`,
   `scripts/`, `doc/`, `tests/`, `configs/`, etc.).
 - `docs/`: maintained voice-pipeline reports, including:
-  - `REPORT-2026-1221-NX-FEISHU12-J77.md` (final Joint77 candidate, TTS precision and end-to-end results)
-  - `REPORT-2026-1221-NX-FEISHU12-ABC.md` (updated with pointer to Joint77 final report)
-  - `QA-2026-1221-FEISHU12-ABC.md` (updated with Joint74/Joint77 answer and LLM-only notes)
+  - `REPORT-2026-1222-NX-FEISHU12-J79.md` (final Joint79 candidate: natural clause/punctuation fix, zero playout stalls, LLM-only and TTS precision evidence)
+  - `REPORT-2026-1221-NX-FEISHU12-J77.md` (prior Joint77 final-candidate report)
+  - `REPORT-2026-1221-NX-FEISHU12-ABC.md` (updated with Joint77/Joint79 pointers and numbers)
+  - `QA-2026-1221-FEISHU12-ABC.md` (12-case question/answer QA and LLM-only notes)
   - `REPORT-2026-1218-NX-tts-single-model.md` and related reports/diagrams/patches
   - `docs/workspace/`: earlier handover/ledger notes and small ASR probe artifacts
 - `devlocal/nx-eval/`: maintained eval configs, scripts, apps (including
-  `Joint65`–`Joint77`; final `J77.json` / `apps/Joint77`), `inputs12`,
-  `catalog12.json`, `final77/test_j77.py`, `check_llm_only.py`, and selected
-  evidence:
+  `Joint65`–`Joint80`; final `J79.json` / `apps/Joint79`; `J80.json` /
+  `apps/Joint80` is an in-progress early-window TTS candidate), `inputs12`,
+  `catalog12.json`, `final77/test_j77.py`–`final80/test_j80.py`,
+  `check_llm_only.py`, and selected evidence:
   - `runs/t12-orig3`, `runs/t12-r2`, `runs/t12-j65`, `runs/t12-j66`, `runs/t12-j67`, `runs/t12-j74`
-  - `runs/j77b`, `runs/j77c`, `runs/j77d` (final), `runs/j77barge` (interrupt regression)
+  - `runs/j77b`, `runs/j77c`, `runs/j77d` (prior final), `runs/j77barge` (interrupt regression)
+  - `runs/j78d` (intermediate), `runs/j79a`, `runs/j79b`, `runs/j79c` (final), `runs/j79barge` (interrupt regression)
+  - `runs/j80b` (in-progress J80 early-window schedule experiment; not a final candidate)
+  - Probe summaries/logs only (raw PCM excluded): `runs/probe_q10`, `runs/probe-natural1`–`probe-natural5`, `runs/probe-actual-base3`, `runs/probe-actual-sch2`, `runs/probe-actual-sch3`, `runs/probe-actual-sch5`
   - `runs/eos_precision/{int8,bf16deq}.{json,log}`
+  - TTS precision/sampling evidence under `devlocal/tts_sampling_orin1/`, `devlocal/tts_sampling_nx/`
+- **Work-in-progress note (Joint80):** `J80.json` currently carries the
+  early-window schedule `1,1,1,1,2,3` as a candidate for reducing first-audio
+  TTFA while controlling clause-boundary guard gaps; it has not yet been
+  validated by a full 12-turn NX run. The `runs/j80b` evidence was produced by
+  the earlier ten-1-frame schedule `1,1,1,1,1,1,1,1,1,1,2,3` and is retained
+  for comparison only. See `docs/README.md` for the current final candidate
+  (Joint79).
 - `devlocal/tts_sampling_orin1/` and `devlocal/tts_sampling_nx/`: same-board
   INT8 vs BF16 / W8A16 TTS quality evaluations, probe JSON/logs, scripts, and
   the orin1 source snapshot used for the precision investigation.

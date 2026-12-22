@@ -1,0 +1,9 @@
+{
+  "arm": "PBase",
+  "parts": "none",
+  "commands": [
+    "probe_window_schedule.py --texts-file probe_window_texts_actual.json"
+  ],
+  "app": "/home/wwxq/apxopt/results/nx_eval_953de4/apps/Joint74",
+  "kernel": "5.15.185-tegra"
+}

@@ -1,0 +1,1147 @@
+[
+ {
+  "i": 0,
+  "text": "您刚才问的是今天适合去公园散步吗？",
+  "status": "Q1OK",
+  "wall_ms": 2315.5,
+  "nchunks": 15,
+  "sha": "0d6ddf0104138335051ce867acb2e78844f500511e042d1de688a2850999f470",
+  "chunks": [
+   [
+    73.5,
+    80
+   ],
+   [
+    177.4,
+    240
+   ],
+   [
+    340.6,
+    480
+   ],
+   [
+    504.6,
+    720
+   ],
+   [
+    668.4,
+    960
+   ],
+   [
+    832.1,
+    1200
+   ],
+   [
+    1005.3,
+    1440
+   ],
+   [
+    1178.6,
+    1680
+   ],
+   [
+    1352.1,
+    1920
+   ],
+   [
+    1526.2,
+    2160
+   ],
+   [
+    1699.2,
+    2400
+   ],
+   [
+    1872.4,
+    2640
+   ],
+   [
+    2045.3,
+    2880
+   ],
+   [
+    2218.1,
+    3120
+   ],
+   [
+    2311.9,
+    3200
+   ]
+  ],
+  "audio_ms": 3200.0,
+  "lead10": 510,
+  "conf_4of10": 530,
+  "wall_c4": 504.6,
+  "floor_ms": 480,
+  "runs_ge100": [
+   [
+    0,
+    510
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 534.6
+   },
+   "60": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 534.6
+   },
+   "80": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 534.6
+   },
+   "100": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 534.6
+   },
+   "120": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 534.6
+   },
+   "150": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 534.6
+   },
+   "185": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 534.6
+   }
+  }
+ },
+ {
+  "i": 1,
+  "text": "您刚才问的是。",
+  "status": "Q1OK",
+  "wall_ms": 1315.5,
+  "nchunks": 9,
+  "sha": "3d6e7e58b96ce35d7061456335437fb19fd55ed9c837413f08a7b6053664f528",
+  "chunks": [
+   [
+    70.5,
+    80
+   ],
+   [
+    174.5,
+    240
+   ],
+   [
+    337.9,
+    480
+   ],
+   [
+    501.1,
+    720
+   ],
+   [
+    664.3,
+    960
+   ],
+   [
+    827.7,
+    1200
+   ],
+   [
+    1000.3,
+    1440
+   ],
+   [
+    1172.9,
+    1680
+   ],
+   [
+    1314.5,
+    1840
+   ]
+  ],
+  "audio_ms": 1840.0,
+  "lead10": 70,
+  "conf_4of10": 530,
+  "wall_c4": 501.1,
+  "floor_ms": 480,
+  "runs_ge100": [
+   [
+    75,
+    185
+   ],
+   [
+    265,
+    245
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 501.1
+   },
+   "60": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 501.1
+   },
+   "80": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 501.1
+   },
+   "100": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 501.1
+   },
+   "120": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 501.1
+   },
+   "150": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 501.1
+   },
+   "185": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 501.1
+   }
+  }
+ },
+ {
+  "i": 2,
+  "text": "您刚才问的是，",
+  "status": "Q1OK",
+  "wall_ms": 1142.0,
+  "nchunks": 8,
+  "sha": "e6e3bbabeabda4a84f3863b9c2a0dcd2a8a013975ac1582581e8d4cd90a74427",
+  "chunks": [
+   [
+    70.2,
+    80
+   ],
+   [
+    174.4,
+    240
+   ],
+   [
+    337.4,
+    480
+   ],
+   [
+    500.6,
+    720
+   ],
+   [
+    663.7,
+    960
+   ],
+   [
+    826.8,
+    1200
+   ],
+   [
+    999.4,
+    1440
+   ],
+   [
+    1141.1,
+    1600
+   ]
+  ],
+  "audio_ms": 1600.0,
+  "lead10": 10,
+  "conf_4of10": 530,
+  "wall_c4": 500.6,
+  "floor_ms": 480,
+  "runs_ge100": [
+   [
+    75,
+    435
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 500.6
+   },
+   "60": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 500.6
+   },
+   "80": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 500.6
+   },
+   "100": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 500.6
+   },
+   "120": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 500.6
+   },
+   "150": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 500.6
+   },
+   "185": {
+    "floor_ms": 480,
+    "first_packet_ms": 240,
+    "onset_from_tts": 500.6
+   }
+  }
+ },
+ {
+  "i": 3,
+  "text": "您刚才问的是：",
+  "status": "Q1OK",
+  "wall_ms": 1093.9,
+  "nchunks": 8,
+  "sha": "97ab5650473f94bbc8b7114eb178701967151c4dfc8b4143a48d4cb2ad527e9e",
+  "chunks": [
+   [
+    70.3,
+    80
+   ],
+   [
+    174.2,
+    240
+   ],
+   [
+    337.4,
+    480
+   ],
+   [
+    500.5,
+    720
+   ],
+   [
+    663.7,
+    960
+   ],
+   [
+    827.1,
+    1200
+   ],
+   [
+    999.4,
+    1440
+   ],
+   [
+    1092.9,
+    1520
+   ]
+  ],
+  "audio_ms": 1520.0,
+  "lead10": 10,
+  "conf_4of10": 515,
+  "wall_c4": 500.5,
+  "floor_ms": 465,
+  "runs_ge100": [
+   [
+    75,
+    420
+   ],
+   [
+    1415,
+    105
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 465,
+    "first_packet_ms": 255,
+    "onset_from_tts": 500.5
+   },
+   "60": {
+    "floor_ms": 465,
+    "first_packet_ms": 255,
+    "onset_from_tts": 500.5
+   },
+   "80": {
+    "floor_ms": 465,
+    "first_packet_ms": 255,
+    "onset_from_tts": 500.5
+   },
+   "100": {
+    "floor_ms": 465,
+    "first_packet_ms": 255,
+    "onset_from_tts": 500.5
+   },
+   "120": {
+    "floor_ms": 465,
+    "first_packet_ms": 255,
+    "onset_from_tts": 500.5
+   },
+   "150": {
+    "floor_ms": 465,
+    "first_packet_ms": 255,
+    "onset_from_tts": 500.5
+   },
+   "185": {
+    "floor_ms": 465,
+    "first_packet_ms": 255,
+    "onset_from_tts": 500.5
+   }
+  }
+ },
+ {
+  "i": 4,
+  "text": "您刚才问的是",
+  "status": "Q1OK",
+  "wall_ms": 1142.4,
+  "nchunks": 8,
+  "sha": "862aff17b25d7f07bab26b2554e2fca516e70672da650c639c8661d60cf78631",
+  "chunks": [
+   [
+    70.2,
+    80
+   ],
+   [
+    174.9,
+    240
+   ],
+   [
+    337.8,
+    480
+   ],
+   [
+    501.0,
+    720
+   ],
+   [
+    664.1,
+    960
+   ],
+   [
+    827.4,
+    1200
+   ],
+   [
+    999.8,
+    1440
+   ],
+   [
+    1141.5,
+    1600
+   ]
+  ],
+  "audio_ms": 1600.0,
+  "lead10": 70,
+  "conf_4of10": 580,
+  "wall_c4": 501.0,
+  "floor_ms": 530,
+  "runs_ge100": [
+   [
+    75,
+    485
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 530,
+    "first_packet_ms": 190,
+    "onset_from_tts": 501.0
+   },
+   "60": {
+    "floor_ms": 530,
+    "first_packet_ms": 190,
+    "onset_from_tts": 501.0
+   },
+   "80": {
+    "floor_ms": 530,
+    "first_packet_ms": 190,
+    "onset_from_tts": 501.0
+   },
+   "100": {
+    "floor_ms": 530,
+    "first_packet_ms": 190,
+    "onset_from_tts": 501.0
+   },
+   "120": {
+    "floor_ms": 530,
+    "first_packet_ms": 190,
+    "onset_from_tts": 501.0
+   },
+   "150": {
+    "floor_ms": 530,
+    "first_packet_ms": 190,
+    "onset_from_tts": 501.0
+   },
+   "185": {
+    "floor_ms": 530,
+    "first_packet_ms": 190,
+    "onset_from_tts": 501.0
+   }
+  }
+ },
+ {
+  "i": 5,
+  "text": "您刚才问的是今天适合去公园散步吗",
+  "status": "Q1OK",
+  "wall_ms": 2182.6,
+  "nchunks": 14,
+  "sha": "904424e25a67285cde5dbc435edb5a07761f373e0330fda2e101ceb0f770c869",
+  "chunks": [
+   [
+    71.1,
+    80
+   ],
+   [
+    175.4,
+    240
+   ],
+   [
+    338.5,
+    480
+   ],
+   [
+    501.8,
+    720
+   ],
+   [
+    665.3,
+    960
+   ],
+   [
+    829.0,
+    1200
+   ],
+   [
+    1001.2,
+    1440
+   ],
+   [
+    1174.1,
+    1680
+   ],
+   [
+    1347.4,
+    1920
+   ],
+   [
+    1520.2,
+    2160
+   ],
+   [
+    1693.3,
+    2400
+   ],
+   [
+    1866.5,
+    2640
+   ],
+   [
+    2039.5,
+    2880
+   ],
+   [
+    2181.7,
+    3040
+   ]
+  ],
+  "audio_ms": 3040.0,
+  "lead10": 80,
+  "conf_4of10": 500,
+  "wall_c4": 501.8,
+  "floor_ms": 450,
+  "runs_ge100": [
+   [
+    85,
+    395
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 450,
+    "first_packet_ms": 270,
+    "onset_from_tts": 501.8
+   },
+   "60": {
+    "floor_ms": 450,
+    "first_packet_ms": 270,
+    "onset_from_tts": 501.8
+   },
+   "80": {
+    "floor_ms": 450,
+    "first_packet_ms": 270,
+    "onset_from_tts": 501.8
+   },
+   "100": {
+    "floor_ms": 450,
+    "first_packet_ms": 270,
+    "onset_from_tts": 501.8
+   },
+   "120": {
+    "floor_ms": 450,
+    "first_packet_ms": 270,
+    "onset_from_tts": 501.8
+   },
+   "150": {
+    "floor_ms": 450,
+    "first_packet_ms": 270,
+    "onset_from_tts": 501.8
+   },
+   "185": {
+    "floor_ms": 450,
+    "first_packet_ms": 270,
+    "onset_from_tts": 501.8
+   }
+  }
+ },
+ {
+  "i": 6,
+  "text": "今天适合去公园散步吗？",
+  "status": "Q1OK",
+  "wall_ms": 1320.5,
+  "nchunks": 9,
+  "sha": "a7a0b3fb3c84cb07b9473b12337829b0e95f24b969f71fb3c6db3624b8590264",
+  "chunks": [
+   [
+    70.3,
+    80
+   ],
+   [
+    175.0,
+    240
+   ],
+   [
+    339.0,
+    480
+   ],
+   [
+    502.7,
+    720
+   ],
+   [
+    666.5,
+    960
+   ],
+   [
+    830.8,
+    1200
+   ],
+   [
+    1004.0,
+    1440
+   ],
+   [
+    1177.2,
+    1680
+   ],
+   [
+    1319.7,
+    1840
+   ]
+  ],
+  "audio_ms": 1840.0,
+  "lead10": 75,
+  "conf_4of10": 95,
+  "wall_c4": 175.0,
+  "floor_ms": 45,
+  "runs_ge100": [],
+  "sims": {
+   "0": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 205.0
+   },
+   "60": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 205.0
+   },
+   "80": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 205.0
+   },
+   "100": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 205.0
+   },
+   "120": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 205.0
+   },
+   "150": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 205.0
+   },
+   "185": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 205.0
+   }
+  }
+ },
+ {
+  "i": 7,
+  "text": "这个问题。",
+  "status": "Q1OK",
+  "wall_ms": 847.3,
+  "nchunks": 6,
+  "sha": "83b888fa013f1f62439cd5a5ffca8fdad5438a28ceb6c245655c73560f5d69da",
+  "chunks": [
+   [
+    70.8,
+    80
+   ],
+   [
+    175.3,
+    240
+   ],
+   [
+    338.7,
+    480
+   ],
+   [
+    502.3,
+    720
+   ],
+   [
+    665.8,
+    960
+   ],
+   [
+    829.2,
+    1200
+   ]
+  ],
+  "audio_ms": 1200.0,
+  "lead10": 435,
+  "conf_4of10": 455,
+  "wall_c4": 338.7,
+  "floor_ms": 405,
+  "runs_ge100": [
+   [
+    0,
+    435
+   ],
+   [
+    1040,
+    160
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 405,
+    "first_packet_ms": 75,
+    "onset_from_tts": 368.7
+   },
+   "60": {
+    "floor_ms": 405,
+    "first_packet_ms": 75,
+    "onset_from_tts": 368.7
+   },
+   "80": {
+    "floor_ms": 400,
+    "first_packet_ms": 80,
+    "onset_from_tts": 373.7
+   },
+   "100": {
+    "floor_ms": 380,
+    "first_packet_ms": 100,
+    "onset_from_tts": 393.7
+   },
+   "120": {
+    "floor_ms": 360,
+    "first_packet_ms": 120,
+    "onset_from_tts": 413.7
+   },
+   "150": {
+    "floor_ms": 330,
+    "first_packet_ms": 150,
+    "onset_from_tts": 443.7
+   },
+   "185": {
+    "floor_ms": 295,
+    "first_packet_ms": 185,
+    "onset_from_tts": 478.7
+   }
+  }
+ },
+ {
+  "i": 8,
+  "text": "您刚才问的是“今天适合去公园散步吗？",
+  "status": "Q1OK",
+  "wall_ms": 2134.8,
+  "nchunks": 14,
+  "sha": "6285f428df3cb0683afb9b8140bc755aa066ca87adc326c6e69f327bc7c96b14",
+  "chunks": [
+   [
+    72.0,
+    80
+   ],
+   [
+    175.6,
+    240
+   ],
+   [
+    338.9,
+    480
+   ],
+   [
+    502.2,
+    720
+   ],
+   [
+    665.1,
+    960
+   ],
+   [
+    828.0,
+    1200
+   ],
+   [
+    1000.6,
+    1440
+   ],
+   [
+    1174.4,
+    1680
+   ],
+   [
+    1348.0,
+    1920
+   ],
+   [
+    1520.8,
+    2160
+   ],
+   [
+    1693.7,
+    2400
+   ],
+   [
+    1867.1,
+    2640
+   ],
+   [
+    2040.1,
+    2880
+   ],
+   [
+    2133.8,
+    2960
+   ]
+  ],
+  "audio_ms": 2960.0,
+  "lead10": 80,
+  "conf_4of10": 535,
+  "wall_c4": 502.2,
+  "floor_ms": 485,
+  "runs_ge100": [
+   [
+    115,
+    400
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 485,
+    "first_packet_ms": 235,
+    "onset_from_tts": 502.2
+   },
+   "60": {
+    "floor_ms": 485,
+    "first_packet_ms": 235,
+    "onset_from_tts": 502.2
+   },
+   "80": {
+    "floor_ms": 485,
+    "first_packet_ms": 235,
+    "onset_from_tts": 502.2
+   },
+   "100": {
+    "floor_ms": 485,
+    "first_packet_ms": 235,
+    "onset_from_tts": 502.2
+   },
+   "120": {
+    "floor_ms": 485,
+    "first_packet_ms": 235,
+    "onset_from_tts": 502.2
+   },
+   "150": {
+    "floor_ms": 485,
+    "first_packet_ms": 235,
+    "onset_from_tts": 502.2
+   },
+   "185": {
+    "floor_ms": 485,
+    "first_packet_ms": 235,
+    "onset_from_tts": 502.2
+   }
+  }
+ },
+ {
+  "i": 9,
+  "text": "您刚才问的是“今天适合去公园散步吗？”",
+  "status": "Q1OK",
+  "wall_ms": 2230.7,
+  "nchunks": 14,
+  "sha": "397a800712807d69dd487062607bc236b52447ae6ef1a0a6200e182fdb13c58a",
+  "chunks": [
+   [
+    71.5,
+    80
+   ],
+   [
+    175.6,
+    240
+   ],
+   [
+    339.2,
+    480
+   ],
+   [
+    502.4,
+    720
+   ],
+   [
+    665.7,
+    960
+   ],
+   [
+    828.8,
+    1200
+   ],
+   [
+    1001.4,
+    1440
+   ],
+   [
+    1174.2,
+    1680
+   ],
+   [
+    1347.2,
+    1920
+   ],
+   [
+    1520.2,
+    2160
+   ],
+   [
+    1693.2,
+    2400
+   ],
+   [
+    1866.1,
+    2640
+   ],
+   [
+    2039.0,
+    2880
+   ],
+   [
+    2212.1,
+    3120
+   ]
+  ],
+  "audio_ms": 3120.0,
+  "lead10": 70,
+  "conf_4of10": 545,
+  "wall_c4": 502.4,
+  "floor_ms": 495,
+  "runs_ge100": [
+   [
+    90,
+    435
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 495,
+    "first_packet_ms": 225,
+    "onset_from_tts": 502.4
+   },
+   "60": {
+    "floor_ms": 495,
+    "first_packet_ms": 225,
+    "onset_from_tts": 502.4
+   },
+   "80": {
+    "floor_ms": 495,
+    "first_packet_ms": 225,
+    "onset_from_tts": 502.4
+   },
+   "100": {
+    "floor_ms": 495,
+    "first_packet_ms": 225,
+    "onset_from_tts": 502.4
+   },
+   "120": {
+    "floor_ms": 495,
+    "first_packet_ms": 225,
+    "onset_from_tts": 502.4
+   },
+   "150": {
+    "floor_ms": 495,
+    "first_packet_ms": 225,
+    "onset_from_tts": 502.4
+   },
+   "185": {
+    "floor_ms": 495,
+    "first_packet_ms": 225,
+    "onset_from_tts": 502.4
+   }
+  }
+ },
+ {
+  "i": 10,
+  "text": "您刚才问的是，今天适合去公园散步吗？这个问题。",
+  "status": "Q1OK",
+  "wall_ms": 3425.0,
+  "nchunks": 21,
+  "sha": "225805c8d9d418d565648a0e87ef4cebaacdd03fadc9cd43c06db30cf4433a5c",
+  "chunks": [
+   [
+    96.9,
+    80
+   ],
+   [
+    200.9,
+    240
+   ],
+   [
+    364.1,
+    480
+   ],
+   [
+    528.1,
+    720
+   ],
+   [
+    692.4,
+    960
+   ],
+   [
+    856.2,
+    1200
+   ],
+   [
+    1029.2,
+    1440
+   ],
+   [
+    1202.7,
+    1680
+   ],
+   [
+    1376.5,
+    1920
+   ],
+   [
+    1548.9,
+    2160
+   ],
+   [
+    1722.9,
+    2400
+   ],
+   [
+    1896.1,
+    2640
+   ],
+   [
+    2068.8,
+    2880
+   ],
+   [
+    2242.1,
+    3120
+   ],
+   [
+    2415.6,
+    3360
+   ],
+   [
+    2588.8,
+    3600
+   ]
+  ],
+  "audio_ms": 4720.0,
+  "lead10": 285,
+  "conf_4of10": 510,
+  "wall_c4": 528.1,
+  "floor_ms": 460,
+  "runs_ge100": [
+   [
+    0,
+    285
+   ],
+   [
+    315,
+    175
+   ],
+   [
+    1810,
+    515
+   ],
+   [
+    3835,
+    275
+   ],
+   [
+    4460,
+    130
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 528.1
+   },
+   "60": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 528.1
+   },
+   "80": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 528.1
+   },
+   "100": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 528.1
+   },
+   "120": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 528.1
+   },
+   "150": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 528.1
+   },
+   "185": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 528.1
+   }
+  }
+ }
+]

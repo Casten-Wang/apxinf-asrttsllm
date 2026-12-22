@@ -1,0 +1,37 @@
+===== [START] 2026-12-22T05:25:30Z (epoch 1797917130) =====
+  uptime:  13:25:30 up 5 days,  2:31,  0 users,  load average: 0.07, 0.08, 0.08
+  loadavg: 0.07 0.08 0.08 2/373 555615
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2833        9896         124        2914       12374
+    交换：       7821         258        7563
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=56312 tj_temp_mC=58343 cpu_temp_mC=58343
+  tegrastats: 12-22-2026 13:25:32 RAM 2973/15644MB (lfb 318x4MB) SWAP 258/7822MB (cached 1MB) CPU [28%@1267,0%@1267,0%@1267,1%@1267,0%@729,0%@729,0%@729,3%@729] GR3D_FREQ 0% cv0@53.875C cpu@57.906C soc2@51.718C soc0@54.312C cv1@54.343C gpu@55.718C tj@57.906C soc1@54.125C cv2@50.125C VDD_IN 5393mW/5471mW VDD_CPU_GPU_CV 770mW/770mW VDD_SOC 1541mW/1541mW
+llm before MiB 12378
+llm ready 12.69 MiB 10697
+tts before MiB 10697
+tts ready 19.3 MiB 5892
+asr before MiB 5892
+asr ready 5.44 MiB 3400
+gw before MiB 3400
+gw ready 1.03 MiB 3337
+RUN voice12.py
+RUN turns12
+/home/wwxq/Projects/users/wangchaofan/apxinf-voice/.venv/bin/python: can't open file '/home/wwxq/apxopt/results/nx_eval_953de4/turns12': [Errno 2] No such file or directory
+min MiB 3121 reaped ['llm', 'tts', 'asr', 'gw', 'probe']
+Traceback (most recent call last):
+  File "/home/wwxq/apxopt/results/nx_eval_953de4/guard.py", line 83, in <module>
+    if p.returncode:raise RuntimeError(('probe',p.returncode))
+RuntimeError: ('probe', 2)
+===== [END] 2026-12-22T05:26:12Z (epoch 1797917172) =====
+  uptime:  13:26:12 up 5 days,  2:32,  0 users,  load average: 0.63, 0.22, 0.13
+  loadavg: 0.63 0.22 0.13 2/375 555719
+  free -m:
+                   total        used        free      shared  buff/cache   available
+    内存：      15643        2820       10289         124        2533       12415
+    交换：       7821         258        7563
+  nvidia-smi(query): [N/A], [N/A], [N/A], [N/A] 
+  gpu_cur_freq_hz=1173000000 gpu_temp_mC=58468 tj_temp_mC=61812 cpu_temp_mC=61812
+  tegrastats: 12-22-2026 13:26:13 RAM 2961/15644MB (lfb 329x4MB) SWAP 258/7822MB (cached 1MB) CPU [1%@729,36%@729,1%@729,0%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cv0@55.718C cpu@59.968C soc2@53.875C soc0@56.531C cv1@56.531C gpu@58.156C tj@59.968C soc1@55.875C cv2@52.25C VDD_IN 6007mW/6237mW VDD_CPU_GPU_CV 1232mW/1386mW VDD_SOC 1540mW/1540mW
+===== [EXIT] exit_code=1 log=/home/wwxq/apxopt/logs/nx_locked_20261222T052530Z_555606.log 2026-12-22T05:26:13Z =====

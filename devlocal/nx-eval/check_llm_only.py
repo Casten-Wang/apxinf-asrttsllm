@@ -2,7 +2,7 @@
 """Project norm check: every user question must go through the LLM.
 
 Fails if any active nx-eval config explicitly enables GW_LOCAL_CALC or
-GW_NO_TOOL_REPLY, or if an active Joint65..Joint77 gateway still enables the
+GW_NO_TOOL_REPLY, or if an active Joint65..Joint80 gateway still enables the
 local calculation / no-tool routes.  With `--run <voice.jsonl> ...`, also
 validates that every turn in the run log took the normal LLM path (has
 `llm_ttft_ms` and `llm_usage`, and no local-route markers).
@@ -24,15 +24,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 BAD_ENV = ("GW_LOCAL_CALC", "GW_NO_TOOL_REPLY")
-ACTIVE_NAMES = tuple(f"J{n}" for n in range(65, 78))
-ACTIVE_PREFIXES = tuple(f"Joint{n}" for n in range(65, 78))
+ACTIVE_NAMES = tuple(f"J{n}" for n in range(65, 81))
+ACTIVE_PREFIXES = tuple(f"Joint{n}" for n in range(65, 81))
 BARGE_ACTIONS = ("stop", "wait")
 BARGE_ACK_TEXTS = ("好的。", "好的")
 errors: list[str] = []
 
 # Historical experiment configs are evidence and may retain old values.  Check
-# the active candidate configs: J65..J77+ and any config naming an active
-# Joint65..Joint77 app variant.
+# the active candidate configs: J65..J80 and any config naming an active
+# Joint65..Joint80 app variant.
 for path in sorted(ROOT.glob("*.json")):
     if path.name.startswith(("catalog", "questions")):
         continue

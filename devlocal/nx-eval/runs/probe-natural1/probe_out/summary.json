@@ -1,0 +1,1749 @@
+[
+ {
+  "i": 0,
+  "text": "今天天气晴朗。",
+  "status": "Q1OK",
+  "wall_ms": 748.7,
+  "nchunks": 6,
+  "sha": "801d1e676d569cbf020ae2068e53a48bae128c499e18367e23357c53391ed9ca",
+  "chunks": [
+   [
+    70.8,
+    80
+   ],
+   [
+    174.7,
+    240
+   ],
+   [
+    337.8,
+    480
+   ],
+   [
+    500.7,
+    720
+   ],
+   [
+    663.6,
+    960
+   ],
+   [
+    747.9,
+    1040
+   ]
+  ],
+  "audio_ms": 1040.0,
+  "lead10": 85,
+  "conf_4of10": 105,
+  "wall_c4": 174.7,
+  "floor_ms": 55,
+  "runs_ge100": [],
+  "sims": {
+   "0": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 204.7
+   },
+   "60": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 204.7
+   },
+   "80": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 204.7
+   },
+   "100": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 204.7
+   },
+   "120": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 204.7
+   },
+   "150": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 204.7
+   },
+   "185": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 204.7
+   }
+  }
+ },
+ {
+  "i": 1,
+  "text": "今天天气晴朗。，。",
+  "status": "Q1OK",
+  "wall_ms": 794.2,
+  "nchunks": 6,
+  "sha": "d1fba4ed86626effeb032fc5402971ef3cfee7240ddc711836b3b4c9eea88403",
+  "chunks": [
+   [
+    67.7,
+    80
+   ],
+   [
+    171.4,
+    240
+   ],
+   [
+    334.6,
+    480
+   ],
+   [
+    497.6,
+    720
+   ],
+   [
+    661.1,
+    960
+   ],
+   [
+    793.2,
+    1120
+   ]
+  ],
+  "audio_ms": 1120.0,
+  "lead10": 35,
+  "conf_4of10": 55,
+  "wall_c4": 67.7,
+  "floor_ms": 5,
+  "runs_ge100": [],
+  "sims": {
+   "0": {
+    "floor_ms": 5,
+    "first_packet_ms": 75,
+    "onset_from_tts": 97.7
+   },
+   "60": {
+    "floor_ms": 5,
+    "first_packet_ms": 75,
+    "onset_from_tts": 97.7
+   },
+   "80": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 102.7
+   },
+   "100": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 102.7
+   },
+   "120": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 102.7
+   },
+   "150": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 102.7
+   },
+   "185": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 102.7
+   }
+  }
+ },
+ {
+  "i": 2,
+  "text": "公园里空气清新。",
+  "status": "Q1OK",
+  "wall_ms": 1262.5,
+  "nchunks": 9,
+  "sha": "89e026dfc607d5a1aaf99560a3af52e9a2315cc3fbaa67bab4bb7f6ec3e31a77",
+  "chunks": [
+   [
+    68.0,
+    80
+   ],
+   [
+    172.1,
+    240
+   ],
+   [
+    335.1,
+    480
+   ],
+   [
+    497.8,
+    720
+   ],
+   [
+    660.8,
+    960
+   ],
+   [
+    824.1,
+    1200
+   ],
+   [
+    996.1,
+    1440
+   ],
+   [
+    1168.3,
+    1680
+   ],
+   [
+    1261.7,
+    1760
+   ]
+  ],
+  "audio_ms": 1760.0,
+  "lead10": 450,
+  "conf_4of10": 470,
+  "wall_c4": 335.1,
+  "floor_ms": 420,
+  "runs_ge100": [
+   [
+    0,
+    450
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 420,
+    "first_packet_ms": 60,
+    "onset_from_tts": 365.1
+   },
+   "60": {
+    "floor_ms": 420,
+    "first_packet_ms": 60,
+    "onset_from_tts": 365.1
+   },
+   "80": {
+    "floor_ms": 400,
+    "first_packet_ms": 80,
+    "onset_from_tts": 385.1
+   },
+   "100": {
+    "floor_ms": 380,
+    "first_packet_ms": 100,
+    "onset_from_tts": 405.1
+   },
+   "120": {
+    "floor_ms": 360,
+    "first_packet_ms": 120,
+    "onset_from_tts": 425.1
+   },
+   "150": {
+    "floor_ms": 330,
+    "first_packet_ms": 150,
+    "onset_from_tts": 455.1
+   },
+   "185": {
+    "floor_ms": 295,
+    "first_packet_ms": 185,
+    "onset_from_tts": 490.1
+   }
+  }
+ },
+ {
+  "i": 3,
+  "text": "公园里空气清新，是个很好的散步时机。",
+  "status": "Q1OK",
+  "wall_ms": 2399.2,
+  "nchunks": 15,
+  "sha": "fb48456f8a0d20dfa7f667246bd788633c8b9ae0ebc8e9eae596c76eced312c1",
+  "chunks": [
+   [
+    70.3,
+    80
+   ],
+   [
+    174.1,
+    240
+   ],
+   [
+    337.1,
+    480
+   ],
+   [
+    500.2,
+    720
+   ],
+   [
+    663.2,
+    960
+   ],
+   [
+    826.1,
+    1200
+   ],
+   [
+    998.4,
+    1440
+   ],
+   [
+    1171.0,
+    1680
+   ],
+   [
+    1343.8,
+    1920
+   ],
+   [
+    1516.6,
+    2160
+   ],
+   [
+    1689.5,
+    2400
+   ],
+   [
+    1862.3,
+    2640
+   ],
+   [
+    2035.2,
+    2880
+   ],
+   [
+    2207.9,
+    3120
+   ],
+   [
+    2380.8,
+    3360
+   ]
+  ],
+  "audio_ms": 3360.0,
+  "lead10": 450,
+  "conf_4of10": 470,
+  "wall_c4": 337.1,
+  "floor_ms": 420,
+  "runs_ge100": [
+   [
+    0,
+    450
+   ],
+   [
+    1585,
+    285
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 420,
+    "first_packet_ms": 60,
+    "onset_from_tts": 367.1
+   },
+   "60": {
+    "floor_ms": 420,
+    "first_packet_ms": 60,
+    "onset_from_tts": 367.1
+   },
+   "80": {
+    "floor_ms": 400,
+    "first_packet_ms": 80,
+    "onset_from_tts": 387.1
+   },
+   "100": {
+    "floor_ms": 380,
+    "first_packet_ms": 100,
+    "onset_from_tts": 407.1
+   },
+   "120": {
+    "floor_ms": 360,
+    "first_packet_ms": 120,
+    "onset_from_tts": 427.1
+   },
+   "150": {
+    "floor_ms": 330,
+    "first_packet_ms": 150,
+    "onset_from_tts": 457.1
+   },
+   "185": {
+    "floor_ms": 295,
+    "first_packet_ms": 185,
+    "onset_from_tts": 492.1
+   }
+  }
+ },
+ {
+  "i": 4,
+  "text": "是个很好的散步时机。",
+  "status": "Q1OK",
+  "wall_ms": 1361.4,
+  "nchunks": 9,
+  "sha": "c991a30f322dac3b7b96cbbc1f59b176e52152268808ef369d1f2ff906d8498b",
+  "chunks": [
+   [
+    70.4,
+    80
+   ],
+   [
+    174.5,
+    240
+   ],
+   [
+    337.6,
+    480
+   ],
+   [
+    500.6,
+    720
+   ],
+   [
+    663.6,
+    960
+   ],
+   [
+    826.5,
+    1200
+   ],
+   [
+    998.7,
+    1440
+   ],
+   [
+    1171.0,
+    1680
+   ],
+   [
+    1343.2,
+    1920
+   ]
+  ],
+  "audio_ms": 1920.0,
+  "lead10": 450,
+  "conf_4of10": 470,
+  "wall_c4": 337.6,
+  "floor_ms": 420,
+  "runs_ge100": [
+   [
+    0,
+    450
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 420,
+    "first_packet_ms": 60,
+    "onset_from_tts": 367.6
+   },
+   "60": {
+    "floor_ms": 420,
+    "first_packet_ms": 60,
+    "onset_from_tts": 367.6
+   },
+   "80": {
+    "floor_ms": 400,
+    "first_packet_ms": 80,
+    "onset_from_tts": 387.6
+   },
+   "100": {
+    "floor_ms": 380,
+    "first_packet_ms": 100,
+    "onset_from_tts": 407.6
+   },
+   "120": {
+    "floor_ms": 360,
+    "first_packet_ms": 120,
+    "onset_from_tts": 427.6
+   },
+   "150": {
+    "floor_ms": 330,
+    "first_packet_ms": 150,
+    "onset_from_tts": 457.6
+   },
+   "185": {
+    "floor_ms": 295,
+    "first_packet_ms": 185,
+    "onset_from_tts": 492.6
+   }
+  }
+ },
+ {
+  "i": 5,
+  "text": "建议带上水壶和防晒用品。",
+  "status": "Q1OK",
+  "wall_ms": 1663.1,
+  "nchunks": 11,
+  "sha": "b3f55615445a16e0336cfe233e6f7f26f969014d1e6f5ae4db2fe50d566ca249",
+  "chunks": [
+   [
+    71.1,
+    80
+   ],
+   [
+    175.3,
+    240
+   ],
+   [
+    338.9,
+    480
+   ],
+   [
+    502.2,
+    720
+   ],
+   [
+    665.5,
+    960
+   ],
+   [
+    829.0,
+    1200
+   ],
+   [
+    1001.7,
+    1440
+   ],
+   [
+    1174.1,
+    1680
+   ],
+   [
+    1347.1,
+    1920
+   ],
+   [
+    1520.1,
+    2160
+   ],
+   [
+    1662.3,
+    2320
+   ]
+  ],
+  "audio_ms": 2320.0,
+  "lead10": 85,
+  "conf_4of10": 105,
+  "wall_c4": 175.3,
+  "floor_ms": 55,
+  "runs_ge100": [
+   [
+    1115,
+    100
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 205.3
+   },
+   "60": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 205.3
+   },
+   "80": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 205.3
+   },
+   "100": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 205.3
+   },
+   "120": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 205.3
+   },
+   "150": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 205.3
+   },
+   "185": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 205.3
+   }
+  }
+ },
+ {
+  "i": 6,
+  "text": "建议带上水壶和防晒用品！",
+  "status": "Q1OK",
+  "wall_ms": 1441.2,
+  "nchunks": 10,
+  "sha": "caffee68909e1aa2c15297917fc280f5c624112ccb7c4e33e7c76b36732d43a6",
+  "chunks": [
+   [
+    70.2,
+    80
+   ],
+   [
+    174.3,
+    240
+   ],
+   [
+    337.6,
+    480
+   ],
+   [
+    501.0,
+    720
+   ],
+   [
+    664.4,
+    960
+   ],
+   [
+    827.6,
+    1200
+   ],
+   [
+    1000.5,
+    1440
+   ],
+   [
+    1173.2,
+    1680
+   ],
+   [
+    1346.5,
+    1920
+   ],
+   [
+    1440.3,
+    2000
+   ]
+  ],
+  "audio_ms": 2000.0,
+  "lead10": 25,
+  "conf_4of10": 55,
+  "wall_c4": 70.2,
+  "floor_ms": 0,
+  "runs_ge100": [],
+  "sims": {
+   "0": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 95.2
+   },
+   "60": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 95.2
+   },
+   "80": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 95.2
+   },
+   "100": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 95.2
+   },
+   "120": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 95.2
+   },
+   "150": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 95.2
+   },
+   "185": {
+    "floor_ms": 0,
+    "first_packet_ms": 80,
+    "onset_from_tts": 95.2
+   }
+  }
+ },
+ {
+  "i": 7,
+  "text": "建议带上水壶和防晒用品，注意保持水分和防晒哦！",
+  "status": "Q1OK",
+  "wall_ms": 2950.7,
+  "nchunks": 18,
+  "sha": "7ab18d4d3218e2f73a6ec9d59517e932129a1f05c6a3bdf1c55e1323c1b921a6",
+  "chunks": [
+   [
+    96.0,
+    80
+   ],
+   [
+    200.3,
+    240
+   ],
+   [
+    363.5,
+    480
+   ],
+   [
+    527.2,
+    720
+   ],
+   [
+    690.6,
+    960
+   ],
+   [
+    854.3,
+    1200
+   ],
+   [
+    1027.7,
+    1440
+   ],
+   [
+    1201.0,
+    1680
+   ],
+   [
+    1374.5,
+    1920
+   ],
+   [
+    1547.8,
+    2160
+   ],
+   [
+    1720.8,
+    2400
+   ],
+   [
+    1893.8,
+    2640
+   ],
+   [
+    2066.9,
+    2880
+   ],
+   [
+    2239.9,
+    3120
+   ],
+   [
+    2412.9,
+    3360
+   ],
+   [
+    2585.8,
+    3600
+   ]
+  ],
+  "audio_ms": 4080.0,
+  "lead10": 75,
+  "conf_4of10": 100,
+  "wall_c4": 200.3,
+  "floor_ms": 45,
+  "runs_ge100": [
+   [
+    2010,
+    315
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 230.3
+   },
+   "60": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 230.3
+   },
+   "80": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 230.3
+   },
+   "100": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 230.3
+   },
+   "120": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 230.3
+   },
+   "150": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 230.3
+   },
+   "185": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 230.3
+   }
+  }
+ },
+ {
+  "i": 8,
+  "text": "注意保持水分和防晒哦！",
+  "status": "Q1OK",
+  "wall_ms": 1441.7,
+  "nchunks": 10,
+  "sha": "f1c8183a581ce4c284f8f65c91b89de8888080fb83cae74df7f96fa5545cee62",
+  "chunks": [
+   [
+    70.6,
+    80
+   ],
+   [
+    174.6,
+    240
+   ],
+   [
+    338.1,
+    480
+   ],
+   [
+    502.8,
+    720
+   ],
+   [
+    667.0,
+    960
+   ],
+   [
+    830.1,
+    1200
+   ],
+   [
+    1002.4,
+    1440
+   ],
+   [
+    1174.5,
+    1680
+   ],
+   [
+    1347.0,
+    1920
+   ],
+   [
+    1440.8,
+    2000
+   ]
+  ],
+  "audio_ms": 2000.0,
+  "lead10": 340,
+  "conf_4of10": 365,
+  "wall_c4": 338.1,
+  "floor_ms": 310,
+  "runs_ge100": [
+   [
+    0,
+    340
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 310,
+    "first_packet_ms": 170,
+    "onset_from_tts": 368.1
+   },
+   "60": {
+    "floor_ms": 310,
+    "first_packet_ms": 170,
+    "onset_from_tts": 368.1
+   },
+   "80": {
+    "floor_ms": 310,
+    "first_packet_ms": 170,
+    "onset_from_tts": 368.1
+   },
+   "100": {
+    "floor_ms": 310,
+    "first_packet_ms": 170,
+    "onset_from_tts": 368.1
+   },
+   "120": {
+    "floor_ms": 310,
+    "first_packet_ms": 170,
+    "onset_from_tts": 368.1
+   },
+   "150": {
+    "floor_ms": 310,
+    "first_packet_ms": 170,
+    "onset_from_tts": 368.1
+   },
+   "185": {
+    "floor_ms": 295,
+    "first_packet_ms": 185,
+    "onset_from_tts": 383.1
+   }
+  }
+ },
+ {
+  "i": 9,
+  "text": "注意保持水分和防晒哦！。",
+  "status": "Q1OK",
+  "wall_ms": 1191.0,
+  "nchunks": 8,
+  "sha": "549dc9e1ee0c33a50f2de256bf6c82fc24a8c1aef1513c8f0a419871c23b5b09",
+  "chunks": [
+   [
+    69.4,
+    80
+   ],
+   [
+    173.2,
+    240
+   ],
+   [
+    336.8,
+    480
+   ],
+   [
+    499.9,
+    720
+   ],
+   [
+    664.2,
+    960
+   ],
+   [
+    827.8,
+    1200
+   ],
+   [
+    1000.2,
+    1440
+   ],
+   [
+    1172.7,
+    1680
+   ]
+  ],
+  "audio_ms": 1680.0,
+  "lead10": 10,
+  "conf_4of10": 95,
+  "wall_c4": 173.2,
+  "floor_ms": 45,
+  "runs_ge100": [],
+  "sims": {
+   "0": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 173.2
+   },
+   "60": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 173.2
+   },
+   "80": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 173.2
+   },
+   "100": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 173.2
+   },
+   "120": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 173.2
+   },
+   "150": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 173.2
+   },
+   "185": {
+    "floor_ms": 45,
+    "first_packet_ms": 195,
+    "onset_from_tts": 173.2
+   }
+  }
+ },
+ {
+  "i": 10,
+  "text": "今天天气晴朗，公园里空气清新，是个很好的散步时机。建议带上水壶和防晒用品，注意保持水分和防晒哦！",
+  "status": "Q1OK",
+  "wall_ms": 5871.1,
+  "nchunks": 35,
+  "sha": "00342a35c713c5f893518182cd00f117ac5a8b7a469759e28963dc792b8ff179",
+  "chunks": [
+   [
+    127.0,
+    80
+   ],
+   [
+    231.5,
+    240
+   ],
+   [
+    395.3,
+    480
+   ],
+   [
+    558.8,
+    720
+   ],
+   [
+    722.7,
+    960
+   ],
+   [
+    886.3,
+    1200
+   ],
+   [
+    1059.4,
+    1440
+   ],
+   [
+    1232.5,
+    1680
+   ],
+   [
+    1405.3,
+    1920
+   ],
+   [
+    1578.1,
+    2160
+   ],
+   [
+    1751.4,
+    2400
+   ],
+   [
+    1925.6,
+    2640
+   ],
+   [
+    2098.5,
+    2880
+   ],
+   [
+    2271.5,
+    3120
+   ],
+   [
+    2444.5,
+    3360
+   ],
+   [
+    2617.1,
+    3600
+   ]
+  ],
+  "audio_ms": 8080.0,
+  "lead10": 80,
+  "conf_4of10": 100,
+  "wall_c4": 231.5,
+  "floor_ms": 50,
+  "runs_ge100": [
+   [
+    995,
+    420
+   ],
+   [
+    2535,
+    270
+   ],
+   [
+    4165,
+    400
+   ],
+   [
+    6275,
+    310
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 261.5
+   },
+   "60": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 261.5
+   },
+   "80": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 261.5
+   },
+   "100": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 261.5
+   },
+   "120": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 261.5
+   },
+   "150": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 261.5
+   },
+   "185": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 261.5
+   }
+  }
+ },
+ {
+  "i": 11,
+  "text": "不客气。",
+  "status": "Q1OK",
+  "wall_ms": 489.3,
+  "nchunks": 4,
+  "sha": "640e85ec646d08a8543e015d1074c78da0a05b921aa7e74475bc5e54246e29a6",
+  "chunks": [
+   [
+    88.6,
+    80
+   ],
+   [
+    192.5,
+    240
+   ],
+   [
+    355.9,
+    480
+   ],
+   [
+    488.3,
+    640
+   ]
+  ],
+  "audio_ms": 640.0,
+  "lead10": 80,
+  "conf_4of10": 110,
+  "wall_c4": 192.5,
+  "floor_ms": 50,
+  "runs_ge100": [
+   [
+    505,
+    135
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 222.5
+   },
+   "60": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 222.5
+   },
+   "80": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 222.5
+   },
+   "100": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 222.5
+   },
+   "120": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 222.5
+   },
+   "150": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 222.5
+   },
+   "185": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 222.5
+   }
+  }
+ },
+ {
+  "i": 12,
+  "text": "不客气！",
+  "status": "Q1OK",
+  "wall_ms": 470.7,
+  "nchunks": 4,
+  "sha": "1d935aeca2f670a60024e48d3aff2038449109057709121dd06cc05842aac512",
+  "chunks": [
+   [
+    70.5,
+    80
+   ],
+   [
+    174.3,
+    240
+   ],
+   [
+    337.4,
+    480
+   ],
+   [
+    469.8,
+    640
+   ]
+  ],
+  "audio_ms": 640.0,
+  "lead10": 80,
+  "conf_4of10": 110,
+  "wall_c4": 174.3,
+  "floor_ms": 50,
+  "runs_ge100": [
+   [
+    530,
+    110
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 204.3
+   },
+   "60": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 204.3
+   },
+   "80": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 204.3
+   },
+   "100": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 204.3
+   },
+   "120": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 204.3
+   },
+   "150": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 204.3
+   },
+   "185": {
+    "floor_ms": 50,
+    "first_packet_ms": 190,
+    "onset_from_tts": 204.3
+   }
+  }
+ },
+ {
+  "i": 13,
+  "text": "不客气，",
+  "status": "Q1OK",
+  "wall_ms": 586.0,
+  "nchunks": 5,
+  "sha": "23d1d1008c61d457c1bcb11f7dee516c409ec4e5f706a7bb4ca4aad4289811f6",
+  "chunks": [
+   [
+    70.3,
+    80
+   ],
+   [
+    174.2,
+    240
+   ],
+   [
+    337.5,
+    480
+   ],
+   [
+    500.6,
+    720
+   ],
+   [
+    585.1,
+    800
+   ]
+  ],
+  "audio_ms": 800.0,
+  "lead10": 80,
+  "conf_4of10": 320,
+  "wall_c4": 337.5,
+  "floor_ms": 265,
+  "runs_ge100": [
+   [
+    90,
+    205
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 265,
+    "first_packet_ms": 215,
+    "onset_from_tts": 337.5
+   },
+   "60": {
+    "floor_ms": 265,
+    "first_packet_ms": 215,
+    "onset_from_tts": 337.5
+   },
+   "80": {
+    "floor_ms": 265,
+    "first_packet_ms": 215,
+    "onset_from_tts": 337.5
+   },
+   "100": {
+    "floor_ms": 265,
+    "first_packet_ms": 215,
+    "onset_from_tts": 337.5
+   },
+   "120": {
+    "floor_ms": 265,
+    "first_packet_ms": 215,
+    "onset_from_tts": 337.5
+   },
+   "150": {
+    "floor_ms": 265,
+    "first_packet_ms": 215,
+    "onset_from_tts": 337.5
+   },
+   "185": {
+    "floor_ms": 265,
+    "first_packet_ms": 215,
+    "onset_from_tts": 337.5
+   }
+  }
+ },
+ {
+  "i": 14,
+  "text": "再见！",
+  "status": "Q1OK",
+  "wall_ms": 356.0,
+  "nchunks": 3,
+  "sha": "68461e7a2d9841418b89d987b4280c8ecf152f123c3dd4ace26b4eb186909f75",
+  "chunks": [
+   [
+    70.0,
+    80
+   ],
+   [
+    174.3,
+    240
+   ],
+   [
+    337.8,
+    480
+   ]
+  ],
+  "audio_ms": 480.0,
+  "lead10": 0,
+  "conf_4of10": 95,
+  "wall_c4": 174.3,
+  "floor_ms": 40,
+  "runs_ge100": [],
+  "sims": {
+   "0": {
+    "floor_ms": 40,
+    "first_packet_ms": 200,
+    "onset_from_tts": 174.3
+   },
+   "60": {
+    "floor_ms": 40,
+    "first_packet_ms": 200,
+    "onset_from_tts": 174.3
+   },
+   "80": {
+    "floor_ms": 40,
+    "first_packet_ms": 200,
+    "onset_from_tts": 174.3
+   },
+   "100": {
+    "floor_ms": 40,
+    "first_packet_ms": 200,
+    "onset_from_tts": 174.3
+   },
+   "120": {
+    "floor_ms": 40,
+    "first_packet_ms": 200,
+    "onset_from_tts": 174.3
+   },
+   "150": {
+    "floor_ms": 40,
+    "first_packet_ms": 200,
+    "onset_from_tts": 174.3
+   },
+   "185": {
+    "floor_ms": 40,
+    "first_packet_ms": 200,
+    "onset_from_tts": 174.3
+   }
+  }
+ },
+ {
+  "i": 15,
+  "text": "再见！。",
+  "status": "Q1OK",
+  "wall_ms": 355.7,
+  "nchunks": 3,
+  "sha": "2142934ee74fc1846c3f8784e2787e07798b5c56655acbb24a5fbf258dfaa112",
+  "chunks": [
+   [
+    70.1,
+    80
+   ],
+   [
+    174.4,
+    240
+   ],
+   [
+    337.6,
+    480
+   ]
+  ],
+  "audio_ms": 480.0,
+  "lead10": 0,
+  "conf_4of10": 100,
+  "wall_c4": 174.4,
+  "floor_ms": 40,
+  "runs_ge100": [],
+  "sims": {
+   "0": {
+    "floor_ms": 40,
+    "first_packet_ms": 200,
+    "onset_from_tts": 174.4
+   },
+   "60": {
+    "floor_ms": 40,
+    "first_packet_ms": 200,
+    "onset_from_tts": 174.4
+   },
+   "80": {
+    "floor_ms": 40,
+    "first_packet_ms": 200,
+    "onset_from_tts": 174.4
+   },
+   "100": {
+    "floor_ms": 40,
+    "first_packet_ms": 200,
+    "onset_from_tts": 174.4
+   },
+   "120": {
+    "floor_ms": 40,
+    "first_packet_ms": 200,
+    "onset_from_tts": 174.4
+   },
+   "150": {
+    "floor_ms": 40,
+    "first_packet_ms": 200,
+    "onset_from_tts": 174.4
+   },
+   "185": {
+    "floor_ms": 40,
+    "first_packet_ms": 200,
+    "onset_from_tts": 174.4
+   }
+  }
+ },
+ {
+  "i": 16,
+  "text": "不客气，再见！",
+  "status": "Q1OK",
+  "wall_ms": 799.1,
+  "nchunks": 6,
+  "sha": "0c7489cafd669cd99b732f1134a7d06e6f73e7205614cfe037a122d3d0235726",
+  "chunks": [
+   [
+    70.3,
+    80
+   ],
+   [
+    174.4,
+    240
+   ],
+   [
+    337.6,
+    480
+   ],
+   [
+    501.0,
+    720
+   ],
+   [
+    664.8,
+    960
+   ],
+   [
+    798.1,
+    1120
+   ]
+  ],
+  "audio_ms": 1120.0,
+  "lead10": 85,
+  "conf_4of10": 120,
+  "wall_c4": 174.4,
+  "floor_ms": 55,
+  "runs_ge100": [
+   [
+    515,
+    210
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 204.4
+   },
+   "60": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 204.4
+   },
+   "80": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 204.4
+   },
+   "100": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 204.4
+   },
+   "120": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 204.4
+   },
+   "150": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 204.4
+   },
+   "185": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 204.4
+   }
+  }
+ },
+ {
+  "i": 17,
+  "text": "公园里空气清新，是个很好的散步时机。建议带上水壶和防晒用品，注意保持水分和防晒哦！",
+  "status": "Q1OK",
+  "wall_ms": 5503.0,
+  "nchunks": 33,
+  "sha": "edca45231b036f80804fe2c6661cd9d2575dd82f526bfb2c2b511869f7c12473",
+  "chunks": [
+   [
+    103.1,
+    80
+   ],
+   [
+    207.3,
+    240
+   ],
+   [
+    371.2,
+    480
+   ],
+   [
+    535.3,
+    720
+   ],
+   [
+    699.4,
+    960
+   ],
+   [
+    863.3,
+    1200
+   ],
+   [
+    1036.2,
+    1440
+   ],
+   [
+    1209.1,
+    1680
+   ],
+   [
+    1382.0,
+    1920
+   ],
+   [
+    1554.7,
+    2160
+   ],
+   [
+    1727.6,
+    2400
+   ],
+   [
+    1901.2,
+    2640
+   ],
+   [
+    2074.2,
+    2880
+   ],
+   [
+    2247.4,
+    3120
+   ],
+   [
+    2420.5,
+    3360
+   ],
+   [
+    2593.3,
+    3600
+   ]
+  ],
+  "audio_ms": 7600.0,
+  "lead10": 5,
+  "conf_4of10": 520,
+  "wall_c4": 535.3,
+  "floor_ms": 460,
+  "runs_ge100": [
+   [
+    15,
+    475
+   ],
+   [
+    1805,
+    320
+   ],
+   [
+    3475,
+    450
+   ],
+   [
+    5700,
+    425
+   ]
+  ],
+  "sims": {
+   "0": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 535.3
+   },
+   "60": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 535.3
+   },
+   "80": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 535.3
+   },
+   "100": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 535.3
+   },
+   "120": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 535.3
+   },
+   "150": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 535.3
+   },
+   "185": {
+    "floor_ms": 460,
+    "first_packet_ms": 260,
+    "onset_from_tts": 535.3
+   }
+  }
+ },
+ {
+  "i": 18,
+  "text": "今天天气晴朗。",
+  "status": "Q1OK",
+  "wall_ms": 767.0,
+  "nchunks": 6,
+  "sha": "801d1e676d569cbf020ae2068e53a48bae128c499e18367e23357c53391ed9ca",
+  "chunks": [
+   [
+    88.4,
+    80
+   ],
+   [
+    192.2,
+    240
+   ],
+   [
+    355.5,
+    480
+   ],
+   [
+    518.7,
+    720
+   ],
+   [
+    681.9,
+    960
+   ],
+   [
+    766.1,
+    1040
+   ]
+  ],
+  "audio_ms": 1040.0,
+  "lead10": 85,
+  "conf_4of10": 105,
+  "wall_c4": 192.2,
+  "floor_ms": 55,
+  "runs_ge100": [],
+  "sims": {
+   "0": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 222.2
+   },
+   "60": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 222.2
+   },
+   "80": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 222.2
+   },
+   "100": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 222.2
+   },
+   "120": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 222.2
+   },
+   "150": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 222.2
+   },
+   "185": {
+    "floor_ms": 55,
+    "first_packet_ms": 185,
+    "onset_from_tts": 222.2
+   }
+  }
+ }
+]

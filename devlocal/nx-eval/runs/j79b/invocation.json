@@ -1,0 +1,9 @@
+{
+  "arm": "J79",
+  "parts": "all",
+  "commands": [
+    "voice12.py turns12"
+  ],
+  "app": "/home/wwxq/apxopt/results/nx_eval_953de4/apps/Joint79",
+  "kernel": "5.15.185-tegra"
+}
