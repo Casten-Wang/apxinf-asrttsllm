@@ -1,0 +1,9 @@
+{
+  "arm": "R4",
+  "parts": "none",
+  "commands": [
+    "tts/bench_tts_sota.py"
+  ],
+  "app": "/home/wwxq/apxopt/results/nx_eval_953de4/apps/Round4",
+  "kernel": "5.15.185-tegra"
+}

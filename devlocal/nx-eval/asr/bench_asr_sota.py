@@ -25,7 +25,7 @@ MODEL_DIR = "/home/wwxq/Projects/users/wangchaofan/models/Qwen3-ASR-0.6B-apxinf"
 TOKENIZER_DIR = "/home/wwxq/Projects/users/wangchaofan/models/Qwen3-ASR-1.7B-hf"
 PY_ROOT = "/home/wwxq/apxopt/results/nx_eval_953de4/apps/Joint81/python"
 INPUTS12 = ROOT / "inputs12"
-OUT_DIR = ROOT / "runs/sota_asr"
+OUT_DIR = Path(os.environ.get("RUN_DIR", str(ROOT / "runs/sota_asr")))
 
 ORIN_NX_PEAK_BW_GBS = 102.4
 # Qwen3-ASR-0.6B decoder active BF16 bytes per decode token (from prior exact audit)
@@ -190,13 +190,15 @@ def worker(args):
 
 def parse_stage_decode(stderr_path: Path):
     # Matches: [qwen3-asr] samples=N stage=Xms decode=Yms total=Zms
-    pat = re.compile(r"samples=(\d+)\s+stage=([0-9.]+)(ms|s|µs)\s+decode=([0-9.]+)(ms|s|µs)\s+total=([0-9.]+)(ms|s|µs)")
+    pat = re.compile(r"samples=(\d+)\s+stage=([0-9.]+)(ms|s|µs|ns)\s+decode=([0-9.]+)(ms|s|µs|ns)\s+total=([0-9.]+)(ms|s|µs|ns)")
     def to_ms(val, unit):
         v = float(val)
         if unit == "s":
             return v * 1000.0
         if unit == "µs":
             return v / 1000.0
+        if unit == "ns":
+            return v / 1e6
         return v
     rows = []
     for line in stderr_path.read_text(encoding="utf-8", errors="ignore").splitlines():
@@ -247,6 +249,10 @@ def main():
         e2e_rows = real_timings[1:13]
         if len(e2e_rows) == 12:
             for t, r in zip(data["turns"], e2e_rows):
+                exp_samples = int(round(t["audio_s"] * 16000))
+                assert abs(r["samples"] - exp_samples) <= 2, (
+                    f"{label} {t['name']}: timing sample mismatch {r['samples']} vs {exp_samples}"
+                )
                 t["stage_ms"] = r["stage_ms"]
                 t["decode_ms"] = r["decode_ms"]
                 t["total_ms_rust"] = r["total_ms"]

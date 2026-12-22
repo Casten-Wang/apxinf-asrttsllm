@@ -177,7 +177,26 @@
      if rows == 1
          && single_row_gemv_enabled()
          && entry.layout.physical_layout() == 1
-@@ -493,7 +586,10 @@
+@@ -365,6 +458,9 @@
+     let eq = registry.get(&key_q)?;
+     let ek = registry.get(&key_k)?;
+     let ev = registry.get(&key_v)?;
++    if eq.w8a16_only || ek.w8a16_only || ev.w8a16_only {
++        return None;
++    }
+     let dims_a = a.shape().dims().to_vec();
+     if dims_a.len() != 2 {
+         return Some(Err(Error::Other(
+@@ -423,7 +519,7 @@
+     let key = address(weight)?;
+     let mut registry = lock(registry());
+     let entry = registry.get_mut(&key)?;
+-    if entry.layout.physical_layout() != 1 {
++    if entry.w8a16_only || entry.layout.physical_layout() != 1 {
+         return None;
+     }
+     let fused_dims = fused.shape().dims();
+@@ -493,7 +589,10 @@
              ))));
          }
      }
@@ -189,7 +208,7 @@
          return Some(ops::gemv_i8_w8a16_qkv(
              ctx,
              &eq.q,
-@@ -554,7 +650,7 @@
+@@ -554,7 +653,7 @@
              entry.dims
          ))));
      }
@@ -233,6 +252,15 @@
 +}
 --- a/crates/apxinf-model/src/qwen3_tts/code_predictor.rs
 +++ b/crates/apxinf-model/src/qwen3_tts/code_predictor.rs
+@@ -323,7 +323,7 @@
+         // weight and read them back as column views; a two-row pass cannot,
+         // because its row-major q and k columns interleave. Either the switch
+         // is off or the pass is two rows wide, both keep the two gemms.
+-        let (q_flat, k_flat) = if switches.qk_pack && tokens == 1 {
++        let (q_flat, k_flat) = if switches.qk_pack && !super::int8_ckpt::pred_w8a16_enabled() && tokens == 1 {
+             let qkw = weights.get(ctx, &format!("{p}.self_attn.qk.w"))?;
+             gemm_into(ctx, &normed, &vw, &mut v)?;
+             gemm_into(ctx, &normed, &qkw, &mut ws.qk)?;
 @@ -343,7 +343,18 @@
              let mut q = view_rows(&ws.q, 0, tokens, PRED_HEADS * PRED_HEAD_DIM)?;
              let mut k = view_rows(&ws.k, 0, tokens, PRED_KV_HEADS * PRED_HEAD_DIM)?;
@@ -389,13 +417,12 @@
  }
 --- a/crates/apxinf-model/src/cuda_qwen3_tts/model_runner/mod.rs
 +++ b/crates/apxinf-model/src/cuda_qwen3_tts/model_runner/mod.rs
-@@ -141,6 +141,51 @@
+@@ -141,6 +141,50 @@
      })
  }
  
 +/// Per-request emit-window schedule override (`APXINF_QWEN3TTS_REQ_WINDOW_SCHEDULE`).
-+/// Set to `"default"` or empty to force legacy doubling. When unset, falls back
-+/// to process-wide `window_schedule()` (preserving tts_r4 behavior).
++/// Set to `"default"` or empty to force the legacy doubling schedule.
 +fn effective_window_schedule() -> Vec<usize> {
 +    if let Ok(spec) = std::env::var("APXINF_QWEN3TTS_REQ_WINDOW_SCHEDULE") {
 +        let trimmed = spec.trim();
@@ -441,10 +468,11 @@
  fn timing_enabled() -> bool {
      std::env::var_os("APXINF_QWEN3TTS_TIMING").is_some()
  }
-@@ -151,6 +196,7 @@
+@@ -151,6 +195,8 @@
      decoder: Code2WavDecoder,
      frontend: Frontend,
      config: Config,
++    /// Cached anchor clause `(body_ids, unpadded_codec_embeds)` for in-turn continuation.
 +    turn_anchor: Option<(Vec<i32>, Vec<f32>)>,
  }
  
@@ -489,9 +517,9 @@
 +                    + 2
 +                    + self.frontend.ref_codec_rows();
 +                let avail = MAX_CONT_PREFILL_ROWS.saturating_sub(fixed);
-+                let avail_frames = avail.min(cc.len() / hidden);
-+                if avail_frames >= 4 {
-+                    Some((cb.as_slice(), &cc[..avail_frames * hidden]))
++                let cc_frames = cc.len() / hidden;
++                if cc_frames >= 4 && cc_frames <= avail {
++                    Some((cb.as_slice(), cc.as_slice()))
 +                } else {
 +                    None
 +                }
@@ -511,18 +539,24 @@
          let bits = to_bf16(&matrix);
          if let Ok(path) = std::env::var("APXINF_QWEN3TTS_DUMP_PREFILL") {
              let raw: Vec<u8> = bits.iter().flat_map(|b| b.to_le_bytes()).collect();
-@@ -269,7 +348,9 @@
+@@ -269,12 +348,15 @@
          let overlap_horizon = codec_overlap_horizon();
          // Clamp the very first window too: a large APXINF_QWEN3TTS_STREAM_FRAMES
          // would otherwise pick a bucket above the configured cap.
 -        let window_plan = window_schedule();
 +        let window_plan = effective_window_schedule();
-+        let mut anchor_codec: Vec<f32> = Vec::new();
-+        let record_anchor = cont_on && !req_cont;
++        let mut schedule_idx = 0usize;
          let mut schedule_idx = 0usize;
          let mut emit_window = window_plan
              .first()
-@@ -423,6 +504,9 @@
+             .copied()
+             .unwrap_or_else(|| stream_frames().min(max_emit_window()));
++        let mut anchor_codec: Vec<f32> = Vec::new();
++        let record_anchor = cont_on && !req_cont;
+         let mut position = prompt_rows;
+         let mut codes: Vec<i32> = Vec::new();
+         let mut frames = 0usize;
+@@ -423,6 +505,9 @@
  
              let t_embed = Instant::now();
              let mut sum = self.model.frame_embedding_sum(&frame)?;
@@ -532,11 +566,11 @@
              for (value, pad) in sum.iter_mut().zip(pad.iter()) {
                  *value += pad;
              }
-@@ -451,6 +535,9 @@
+@@ -451,6 +536,9 @@
          if frames == 0 {
              return Err(Error::Other("Qwen3-TTS produced no codec frames".into()));
          }
-+        if record_anchor && frames >= 4 && !anchor_codec.is_empty() {
++        if record_anchor && frames >= 4 && frames < limit && !anchor_codec.is_empty() {
 +            self.turn_anchor = Some((body.clone(), anchor_codec));
 +        }
          if streaming {

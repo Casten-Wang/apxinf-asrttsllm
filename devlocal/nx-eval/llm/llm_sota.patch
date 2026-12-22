@@ -458,12 +458,17 @@
  }
  
  /// Weights for one transformer layer (Llama-style: RMSNorm + GQA attention + SwiGLU MLP).
-@@ -1182,7 +1183,23 @@
+@@ -1182,7 +1183,28 @@
      // lm_head stays M=1: padding it to 8 rows would reread the 267M vocab
      // weights eight times (~4.3 GB/tok).
      let no_view = row0(&ws.norm_out, hidden, dtype)?;
 -    if lmhead_gemv_enabled() && is_bf16 {
 +    if let Some(lm) = weights.output_weight_i8 {
++        if !is_bf16 {
++            return Err(Error::Contract(
++                "MiniCPM5 INT8 lm_head requires BF16 activations",
++            ));
++        }
 +        let act = no_view
 +            .as_tensor(Shape::new(vec![1, hidden]), dtype)
 +            .map_err(Error::Cuda)?;
@@ -493,12 +498,17 @@
          let head_timeline = profiler::timeline_active();
          if head_timeline {
              profiler::timeline_begin(ctx)?;
-@@ -1221,7 +1220,29 @@
+@@ -1221,7 +1220,34 @@
                  0,
                  seq * vocab * elem,
              )?;
 -            ops::gemm::write(ctx, dtype, seq, vocab, hidden, 1.0, &norm, &ow, 0.0, &logits)?;
 +            if let Some(lm) = weights.output_weight_i8 {
++                if dtype != DType::BF16 {
++                    return Err(Error::Contract(
++                        "MiniCPM5 INT8 lm_head requires BF16 activations",
++                    ));
++                }
 +                for r in 0..seq {
 +                    let row_buf = view(&norm, r * hidden * elem, hidden * elem)?;
 +                    let out_buf = view(&logits, r * vocab * elem, vocab * elem)?;
@@ -524,12 +534,17 @@
              if head_timeline {
                  profiler::timeline_mark(ctx, "lm_head_gemm")?;
              }
-@@ -1229,7 +1250,25 @@
+@@ -1229,7 +1255,30 @@
          } else {
              let last = view(&norm, (seq - 1) * hidden * elem, hidden * elem)?;
              let logits = self.logits.as_ref().unwrap();
 -            if lmhead_gemv_enabled() && dtype == DType::BF16 {
 +            if let Some(lm) = weights.output_weight_i8 {
++                if dtype != DType::BF16 {
++                    return Err(Error::Contract(
++                        "MiniCPM5 INT8 lm_head requires BF16 activations",
++                    ));
++                }
 +                let act = last
 +                    .as_tensor(Shape::new(vec![1, hidden]), dtype)
 +                    .map_err(Error::Cuda)?;
@@ -551,7 +566,7 @@
                  let act = last
                      .as_tensor(Shape::new(vec![1, hidden]), dtype)
                      .map_err(Error::Cuda)?;
-@@ -1241,6 +1280,7 @@
+@@ -1241,6 +1290,7 @@
                      profiler::timeline_mark(ctx, "lm_head_gemv")?;
                  }
              } else {

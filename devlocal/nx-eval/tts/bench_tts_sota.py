@@ -29,7 +29,7 @@ ASR_LIB = str(ROOT / "builds/asr_sota/lib")
 ASR_MODEL = "/home/wwxq/Projects/users/wangchaofan/models/Qwen3-ASR-0.6B-apxinf"
 ASR_TOK = "/home/wwxq/Projects/users/wangchaofan/models/Qwen3-ASR-1.7B-hf"
 ASR_PY_ROOT = str(ROOT / "apps/Joint81/python")
-OUT_DIR = ROOT / "runs/sota_tts"
+OUT_DIR = Path(os.environ.get("RUN_DIR", str(ROOT / "runs/sota_tts")))
 
 ORIN_NX_PEAK_BW_GBS = 102.4
 
@@ -162,6 +162,7 @@ def tts_worker(args):
     eos_ok = 0
     eos_total = 0
     tot_audio_s = 0.0
+    tot_wav_s = 0.0
     tot_wall_ms = 0.0
     first_chunk_ms_list = []
 
@@ -169,6 +170,7 @@ def tts_worker(args):
         pcm_parts = []
         clause_stats = []
         turn_wall = 0.0
+        turn_synth_s = 0.0
         for c_idx, text in enumerate(clauses):
             chunks = []
             t_c0 = time.perf_counter()
@@ -187,8 +189,15 @@ def tts_worker(args):
             stop = str(res) if res is not None else ""
             is_eos = ("eos" in stop.lower()) or (stop.strip().lower() in ("true", "1"))
             if isinstance(res, dict):
-                stop = str(res.get("stopped_reason", res.get("stop_reason", "")))
-                is_eos = ("eos" in stop.lower())
+                if "complete" in res:
+                    is_eos = bool(res["complete"])
+                    stop = "eos" if is_eos else "max_seconds"
+                else:
+                    stop = str(res.get("stopped_reason", res.get("stop_reason", "")))
+                    is_eos = ("eos" in stop.lower())
+            elif hasattr(res, "complete"):
+                is_eos = bool(getattr(res, "complete"))
+                stop = "eos" if is_eos else "max_seconds"
             elif hasattr(res, "stopped_reason"):
                 stop = str(getattr(res, "stopped_reason"))
                 is_eos = ("eos" in stop.lower())
@@ -200,6 +209,7 @@ def tts_worker(args):
             if c_idx == 0 and first_ms is not None:
                 first_chunk_ms_list.append(first_ms)
             turn_wall += c_wall
+            turn_synth_s += dur_c
             pcm_parts.append(pcm_c)
             if c_idx < len(clauses) - 1:
                 pcm_parts.append(np.zeros(int(sr * 0.08), dtype=np.int16))
@@ -214,18 +224,21 @@ def tts_worker(args):
         full_pcm = np.concatenate(pcm_parts) if pcm_parts else np.empty(0, dtype=np.int16)
         wav_path = out_wav_dir / f"q{q_idx:02d}.wav"
         save_wav(wav_path, full_pcm, sr)
-        turn_audio_s = full_pcm.size / sr
-        tot_audio_s += turn_audio_s
+        turn_wav_s = full_pcm.size / sr
+        tot_audio_s += turn_synth_s
+        tot_wav_s += turn_wav_s
         tot_wall_ms += turn_wall
         turn_rows.append({
             "q": f"q{q_idx:02d}",
             "ref_text": "".join(clauses),
-            "audio_s": round(turn_audio_s, 3),
+            "audio_s": round(turn_synth_s, 3),
+            "wav_audio_s": round(turn_wav_s, 3),
             "wall_ms": round(turn_wall, 1),
-            "rtf": round((turn_wall / 1000.0) / max(turn_audio_s, 1e-6), 4),
+            "rtf": round((turn_wall / 1000.0) / max(turn_synth_s, 1e-6), 4),
             "clauses": clause_stats,
         })
 
+    import statistics
     out = {
         "label": cfg["label"],
         "mode": cfg["mode"],
@@ -235,8 +248,9 @@ def tts_worker(args):
         "eos_rate": f"{eos_ok}/{eos_total}",
         "eos_pct": round(100.0 * eos_ok / max(eos_total, 1), 2),
         "first_chunk_mean_ms": round(sum(first_chunk_ms_list) / max(len(first_chunk_ms_list), 1), 1),
-        "first_chunk_p50_ms": round(sorted(first_chunk_ms_list)[len(first_chunk_ms_list) // 2], 1),
+        "first_chunk_p50_ms": round(statistics.median(first_chunk_ms_list), 1) if first_chunk_ms_list else 0.0,
         "total_audio_s": round(tot_audio_s, 2),
+        "total_wav_audio_s": round(tot_wav_s, 2),
         "total_wall_s": round(tot_wall_ms / 1000.0, 2),
         "overall_rtf": round((tot_wall_ms / 1000.0) / max(tot_audio_s, 1e-6), 4),
         "overall_rtfx": round(tot_audio_s / max(tot_wall_ms / 1000.0, 1e-6), 2),
@@ -315,7 +329,15 @@ def main():
             "label": "tts_r4_vp17_base",
             "lib_dir": str(ROOT / "builds/tts_r4/lib"),
             "mode": "j81e",
-            "env": {"APXINF_QWEN3TTS_VOICEPACK": VP_17},
+            "env": {
+                "APXINF_QWEN3TTS_VOICEPACK": VP_17,
+                "APXINF_TTS_BF16_PERSIST_KV4": "0",
+                "APXINF_TTS_PRED_W8A16": "0",
+                "APXINF_QWEN3TTS_SAMPLE": "1",
+                "APXINF_QWEN3TTS_PREDICTOR_SAMPLE": "1",
+                "APXINF_QWEN3TTS_SAMPLE_TEMPERATURE": "0.9",
+                "APXINF_QWEN3TTS_SAMPLE_TOP_K": "50",
+            },
         },
         {
             "label": "tts_sota_bf16_f02",

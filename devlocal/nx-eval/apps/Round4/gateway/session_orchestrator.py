@@ -2175,12 +2175,17 @@ class VoiceSession:
         norm = _norm_text(provisional_text)
         if not provisional_text or not norm or len(norm) < 2:
             return
-        # Protect multi-turn LLM KV cache from short mid-sentence neutral pauses
-        # (e.g. 2-4 char topic/greeting fragments like "夏天" or "谢谢你").
-        if self._text_endpoint and len(norm) <= 4:
-            ep_cls, _ = self._text_endpoint_poll()
-            if ep_cls == "neutral" and self._silence_frames < 28:
+        # Protect multi-turn LLM KV cache from mid-sentence pauses and plosive
+        # closures (e.g. 2-4 char fragments like "夏天"/"谢谢你", or neutral/open
+        # mid-utterance pauses like q07 "夏天吃什么水果" before "比较好？").
+        if self._text_endpoint:
+            ep_cls, ep_frames = self._text_endpoint_poll()
+            if ep_cls == "open" and self._silence_frames < max(28, ep_frames - 16):
                 return
+            if ep_cls == "neutral":
+                min_sil = 28 if len(norm) <= 4 else min(12, ep_frames)
+                if self._silence_frames < min_sil:
+                    return
         # Invariants for S0 -> S1 (no active task, one SpecTurn, TTS idle).
         assert self._spec_turn is None
         assert self._tts_inflight == 0
@@ -2740,13 +2745,17 @@ class VoiceSession:
             pcm: bytes, clause_idx: int, sr: int, *, is_guard: bool = False
         ) -> None:
             nonlocal speaking_sent, last_pcm_idx, last_pcm_sr, last_sent_sample, guard_padded
+            even = (len(pcm) & ~1) if pcm else 0
+            if even < 2:
+                return
+            if even != len(pcm):
+                pcm = pcm[:even]
             last_pcm_idx, last_pcm_sr = clause_idx, sr
             if is_guard:
                 guard_padded = True
-            elif guard_padded and pcm and len(pcm) >= 2 and fade_samples > 0:
-                pcm = self._pcm_fade_in(pcm, fade_samples)
-                guard_padded = False
-            elif not is_guard:
+            elif guard_padded:
+                if fade_samples > 0:
+                    pcm = self._pcm_fade_in(pcm, fade_samples)
                 guard_padded = False
             if pcm and len(pcm) >= 2:
                 last_sent_sample = struct.unpack_from("<h", pcm, len(pcm) - 2)[0]
@@ -2916,6 +2925,9 @@ class VoiceSession:
                         break
                     if wait_s <= 0.0:
                         if guard_due:
+                            if not spec.out_q.empty():
+                                ev = spec.out_q.get_nowait()
+                                break
                             nbytes = max(
                                 2,
                                 int(last_pcm_sr * guard_chunk_ms / 1000.0) * 2,

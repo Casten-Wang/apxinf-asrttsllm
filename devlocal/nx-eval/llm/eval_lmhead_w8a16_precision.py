@@ -9,13 +9,14 @@ computes:
     agreement across Gaussian + heavy-tailed synthetic hidden states (FP32 accum).
 """
 import json
+import os
 import struct
 import sys
 from pathlib import Path
 import numpy as np
 
 MODEL = Path("/home/wwxq/models/MiniCPM5-2B-int8/model.safetensors")
-OUT = Path("/home/wwxq/apxopt/results/nx_eval_953de4/runs/sota_llm/lm_head_w8a16_precision.json")
+OUT = Path(os.environ.get("RUN_DIR", "/home/wwxq/apxopt/results/nx_eval_953de4/runs/sota_llm")) / "lm_head_w8a16_precision.json"
 
 
 def load_tensor_bf16_f32(path: Path, key: str):

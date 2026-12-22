@@ -61,7 +61,7 @@ pub(crate) fn view_i32(tensor: &Tensor, count: usize) -> Result<Tensor> {
 assert old in dec, "decoder: missing view_rows anchor"
 dec = dec.replace(old, new, 1)
 
-# 1b. Monotonic capacity in ensure_prefill_workspace
+# 1b. Monotonic capacity in ensure_prefill_workspace (with tokens bounds guard)
 old = """pub(crate) fn ensure_prefill_workspace(
     ctx: &Context,
     ws: &mut Option<PrefillWorkspace>,
@@ -79,6 +79,11 @@ pub(crate) fn ensure_prefill_workspace(
     ws: &mut Option<PrefillWorkspace>,
     tokens: usize,
 ) -> Result<()> {
+    if tokens == 0 || tokens > KV_CAPACITY {
+        return Err(Error::Other(format!(
+            "invalid prefill tokens {tokens} (capacity {KV_CAPACITY})"
+        )));
+    }
     if ws.as_ref().map_or(true, |w| tokens > w.tokens) {
         let cap = tokens.max(MIN_PREFILL_WS_CAP).min(KV_CAPACITY);
         let cap = ws
@@ -212,7 +217,12 @@ old = """        if prefill_ws.as_ref().map_or(true, |w| w.tokens != tokens) {
             &ws.index,
         )
     }"""
-new = """        ensure_prefill_workspace(ctx, prefill_ws, tokens)?;
+new = """        if tokens == 0 || tokens > KV_CAPACITY {
+            return Err(Error::Other(format!(
+                "invalid prefill tokens {tokens} (capacity {KV_CAPACITY})"
+            )));
+        }
+        ensure_prefill_workspace(ctx, prefill_ws, tokens)?;
         let ws = prefill_ws.as_mut().expect("allocated above");
 
         self.embed_into(ctx, weights, ids, ws)?;
@@ -512,7 +522,6 @@ new = """        {
             if samples < clear_end {
                 wh[samples..clear_end].fill(0.0);
             }
-            self.wave_dirty.set(samples);
             if clear_end > 0 {
                 let bytes = unsafe {
                     std::slice::from_raw_parts(wh.as_ptr() as *const u8, clear_end * 4)
@@ -522,6 +531,7 @@ new = """        {
                 dst.copy_from_host_on(bytes, self.ctx.stream())
                     .map_err(|e| Error::Other(format!("qwen3-asr waveform upload: {e}")))?;
             }
+            self.wave_dirty.set(samples);
         }"""
 assert old in mod, "mod: missing upload anchor"
 mod = mod.replace(old, new, 1)
@@ -565,9 +575,16 @@ wc -l "$OUT/asr_sota.patch"
 BACKUP_DIR=$(mktemp -d /tmp/asr_tied_backup.XXXXXX)
 cp -a "$TIED_MODEL_DIR/decoder.rs" "$BACKUP_DIR/decoder.rs"
 cp -a "$TIED_MODEL_DIR/mod.rs" "$BACKUP_DIR/mod.rs"
+if [[ -f "$TIED_BUILD/target/release/libapxinf_py.so" ]]; then
+  cp -a "$TIED_BUILD/target/release/libapxinf_py.so" "$BACKUP_DIR/libapxinf_py.so"
+fi
 restore_tied() {
-  cp -a "$BACKUP_DIR/decoder.rs" "$TIED_MODEL_DIR/decoder.rs" || true
-  cp -a "$BACKUP_DIR/mod.rs" "$TIED_MODEL_DIR/mod.rs" || true
+  cp "$BACKUP_DIR/decoder.rs" "$TIED_MODEL_DIR/decoder.rs" || true
+  cp "$BACKUP_DIR/mod.rs" "$TIED_MODEL_DIR/mod.rs" || true
+  touch "$TIED_MODEL_DIR/decoder.rs" "$TIED_MODEL_DIR/mod.rs" || true
+  if [[ -f "$BACKUP_DIR/libapxinf_py.so" ]]; then
+    cp -a "$BACKUP_DIR/libapxinf_py.so" "$TIED_BUILD/target/release/libapxinf_py.so" || true
+  fi
   rm -rf "$BACKUP_DIR"
 }
 trap restore_tied EXIT

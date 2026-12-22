@@ -251,7 +251,7 @@ class AdaptiveClauseSplitter:
                     and os.getenv("CLAUSE_SECOND_BANG") == "1"
                     and re.fullmatch(r"[\u3400-\u9fff]{4,}", self.buf[:idx])
                 )
-                if early_bang or (ch in self.STRONG_PUNCT and pos >= min_c):
+                if early_bang or (ch in self.STRONG_PUNCT and pos >= eff_min):
                     split_idx = pos
                     break
                 if ch in self.SOFT_PUNCT:

@@ -24,7 +24,7 @@ ROOT = Path("/home/wwxq/apxopt/results/nx_eval_953de4")
 MODEL_DIR = "/home/wwxq/models/MiniCPM5-2B-int8"
 BASE_BIN = str(ROOT / "builds/kv/utf8/apxinf-llm-server")
 SOTA_BIN = str(ROOT / "builds/llm_sota/apxinf-llm-server")
-OUT_DIR = ROOT / "runs/sota_llm"
+OUT_DIR = Path(os.environ.get("RUN_DIR", str(ROOT / "runs/sota_llm")))
 PORT = 18483
 
 DEFAULT_SYSTEM_PROMPT = (
@@ -136,6 +136,8 @@ def run_server(label, bin_path, extra_env, ref_replies=None):
         "APXINF_LLM_WARM_BUCKETS": "1",
         "APXINF_MINICPM5_PREFILL_LIVE_BUCKETS": "1",
         "APXINF_MINICPM5_PREFILL_PLAN_CACHE": "1",
+        "APXINF_MINICPM5_LM_HEAD_INT8": "0",
+        "APXINF_MINICPM5_FUSED_IN_QUANT": "0",
         "MALLOC_MMAP_THRESHOLD_": "131072",
         "MALLOC_TRIM_THRESHOLD_": "131072",
         "MALLOC_ARENA_MAX": "2",

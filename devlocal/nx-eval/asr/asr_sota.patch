@@ -1,6 +1,6 @@
 diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_asr/model/decoder.rs /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_sota/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_asr/model/decoder.rs
 --- /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_asr/model/decoder.rs	2026-12-18 21:42:52.651040749 +0800
-+++ /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_sota/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_asr/model/decoder.rs	2026-12-22 19:12:48.499871658 +0800
++++ /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_sota/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_asr/model/decoder.rs	2026-12-22 19:56:02.457701833 +0800
 @@ -360,6 +360,16 @@
          .map_err(|e| Error::Other(format!("decoder view_rows as_tensor: {e}")))
  }
@@ -18,7 +18,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
  /// Per-layer KV cache rows `[KV_CAPACITY, kv_heads * head_dim]`.
  pub struct KvCaches {
      pub(crate) keys: Vec<Tensor>,
-@@ -627,13 +637,20 @@
+@@ -627,13 +637,25 @@
  /// caller-owned and live across transcriptions, while `allocate_output` inside
  /// a session sub-allocates from that session's deterministic arena (see the
  /// model's `StageSession`).
@@ -31,6 +31,11 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
  ) -> Result<()> {
 -    if ws.as_ref().map_or(true, |w| w.tokens != tokens) {
 -        *ws = Some(PrefillWorkspace::alloc(ctx, tokens)?);
++    if tokens == 0 || tokens > KV_CAPACITY {
++        return Err(Error::Other(format!(
++            "invalid prefill tokens {tokens} (capacity {KV_CAPACITY})"
++        )));
++    }
 +    if ws.as_ref().map_or(true, |w| tokens > w.tokens) {
 +        let cap = tokens.max(MIN_PREFILL_WS_CAP).min(KV_CAPACITY);
 +        let cap = ws
@@ -41,7 +46,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
      }
      Ok(())
  }
-@@ -672,9 +689,9 @@
+@@ -672,9 +694,9 @@
      /// Host rewrite of the ids buffer (H2D ordered on the context stream,
      /// called between transcriptions only, never during capture).
      pub(crate) fn set_ids(&mut self, ctx: &Context, ids: &[i32]) -> Result<()> {
@@ -53,7 +58,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
                  ids.len(),
                  self.tokens
              )));
-@@ -690,9 +707,9 @@
+@@ -690,9 +712,9 @@
      /// Host rewrite of the positions buffer to `[kv_offset, kv_offset + tokens)`,
      /// ordered on the context stream (see [`Self::set_ids`]).
      pub(crate) fn set_positions(&mut self, ctx: &Context, kv_offset: usize, tokens: usize) -> Result<()> {
@@ -65,7 +70,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
                  self.tokens
              )));
          }
-@@ -760,12 +777,13 @@
+@@ -760,12 +782,13 @@
      /// recur in the execution cache; the caller drops and rebuilds the
      /// workspace when the signature T changes. The KV cache write path is
      /// unchanged.
@@ -80,18 +85,22 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
          ids: &[i32],
          audio_embeds: &Tensor,
          audio_offset: usize,
-@@ -788,9 +806,7 @@
+@@ -788,9 +811,12 @@
          // A different shape signature (prompt length T) drops and rebuilds the
          // workspace, which keeps any input up to 30 s correct; equal lengths
          // rebuild nothing and keep every address.
 -        if prefill_ws.as_ref().map_or(true, |w| w.tokens != tokens) {
 -            *prefill_ws = Some(PrefillWorkspace::alloc(ctx, tokens)?);
--        }
++        if tokens == 0 || tokens > KV_CAPACITY {
++            return Err(Error::Other(format!(
++                "invalid prefill tokens {tokens} (capacity {KV_CAPACITY})"
++            )));
+         }
 +        ensure_prefill_workspace(ctx, prefill_ws, tokens)?;
          let ws = prefill_ws.as_mut().expect("allocated above");
  
          self.embed_into(ctx, weights, ids, ws)?;
-@@ -799,16 +815,17 @@
+@@ -799,16 +825,17 @@
          copy_cuda_to_cuda(ctx, audio_embeds, &dest)
              .map_err(|e| Error::Other(format!("audio splice: {e}")))?;
  
@@ -111,7 +120,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
          )
      }
  
-@@ -824,7 +841,9 @@
+@@ -824,7 +851,9 @@
      ) -> Result<()> {
          let table = weights.embedding_table(ctx)?;
          ws.set_ids(ctx, ids)?;
@@ -122,7 +131,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
              .map_err(|e| Error::Other("embedding_gather: ".to_owned() + &e.to_string()))?;
          Ok(())
      }
-@@ -848,9 +867,23 @@
+@@ -848,9 +877,23 @@
          ws: &mut PrefillWorkspace,
          kv_offset: usize,
          causal: bool,
@@ -147,7 +156,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
          let kv_len = kv_offset + tokens;
          if kv_len > KV_CAPACITY {
              return Err(Error::Other(format!(
-@@ -858,6 +891,24 @@
+@@ -858,6 +901,24 @@
              )));
          }
          ws.set_positions(ctx, kv_offset, tokens)?;
@@ -172,7 +181,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
          let fused_qk_kv = fused_qk_kv_enabled();
          if fused_qk_kv {
              ops::qk_norm_rope_init_table(ctx, ROPE_THETA, TXT_HEAD_DIM)
-@@ -870,13 +921,13 @@
+@@ -870,13 +931,13 @@
              // The residual is a shallow clone of the current slot (shared
              // storage); this layer's add writes the other slot, which keeps the
              // snapshot safe - the same rotation as the decode steps.
@@ -189,7 +198,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
                      }
                  }
              }
-@@ -885,14 +936,14 @@
+@@ -885,14 +946,14 @@
              let qw = weights.get(ctx, &format!("{p}.self_attn.q.w"))?;
              let kw = weights.get(ctx, &format!("{p}.self_attn.k.w"))?;
              let vw = weights.get(ctx, &format!("{p}.self_attn.v.w"))?;
@@ -210,7 +219,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
                  }
              }
  
-@@ -900,13 +951,11 @@
+@@ -900,13 +961,11 @@
              // directly (plain-weight semantics), so the rank-2 RMSNorm over
              // the flattened heads applies here. The numerical path matches
              // the fresh-allocation version: rank-2
@@ -227,7 +236,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
                  .reshape(Shape::new(vec![tokens * TXT_KV_HEADS, TXT_HEAD_DIM]))?;
              let q_norm_w = weights.get(ctx, &format!("{p}.self_attn.q_norm.w"))?;
              let k_norm_w = weights.get(ctx, &format!("{p}.self_attn.k_norm.w"))?;
-@@ -920,10 +969,10 @@
+@@ -920,10 +979,10 @@
                      &k_flat,
                      &q_norm_w,
                      &k_norm_w,
@@ -242,7 +251,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
                      &caches.keys[layer],
                      &caches.values[layer],
                      TXT_HEADS,
-@@ -940,8 +989,8 @@
+@@ -940,8 +999,8 @@
                      ctx,
                      &q_flat,
                      &q_norm_w,
@@ -253,7 +262,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
                      TXT_HEADS,
                      TXT_HEAD_DIM,
                      TXT_HEAD_DIM,
-@@ -953,8 +1002,8 @@
+@@ -953,8 +1012,8 @@
                      ctx,
                      &k_flat,
                      &k_norm_w,
@@ -264,7 +273,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
                      TXT_KV_HEADS,
                      TXT_HEAD_DIM,
                      TXT_HEAD_DIM,
-@@ -967,11 +1016,9 @@
+@@ -967,11 +1026,9 @@
              // Heads views are taken AFTER the fused kernel has written
              // q_normed/k_normed: a view built before the write could hand the
              // deep_clone/attention/cache stage stale pre-norm data.
@@ -278,7 +287,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
                  .reshape(Shape::new(vec![tokens, TXT_KV_HEADS, TXT_HEAD_DIM]))?;
              if layer == 0 {
                  if let Some(st) = stages.as_deref_mut() {
-@@ -987,7 +1034,7 @@
+@@ -987,7 +1044,7 @@
                      k_heads.reshape(Shape::new(vec![1, tokens, TXT_KV_HEADS, TXT_HEAD_DIM]))?;
                  let v_src = {
                      let v_rows =
@@ -287,7 +296,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
                      v_rows.reshape(Shape::new(vec![1, tokens, TXT_KV_HEADS, TXT_HEAD_DIM]))?
                  };
                  let k_dst = caches.key_view(layer, kv_offset, tokens)?;
-@@ -998,13 +1045,12 @@
+@@ -998,13 +1055,12 @@
                      .map_err(|e| Error::Other(format!("layer {layer} v cache write: {e}")))?;
              }
  
@@ -303,7 +312,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
                      .reshape(Shape::new(vec![1, tokens, TXT_HEADS, TXT_HEAD_DIM]))?;
                  let mut args = AttentionArgs::new(&q_attn, &k_cache, &v_cache, &mut out_heads);
                  if causal && tokens > 1 {
-@@ -1016,14 +1062,14 @@
+@@ -1016,14 +1072,14 @@
              }
              if layer == 0 {
                  if let Some(st) = stages.as_deref_mut() {
@@ -321,7 +330,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
                  }
              }
              if fused_norm {
-@@ -1031,41 +1077,41 @@
+@@ -1031,41 +1087,41 @@
                  add_rms_norm_into(
                      ctx,
                      &residual,
@@ -375,7 +384,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
              if fused_norm {
                  if layer + 1 < TXT_LAYERS {
                      let next_p = format!("text.layers.{}", layer + 1);
-@@ -1073,42 +1119,42 @@
+@@ -1073,42 +1129,42 @@
                      add_rms_norm_into(
                          ctx,
                          &residual2,
@@ -429,7 +438,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
          }
          Ok(())
      }
-@@ -1125,6 +1171,19 @@
+@@ -1125,6 +1181,19 @@
          logits: &mut Tensor,
          index: &Tensor,
      ) -> Result<i32> {
@@ -449,7 +458,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
          let last = view_rows(final_hidden, row, 1, TXT_HIDDEN)?;
          if crate::cuda_qwen3_asr::weights::single_lm_head() {
              let (lm_head, packed) = weights.get_decode(ctx, "text.lm_head.w", false)?;
-@@ -1140,6 +1199,10 @@
+@@ -1140,6 +1209,10 @@
          }
          ops::argmax(ctx, ArgmaxArgs::new(logits, index))
              .map_err(|e| Error::Other(format!("argmax: {e}")))?;
@@ -463,7 +472,7 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
  }
 diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_asr/model/mod.rs /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_sota/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_asr/model/mod.rs
 --- /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_asr/model/mod.rs	2026-12-22 15:56:44.508831871 +0800
-+++ /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_sota/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_asr/model/mod.rs	2026-12-22 19:12:48.499871658 +0800
++++ /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_sota/apxinf-unified/crates/apxinf-model/src/cuda_qwen3_asr/model/mod.rs	2026-12-22 19:56:02.457701833 +0800
 @@ -104,7 +104,12 @@
              Shape::new(vec![FRAMES, MEL_BINS]),
              DTYPE,
@@ -488,13 +497,10 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
              wave_dev,
              stage: RefCell::new(None),
          })
-@@ -158,9 +163,15 @@
+@@ -157,10 +162,16 @@
+             if samples < clear_end {
                  wh[samples..clear_end].fill(0.0);
              }
-             self.wave_dirty.set(samples);
--            let host = Tensor::from_f32(vec![SAMPLES], &wh)?;
--            // Stream-ordered upload into fixed device address.
--            apxinf_cuda_new::transfers::copy_cpu_to_cuda_on(&self.ctx, &host, &self.wave_dev)?;
 +            if clear_end > 0 {
 +                let bytes = unsafe {
 +                    std::slice::from_raw_parts(wh.as_ptr() as *const u8, clear_end * 4)
@@ -504,6 +510,10 @@ diff -ruN /home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/apxinf-unified/
 +                dst.copy_from_host_on(bytes, self.ctx.stream())
 +                    .map_err(|e| Error::Other(format!("qwen3-asr waveform upload: {e}")))?;
 +            }
+             self.wave_dirty.set(samples);
+-            let host = Tensor::from_f32(vec![SAMPLES], &wh)?;
+-            // Stream-ordered upload into fixed device address.
+-            apxinf_cuda_new::transfers::copy_cpu_to_cuda_on(&self.ctx, &host, &self.wave_dev)?;
          }
          let wave_dev = &self.wave_dev;
          if wave_dev.device() != Device::Cuda(self.ctx.device_id()) {

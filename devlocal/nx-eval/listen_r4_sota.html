@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Orin NX 飞书 12 轮终版试听对比：第四轮优化 (r4b) vs J81e / J77 / J65</title>
+  <title>Orin NX 飞书 12 轮终版试听对比：第四轮优化 (r4d) vs J81e / J77 / J65</title>
   <style>
     :root { color-scheme: light dark; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; }
     body { max-width: 1180px; margin: 24px auto; padding: 0 16px 48px; line-height: 1.5; }
@@ -28,26 +28,25 @@
   </style>
 </head>
 <body>
-  <h1>Orin NX 飞书 12 轮终版试听对比：第四轮优化（r4b）</h1>
+  <h1>Orin NX 飞书 12 轮终版试听对比：第四轮优化（r4d）</h1>
   <div class="sub">
     全部 TTFA 均为<strong>常规口径</strong>（用户说完最后一个活动语音采样 → 首个可听回答音频，<code>voice_ms + TAILS[i]</code>）。
-    <strong>第四轮优化 r4b</strong> 均值 / 最慢：<strong>648.8 / 823.6 ms</strong>（r4c 重复性：<strong>641.5 ms</strong>） · 播放停顿：<strong>0.000 / 0.000 s（0/12）</strong> · 31/31 原生与网关 TTS 完成 · 零裁剪 / <code>padjmp ≤ 2</code> / <code>dF0_max = 40.5 Hz</code> · 最低可用内存 <strong>3.65 GiB</strong>。
+    <strong>第四轮优化 r4d</strong> 均值 / 最慢：<strong>644.2 / 820.6 ms</strong>（r4e 重复性：<strong>645.0 / 816.6 ms</strong>，12/12 WAV 逐字节一致） · 播放停顿：<strong>0.000 / 0.000 s（0/12）</strong> · <strong>kv_hit 11/11</strong> · 25/25 原生与网关 TTS 完成 · 零裁剪 / <code>padjmp ≤ 2</code> / <code>dF0_max = 40.5 Hz</code> · 最低可用内存 <strong>3.64 GiB</strong>。
   </div>
   <div class="top">
     <div class="card best-track">
-      <label>第四轮优化 r4b 全程 12 轮真实延迟对话（648.8 ms 常规 TTFA）</label>
-      <audio controls src="runs/r4b/r4b_full_conversation.wav"></audio>
+      <label>第四轮优化 r4d 全程 12 轮真实延迟对话（644.2 ms 常规 TTFA）</label>
+      <audio controls src="runs/r4d/r4d_full_conversation.wav"></audio>
     </div>
     <div class="card best-track">
-      <label>第四轮优化 r4b 纯回答快速连播（12 轮，轮间 0.5 s）</label>
-      <audio controls src="runs/r4b/r4b_replies_only.wav"></audio>
+      <label>第四轮优化 r4d 纯回答快速连播（12 轮，轮间 0.5 s）</label>
+      <audio controls src="runs/r4d/r4d_replies_only.wav"></audio>
     </div>
     <div class="card">
       <label>J81e 旧音色 (vp_17) 全程对话对照（709.5 ms，dF0_max=161.6 Hz）</label>
       <audio controls src="runs/j81e/j81e_full_conversation.wav"></audio>
     </div>
   </div>
-  
     <section class="card">
       <div class="head">
         <div><strong>q00</strong> <span class="q">请问今天适合去公园散步吗？</span></div>
@@ -55,8 +54,8 @@
           <span class="badge muted">J65: 1228.4 ms</span>
           <span class="badge muted">J77: 1071.6 ms</span>
           <span class="badge muted">J81e: 706.2 ms</span>
-          <span class="badge best">第四轮 r4b: 750.4 ms</span>
-          <span class="badge info">句内最大静音 170 ms / guard 0 ms</span>
+          <span class="badge best">第四轮 r4d: 758.8 ms</span>
+          <span class="badge info">句内最大静音 190 ms / guard 0 ms</span>
         </div>
       </div>
       <div class="reply">回答：今天天气晴朗，公园里空气清新，是个很好的散步时机。建议带上水壶和防晒用品，注意保持水分和防晒哦！</div>
@@ -65,7 +64,7 @@
         <div class="track"><label>J65 第三轮</label><audio controls preload="none" src="runs/t12-j65/turns12_q00.wav"></audio></div>
         <div class="track"><label>J77 旧版 (变音/畸形)</label><audio controls preload="none" src="runs/j77d/turns12_q00.wav"></audio></div>
         <div class="track"><label>J81e (vp_17 旧音色)</label><audio controls preload="none" src="runs/j81e/turns12_q00.wav"></audio></div>
-        <div class="track best-track"><label>第四轮优化终版 r4b (vp_f02_nat)</label><audio controls preload="none" src="runs/r4b/turns12_q00.wav"></audio></div>
+        <div class="track best-track"><label>第四轮优化终版 r4d (vp_f02_nat)</label><audio controls preload="none" src="runs/r4d/turns12_q00.wav"></audio></div>
       </div>
     </section>
     <section class="card">
@@ -75,8 +74,8 @@
           <span class="badge muted">J65: 955.5 ms</span>
           <span class="badge muted">J77: 874.9 ms</span>
           <span class="badge muted">J81e: 692.3 ms</span>
-          <span class="badge best">第四轮 r4b: 648.8 ms</span>
-          <span class="badge info">句内最大静音 130 ms / guard 0 ms</span>
+          <span class="badge best">第四轮 r4d: 664.4 ms</span>
+          <span class="badge info">句内最大静音 170 ms / guard 0 ms</span>
         </div>
       </div>
       <div class="reply">回答：推荐《小王子》，这本书能帮你平静心情，适合睡前阅读。</div>
@@ -85,7 +84,7 @@
         <div class="track"><label>J65 第三轮</label><audio controls preload="none" src="runs/t12-j65/turns12_q01.wav"></audio></div>
         <div class="track"><label>J77 旧版 (变音/畸形)</label><audio controls preload="none" src="runs/j77d/turns12_q01.wav"></audio></div>
         <div class="track"><label>J81e (vp_17 旧音色)</label><audio controls preload="none" src="runs/j81e/turns12_q01.wav"></audio></div>
-        <div class="track best-track"><label>第四轮优化终版 r4b (vp_f02_nat)</label><audio controls preload="none" src="runs/r4b/turns12_q01.wav"></audio></div>
+        <div class="track best-track"><label>第四轮优化终版 r4d (vp_f02_nat)</label><audio controls preload="none" src="runs/r4d/turns12_q01.wav"></audio></div>
       </div>
     </section>
     <section class="card">
@@ -95,7 +94,7 @@
           <span class="badge muted">J65: 571.8 ms</span>
           <span class="badge muted">J77: 830.0 ms</span>
           <span class="badge muted">J81e: 635.2 ms</span>
-          <span class="badge best">第四轮 r4b: 542.1 ms</span>
+          <span class="badge best">第四轮 r4d: 528.4 ms</span>
           <span class="badge info">句内最大静音 180 ms / guard 0 ms</span>
         </div>
       </div>
@@ -105,7 +104,7 @@
         <div class="track"><label>J65 第三轮</label><audio controls preload="none" src="runs/t12-j65/turns12_q02.wav"></audio></div>
         <div class="track"><label>J77 旧版 (变音/畸形)</label><audio controls preload="none" src="runs/j77d/turns12_q02.wav"></audio></div>
         <div class="track"><label>J81e (vp_17 旧音色)</label><audio controls preload="none" src="runs/j81e/turns12_q02.wav"></audio></div>
-        <div class="track best-track"><label>第四轮优化终版 r4b (vp_f02_nat)</label><audio controls preload="none" src="runs/r4b/turns12_q02.wav"></audio></div>
+        <div class="track best-track"><label>第四轮优化终版 r4d (vp_f02_nat)</label><audio controls preload="none" src="runs/r4d/turns12_q02.wav"></audio></div>
       </div>
     </section>
     <section class="card">
@@ -115,7 +114,7 @@
           <span class="badge muted">J65: 896.6 ms</span>
           <span class="badge muted">J77: 786.0 ms</span>
           <span class="badge muted">J81e: 653.2 ms</span>
-          <span class="badge best">第四轮 r4b: 555.5 ms</span>
+          <span class="badge best">第四轮 r4d: 564.8 ms</span>
           <span class="badge info">句内最大静音 170 ms / guard 0 ms</span>
         </div>
       </div>
@@ -125,7 +124,7 @@
         <div class="track"><label>J65 第三轮</label><audio controls preload="none" src="runs/t12-j65/turns12_q03.wav"></audio></div>
         <div class="track"><label>J77 旧版 (变音/畸形)</label><audio controls preload="none" src="runs/j77d/turns12_q03.wav"></audio></div>
         <div class="track"><label>J81e (vp_17 旧音色)</label><audio controls preload="none" src="runs/j81e/turns12_q03.wav"></audio></div>
-        <div class="track best-track"><label>第四轮优化终版 r4b (vp_f02_nat)</label><audio controls preload="none" src="runs/r4b/turns12_q03.wav"></audio></div>
+        <div class="track best-track"><label>第四轮优化终版 r4d (vp_f02_nat)</label><audio controls preload="none" src="runs/r4d/turns12_q03.wav"></audio></div>
       </div>
     </section>
     <section class="card">
@@ -135,7 +134,7 @@
           <span class="badge muted">J65: 881.9 ms</span>
           <span class="badge muted">J77: 911.7 ms</span>
           <span class="badge muted">J81e: 834.3 ms</span>
-          <span class="badge best">第四轮 r4b: 648.0 ms</span>
+          <span class="badge best">第四轮 r4d: 622.2 ms</span>
           <span class="badge info">句内最大静音 170 ms / guard 0 ms</span>
         </div>
       </div>
@@ -145,7 +144,7 @@
         <div class="track"><label>J65 第三轮</label><audio controls preload="none" src="runs/t12-j65/turns12_q04.wav"></audio></div>
         <div class="track"><label>J77 旧版 (变音/畸形)</label><audio controls preload="none" src="runs/j77d/turns12_q04.wav"></audio></div>
         <div class="track"><label>J81e (vp_17 旧音色)</label><audio controls preload="none" src="runs/j81e/turns12_q04.wav"></audio></div>
-        <div class="track best-track"><label>第四轮优化终版 r4b (vp_f02_nat)</label><audio controls preload="none" src="runs/r4b/turns12_q04.wav"></audio></div>
+        <div class="track best-track"><label>第四轮优化终版 r4d (vp_f02_nat)</label><audio controls preload="none" src="runs/r4d/turns12_q04.wav"></audio></div>
       </div>
     </section>
     <section class="card">
@@ -155,7 +154,7 @@
           <span class="badge muted">J65: 914.7 ms</span>
           <span class="badge muted">J77: 798.4 ms</span>
           <span class="badge muted">J81e: 752.8 ms</span>
-          <span class="badge best">第四轮 r4b: 782.9 ms</span>
+          <span class="badge best">第四轮 r4d: 775.7 ms</span>
           <span class="badge info">句内最大静音 150 ms / guard 0 ms</span>
         </div>
       </div>
@@ -165,7 +164,7 @@
         <div class="track"><label>J65 第三轮</label><audio controls preload="none" src="runs/t12-j65/turns12_q05.wav"></audio></div>
         <div class="track"><label>J77 旧版 (变音/畸形)</label><audio controls preload="none" src="runs/j77d/turns12_q05.wav"></audio></div>
         <div class="track"><label>J81e (vp_17 旧音色)</label><audio controls preload="none" src="runs/j81e/turns12_q05.wav"></audio></div>
-        <div class="track best-track"><label>第四轮优化终版 r4b (vp_f02_nat)</label><audio controls preload="none" src="runs/r4b/turns12_q05.wav"></audio></div>
+        <div class="track best-track"><label>第四轮优化终版 r4d (vp_f02_nat)</label><audio controls preload="none" src="runs/r4d/turns12_q05.wav"></audio></div>
       </div>
     </section>
     <section class="card">
@@ -175,7 +174,7 @@
           <span class="badge muted">J65: 891.6 ms</span>
           <span class="badge muted">J77: 698.1 ms</span>
           <span class="badge muted">J81e: 605.2 ms</span>
-          <span class="badge best">第四轮 r4b: 571.6 ms</span>
+          <span class="badge best">第四轮 r4d: 580.5 ms</span>
           <span class="badge info">句内最大静音 190 ms / guard 0 ms</span>
         </div>
       </div>
@@ -185,7 +184,7 @@
         <div class="track"><label>J65 第三轮</label><audio controls preload="none" src="runs/t12-j65/turns12_q06.wav"></audio></div>
         <div class="track"><label>J77 旧版 (变音/畸形)</label><audio controls preload="none" src="runs/j77d/turns12_q06.wav"></audio></div>
         <div class="track"><label>J81e (vp_17 旧音色)</label><audio controls preload="none" src="runs/j81e/turns12_q06.wav"></audio></div>
-        <div class="track best-track"><label>第四轮优化终版 r4b (vp_f02_nat)</label><audio controls preload="none" src="runs/r4b/turns12_q06.wav"></audio></div>
+        <div class="track best-track"><label>第四轮优化终版 r4d (vp_f02_nat)</label><audio controls preload="none" src="runs/r4d/turns12_q06.wav"></audio></div>
       </div>
     </section>
     <section class="card">
@@ -195,8 +194,8 @@
           <span class="badge muted">J65: 766.5 ms</span>
           <span class="badge muted">J77: 837.4 ms</span>
           <span class="badge muted">J81e: 567.1 ms</span>
-          <span class="badge best">第四轮 r4b: 728.8 ms</span>
-          <span class="badge info">句内最大静音 120 ms / guard 0 ms</span>
+          <span class="badge best">第四轮 r4d: 653.1 ms</span>
+          <span class="badge info">句内最大静音 180 ms / guard 0 ms</span>
         </div>
       </div>
       <div class="reply">回答：夏天吃西瓜最好，因为它能解暑降温，还能补充水分。</div>
@@ -205,7 +204,7 @@
         <div class="track"><label>J65 第三轮</label><audio controls preload="none" src="runs/t12-j65/turns12_q07.wav"></audio></div>
         <div class="track"><label>J77 旧版 (变音/畸形)</label><audio controls preload="none" src="runs/j77d/turns12_q07.wav"></audio></div>
         <div class="track"><label>J81e (vp_17 旧音色)</label><audio controls preload="none" src="runs/j81e/turns12_q07.wav"></audio></div>
-        <div class="track best-track"><label>第四轮优化终版 r4b (vp_f02_nat)</label><audio controls preload="none" src="runs/r4b/turns12_q07.wav"></audio></div>
+        <div class="track best-track"><label>第四轮优化终版 r4d (vp_f02_nat)</label><audio controls preload="none" src="runs/r4d/turns12_q07.wav"></audio></div>
       </div>
     </section>
     <section class="card">
@@ -215,7 +214,7 @@
           <span class="badge muted">J65: 896.4 ms</span>
           <span class="badge muted">J77: 829.6 ms</span>
           <span class="badge muted">J81e: 557.0 ms</span>
-          <span class="badge best">第四轮 r4b: 662.0 ms</span>
+          <span class="badge best">第四轮 r4d: 660.9 ms</span>
           <span class="badge info">句内最大静音 140 ms / guard 0 ms</span>
         </div>
       </div>
@@ -225,7 +224,7 @@
         <div class="track"><label>J65 第三轮</label><audio controls preload="none" src="runs/t12-j65/turns12_q08.wav"></audio></div>
         <div class="track"><label>J77 旧版 (变音/畸形)</label><audio controls preload="none" src="runs/j77d/turns12_q08.wav"></audio></div>
         <div class="track"><label>J81e (vp_17 旧音色)</label><audio controls preload="none" src="runs/j81e/turns12_q08.wav"></audio></div>
-        <div class="track best-track"><label>第四轮优化终版 r4b (vp_f02_nat)</label><audio controls preload="none" src="runs/r4b/turns12_q08.wav"></audio></div>
+        <div class="track best-track"><label>第四轮优化终版 r4d (vp_f02_nat)</label><audio controls preload="none" src="runs/r4d/turns12_q08.wav"></audio></div>
       </div>
     </section>
     <section class="card">
@@ -235,8 +234,8 @@
           <span class="badge muted">J65: 711.1 ms</span>
           <span class="badge muted">J77: 797.8 ms</span>
           <span class="badge muted">J81e: 923.8 ms</span>
-          <span class="badge best">第四轮 r4b: 495.4 ms</span>
-          <span class="badge info">句内最大静音 140 ms / guard 0 ms</span>
+          <span class="badge best">第四轮 r4d: 524.5 ms</span>
+          <span class="badge info">句内最大静音 130 ms / guard 0 ms</span>
         </div>
       </div>
       <div class="reply">回答：周末在家可以看书、听音乐或者做手工，这些活动能让你放松心情。</div>
@@ -245,7 +244,7 @@
         <div class="track"><label>J65 第三轮</label><audio controls preload="none" src="runs/t12-j65/turns12_q09.wav"></audio></div>
         <div class="track"><label>J77 旧版 (变音/畸形)</label><audio controls preload="none" src="runs/j77d/turns12_q09.wav"></audio></div>
         <div class="track"><label>J81e (vp_17 旧音色)</label><audio controls preload="none" src="runs/j81e/turns12_q09.wav"></audio></div>
-        <div class="track best-track"><label>第四轮优化终版 r4b (vp_f02_nat)</label><audio controls preload="none" src="runs/r4b/turns12_q09.wav"></audio></div>
+        <div class="track best-track"><label>第四轮优化终版 r4d (vp_f02_nat)</label><audio controls preload="none" src="runs/r4d/turns12_q09.wav"></audio></div>
       </div>
     </section>
     <section class="card">
@@ -255,7 +254,7 @@
           <span class="badge muted">J65: 1120.1 ms</span>
           <span class="badge muted">J77: 1077.8 ms</span>
           <span class="badge muted">J81e: 971.5 ms</span>
-          <span class="badge best">第四轮 r4b: 823.6 ms</span>
+          <span class="badge best">第四轮 r4d: 820.6 ms</span>
           <span class="badge info">句内最大静音 180 ms / guard 0 ms</span>
         </div>
       </div>
@@ -265,7 +264,7 @@
         <div class="track"><label>J65 第三轮</label><audio controls preload="none" src="runs/t12-j65/turns12_q10.wav"></audio></div>
         <div class="track"><label>J77 旧版 (变音/畸形)</label><audio controls preload="none" src="runs/j77d/turns12_q10.wav"></audio></div>
         <div class="track"><label>J81e (vp_17 旧音色)</label><audio controls preload="none" src="runs/j81e/turns12_q10.wav"></audio></div>
-        <div class="track best-track"><label>第四轮优化终版 r4b (vp_f02_nat)</label><audio controls preload="none" src="runs/r4b/turns12_q10.wav"></audio></div>
+        <div class="track best-track"><label>第四轮优化终版 r4d (vp_f02_nat)</label><audio controls preload="none" src="runs/r4d/turns12_q10.wav"></audio></div>
       </div>
     </section>
     <section class="card">
@@ -275,7 +274,7 @@
           <span class="badge muted">J65: 1236.6 ms</span>
           <span class="badge muted">J77: 1128.5 ms</span>
           <span class="badge muted">J81e: 616.0 ms</span>
-          <span class="badge best">第四轮 r4b: 576.9 ms</span>
+          <span class="badge best">第四轮 r4d: 576.9 ms</span>
           <span class="badge info">句内最大静音 170 ms / guard 0 ms</span>
         </div>
       </div>
@@ -285,7 +284,7 @@
         <div class="track"><label>J65 第三轮</label><audio controls preload="none" src="runs/t12-j65/turns12_q11.wav"></audio></div>
         <div class="track"><label>J77 旧版 (变音/畸形)</label><audio controls preload="none" src="runs/j77d/turns12_q11.wav"></audio></div>
         <div class="track"><label>J81e (vp_17 旧音色)</label><audio controls preload="none" src="runs/j81e/turns12_q11.wav"></audio></div>
-        <div class="track best-track"><label>第四轮优化终版 r4b (vp_f02_nat)</label><audio controls preload="none" src="runs/r4b/turns12_q11.wav"></audio></div>
+        <div class="track best-track"><label>第四轮优化终版 r4d (vp_f02_nat)</label><audio controls preload="none" src="runs/r4d/turns12_q11.wav"></audio></div>
       </div>
     </section>
 </body>

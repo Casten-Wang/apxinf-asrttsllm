@@ -1,51 +1,51 @@
 {
   "label": "asr_r4",
   "lib_dir": "/home/wwxq/apxopt/results/nx_eval_953de4/builds/asr_r4/lib",
-  "load_ms": 12952.2,
-  "vmhwm_mib": 3223.9,
+  "load_ms": 12689.8,
+  "vmhwm_mib": 3130.6,
   "interleaved_warmup_ms": {
-    "mean": 66.48,
-    "p50": 64.55,
-    "p90": 65.85,
-    "max": 90.16,
-    "min": 62.22
+    "mean": 65.61,
+    "p50": 63.84,
+    "p90": 66.28,
+    "max": 88.7,
+    "min": 59.11
   },
   "interleaved_warmup_list": [
-    90.16,
-    65.64,
-    65.85,
-    64.93,
+    88.7,
+    65.29,
+    66.28,
+    63.76,
+    63.07,
+    60.98,
+    65.09,
+    62.76,
+    59.11,
+    62.62,
     63.93,
-    64.79,
-    64.64,
-    63.78,
-    62.22,
-    63.45,
-    63.91,
-    64.45
+    65.71
   ],
   "e2e_pattern_ms": {
-    "mean": 154.53,
-    "p50": 151.02,
-    "p90": 185.78,
-    "max": 202.63,
-    "min": 122.28
+    "mean": 153.39,
+    "p50": 149.03,
+    "p90": 188.4,
+    "max": 198.26,
+    "min": 123.89
   },
-  "e2e_pattern_rtf_mean": 0.0705,
+  "e2e_pattern_rtf_mean": 0.0699,
   "warm_steady_ms": {
-    "mean": 112.41,
-    "p50": 107.66,
-    "p90": 135.76,
-    "max": 148.85,
-    "min": 80.89
+    "mean": 114.22,
+    "p50": 109.63,
+    "p90": 137.31,
+    "max": 149.49,
+    "min": 82.84
   },
   "turns": [
     {
       "name": "tts_q00.wav",
       "audio_s": 3.32,
-      "wall_ms": 185.78,
-      "rtf": 0.056,
-      "rtfx": 17.87,
+      "wall_ms": 188.4,
+      "rtf": 0.0567,
+      "rtfx": 17.62,
       "n_tokens": 9,
       "token_ids": [
         109194,
@@ -59,18 +59,18 @@
         151645
       ],
       "text": "请问今天适合去公园散步吗？",
-      "stage_ms": 64.54,
-      "decode_ms": 119.63,
-      "total_ms_rust": 184.17,
-      "tpot_ms": 14.95,
-      "mbu_pct_102p4": 77.8
+      "stage_ms": 63.95,
+      "decode_ms": 121.81,
+      "total_ms_rust": 185.76,
+      "tpot_ms": 15.23,
+      "mbu_pct_102p4": 76.5
     },
     {
       "name": "tts_q01.wav",
       "audio_s": 2.6,
-      "wall_ms": 202.63,
-      "rtf": 0.0779,
-      "rtfx": 12.83,
+      "wall_ms": 198.26,
+      "rtf": 0.0763,
+      "rtfx": 13.11,
       "n_tokens": 10,
       "token_ids": [
         104169,
@@ -85,18 +85,18 @@
         151645
       ],
       "text": "给我推荐一本适合睡前读的书。",
-      "stage_ms": 72.93,
-      "decode_ms": 128.46,
-      "total_ms_rust": 201.39,
-      "tpot_ms": 14.27,
-      "mbu_pct_102p4": 81.6
+      "stage_ms": 67.05,
+      "decode_ms": 128.75,
+      "total_ms_rust": 195.8,
+      "tpot_ms": 14.31,
+      "mbu_pct_102p4": 81.4
     },
     {
       "name": "tts_q02.wav",
       "audio_s": 1.32,
-      "wall_ms": 153.81,
-      "rtf": 0.1165,
-      "rtfx": 8.58,
+      "wall_ms": 154.4,
+      "rtf": 0.117,
+      "rtfx": 8.55,
       "n_tokens": 7,
       "token_ids": [
         14777,
@@ -108,18 +108,18 @@
         151645
       ],
       "text": "一加一等于几？",
-      "stage_ms": 69.96,
-      "decode_ms": 82.6,
-      "total_ms_rust": 152.56,
-      "tpot_ms": 13.77,
-      "mbu_pct_102p4": 84.6
+      "stage_ms": 68.95,
+      "decode_ms": 83.18,
+      "total_ms_rust": 152.13,
+      "tpot_ms": 13.86,
+      "mbu_pct_102p4": 84.0
     },
     {
       "name": "tts_q03.wav",
       "audio_s": 2.32,
-      "wall_ms": 140.71,
-      "rtf": 0.0607,
-      "rtfx": 16.49,
+      "wall_ms": 142.12,
+      "rtf": 0.0613,
+      "rtfx": 16.32,
       "n_tokens": 6,
       "token_ids": [
         104130,
@@ -130,18 +130,18 @@
         151645
       ],
       "text": "杭州有什么好玩的地方？",
-      "stage_ms": 68.4,
-      "decode_ms": 71.19,
-      "total_ms_rust": 139.58,
-      "tpot_ms": 14.24,
-      "mbu_pct_102p4": 81.8
+      "stage_ms": 67.92,
+      "decode_ms": 71.01,
+      "total_ms_rust": 138.94,
+      "tpot_ms": 14.2,
+      "mbu_pct_102p4": 82.0
     },
     {
       "name": "tts_q04.wav",
       "audio_s": 1.32,
-      "wall_ms": 155.01,
-      "rtf": 0.1174,
-      "rtfx": 8.52,
+      "wall_ms": 150.37,
+      "rtf": 0.1139,
+      "rtfx": 8.78,
       "n_tokens": 8,
       "token_ids": [
         99494,
@@ -154,18 +154,18 @@
         151645
       ],
       "text": "怎么才能睡个好觉？",
-      "stage_ms": 54.45,
-      "decode_ms": 99.28,
-      "total_ms_rust": 153.73,
-      "tpot_ms": 14.18,
-      "mbu_pct_102p4": 82.1
+      "stage_ms": 50.12,
+      "decode_ms": 97.92,
+      "total_ms_rust": 148.04,
+      "tpot_ms": 13.99,
+      "mbu_pct_102p4": 83.2
     },
     {
       "name": "tts_q05.wav",
       "audio_s": 1.88,
-      "wall_ms": 177.65,
-      "rtf": 0.0945,
-      "rtfx": 10.58,
+      "wall_ms": 175.65,
+      "rtf": 0.0934,
+      "rtfx": 10.7,
       "n_tokens": 9,
       "token_ids": [
         99526,
@@ -179,18 +179,18 @@
         151645
       ],
       "text": "讲一个很短的笑话吧。",
-      "stage_ms": 67.31,
-      "decode_ms": 109.03,
-      "total_ms_rust": 176.33,
-      "tpot_ms": 13.63,
-      "mbu_pct_102p4": 85.4
+      "stage_ms": 66.27,
+      "decode_ms": 106.73,
+      "total_ms_rust": 173.01,
+      "tpot_ms": 13.34,
+      "mbu_pct_102p4": 87.3
     },
     {
       "name": "tts_q06.wav",
       "audio_s": 2.76,
-      "wall_ms": 137.3,
-      "rtf": 0.0497,
-      "rtfx": 20.1,
+      "wall_ms": 137.98,
+      "rtf": 0.05,
+      "rtfx": 20.0,
       "n_tokens": 6,
       "token_ids": [
         11622,
@@ -201,18 +201,18 @@
         151645
       ],
       "text": "用一句话介绍一下你自己。",
-      "stage_ms": 69.19,
-      "decode_ms": 67.03,
-      "total_ms_rust": 136.21,
-      "tpot_ms": 13.41,
-      "mbu_pct_102p4": 86.8
+      "stage_ms": 68.85,
+      "decode_ms": 66.75,
+      "total_ms_rust": 135.6,
+      "tpot_ms": 13.35,
+      "mbu_pct_102p4": 87.2
     },
     {
       "name": "tts_q07.wav",
       "audio_s": 3.12,
-      "wall_ms": 133.0,
-      "rtf": 0.0426,
-      "rtfx": 23.46,
+      "wall_ms": 129.95,
+      "rtf": 0.0417,
+      "rtfx": 24.01,
       "n_tokens": 6,
       "token_ids": [
         104797,
@@ -223,18 +223,18 @@
         151645
       ],
       "text": "夏天吃什么水果比较好？",
-      "stage_ms": 65.11,
-      "decode_ms": 66.98,
-      "total_ms_rust": 132.09,
-      "tpot_ms": 13.4,
-      "mbu_pct_102p4": 86.9
+      "stage_ms": 60.85,
+      "decode_ms": 66.8,
+      "total_ms_rust": 127.65,
+      "tpot_ms": 13.36,
+      "mbu_pct_102p4": 87.1
     },
     {
       "name": "tts_q08.wav",
       "audio_s": 2.52,
-      "wall_ms": 148.23,
-      "rtf": 0.0588,
-      "rtfx": 17.0,
+      "wall_ms": 147.7,
+      "rtf": 0.0586,
+      "rtfx": 17.06,
       "n_tokens": 7,
       "token_ids": [
         100134,
@@ -246,18 +246,18 @@
         151645
       ],
       "text": "学习英语有什么好方法？",
-      "stage_ms": 66.96,
-      "decode_ms": 80.17,
-      "total_ms_rust": 147.13,
-      "tpot_ms": 13.36,
-      "mbu_pct_102p4": 87.1
+      "stage_ms": 64.52,
+      "decode_ms": 80.03,
+      "total_ms_rust": 144.55,
+      "tpot_ms": 13.34,
+      "mbu_pct_102p4": 87.3
     },
     {
       "name": "tts_q09.wav",
       "audio_s": 2.32,
-      "wall_ms": 134.08,
-      "rtf": 0.0578,
-      "rtfx": 17.3,
+      "wall_ms": 132.95,
+      "rtf": 0.0573,
+      "rtfx": 17.45,
       "n_tokens": 7,
       "token_ids": [
         105648,
@@ -269,18 +269,18 @@
         151645
       ],
       "text": "周末在家可以做些什么？",
-      "stage_ms": 53.1,
-      "decode_ms": 80.07,
-      "total_ms_rust": 133.17,
-      "tpot_ms": 13.34,
-      "mbu_pct_102p4": 87.2
+      "stage_ms": 50.13,
+      "decode_ms": 80.45,
+      "total_ms_rust": 130.59,
+      "tpot_ms": 13.41,
+      "mbu_pct_102p4": 86.8
     },
     {
       "name": "tts_q10.wav",
       "audio_s": 3.04,
-      "wall_ms": 163.94,
-      "rtf": 0.0539,
-      "rtfx": 18.54,
+      "wall_ms": 158.97,
+      "rtf": 0.0523,
+      "rtfx": 19.12,
       "n_tokens": 8,
       "token_ids": [
         105189,
@@ -293,18 +293,18 @@
         151645
       ],
       "text": "刚才我问的第一个问题是什么？",
-      "stage_ms": 69.12,
-      "decode_ms": 93.5,
-      "total_ms_rust": 162.62,
-      "tpot_ms": 13.36,
-      "mbu_pct_102p4": 87.1
+      "stage_ms": 63.14,
+      "decode_ms": 93.75,
+      "total_ms_rust": 156.89,
+      "tpot_ms": 13.39,
+      "mbu_pct_102p4": 86.9
     },
     {
       "name": "tts_q11.wav",
       "audio_s": 2.04,
-      "wall_ms": 122.28,
-      "rtf": 0.0599,
-      "rtfx": 16.68,
+      "wall_ms": 123.89,
+      "rtf": 0.0607,
+      "rtfx": 16.47,
       "n_tokens": 5,
       "token_ids": [
         116642,
@@ -314,11 +314,11 @@
         151645
       ],
       "text": "谢谢你，再见。",
-      "stage_ms": 67.5,
-      "decode_ms": 53.77,
-      "total_ms_rust": 121.27,
-      "tpot_ms": 13.44,
-      "mbu_pct_102p4": 86.6
+      "stage_ms": 67.53,
+      "decode_ms": 53.57,
+      "total_ms_rust": 121.1,
+      "tpot_ms": 13.39,
+      "mbu_pct_102p4": 86.9
     }
   ],
   "warm_repeats": [
@@ -326,170 +326,170 @@
       "name": "tts_q00.wav",
       "audio_s": 3.32,
       "ms_list": [
-        135.64,
-        135.76,
-        136.41
+        137.28,
+        137.31,
+        137.49
       ],
-      "med_ms": 135.76
+      "med_ms": 137.31
     },
     {
       "name": "tts_q01.wav",
       "audio_s": 2.6,
       "ms_list": [
-        148.21,
-        148.85,
-        148.96
+        149.9,
+        149.49,
+        149.47
       ],
-      "med_ms": 148.85
+      "med_ms": 149.49
     },
     {
       "name": "tts_q02.wav",
       "audio_s": 1.32,
       "ms_list": [
-        106.9,
-        107.24,
-        106.71
+        107.9,
+        108.08,
+        108.39
       ],
-      "med_ms": 106.9
+      "med_ms": 108.08
     },
     {
       "name": "tts_q03.wav",
       "audio_s": 2.32,
       "ms_list": [
-        95.04,
-        95.62,
-        95.44
+        97.67,
+        97.13,
+        97.05
       ],
-      "med_ms": 95.44
+      "med_ms": 97.13
     },
     {
       "name": "tts_q04.wav",
       "audio_s": 1.32,
       "ms_list": [
-        119.33,
-        119.29,
-        119.34
+        122.55,
+        121.54,
+        122.12
       ],
-      "med_ms": 119.33
+      "med_ms": 122.12
     },
     {
       "name": "tts_q05.wav",
       "audio_s": 1.88,
       "ms_list": [
-        133.73,
-        133.21,
-        133.09
+        135.76,
+        136.38,
+        135.08
       ],
-      "med_ms": 133.21
+      "med_ms": 135.76
     },
     {
       "name": "tts_q06.wav",
       "audio_s": 2.76,
       "ms_list": [
-        94.4,
-        94.32,
-        94.28
+        97.02,
+        96.9,
+        97.46
       ],
-      "med_ms": 94.32
+      "med_ms": 97.02
     },
     {
       "name": "tts_q07.wav",
       "audio_s": 3.12,
       "ms_list": [
-        95.95,
-        95.56,
-        95.64
+        97.38,
+        97.57,
+        98.09
       ],
-      "med_ms": 95.64
+      "med_ms": 97.57
     },
     {
       "name": "tts_q08.wav",
       "audio_s": 2.52,
       "ms_list": [
-        107.86,
-        107.6,
-        107.62
+        110.32,
+        109.4,
+        109.57
       ],
-      "med_ms": 107.62
+      "med_ms": 109.57
     },
     {
       "name": "tts_q09.wav",
       "audio_s": 2.32,
       "ms_list": [
-        107.5,
-        107.7,
-        107.78
+        109.6,
+        109.98,
+        109.69
       ],
-      "med_ms": 107.7
+      "med_ms": 109.69
     },
     {
       "name": "tts_q10.wav",
       "audio_s": 3.04,
       "ms_list": [
-        124.88,
-        123.27,
-        122.92
+        122.84,
+        124.02,
+        124.14
       ],
-      "med_ms": 123.27
+      "med_ms": 124.02
     },
     {
       "name": "tts_q11.wav",
       "audio_s": 2.04,
       "ms_list": [
-        80.89,
-        80.89,
-        80.7
+        82.84,
+        83.62,
+        82.41
       ],
-      "med_ms": 80.89
+      "med_ms": 82.84
     }
   ],
   "duration_sweep": [
     {
       "dur_s": 1.0,
-      "med_ms": 52.66,
-      "rtf": 0.0527,
-      "rtfx": 18.99,
+      "med_ms": 54.86,
+      "rtf": 0.0549,
+      "rtfx": 18.23,
       "n_tokens": 3
     },
     {
       "dur_s": 2.0,
-      "med_ms": 93.39,
-      "rtf": 0.0467,
-      "rtfx": 21.42,
+      "med_ms": 94.92,
+      "rtf": 0.0475,
+      "rtfx": 21.07,
       "n_tokens": 6
     },
     {
       "dur_s": 3.0,
-      "med_ms": 134.76,
-      "rtf": 0.0449,
-      "rtfx": 22.26,
+      "med_ms": 136.46,
+      "rtf": 0.0455,
+      "rtfx": 21.99,
       "n_tokens": 9
     },
     {
       "dur_s": 5.0,
-      "med_ms": 226.97,
+      "med_ms": 227.1,
       "rtf": 0.0454,
-      "rtfx": 22.03,
+      "rtfx": 22.02,
       "n_tokens": 15
     },
     {
       "dur_s": 10.0,
-      "med_ms": 472.98,
-      "rtf": 0.0473,
-      "rtfx": 21.14,
+      "med_ms": 475.93,
+      "rtf": 0.0476,
+      "rtfx": 21.01,
       "n_tokens": 32
     },
     {
       "dur_s": 30.0,
-      "med_ms": 1208.66,
-      "rtf": 0.0403,
-      "rtfx": 24.82,
+      "med_ms": 1212.51,
+      "rtf": 0.0404,
+      "rtfx": 24.74,
       "n_tokens": 80
     }
   ],
-  "e2e_stage_mean_ms": 65.71,
-  "e2e_decode_mean_ms": 87.64,
-  "decode_tpot_mean_ms": 13.78,
-  "decode_bw_gbs": 86.5,
-  "decode_mbu_pct_102p4": 84.5
+  "e2e_stage_mean_ms": 63.27,
+  "e2e_decode_mean_ms": 87.56,
+  "decode_tpot_mean_ms": 13.76,
+  "decode_bw_gbs": 86.63,
+  "decode_mbu_pct_102p4": 84.6
 }

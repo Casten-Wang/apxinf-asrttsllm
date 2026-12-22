@@ -55,7 +55,8 @@ fi
 restore() {
   for f in "${FILES[@]}"; do
     if [[ -f "$BK/$f" ]]; then
-      cp -a "$BK/$f" "$SRC/$f"
+      cp "$BK/$f" "$SRC/$f"
+      touch "$SRC/$f"
     fi
   done
   if [[ -f "$BK/bin/apxinf-llm-server" ]]; then
@@ -570,6 +571,11 @@ old = """    if lmhead_gemv_enabled() && is_bf16 {
         )?;
     }"""
 new = """    if let Some(lm) = weights.output_weight_i8 {
+        if !is_bf16 {
+            return Err(Error::Contract(
+                "MiniCPM5 INT8 lm_head requires BF16 activations",
+            ));
+        }
         let act = no_view
             .as_tensor(Shape::new(vec![1, hidden]), dtype)
             .map_err(Error::Cuda)?;
@@ -658,6 +664,11 @@ new = """        let head_timeline = profiler::timeline_active();
                 seq * vocab * elem,
             )?;
             if let Some(lm) = weights.output_weight_i8 {
+                if dtype != DType::BF16 {
+                    return Err(Error::Contract(
+                        "MiniCPM5 INT8 lm_head requires BF16 activations",
+                    ));
+                }
                 for r in 0..seq {
                     let row_buf = view(&norm, r * hidden * elem, hidden * elem)?;
                     let out_buf = view(&logits, r * vocab * elem, vocab * elem)?;
@@ -688,6 +699,11 @@ new = """        let head_timeline = profiler::timeline_active();
             let last = view(&norm, (seq - 1) * hidden * elem, hidden * elem)?;
             let logits = self.logits.as_ref().unwrap();
             if let Some(lm) = weights.output_weight_i8 {
+                if dtype != DType::BF16 {
+                    return Err(Error::Contract(
+                        "MiniCPM5 INT8 lm_head requires BF16 activations",
+                    ));
+                }
                 let act = last
                     .as_tensor(Shape::new(vec![1, hidden]), dtype)
                     .map_err(Error::Cuda)?;

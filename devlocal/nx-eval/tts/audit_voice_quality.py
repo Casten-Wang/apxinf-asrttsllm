@@ -105,7 +105,16 @@ def max_zero_pad_jump(i16: np.ndarray, sr: int) -> int:
     return best
 
 
-def find_islands(rms: np.ndarray, hop_ms=10, thresh=0.015, gap_ms=100):
+def non_overlapping_rms(sig: np.ndarray, sr: int, hop_ms=10) -> np.ndarray:
+    hop = max(1, int(sr * hop_ms / 1000))
+    n = sig.size // hop
+    if n <= 0:
+        return np.array([])
+    frames = sig[: n * hop].reshape(n, hop)
+    return np.sqrt(np.mean(frames * frames, axis=1))
+
+
+def find_islands(rms: np.ndarray, hop_ms=10, thresh=0.015, gap_ms=80):
     active = rms >= thresh
     min_gap = max(1, gap_ms // hop_ms)
     islands = []
@@ -138,7 +147,10 @@ def analyze_file(path: Path):
     f0s, rms, cents = estimate_f0_frames(f32, sr)
     voiced = f0s[f0s > 0]
     vc = cents[f0s > 0]
-    islands = find_islands(rms)
+    rms_10ms = non_overlapping_rms(f32, sr, hop_ms=10)
+    # Match lengths cleanly: 10 ms non-overlapping frames cover the whole signal without
+    # the 40 ms F0 window smearing >=80 ms inter-clause silence gaps.
+    islands = find_islands(rms_10ms, hop_ms=10, thresh=0.015, gap_ms=80)
     isl_stats = []
     for (s, e) in islands:
         sub_f0 = f0s[s:e]
@@ -188,6 +200,11 @@ def main():
                 rows.append(analyze_file(f))
         elif p.exists():
             rows.append(analyze_file(p))
+    all_df0 = [
+        abs(r["islands"][k]["f0_med"] - r["islands"][k - 1]["f0_med"])
+        for r in rows
+        for k in range(1, len(r["islands"]))
+    ]
     summary = {
         "n_files": len(rows),
         "clips_total": sum(r["clips"] for r in rows),
@@ -196,7 +213,7 @@ def main():
         "f0_p90_max": max((r["f0_p90"] for r in rows), default=0.0),
         "f0_p90_mean": round(sum(r["f0_p90"] for r in rows if r["f0_p90"] > 0) / max(1, sum(1 for r in rows if r["f0_p90"] > 0)), 1),
         "island_df0_max": max((r["island_df0_max"] for r in rows), default=0.0),
-        "island_df0_mean": round(sum(r["island_df0_mean"] for r in rows) / max(1, len(rows)), 1),
+        "island_df0_mean": round(sum(all_df0) / len(all_df0), 1) if all_df0 else 0.0,
         "files": rows,
     }
     if args.json:

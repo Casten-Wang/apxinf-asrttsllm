@@ -28,7 +28,7 @@ ROOT = Path("/home/wwxq/apxopt/results/nx_eval_953de4")
 MODEL_DIR = "/home/wwxq/models/MiniCPM5-2B-int8"
 BASE_BIN = str(ROOT / "builds/kv/utf8/apxinf-llm-server")
 SOTA_BIN = str(ROOT / "builds/llm_sota/apxinf-llm-server")
-OUT_DIR = ROOT / "runs/sota_llm"
+OUT_DIR = Path(os.environ.get("RUN_DIR", str(ROOT / "runs/sota_llm")))
 PORT = 18482
 
 ORIN_NX_PEAK_BW_GBS = 102.4
@@ -80,14 +80,20 @@ def get_vmhwm_mib(pid: int) -> float:
     return 0.0
 
 
-def chat_sse(port, messages, max_tokens=64):
-    body = json.dumps({
+def chat_sse(port, messages, max_tokens=64, *, kv_session_id=None, kv_turn=None, kv_reset=False):
+    payload = {
         "model": "MiniCPM5-2B",
         "messages": messages,
         "temperature": 0.0,
         "max_tokens": max_tokens,
+        "enable_thinking": False,
         "stream": True,
-    }, ensure_ascii=False).encode("utf-8")
+    }
+    if kv_session_id is not None:
+        payload["kv_session_id"] = kv_session_id
+        payload["kv_turn"] = kv_turn
+        payload["kv_reset"] = bool(kv_reset)
+    body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     c = http.client.HTTPConnection("127.0.0.1", port, timeout=90)
     t0 = time.perf_counter()
     c.request("POST", "/v1/chat/completions", body, {"Content-Type": "application/json"})
@@ -156,10 +162,12 @@ def run_config(label, bin_path, extra_env, bytes_per_tok):
     env.update({
         "APXINF_LLM_KV_REUSE": "1",
         "APXINF_LLM_KV_PROMPT_ONLY": "1",
-        "APXINF_LLM_KV_DEBUG": "0",
+        "APXINF_LLM_KV_DEBUG": "1",
         "APXINF_LLM_WARM_BUCKETS": "1",
         "APXINF_MINICPM5_PREFILL_LIVE_BUCKETS": "1",
         "APXINF_MINICPM5_PREFILL_PLAN_CACHE": "1",
+        "APXINF_MINICPM5_LM_HEAD_INT8": "0",
+        "APXINF_MINICPM5_FUSED_IN_QUANT": "0",
         "MALLOC_MMAP_THRESHOLD_": "131072",
         "MALLOC_TRIM_THRESHOLD_": "131072",
         "MALLOC_ARENA_MAX": "2",
@@ -179,12 +187,19 @@ def run_config(label, bin_path, extra_env, bytes_per_tok):
             # Warmup
             chat_sse(PORT, [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": "你好"}], max_tokens=16)
 
-            # 1. Feishu 12-turn multi-turn conversation (exact E2E pattern)
+            # 1. Feishu 12-turn multi-turn conversation (exact E2E KV session pattern)
             msgs = [{"role": "system", "content": SYSTEM_PROMPT}]
             turns = []
             for i, u in enumerate(FEISHU_12_USER):
                 msgs.append({"role": "user", "content": u})
-                r = chat_sse(PORT, msgs, max_tokens=96)
+                r = chat_sse(
+                    PORT,
+                    msgs,
+                    max_tokens=96,
+                    kv_session_id=f"sota-{label}",
+                    kv_turn=i + 1,
+                    kv_reset=(i == 0),
+                )
                 r["turn"] = i
                 turns.append(r)
                 msgs.append({"role": "assistant", "content": r["text"]})
@@ -201,18 +216,21 @@ def run_config(label, bin_path, extra_env, bytes_per_tok):
                     tpots.append(r["tpot_ms"])
                     tok_ss.append(r["tok_s"])
 
-            # 3. Context sweep (ISL ~64, 128, 256, 512 tokens: cold vs repeat KV-hit)
+            # 3. Context sweep (ISL ~64, 128, 256, 512 tokens: cold vs true KV-hit followup)
             isl_sweep = []
             for n_chars in [90, 210, 460, 960]:
+                sid = f"isl-{label}-{n_chars}"
                 m = make_prompt_for_target_len(n_chars)
-                r_cold = chat_sse(PORT, m, max_tokens=16)
-                r_hit = chat_sse(PORT, m, max_tokens=16)
+                r_cold = chat_sse(PORT, m, max_tokens=16, kv_session_id=sid, kv_turn=1, kv_reset=True)
+                m2 = [*m, {"role": "assistant", "content": r_cold["text"]}, {"role": "user", "content": "请继续补充一点。"}]
+                r_hit = chat_sse(PORT, m2, max_tokens=16, kv_session_id=sid, kv_turn=2, kv_reset=False)
                 isl_sweep.append({
                     "target_chars": n_chars,
                     "prompt_tokens": r_cold["prompt_tokens"],
                     "cold_ttft_ms": r_cold["ttft_ms"],
                     "hit_ttft_ms": r_hit["ttft_ms"],
                     "kv_hit": r_hit["kv_hit"],
+                    "kv_cached_tokens": r_hit["kv_cached_tokens"],
                     "tpot_ms": r_cold["tpot_ms"],
                 })
 
@@ -229,7 +247,8 @@ def run_config(label, bin_path, extra_env, bytes_per_tok):
     bw_gbs = round(bytes_per_tok / (tpot_med / 1000.0), 2) if tpot_med else None
     mbu = round(bw_gbs / ORIN_NX_PEAK_BW_GBS * 100.0, 1) if bw_gbs else None
     kv_hits = [t for t in turns[1:] if t["kv_hit"]]
-    ttft_kv = [t["ttft_ms"] for t in turns[1:] if t["ttft_ms"] is not None]
+    ttft_kv = [t["ttft_ms"] for t in turns[1:] if t["kv_hit"] and t["ttft_ms"] is not None]
+    assert len(kv_hits) == len(turns) - 1, f"{label}: expected {len(turns)-1} KV hits, got {len(kv_hits)}"
 
     res = {
         "label": label,
@@ -271,6 +290,7 @@ def main():
         summary[label] = {
             "parity_exact_text": f"{exact_txt}/12",
             "parity_exact_tok": f"{exact_tok}/12",
+            "kv_hit_rate": data["kv_hit_rate"],
             "load_s": data["load_s"],
             "vmhwm_mib": data["vmhwm_mib"],
             "turn0_cold_ttft_ms": data["turn0_cold_ttft_ms"],

@@ -1,0 +1,11 @@
+{
+  "arm": "R4",
+  "parts": "none",
+  "commands": [
+    "llm/eval_lmhead_w8a16_precision.py",
+    "llm/bench_llm_sota.py",
+    "llm/bench_llm_voice_kv.py"
+  ],
+  "app": "/home/wwxq/apxopt/results/nx_eval_953de4/apps/Round4",
+  "kernel": "5.15.185-tegra"
+}
