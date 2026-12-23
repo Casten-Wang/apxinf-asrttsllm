@@ -4004,10 +4004,11 @@ class VoiceSession:
         if re.search(r"[。！？!?].+", s):
             return ["bang", "period_comma_period", "period", "raw", "bang_period"]
         if raw_clause.endswith(("，", ",")):
-            # Comma-ending continuation clauses: a plain full stop gives the
-            # closest F0/timbre match to the following clause; an exclamation
-            # tail sounds like a shout and then resets pitch (perceived as a
-            # voice change).  Keep ``！``/double marks as retry fallbacks.
+            # Preserve natural comma intonation on continuation clauses when enabled
+            # (fixes forcing Clause-0 "今天天气晴朗，" to a creaky full-stop "今天天气晴朗。").
+            # Keep "period" immediately behind as the retry fallback.
+            if os.environ.get("TTS_PRESERVE_COMMA", "1") == "1":
+                return ["comma", "period", "period_comma_period", "bang", "bang_period", "raw"]
             return ["period", "period_comma_period", "bang", "bang_period", "raw"]
         if raw_clause.endswith(("？", "?")):
             return ["period", "bang", "bang_period", "period_comma_period", "raw"]
@@ -4226,6 +4227,7 @@ class VoiceSession:
                 # Question form is available for any clause so an unpunctuated
                 # question fragment can use ``？`` instead of raw pitch.
                 named.setdefault("question", core + "？")
+                named["comma"] = core + "，"
                 named["bang"] = core + "！"
                 named["comma_period"] = core + "，。"
                 named["period_comma_period"] = core + "。，。"
@@ -4520,6 +4522,8 @@ class VoiceSession:
                     first_sched = os.environ.get("TTS_FIRST_CLAUSE_WINDOW_SCHEDULE", "").strip()
                     if first_sched:
                         request["window_schedule"] = first_sched if first_audio else "default"
+                    if os.environ.get("APXINF_QWEN3TTS_TURN_CONTINUE") == "1":
+                        request["continue_turn"] = bool(clause_idx > 0 and attempt == 0)
                     # Opt in only for this exact 24 kHz robust stream contract.
                     # A legacy worker ignores the extra field.
                     if os.environ.get("TTS_STOP_SILENCE") == "1" and sr == 24000:

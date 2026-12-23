@@ -9,6 +9,7 @@ Measures per-island (voiced speech segments separated by >=80ms silence):
   - Zero-pad boundary step jump (max |Δs| across >=1ms zero runs)
   - Overall duration & active speech ratio
 """
+from __future__ import annotations
 import argparse
 import json
 import math
@@ -139,6 +140,73 @@ def find_islands(rms: np.ndarray, hop_ms=10, thresh=0.015, gap_ms=80):
     return islands
 
 
+def band_profile_16(sig: np.ndarray, sr: int) -> np.ndarray | None:
+    """Level-invariant 16-band [100..10000 Hz] log-spectral timbre vector."""
+    win = max(1, int(sr * 0.025))
+    hop = max(1, int(sr * 0.010))
+    if sig.size < win:
+        return None
+    f_hi = min(10000.0, 0.48 * sr)
+    edges = np.geomspace(100.0, f_hi, 17)
+    freqs = np.fft.rfftfreq(win, 1.0 / sr)
+    hann = np.hanning(win).astype(np.float32)
+    vecs = []
+    for start in range(0, sig.size - win + 1, hop):
+        seg = sig[start:start + win]
+        if float(np.sqrt(np.mean(seg * seg))) < 0.015:
+            continue
+        p = np.abs(np.fft.rfft(seg * hann)) ** 2
+        b = np.array(
+            [np.log10(float(np.mean(p[(freqs >= edges[k]) & (freqs < edges[k + 1])])) + 1e-12) for k in range(16)],
+            dtype=np.float32,
+        )
+        vecs.append(b - float(np.mean(b)))
+    return np.mean(vecs, axis=0) if vecs else None
+
+
+def win100_f0_stats(sig: np.ndarray, sr: int) -> dict:
+    """100 ms subharmonic-corrected pitch scan to catch short onset register flips."""
+    step = max(1, int(0.10 * sr))
+    lo = max(1, int(sr / 420))
+    hi = min(step - 2, int(sr / 75))
+    voiced = []
+    for i in range(0, sig.size - step + 1, step):
+        seg = sig[i:i + step]
+        rms = float(np.sqrt(np.mean(seg * seg)))
+        if rms <= 0.02:
+            continue
+        s0 = seg - float(np.mean(seg))
+        nfft = 1 << int(math.ceil(math.log2(step * 2)))
+        ft = np.fft.rfft(s0, nfft)
+        ac = np.fft.irfft(ft * np.conj(ft), nfft)[:step]
+        if ac[0] <= 1e-9:
+            continue
+        ac = ac / ac[0]
+        gmax = float(ac[lo:hi].max())
+        if gmax <= 0.40:
+            continue
+        thr = max(0.45, 0.85 * gmax)
+        best = lo + int(np.argmax(ac[lo:hi]))
+        for idx in range(lo + 1, hi - 1):
+            if ac[idx] >= thr and ac[idx] >= ac[idx - 1] and ac[idx] >= ac[idx + 1]:
+                best = idx
+                break
+        f0 = sr / float(best)
+        voiced.append((i / float(sr), f0))
+    if not voiced:
+        return {"win100_f0_med": 0.0, "win100_f0_max": 0.0, "win100_df0_max": 0.0, "win100_outlier_count": 0}
+    fvals = np.array([f for _, f in voiced], dtype=np.float32)
+    fmed = float(np.median(fvals))
+    jumps = [abs(voiced[k][1] - voiced[k - 1][1]) for k in range(1, len(voiced))]
+    outliers = sum(1 for f in fvals if f > 1.55 * fmed or f < 0.60 * fmed)
+    return {
+        "win100_f0_med": round(fmed, 1),
+        "win100_f0_max": round(float(fvals.max()), 1),
+        "win100_df0_max": round(max(jumps), 1) if jumps else 0.0,
+        "win100_outlier_count": int(outliers),
+    }
+
+
 def analyze_file(path: Path):
     sr, i16, f32 = load_wav(path)
     dur_s = f32.size / sr
@@ -150,8 +218,11 @@ def analyze_file(path: Path):
     rms_10ms = non_overlapping_rms(f32, sr, hop_ms=10)
     # Match lengths cleanly: 10 ms non-overlapping frames cover the whole signal without
     # the 40 ms F0 window smearing >=80 ms inter-clause silence gaps.
-    islands = find_islands(rms_10ms, hop_ms=10, thresh=0.015, gap_ms=80)
+    isl_thr = max(0.015, 0.10 * float(np.percentile(rms_10ms, 95))) if rms_10ms.size else 0.015
+    islands = find_islands(rms_10ms, hop_ms=10, thresh=isl_thr, gap_ms=80)
     isl_stats = []
+    isl_vecs = []
+    hop = max(1, int(sr * 0.010))
     for (s, e) in islands:
         sub_f0 = f0s[s:e]
         sub_f0 = sub_f0[sub_f0 > 0]
@@ -159,6 +230,9 @@ def analyze_file(path: Path):
         sub_c = sub_c[sub_c > 0]
         if sub_f0.size < 3:
             continue
+        vec = band_profile_16(f32[s * hop:e * hop], sr)
+        if vec is not None:
+            isl_vecs.append(vec)
         isl_stats.append({
             "t0_s": round(s * 0.01, 2),
             "t1_s": round(e * 0.01, 2),
@@ -167,6 +241,13 @@ def analyze_file(path: Path):
             "cent_med": round(float(np.median(sub_c)), 1) if sub_c.size else 0.0,
         })
     df0 = [abs(isl_stats[k]["f0_med"] - isl_stats[k - 1]["f0_med"]) for k in range(1, len(isl_stats))]
+    timbre_cos = []
+    if len(isl_vecs) >= 2:
+        v0 = isl_vecs[0]
+        n0 = float(np.linalg.norm(v0)) + 1e-9
+        for vk in isl_vecs[1:]:
+            timbre_cos.append(float(np.dot(v0, vk) / (n0 * (float(np.linalg.norm(vk)) + 1e-9))))
+    w100 = win100_f0_stats(f32, sr)
     return {
         "file": path.name,
         "sr": sr,
@@ -183,6 +264,11 @@ def analyze_file(path: Path):
         "n_islands": len(isl_stats),
         "island_df0_max": round(max(df0), 1) if df0 else 0.0,
         "island_df0_mean": round(sum(df0) / len(df0), 1) if df0 else 0.0,
+        "win100_f0_med": w100["win100_f0_med"],
+        "win100_f0_max": w100["win100_f0_max"],
+        "win100_df0_max": w100["win100_df0_max"],
+        "win100_outlier_count": w100["win100_outlier_count"],
+        "timbre_cos_min": round(min(timbre_cos), 3) if timbre_cos else 1.0,
         "islands": isl_stats,
     }
 
@@ -214,15 +300,28 @@ def main():
         "f0_p90_mean": round(sum(r["f0_p90"] for r in rows if r["f0_p90"] > 0) / max(1, sum(1 for r in rows if r["f0_p90"] > 0)), 1),
         "island_df0_max": max((r["island_df0_max"] for r in rows), default=0.0),
         "island_df0_mean": round(sum(all_df0) / len(all_df0), 1) if all_df0 else 0.0,
+        "win100_df0_max": max((r["win100_df0_max"] for r in rows), default=0.0),
+        "win100_outlier_total": sum(r["win100_outlier_count"] for r in rows),
+        "timbre_cos_min": min((r["timbre_cos_min"] for r in rows), default=1.0),
         "files": rows,
     }
     if args.json:
         Path(args.json).write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     for r in rows:
-        flag = " [HIGH-P90]" if r["f0_p90"] >= 240 else ""
+        flag = " [HIGH-P90]" if r["f0_p90"] >= max(240.0, 1.55 * r["f0_med"]) else ""
         flag += " [JUMP]" if r["island_df0_max"] >= 45 else ""
-        print(f"{r['file']:24s} dur={r['dur_s']:5.2f}s F0={r['f0_med']:5.1f} (p10={r['f0_p10']:5.1f},p90={r['f0_p90']:5.1f}) IQR={r['f0_iqr']:4.1f} dF0max={r['island_df0_max']:4.1f} clips={r['clips']} padjmp={r['max_pad_jmp']}{flag}")
-    print(f"SUMMARY: n={summary['n_files']} clips={summary['clips_total']} padjmp={summary['max_pad_jmp']} F0_med_mean={summary['f0_med_mean']} F0_p90_mean={summary['f0_p90_mean']} F0_p90_max={summary['f0_p90_max']} dF0_max={summary['island_df0_max']}")
+        flag += " [W100-FLIP]" if r["win100_outlier_count"] > 0 or r["win100_df0_max"] >= 100 else ""
+        flag += " [TIMBRE-DRIFT]" if r["timbre_cos_min"] < 0.92 else ""
+        print(
+            f"{r['file']:24s} dur={r['dur_s']:5.2f}s F0={r['f0_med']:5.1f} (p10={r['f0_p10']:5.1f},p90={r['f0_p90']:5.1f}) "
+            f"dF0={r['island_df0_max']:4.1f} w100_dF0={r['win100_df0_max']:5.1f} out={r['win100_outlier_count']} "
+            f"tcos={r['timbre_cos_min']:.3f} clips={r['clips']} pad={r['max_pad_jmp']}{flag}"
+        )
+    print(
+        f"SUMMARY: n={summary['n_files']} clips={summary['clips_total']} padjmp={summary['max_pad_jmp']} "
+        f"F0_med_mean={summary['f0_med_mean']} F0_p90_max={summary['f0_p90_max']} dF0_max={summary['island_df0_max']} "
+        f"w100_dF0_max={summary['win100_df0_max']} w100_out={summary['win100_outlier_total']} timbre_cos_min={summary['timbre_cos_min']}"
+    )
 
 
 if __name__ == "__main__":

@@ -301,7 +301,16 @@
          {
 --- a/crates/apxinf-model/src/cuda_qwen3_tts/frontend.rs
 +++ b/crates/apxinf-model/src/cuda_qwen3_tts/frontend.rs
-@@ -96,7 +96,25 @@
+@@ -85,7 +85,7 @@
+     fn load(path: &Path) -> Result<Self> {
+         let raw = std::fs::read(path.join("ref_ids.i32"))
+             .map_err(|e| Error::Other(format!("voice pack ref_ids: {e}")))?;
+-        if raw.is_empty() || raw.len() % 4 != 0 {
++        if raw.len() % 4 != 0 {
+             return Err(Error::Other(
+                 "voice pack ref_ids.i32 is not whole i32".into(),
+             ));
+@@ -96,7 +96,29 @@
              .collect();
          let codec_pad_bos = Self::read_bits(&path.join("codec_pad_bos.bf16"), 2)?;
          let (codec_pad, codec_bos) = codec_pad_bos.split_at(TXT_HIDDEN);
@@ -311,24 +320,28 @@
 +            .map_err(|e| Error::Other(format!("voice pack {}: {e}", ref_codec_path.display())))?
 +            .len() as usize;
 +        let row_bytes = TXT_HIDDEN * 2;
-+        if ref_codec_bytes == 0 || ref_codec_bytes % row_bytes != 0 {
++        if ref_codec_bytes % row_bytes != 0 {
 +            return Err(Error::Other(format!(
 +                "voice pack {}: {ref_codec_bytes} bytes is not a multiple of row size {row_bytes}",
 +                ref_codec_path.display()
 +            )));
 +        }
 +        let ref_codec_rows = ref_codec_bytes / row_bytes;
-+        if !(1..=160).contains(&ref_codec_rows) {
++        if !(0..=160).contains(&ref_codec_rows) {
 +            return Err(Error::Other(format!(
-+                "voice pack {}: {ref_codec_rows} ref_codec frames outside 1..=160",
++                "voice pack {}: {ref_codec_rows} ref_codec frames outside 0..=160",
 +                ref_codec_path.display()
 +            )));
 +        }
-+        let ref_codec = Self::read_bits(&ref_codec_path, ref_codec_rows)?;
++        let ref_codec = if ref_codec_rows == 0 {
++            Vec::new()
++        } else {
++            Self::read_bits(&ref_codec_path, ref_codec_rows)?
++        };
          Ok(Self {
              path: path.to_path_buf(),
              prefix: Self::read_bits(&path.join("prefix.bf16"), 9)?,
-@@ -106,14 +124,15 @@
+@@ -106,14 +128,15 @@
              tts_pad: Self::read_bits(&path.join("tts_pad.bf16"), 1)?,
              tts_eos: Self::read_bits(&path.join("tts_eos.bf16"), 1)?,
              ref_codec,
@@ -347,7 +360,7 @@
          let mut out = Vec::with_capacity(rows * TXT_HIDDEN);
          out.extend_from_slice(&self.prefix);
          // projected text rows ++ tts_eos, plus the codec_pad embedding.
-@@ -137,6 +156,12 @@
+@@ -137,6 +160,12 @@
                  out.push(self.ref_codec[base + slot] + self.tts_pad[slot]);
              }
          }
@@ -360,7 +373,7 @@
          debug_assert_eq!(out.len(), rows * TXT_HIDDEN);
          out
      }
-@@ -162,6 +187,18 @@
+@@ -162,6 +191,18 @@
          &self.voice.path
      }
  
@@ -379,7 +392,7 @@
      /// Text body ids of `text` under the Qwen chat template.
      pub fn body_ids(&self, text: &str) -> Result<Vec<i32>> {
          let chat = format!("{CHAT_PREFIX}{text}{CHAT_SUFFIX}");
-@@ -186,6 +223,14 @@
+@@ -186,6 +227,14 @@
          ids
      }
  
@@ -394,7 +407,7 @@
      /// `tts_pad` row added to every frame's codec-embedding sum.
      pub fn tts_pad(&self) -> &[f32] {
          &self.voice.tts_pad
-@@ -197,7 +242,19 @@
+@@ -197,7 +246,19 @@
          projected: &[f32],
          text_len: usize,
      ) -> (usize, Vec<f32>) {
@@ -539,24 +552,23 @@
          let bits = to_bf16(&matrix);
          if let Ok(path) = std::env::var("APXINF_QWEN3TTS_DUMP_PREFILL") {
              let raw: Vec<u8> = bits.iter().flat_map(|b| b.to_le_bytes()).collect();
-@@ -269,12 +348,15 @@
+@@ -269,7 +348,14 @@
          let overlap_horizon = codec_overlap_horizon();
          // Clamp the very first window too: a large APXINF_QWEN3TTS_STREAM_FRAMES
          // would otherwise pick a bucket above the configured cap.
 -        let window_plan = window_schedule();
 +        let window_plan = effective_window_schedule();
 +        let mut schedule_idx = 0usize;
++        let mut emit_window = window_plan
++            .first()
++            .copied()
++            .unwrap_or_else(|| stream_frames().min(max_emit_window()));
++        let mut anchor_codec: Vec<f32> = Vec::new();
++        let record_anchor = cont_on;
          let mut schedule_idx = 0usize;
          let mut emit_window = window_plan
              .first()
-             .copied()
-             .unwrap_or_else(|| stream_frames().min(max_emit_window()));
-+        let mut anchor_codec: Vec<f32> = Vec::new();
-+        let record_anchor = cont_on && !req_cont;
-         let mut position = prompt_rows;
-         let mut codes: Vec<i32> = Vec::new();
-         let mut frames = 0usize;
-@@ -423,6 +505,9 @@
+@@ -423,6 +509,9 @@
  
              let t_embed = Instant::now();
              let mut sum = self.model.frame_embedding_sum(&frame)?;
@@ -566,12 +578,23 @@
              for (value, pad) in sum.iter_mut().zip(pad.iter()) {
                  *value += pad;
              }
-@@ -451,6 +536,9 @@
+@@ -451,6 +540,20 @@
          if frames == 0 {
              return Err(Error::Other("Qwen3-TTS produced no codec frames".into()));
          }
 +        if record_anchor && frames >= 4 && frames < limit && !anchor_codec.is_empty() {
-+            self.turn_anchor = Some((body.clone(), anchor_codec));
++            let projected_next = self.frontend.prefix_rows()
++                + self.frontend.ref_ids_len()
++                + body.len()
++                + 2
++                + self.frontend.ref_codec_rows()
++                + frames
++                + 28;
++            if projected_next <= MAX_CONT_PREFILL_ROWS
++                || (self.turn_anchor.is_none() && frames <= 48)
++            {
++                self.turn_anchor = Some((body.clone(), anchor_codec));
++            }
 +        }
          if streaming {
              // Tail emit is chunked on purpose. A single `emit!(emitted, frames)`

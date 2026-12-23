@@ -1,0 +1,23 @@
+{
+ "source": "clone_1_pad240_24k.wav",
+ "ref_text": "甚至出现交易几乎停滞的情况，",
+ "ref_codec_frames": 43,
+ "ref_ids": [
+  100636,
+  100347,
+  99886,
+  100740,
+  118083,
+  102072,
+  3837
+ ],
+ "codec_prefill_ids": [
+  2154,
+  2156,
+  2055,
+  2157
+ ],
+ "language": "chinese",
+ "x_vector_only_mode": false,
+ "note": "exported from clone_1_pad240_24k.wav using Qwen3-TTS-12Hz-1.7B-Base bf16 (x_vector_only=False)"
+}

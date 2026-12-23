@@ -83,7 +83,7 @@
 ## 4. 未执行项与复现命令
 
 - **未执行项声明**：未在外部基准集（如 WikiText-2 PPL / C-Eval / MMLU）重跑离线精度，精度依据为 `lm_head` 权重/模拟 logit SQNR 与 Feishu 12 轮语音对话门禁。
-- **端到端联动结果**：见 [REPORT-2026-1222-NX-R4-E2E-FINAL.md](file:///Users/wwxq/Documents/ApxInf_December/docs/REPORT-2026-1222-NX-R4-E2E-FINAL.md)（`r4d`/`r4e`: **`kv_hit=11/11`**, LLM TTFT 均值 **`48.6 / 47.4 ms`**, hit 均值 **`47.05 / 45.78 ms`**, `q07` 消除 `reset` 降至 **`37.48 / 39.6 ms`**, `q06` 身份与 `q10` 回溯准确，0 Markdown）。
+- **端到端联动结果**：见 [REPORT-2026-1222-NX-R4-E2E-FINAL.md](file:///Users/wwxq/Documents/ApxInf_December/docs/REPORT-2026-1222-NX-R4-E2E-FINAL.md)（`r4f`/`r4g`: **`kv_hit=11/11`**, LLM TTFT 均值 **`47.7 / 45.9 ms`**, hit 均值 **`45.64 / 44.25 ms`**, `q07` 消除 `reset` 降至 **`40.8 / 36.5 ms`**, `q06` 身份与 `q10` 回溯准确，0 Markdown）。
 - **复现命令（经 `nx_locked.sh` + `guard.py`）**：
   ```bash
   ./devlocal/nx-eval/nx.sh run R4 sota_llm none "llm/bench_llm_sota.py"

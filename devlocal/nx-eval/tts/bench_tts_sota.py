@@ -3,8 +3,8 @@
 
 Compares serially (one process at a time — strict OOM safety on 16GB NX):
   1. tts_r4_vp17_base       (builds/tts_r4/lib, vp_17, default 0.9/0.9, j81e 33 clauses)
-  2. tts_sota_bf16_f02      (builds/tts_sota/lib, vp_f02_nat, PERSIST_KV4=1, PRED=0, T=0.55, merged 14 clauses)
-  3. tts_sota_w8a16_f02     (builds/tts_sota/lib, vp_f02_nat, PERSIST_KV4=1, PRED_W8A16=1, PRED=0, T=0.55, merged 14 clauses)
+  2. tts_sota_bf16_qwen     (builds/tts_sota/lib, vp_qwen_official, PERSIST_KV4=1, PRED_W8A16=0, PRED=0, T=0.80, K=45, merged 14 clauses)
+  3. tts_sota_w8a16_qwen    (builds/tts_sota/lib, vp_qwen_official, PERSIST_KV4=1, PRED_W8A16=1, PRED=0, T=0.80, K=45, merged 14 clauses)
 
 Then runs ASR readback CER in a SEPARATE subprocess using builds/asr_sota/lib
 (so TTS and ASR are never resident simultaneously during single-model eval).
@@ -24,7 +24,7 @@ ROOT = Path("/home/wwxq/apxopt/results/nx_eval_953de4")
 PY = "/home/wwxq/Projects/users/wangchaofan/apxinf-voice/.venv/bin/python"
 TTS_MODEL_DIR = "/home/wwxq/models/Qwen3-TTS-12Hz-1.7B-int8"
 VP_17 = "/home/wwxq/.nx16g/vp_17"
-VP_F02 = str(ROOT / "builds/vp_f02_nat")
+VP_QWEN = str(ROOT / "builds/vp_qwen_official")
 ASR_LIB = str(ROOT / "builds/asr_sota/lib")
 ASR_MODEL = "/home/wwxq/Projects/users/wangchaofan/models/Qwen3-ASR-0.6B-apxinf"
 ASR_TOK = "/home/wwxq/Projects/users/wangchaofan/models/Qwen3-ASR-1.7B-hf"
@@ -139,7 +139,7 @@ def tts_worker(args):
     os.environ["APXINF_QWEN3TTS_STREAM_FRAMES"] = "1"
     os.environ["APXINF_TTS_BF16_GRID"] = "8"
     os.environ["APXINF_TTS_I8_GRID"] = "32"
-    os.environ["APXINF_TTS_PREFILL_GRAPH_BUCKETS"] = "2"
+    os.environ["APXINF_TTS_PREFILL_GRAPH_BUCKETS"] = "4"
     os.environ["APXINF_QWEN3TTS_TIMING"] = "1"
     for k, v in cfg["env"].items():
         os.environ[k] = str(v)
@@ -340,32 +340,32 @@ def main():
             },
         },
         {
-            "label": "tts_sota_bf16_f02",
+            "label": "tts_sota_bf16_qwen",
             "lib_dir": str(ROOT / "builds/tts_sota/lib"),
             "mode": "merged",
             "env": {
-                "APXINF_QWEN3TTS_VOICEPACK": VP_F02,
+                "APXINF_QWEN3TTS_VOICEPACK": VP_QWEN,
                 "APXINF_TTS_BF16_PERSIST_KV4": "1",
                 "APXINF_TTS_PRED_W8A16": "0",
                 "APXINF_QWEN3TTS_SAMPLE": "1",
                 "APXINF_QWEN3TTS_PREDICTOR_SAMPLE": "0",
-                "APXINF_QWEN3TTS_SAMPLE_TEMPERATURE": "0.55",
-                "APXINF_QWEN3TTS_SAMPLE_TOP_K": "30",
+                "APXINF_QWEN3TTS_SAMPLE_TEMPERATURE": "0.80",
+                "APXINF_QWEN3TTS_SAMPLE_TOP_K": "45",
                 "APXINF_QWEN3TTS_SAMPLE_SEED": "1234",
             },
         },
         {
-            "label": "tts_sota_w8a16_f02",
+            "label": "tts_sota_w8a16_qwen",
             "lib_dir": str(ROOT / "builds/tts_sota/lib"),
             "mode": "merged",
             "env": {
-                "APXINF_QWEN3TTS_VOICEPACK": VP_F02,
+                "APXINF_QWEN3TTS_VOICEPACK": VP_QWEN,
                 "APXINF_TTS_BF16_PERSIST_KV4": "1",
                 "APXINF_TTS_PRED_W8A16": "1",
                 "APXINF_QWEN3TTS_SAMPLE": "1",
                 "APXINF_QWEN3TTS_PREDICTOR_SAMPLE": "0",
-                "APXINF_QWEN3TTS_SAMPLE_TEMPERATURE": "0.55",
-                "APXINF_QWEN3TTS_SAMPLE_TOP_K": "30",
+                "APXINF_QWEN3TTS_SAMPLE_TEMPERATURE": "0.80",
+                "APXINF_QWEN3TTS_SAMPLE_TOP_K": "45",
                 "APXINF_QWEN3TTS_SAMPLE_SEED": "1234",
             },
         },

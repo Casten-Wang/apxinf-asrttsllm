@@ -1,0 +1,555 @@
+{
+  "n_files": 12,
+  "clips_total": 0,
+  "max_pad_jmp": 2,
+  "f0_med_mean": 220.9,
+  "f0_p90_max": 424.2,
+  "f0_p90_mean": 287.4,
+  "island_df0_max": 22.4,
+  "island_df0_mean": 9.2,
+  "win100_df0_max": 198.3,
+  "win100_outlier_total": 8,
+  "timbre_cos_min": 0.903,
+  "files": [
+    {
+      "file": "q00.wav",
+      "sr": 24000,
+      "dur_s": 12.48,
+      "clips": 0,
+      "max_pad_jmp": 2,
+      "f0_med": 220.7,
+      "f0_p10": 191.2,
+      "f0_p90": 268.1,
+      "f0_max": 480.0,
+      "f0_iqr": 33.9,
+      "cent_med": 1275.3,
+      "cent_p90": 2475.9,
+      "n_islands": 5,
+      "island_df0_max": 16.0,
+      "island_df0_mean": 9.0,
+      "win100_f0_med": 216.2,
+      "win100_f0_max": 393.4,
+      "win100_df0_max": 198.3,
+      "win100_outlier_count": 2,
+      "timbre_cos_min": 0.91,
+      "islands": [
+        {
+          "t0_s": 0.42,
+          "t1_s": 1.78,
+          "f0_med": 238.3,
+          "f0_p90": 247.9,
+          "cent_med": 1354.6
+        },
+        {
+          "t0_s": 2.26,
+          "t1_s": 3.93,
+          "f0_med": 232.3,
+          "f0_p90": 249.9,
+          "cent_med": 1153.9
+        },
+        {
+          "t0_s": 4.23,
+          "t1_s": 6.27,
+          "f0_med": 220.5,
+          "f0_p90": 428.5,
+          "cent_med": 1311.3
+        },
+        {
+          "t0_s": 7.06,
+          "t1_s": 9.69,
+          "f0_med": 218.5,
+          "f0_p90": 254.6,
+          "cent_med": 1381.9
+        },
+        {
+          "t0_s": 10.18,
+          "t1_s": 12.43,
+          "f0_med": 202.5,
+          "f0_p90": 234.3,
+          "cent_med": 1185.1
+        }
+      ]
+    },
+    {
+      "file": "q01.wav",
+      "sr": 24000,
+      "dur_s": 6.0,
+      "clips": 0,
+      "max_pad_jmp": 1,
+      "f0_med": 212.6,
+      "f0_p10": 189.0,
+      "f0_p90": 250.4,
+      "f0_max": 463.4,
+      "f0_iqr": 31.7,
+      "cent_med": 1308.5,
+      "cent_p90": 2479.8,
+      "n_islands": 3,
+      "island_df0_max": 12.2,
+      "island_df0_mean": 8.1,
+      "win100_f0_med": 209.6,
+      "win100_f0_max": 260.9,
+      "win100_df0_max": 68.9,
+      "win100_outlier_count": 0,
+      "timbre_cos_min": 0.97,
+      "islands": [
+        {
+          "t0_s": 0.25,
+          "t1_s": 1.49,
+          "f0_med": 224.9,
+          "f0_p90": 255.7,
+          "cent_med": 1430.8
+        },
+        {
+          "t0_s": 1.91,
+          "t1_s": 4.18,
+          "f0_med": 212.7,
+          "f0_p90": 236.4,
+          "cent_med": 1312.7
+        },
+        {
+          "t0_s": 4.48,
+          "t1_s": 5.93,
+          "f0_med": 208.7,
+          "f0_p90": 260.0,
+          "cent_med": 1195.9
+        }
+      ]
+    },
+    {
+      "file": "q02.wav",
+      "sr": 24000,
+      "dur_s": 3.92,
+      "clips": 0,
+      "max_pad_jmp": 1,
+      "f0_med": 231.2,
+      "f0_p10": 190.7,
+      "f0_p90": 264.7,
+      "f0_max": 455.7,
+      "f0_iqr": 40.6,
+      "cent_med": 1214.7,
+      "cent_p90": 2394.0,
+      "n_islands": 2,
+      "island_df0_max": 9.9,
+      "island_df0_mean": 9.9,
+      "win100_f0_med": 221.2,
+      "win100_f0_max": 292.7,
+      "win100_df0_max": 132.8,
+      "win100_outlier_count": 1,
+      "timbre_cos_min": 0.977,
+      "islands": [
+        {
+          "t0_s": 0.28,
+          "t1_s": 1.56,
+          "f0_med": 238.6,
+          "f0_p90": 248.5,
+          "cent_med": 1246.6
+        },
+        {
+          "t0_s": 1.91,
+          "t1_s": 3.88,
+          "f0_med": 228.7,
+          "f0_p90": 426.3,
+          "cent_med": 1228.9
+        }
+      ]
+    },
+    {
+      "file": "q03.wav",
+      "sr": 24000,
+      "dur_s": 6.0,
+      "clips": 0,
+      "max_pad_jmp": 1,
+      "f0_med": 206.9,
+      "f0_p10": 193.8,
+      "f0_p90": 267.9,
+      "f0_max": 471.0,
+      "f0_iqr": 28.2,
+      "cent_med": 1106.7,
+      "cent_p90": 1994.6,
+      "n_islands": 3,
+      "island_df0_max": 13.5,
+      "island_df0_mean": 8.3,
+      "win100_f0_med": 206.9,
+      "win100_f0_max": 240.0,
+      "win100_df0_max": 52.5,
+      "win100_outlier_count": 0,
+      "timbre_cos_min": 0.946,
+      "islands": [
+        {
+          "t0_s": 0.25,
+          "t1_s": 2.34,
+          "f0_med": 214.0,
+          "f0_p90": 240.0,
+          "cent_med": 1256.6
+        },
+        {
+          "t0_s": 2.73,
+          "t1_s": 3.76,
+          "f0_med": 217.1,
+          "f0_p90": 417.2,
+          "cent_med": 803.7
+        },
+        {
+          "t0_s": 4.07,
+          "t1_s": 5.94,
+          "f0_med": 203.6,
+          "f0_p90": 226.5,
+          "cent_med": 1142.3
+        }
+      ]
+    },
+    {
+      "file": "q04.wav",
+      "sr": 24000,
+      "dur_s": 9.76,
+      "clips": 0,
+      "max_pad_jmp": 1,
+      "f0_med": 210.1,
+      "f0_p10": 190.6,
+      "f0_p90": 260.7,
+      "f0_max": 474.7,
+      "f0_iqr": 32.3,
+      "cent_med": 1198.6,
+      "cent_p90": 2917.0,
+      "n_islands": 4,
+      "island_df0_max": 14.6,
+      "island_df0_mean": 7.4,
+      "win100_f0_med": 210.5,
+      "win100_f0_max": 387.1,
+      "win100_df0_max": 193.5,
+      "win100_outlier_count": 2,
+      "timbre_cos_min": 0.975,
+      "islands": [
+        {
+          "t0_s": 0.27,
+          "t1_s": 1.88,
+          "f0_med": 223.0,
+          "f0_p90": 428.5,
+          "cent_med": 1077.0
+        },
+        {
+          "t0_s": 2.19,
+          "t1_s": 4.23,
+          "f0_med": 208.4,
+          "f0_p90": 256.8,
+          "cent_med": 1479.3
+        },
+        {
+          "t0_s": 4.53,
+          "t1_s": 6.5,
+          "f0_med": 210.5,
+          "f0_p90": 241.3,
+          "cent_med": 1239.5
+        },
+        {
+          "t0_s": 6.84,
+          "t1_s": 9.69,
+          "f0_med": 205.1,
+          "f0_p90": 242.0,
+          "cent_med": 1198.9
+        }
+      ]
+    },
+    {
+      "file": "q05.wav",
+      "sr": 24000,
+      "dur_s": 4.0,
+      "clips": 0,
+      "max_pad_jmp": 2,
+      "f0_med": 218.0,
+      "f0_p10": 183.0,
+      "f0_p90": 247.0,
+      "f0_max": 453.9,
+      "f0_iqr": 35.4,
+      "cent_med": 1301.7,
+      "cent_p90": 2212.1,
+      "n_islands": 2,
+      "island_df0_max": 5.5,
+      "island_df0_mean": 5.5,
+      "win100_f0_med": 218.2,
+      "win100_f0_max": 266.7,
+      "win100_df0_max": 59.2,
+      "win100_outlier_count": 0,
+      "timbre_cos_min": 0.987,
+      "islands": [
+        {
+          "t0_s": 0.27,
+          "t1_s": 2.12,
+          "f0_med": 215.4,
+          "f0_p90": 246.0,
+          "cent_med": 1472.4
+        },
+        {
+          "t0_s": 2.51,
+          "t1_s": 3.94,
+          "f0_med": 220.9,
+          "f0_p90": 245.8,
+          "cent_med": 1235.7
+        }
+      ]
+    },
+    {
+      "file": "q06.wav",
+      "sr": 24000,
+      "dur_s": 7.92,
+      "clips": 0,
+      "max_pad_jmp": 1,
+      "f0_med": 211.9,
+      "f0_p10": 193.8,
+      "f0_p90": 244.0,
+      "f0_max": 480.0,
+      "f0_iqr": 30.4,
+      "cent_med": 1194.8,
+      "cent_p90": 2263.6,
+      "n_islands": 2,
+      "island_df0_max": 13.2,
+      "island_df0_mean": 13.2,
+      "win100_f0_med": 210.5,
+      "win100_f0_max": 244.9,
+      "win100_df0_max": 36.2,
+      "win100_outlier_count": 0,
+      "timbre_cos_min": 0.973,
+      "islands": [
+        {
+          "t0_s": 0.2,
+          "t1_s": 3.1,
+          "f0_med": 220.6,
+          "f0_p90": 245.1,
+          "cent_med": 1243.3
+        },
+        {
+          "t0_s": 3.45,
+          "t1_s": 7.81,
+          "f0_med": 207.4,
+          "f0_p90": 238.8,
+          "cent_med": 1219.7
+        }
+      ]
+    },
+    {
+      "file": "q07.wav",
+      "sr": 24000,
+      "dur_s": 6.0,
+      "clips": 0,
+      "max_pad_jmp": 1,
+      "f0_med": 231.6,
+      "f0_p10": 201.9,
+      "f0_p90": 261.3,
+      "f0_max": 474.8,
+      "f0_iqr": 19.2,
+      "cent_med": 1312.4,
+      "cent_p90": 3165.0,
+      "n_islands": 3,
+      "island_df0_max": 8.0,
+      "island_df0_mean": 6.8,
+      "win100_f0_med": 233.0,
+      "win100_f0_max": 400.0,
+      "win100_df0_max": 191.3,
+      "win100_outlier_count": 1,
+      "timbre_cos_min": 0.928,
+      "islands": [
+        {
+          "t0_s": 0.36,
+          "t1_s": 2.06,
+          "f0_med": 237.5,
+          "f0_p90": 252.4,
+          "cent_med": 1472.1
+        },
+        {
+          "t0_s": 2.52,
+          "t1_s": 4.16,
+          "f0_med": 229.5,
+          "f0_p90": 263.9,
+          "cent_med": 1337.4
+        },
+        {
+          "t0_s": 4.61,
+          "t1_s": 5.96,
+          "f0_med": 223.9,
+          "f0_p90": 256.2,
+          "cent_med": 1087.1
+        }
+      ]
+    },
+    {
+      "file": "q08.wav",
+      "sr": 24000,
+      "dur_s": 6.88,
+      "clips": 0,
+      "max_pad_jmp": 1,
+      "f0_med": 237.5,
+      "f0_p10": 199.3,
+      "f0_p90": 275.3,
+      "f0_max": 480.0,
+      "f0_iqr": 24.8,
+      "cent_med": 1127.5,
+      "cent_p90": 2322.7,
+      "n_islands": 4,
+      "island_df0_max": 22.4,
+      "island_df0_mean": 9.1,
+      "win100_f0_med": 231.9,
+      "win100_f0_max": 250.0,
+      "win100_df0_max": 134.9,
+      "win100_outlier_count": 1,
+      "timbre_cos_min": 0.903,
+      "islands": [
+        {
+          "t0_s": 0.25,
+          "t1_s": 1.39,
+          "f0_med": 238.6,
+          "f0_p90": 253.1,
+          "cent_med": 853.2
+        },
+        {
+          "t0_s": 2.39,
+          "t1_s": 3.41,
+          "f0_med": 243.2,
+          "f0_p90": 423.0,
+          "cent_med": 804.5
+        },
+        {
+          "t0_s": 3.85,
+          "t1_s": 5.37,
+          "f0_med": 220.8,
+          "f0_p90": 254.0,
+          "cent_med": 1587.7
+        },
+        {
+          "t0_s": 5.67,
+          "t1_s": 6.77,
+          "f0_med": 220.4,
+          "f0_p90": 275.6,
+          "cent_med": 1216.8
+        }
+      ]
+    },
+    {
+      "file": "q09.wav",
+      "sr": 24000,
+      "dur_s": 7.92,
+      "clips": 0,
+      "max_pad_jmp": 1,
+      "f0_med": 225.5,
+      "f0_p10": 190.8,
+      "f0_p90": 267.2,
+      "f0_max": 480.0,
+      "f0_iqr": 30.1,
+      "cent_med": 1158.8,
+      "cent_p90": 2527.6,
+      "n_islands": 4,
+      "island_df0_max": 13.5,
+      "island_df0_mean": 7.0,
+      "win100_f0_med": 222.2,
+      "win100_f0_max": 285.7,
+      "win100_df0_max": 84.8,
+      "win100_outlier_count": 0,
+      "timbre_cos_min": 0.972,
+      "islands": [
+        {
+          "t0_s": 0.26,
+          "t1_s": 2.27,
+          "f0_med": 229.8,
+          "f0_p90": 253.0,
+          "cent_med": 1337.6
+        },
+        {
+          "t0_s": 2.5,
+          "t1_s": 3.24,
+          "f0_med": 227.6,
+          "f0_p90": 274.2,
+          "cent_med": 1541.4
+        },
+        {
+          "t0_s": 3.57,
+          "t1_s": 5.96,
+          "f0_med": 222.3,
+          "f0_p90": 414.4,
+          "cent_med": 1193.5
+        },
+        {
+          "t0_s": 6.24,
+          "t1_s": 7.8,
+          "f0_med": 208.8,
+          "f0_p90": 242.9,
+          "cent_med": 1067.9
+        }
+      ]
+    },
+    {
+      "file": "q10.wav",
+      "sr": 24000,
+      "dur_s": 5.52,
+      "clips": 0,
+      "max_pad_jmp": 1,
+      "f0_med": 221.4,
+      "f0_p10": 194.5,
+      "f0_p90": 424.2,
+      "f0_max": 459.4,
+      "f0_iqr": 39.1,
+      "cent_med": 1118.8,
+      "cent_p90": 2101.1,
+      "n_islands": 2,
+      "island_df0_max": 17.3,
+      "island_df0_mean": 17.3,
+      "win100_f0_med": 218.2,
+      "win100_f0_max": 252.6,
+      "win100_df0_max": 41.7,
+      "win100_outlier_count": 0,
+      "timbre_cos_min": 0.97,
+      "islands": [
+        {
+          "t0_s": 0.27,
+          "t1_s": 4.2,
+          "f0_med": 226.7,
+          "f0_p90": 432.0,
+          "cent_med": 1224.1
+        },
+        {
+          "t0_s": 4.58,
+          "t1_s": 5.46,
+          "f0_med": 209.4,
+          "f0_p90": 411.6,
+          "cent_med": 979.6
+        }
+      ]
+    },
+    {
+      "file": "q11.wav",
+      "sr": 24000,
+      "dur_s": 1.68,
+      "clips": 0,
+      "max_pad_jmp": 1,
+      "f0_med": 223.6,
+      "f0_p10": 205.3,
+      "f0_p90": 417.7,
+      "f0_max": 428.9,
+      "f0_iqr": 50.4,
+      "cent_med": 1336.0,
+      "cent_p90": 1989.0,
+      "n_islands": 2,
+      "island_df0_max": 22.0,
+      "island_df0_mean": 22.0,
+      "win100_f0_med": 216.2,
+      "win100_f0_max": 387.1,
+      "win100_df0_max": 170.9,
+      "win100_outlier_count": 1,
+      "timbre_cos_min": 0.962,
+      "islands": [
+        {
+          "t0_s": 0.26,
+          "t1_s": 0.94,
+          "f0_med": 240.8,
+          "f0_p90": 420.9,
+          "cent_med": 1258.7
+        },
+        {
+          "t0_s": 1.19,
+          "t1_s": 1.67,
+          "f0_med": 218.8,
+          "f0_p90": 239.3,
+          "cent_med": 1598.7
+        }
+      ]
+    }
+  ]
+}

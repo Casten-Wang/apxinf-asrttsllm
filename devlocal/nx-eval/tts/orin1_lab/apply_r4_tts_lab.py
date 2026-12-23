@@ -434,6 +434,20 @@ fn is_pred_layer_proj(key: &str) -> bool {
     if "prompt_ids_with_cont" not in fe.read_text():
         replace_once(
             fe,
+            """        if raw.is_empty() || raw.len() % 4 != 0 {
+            return Err(Error::Other(
+                "voice pack ref_ids.i32 is not whole i32".into(),
+            ));
+        }""",
+            """        if raw.len() % 4 != 0 {
+            return Err(Error::Other(
+                "voice pack ref_ids.i32 is not whole i32".into(),
+            ));
+        }""",
+            "allow empty ref_ids for x_vector_only",
+        )
+        replace_once(
+            fe,
             """        let ref_codec = Self::read_bits(&path.join("ref_codec.bf16"), 67)?;
         Ok(Self {
             path: path.to_path_buf(),
@@ -452,20 +466,24 @@ fn is_pred_layer_proj(key: &str) -> bool {
             .map_err(|e| Error::Other(format!("voice pack {}: {e}", ref_codec_path.display())))?
             .len() as usize;
         let row_bytes = TXT_HIDDEN * 2;
-        if ref_codec_bytes == 0 || ref_codec_bytes % row_bytes != 0 {
+        if ref_codec_bytes % row_bytes != 0 {
             return Err(Error::Other(format!(
                 "voice pack {}: {ref_codec_bytes} bytes is not a multiple of row size {row_bytes}",
                 ref_codec_path.display()
             )));
         }
         let ref_codec_rows = ref_codec_bytes / row_bytes;
-        if !(1..=160).contains(&ref_codec_rows) {
+        if !(0..=160).contains(&ref_codec_rows) {
             return Err(Error::Other(format!(
-                "voice pack {}: {ref_codec_rows} ref_codec frames outside 1..=160",
+                "voice pack {}: {ref_codec_rows} ref_codec frames outside 0..=160",
                 ref_codec_path.display()
             )));
         }
-        let ref_codec = Self::read_bits(&ref_codec_path, ref_codec_rows)?;
+        let ref_codec = if ref_codec_rows == 0 {
+            Vec::new()
+        } else {
+            Self::read_bits(&ref_codec_path, ref_codec_rows)?
+        };
         Ok(Self {
             path: path.to_path_buf(),
             prefix: Self::read_bits(&path.join("prefix.bf16"), 9)?,
@@ -478,7 +496,7 @@ fn is_pred_layer_proj(key: &str) -> bool {
             ref_codec_rows,
             ref_ids,
         })""",
-            "dynamic ref_codec_rows",
+            "dynamic ref_codec_rows (0..=160, supports x_vector_only)",
         )
         replace_once(
             fe,
@@ -770,7 +788,7 @@ impl Qwen3TtsTts {
             .copied()
             .unwrap_or_else(|| stream_frames().min(max_emit_window()));
         let mut anchor_codec: Vec<f32> = Vec::new();
-        let record_anchor = cont_on && !req_cont;""",
+        let record_anchor = cont_on;""",
                 "window_plan (NX) + record_anchor init",
             )
             # Remove duplicate emit_window initialization right after window_plan if present
@@ -793,7 +811,7 @@ impl Qwen3TtsTts {
             .copied()
             .unwrap_or_else(|| stream_frames().min(max_emit_window()));
         let mut anchor_codec: Vec<f32> = Vec::new();
-        let record_anchor = cont_on && !req_cont;""", 1))
+        let record_anchor = cont_on;""", 1))
         else:
             replace_once(
                 mr,
@@ -805,7 +823,7 @@ impl Qwen3TtsTts {
             .copied()
             .unwrap_or_else(|| stream_frames().min(max_emit_window()));
         let mut anchor_codec: Vec<f32> = Vec::new();
-        let record_anchor = cont_on && !req_cont;""",
+        let record_anchor = cont_on;""",
                 "window_plan + record_anchor init",
             )
             replace_once(
@@ -857,7 +875,18 @@ impl Qwen3TtsTts {
             return Err(Error::Other("Qwen3-TTS produced no codec frames".into()));
         }
         if record_anchor && frames >= 4 && frames < limit && !anchor_codec.is_empty() {
-            self.turn_anchor = Some((body.clone(), anchor_codec));
+            let projected_next = self.frontend.prefix_rows()
+                + self.frontend.ref_ids_len()
+                + body.len()
+                + 2
+                + self.frontend.ref_codec_rows()
+                + frames
+                + 28;
+            if projected_next <= MAX_CONT_PREFILL_ROWS
+                || (self.turn_anchor.is_none() && frames <= 48)
+            {
+                self.turn_anchor = Some((body.clone(), anchor_codec));
+            }
         }""",
             "commit turn_anchor",
         )

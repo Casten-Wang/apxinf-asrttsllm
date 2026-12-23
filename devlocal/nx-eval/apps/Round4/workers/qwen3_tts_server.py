@@ -59,11 +59,13 @@ def load():
     # that is never used in production and is evicted only by the first real
     # request. The warmup text is long enough to cross the 30-frame window
     # that lands in the 48-frame bucket with STREAM_FRAMES=2 / MAX_WINDOW=16.
+    os.environ.pop("APXINF_QWEN3TTS_REQ_CONTINUE", None)
     runner.speak_stream(
         "你好，我是你的语音助手，很高兴为你提供帮助。",
         lambda _chunk: None,
         max_seconds=budget_seconds("你好，我是你的语音助手，很高兴为你提供帮助。"),
     )
+    os.environ.pop("APXINF_QWEN3TTS_REQ_CONTINUE", None)
     print(
         f"[q3tts] ready in {time.perf_counter() - t0:.2f}s sr={runner.sample_rate}",
         flush=True,
@@ -167,12 +169,13 @@ def read_request(conn: socket.socket):
     try:
         request = json.loads(buf.split(b"\n", 1)[0] or b"{}")
     except ValueError:
-        return "", None, False, None
+        return "", None, False, None, False
     if not isinstance(request, dict) or not isinstance(request.get("text"), str):
-        return "", None, False, None
+        return "", None, False, None, False
     req_sched = request.get("window_schedule")
     if not (isinstance(req_sched, str) and len(req_sched) <= 64):
         req_sched = None
+    req_cont = bool(request.get("continue_turn"))
     options = request.get("stop_silence_v1")
     limit = None
     confirm_onset = os.environ.get("TTS_CONFIRM_ONSET") == "1"
@@ -189,7 +192,7 @@ def read_request(conn: socket.socket):
         limit = SilenceLimit(*options, confirm=confirm_onset, fast=fast_onset)
     completion = (os.environ.get("TTS_COMPLETION_V1") == "1"
                   and request.get("completion_v1") is True)
-    return request["text"].strip(), limit, completion, req_sched
+    return request["text"].strip(), limit, completion, req_sched, req_cont
 
 
 def budget_seconds(text: str) -> float:
@@ -234,11 +237,13 @@ class PcmWriter:
 
 
 def serve_one(runner, conn: socket.socket, writer=None) -> bytes:
-    text, limit, completion, req_sched = read_request(conn)
+    text, limit, completion, req_sched, req_cont = read_request(conn)
     if not text:
         return b"Q1ER" if completion else b""
     try:
-        status = synthesize(runner, conn, writer, text, limit, req_sched=req_sched)
+        status = synthesize(
+            runner, conn, writer, text, limit, req_sched=req_sched, req_cont=req_cont
+        )
     except Exception as error:
         if not completion:
             raise
@@ -247,7 +252,7 @@ def serve_one(runner, conn: socket.socket, writer=None) -> bytes:
     return status if completion else b""
 
 
-def synthesize(runner, conn, writer, text, limit, req_sched=None) -> bytes:
+def synthesize(runner, conn, writer, text, limit, req_sched=None, req_cont=False) -> bytes:
     stamps = []
     t0 = time.perf_counter()
 
@@ -271,6 +276,10 @@ def synthesize(runner, conn, writer, text, limit, req_sched=None) -> bytes:
         os.environ["APXINF_QWEN3TTS_REQ_WINDOW_SCHEDULE"] = req_sched
     else:
         os.environ.pop("APXINF_QWEN3TTS_REQ_WINDOW_SCHEDULE", None)
+    if req_cont:
+        os.environ["APXINF_QWEN3TTS_REQ_CONTINUE"] = "1"
+    else:
+        os.environ.pop("APXINF_QWEN3TTS_REQ_CONTINUE", None)
     try:
         audio = runner.speak_stream(text, sink, max_seconds=budget)
     except GatewayCut as exc:
@@ -280,6 +289,7 @@ def synthesize(runner, conn, writer, text, limit, req_sched=None) -> bytes:
     finally:
         if req_sched is not None:
             os.environ.pop("APXINF_QWEN3TTS_REQ_WINDOW_SCHEDULE", None)
+        os.environ.pop("APXINF_QWEN3TTS_REQ_CONTINUE", None)
     total = time.perf_counter() - t0
     if not audio.get("complete"):
         print(
