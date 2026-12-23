@@ -4,6 +4,12 @@
 
 # ApxInf
 
+> **Jetson Orin NX 16GB Real-Time Voice Pipeline (`v4.0` Out-of-the-Box Deployment)**
+> Three core models run **100% on native Rust + custom CUDA `ApxInf`** (`Qwen3-ASR-0.6B-apxinf`, `MiniCPM5-2B-int8`, `Qwen3-TTS-12Hz-1.7B-int8`).
+> - Quick Start & Deployment Guide (Chinese): **[`deploy/orin-nx-v4/README.md`](deploy/orin-nx-v4/README.md)**
+> - Prebuilt `sm_87` Binaries & Source Tarballs: **[GitHub Release `v4.0`](https://github.com/Casten-Wang/apxinf-asrttsllm/releases/tag/v4.0)**
+> - E2E SOTA Report (`608.9 / 771.3 ms` TTFA, `0/0` stalls, 100% LLM-only): **[`docs/REPORT-2026-1222-NX-R4-E2E-FINAL.md`](docs/REPORT-2026-1222-NX-R4-E2E-FINAL.md)**
+
 ApxInf is a reimagined edge inference engine born of the agentic coding era,
 combining high performance, reliability, and energy efficiency across devices
 with an evolving agentic workflow that radically simplifies custom model development.

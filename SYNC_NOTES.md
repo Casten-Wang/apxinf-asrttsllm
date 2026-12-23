@@ -47,6 +47,9 @@ source snapshot, maintained reports, and targeted NX evaluation evidence.
   - `runs/eos_precision/{int8,bf16deq}.{json,log}`
   - TTS precision/sampling evidence under `devlocal/tts_sampling_orin1/`, `devlocal/tts_sampling_nx/`
 - **Canonical release (`v4.0`):** `Round4` / `R4.json` (runs `r4h`, `r4i`, `r4hbarge`, voicepack `vp_f02_clean_pad80`) is the canonical production release tagged `v4.0`. Prior `Joint65`–`Joint81` configs and runs are retained purely as historical baselines for audit and A/B comparison.
+- **Out-of-the-box Jetson Orin NX deployment (`deploy/orin-nx-v4/`):**
+  - Portable launcher (`launch_v4.py`, `start_v4.sh`, `stop_v4.sh`), minimal `requirements.txt`, `env.example`, self-contained Feishu 12-turn evaluator (`eval_v4.py`, `eval_v4.sh`), Release binary downloader (`download_release_bins.sh`), standalone source builder (`build_from_source.sh`), and Chinese quick-start guide (`deploy/orin-nx-v4/README.md`).
+  - Prebuilt `sm_87` runtime (`apxinf-v4.0-orin-nx-jp6-sm87-bins.tar.gz`: 3 verified `ApxInf` binaries + `Qwen3-ASR-1.7B-hf` tokenizer + `smart-turn-v3.2-cpu.onnx` + `vp_f02_clean_pad80` + Feishu 12-turn test audio) and patched Rust/CUDA source archive (`apxinf-v4.0-sota-rust-sources.tar.gz`) are attached to GitHub Release `v4.0` rather than committed to Git.
 - `devlocal/tts_sampling_orin1/` and `devlocal/tts_sampling_nx/`: same-board
   INT8 vs BF16 / W8A16 TTS quality evaluations, probe JSON/logs, scripts, and
   the orin1 source snapshot used for the precision investigation.

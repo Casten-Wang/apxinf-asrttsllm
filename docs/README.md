@@ -5,7 +5,7 @@ selected artifacts for the Jetson Orin NX 16GB real-time voice pipeline.
 
 ## 第四轮优化终版（`v4.0` · `Round4` / `R4.json`，2026-12-23）
 
-> **Release `v4.0`**：Tag `v4.0` · 主跑/复跑/打断回归 `r4h` / `r4i` / `r4hbarge` · 音色包 `vp_f02_clean_pad80` · 100% BF16 Code Predictor（`APXINF_TTS_PRED_W8A16=0`）· 零换 TTS 模型 · 零 4-bit · 100% LLM-only · 试听页 [listen_r4_sota.html](../devlocal/nx-eval/listen_r4_sota.html)
+> **Release `v4.0`**：Tag `v4.0` · **开箱即用部署指南：[deploy/orin-nx-v4/README.md](../deploy/orin-nx-v4/README.md)** · 主跑/复跑/打断回归 `r4h` / `r4i` / `r4hbarge` · 音色包 `vp_f02_clean_pad80` · 100% BF16 Code Predictor（`APXINF_TTS_PRED_W8A16=0`）· 零换 TTS 模型 · 零 4-bit · 100% LLM-only · 试听页 [listen_r4_sota.html](../devlocal/nx-eval/listen_r4_sota.html)
 
 - **[端到端三管线终版 SOTA 报告：`REPORT-2026-1222-NX-R4-E2E-FINAL.md`](REPORT-2026-1222-NX-R4-E2E-FINAL.md)**
   — 常规 TTFA **`608.9 / 771.3 ms`**（`r4i` 复跑 **`605.1 / 753.4 ms`**）、播放停顿 **`0 / 0（0/12）`**、端到端全合成 **`3.83 s`**、ASR **`191.9 ms`**（`r4i` **`191.3 ms`**）、LLM TTFT **`45.9 ms`**（`r4i` **`45.7 ms`**，**kv 11/11** 均值 **`44.37 / 44.32 ms`**）、最低可用内存 **`3.52 GiB`**（`r4i` **`3.51 GiB`**）、**`25/25` 原生+网关 TTS 完成**、**12/12 逐条直接人耳听验通过（精修 `vp_f02_clean_pad80` 真人自然对话男声 + 100% BF16 Predictor）**、**`r4h` vs `r4i` WAV 逐字节一致**、**零换模型 / 零 4-bit / 100% LLM-only**。
