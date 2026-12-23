@@ -154,7 +154,7 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--device", default="cuda:0")
     p.add_argument("--verify-y03", action="store_true")
-    p.add_argument("--mode", choices=["legacy", "official_clone1", "official_clone1_clean", "official_clone1_v2", "official_clone1_v3"], default="legacy")
+    p.add_argument("--mode", choices=["legacy", "official_clone1", "official_clone1_clean", "official_clone1_v2", "official_clone1_v3", "f02_clean"], default="legacy")
     p.add_argument("--out-root", default="/tmp/r4_tts_lab/vps")
     args = p.parse_args()
 
@@ -163,7 +163,68 @@ def main() -> None:
     model = wrapper.model
     out_root = Path(args.out_root)
 
-    if args.mode == "official_clone1_v3":
+    if args.mode == "f02_clean":
+        from scipy.signal import butter, resample_poly, sosfiltfilt
+        src_wav = Path("/home/wwxq/Projects/users/wangchaofan/refs/F02-自然流男.wav")
+        dst_dir = Path("/tmp/f02_clean_vps")
+        dst_dir.mkdir(parents=True, exist_ok=True)
+        dst_wav = dst_dir / "F02_clean_pad80_24k.wav"
+        try:
+            import soundfile as sf
+            x, sr = sf.read(str(src_wav), dtype="float32")
+            if x.ndim > 1:
+                x = x.mean(axis=1)
+            use_sf = True
+        except ImportError:
+            import wave
+            with wave.open(str(src_wav), "rb") as wf:
+                sr = wf.getframerate()
+                n_ch = wf.getnchannels()
+                sampwidth = wf.getsampwidth()
+                raw = wf.readframes(wf.getnframes())
+            if sampwidth == 2:
+                x = np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768.0
+            elif sampwidth == 4:
+                x = np.frombuffer(raw, dtype="<i4").astype(np.float32) / 2147483648.0
+            elif sampwidth == 1:
+                x = (np.frombuffer(raw, dtype=np.uint8).astype(np.float32) - 128.0) / 128.0
+            else:
+                raise ValueError(f"Unsupported WAV sample width: {sampwidth}")
+            if n_ch > 1:
+                x = x.reshape(-1, n_ch).mean(axis=1)
+            use_sf = False
+        assert sr == 16000, f"expected 16000 Hz, got {sr}"
+        print(f"  read {src_wav}: sr={sr} samples={len(x)} dur={len(x)/sr:.3f}s use_sf={use_sf}", flush=True)
+        x24 = resample_poly(x, 3, 2).astype(np.float32, copy=False)
+        sos = butter(4, 80.0, btype="highpass", fs=24000, output="sos")
+        x24 = sosfiltfilt(sos, x24).astype(np.float32, copy=False)
+        fade = 240  # 10ms half-Hann
+        hann = 0.5 * (1.0 - np.cos(np.pi * np.arange(fade, dtype=np.float32) / fade))
+        x24 = x24.copy()
+        x24[:fade] *= hann
+        x24[-fade:] *= hann[::-1]
+        pk = float(np.max(np.abs(x24)))
+        assert pk > 0, "F02 audio is silent after conditioning"
+        x24 = x24 * (0.68 / pk)
+        x_out = np.concatenate([x24, np.zeros(1920, dtype=np.float32)])
+        if use_sf:
+            sf.write(str(dst_wav), np.clip(x_out, -1.0, 1.0), 24000, subtype="PCM_16")
+        else:
+            import wave
+            pcm16 = np.round(np.clip(x_out, -1.0, 1.0) * 32767.0).astype("<i2")
+            with wave.open(str(dst_wav), "wb") as wf:
+                wf.setnchannels(1)
+                wf.setsampwidth(2)
+                wf.setframerate(24000)
+                wf.writeframes(pcm16.tobytes())
+        print(f"  wrote {dst_wav}: sr=24000 samples={len(x_out)} dur={len(x_out)/24000:.3f}s peak={float(np.max(np.abs(x_out))):.4f} rms={float(np.sqrt(np.mean(x_out**2))):.4f}", flush=True)
+        specs = [
+            ("vp_f02_clean_pad80", str(dst_wav),
+             "其实不用那么复杂，我就用这个免费的剪辑软件，跟着视频教程学了两天就能上手了。", False, None),
+            ("vp_f02_clean_comma80", str(dst_wav),
+             "其实不用那么复杂，我就用这个免费的剪辑软件，跟着视频教程学了两天就能上手了，", False, None),
+        ]
+    elif args.mode == "official_clone1_v3":
         import soundfile as sf
         x_clean, sr = sf.read("/tmp/qwen_official_refs/clone_1_clean_24k.wav", dtype="float32")
         assert sr == 24000 and len(x_clean) == 76800

@@ -53,7 +53,7 @@
   "/home/wwxq/apxopt/results/nx_eval_953de4/apps/Round4/python/apxinf/processors/resize.py": "abe3a501b5a071b429d5ac1dbe0440f479eae540936e6c2f80b4aee93908382a",
   "/home/wwxq/apxopt/results/nx_eval_953de4/apps/Round4/gateway/pacing.py": "ffdcb11f80acfa49c65922d8032e8b58b5318624bef2756e7265855adce0cf4c",
   "/home/wwxq/apxopt/results/nx_eval_953de4/apps/Round4/gateway/hint42.py": "935939f42dcb19a39f524b1c10487bc32d4d34b29bbb0b24bcaad54e91996ddb",
-  "/home/wwxq/apxopt/results/nx_eval_953de4/apps/Round4/gateway/session_orchestrator.py": "9c0009c73d77a6655aef022fe424ac639617ffec89b4ab4b0fe769c9d2c6d449",
+  "/home/wwxq/apxopt/results/nx_eval_953de4/apps/Round4/gateway/session_orchestrator.py": "94c5125d7c15a165e597d5e4420e64b02973864bda6924dbc635c787235ee429",
   "/home/wwxq/apxopt/results/nx_eval_953de4/apps/Round4/gateway/turn_detector.py": "7a2e145f132b6212ca0c0b6b7bf1b9cc5a3d455428615541d9568d3e2b286ceb",
   "/home/wwxq/apxopt/results/nx_eval_953de4/apps/Round4/gateway/user_steps.py": "eedfd1527cc5c7a8faa36bc3cae7c7e96cfd7d99b62fa6da99f1d53e4af885da",
   "/home/wwxq/apxopt/results/nx_eval_953de4/apps/Round4/gateway/clause_splitter.py": "99232c921c944452f1e345145791e171c9feeeafcb7843c87ffb27f97709ee37",
@@ -99,9 +99,10 @@
   "/home/wwxq/apxopt/results/nx_eval_953de4/tts/phrasing.py": "63216ec8b473f5f71d5e79b40e32252bfbf0bd77c14c2dc3075e56d833f17395",
   "/home/wwxq/apxopt/results/nx_eval_953de4/tts/thermal.py": "16d8811cae3810bfdae8d03424e1c46cc4891db5795bd3cfb686c8bebd7b2937",
   "/home/wwxq/apxopt/results/nx_eval_953de4/tts/numerals.py": "a6a53b8b295172c17676574be912dfdc58c0802eee44e6d0f8099fc071f9834e",
-  "/home/wwxq/apxopt/results/nx_eval_953de4/tts/bench_tts_sota.py": "14bfdaf3e273acc60d90bf326dec15737f410f910c5e0329594337298cf4e344",
+  "/home/wwxq/apxopt/results/nx_eval_953de4/tts/bench_tts_sota.py": "5e5c590a69174d1539b473c1963042a9efd45d73cfccc17ef1be11e843f55a8c",
   "/home/wwxq/apxopt/results/nx_eval_953de4/tts/mandarin.py": "497d84fe1903c4fd0baf4be4e77450ac999ee8ba2511638d19f0b0ee7cf6eb77",
   "/home/wwxq/apxopt/results/nx_eval_953de4/tts/tts_probe.py": "df070afec1709a7409db1b9735781a391227e6ab032df62e5dfae307c4a86438",
+  "/home/wwxq/apxopt/results/nx_eval_953de4/tts/ablate_f02_fix_nx.py": "b3b0fbb6a37bf2d6b78865e73ef2aa717849fa4908dde1ea8d76a9cadd4cbd25",
   "/home/wwxq/apxopt/results/nx_eval_953de4/tts/ablate_qwen_clone1_nx.py": "4abfade15bb540ea739bf2bbda2fc3679d04c7e580b88014d9d99f8086c074b4",
   "/home/wwxq/apxopt/results/nx_eval_953de4/final80/test_j80.py": "235e7321816d1a5d71df2101c81ec8d3c60b1b21a0797eb6e901b4179f2218f5",
   "/home/wwxq/apxopt/results/nx_eval_953de4/tts_sample_eval/probe_seq_limit2.py": "2e97ee9cd5ebb6cc131a69899a574b44e193c0b255c7ddd799daf64e718745f6",
@@ -187,5 +188,5 @@
   "/home/wwxq/apxopt/results/nx_eval_953de4/catalog.json": "8df46384f28351c87e7bc73077d9d0f937e4331506943e13e3b45b4f8c223f2a",
   "/home/wwxq/apxopt/results/nx_eval_953de4/asr/manifest.jsonl": "7b825aa4b7500fc82be359d7ae5fc63072af135ebc4d07455fe70a3af930d20c",
   "/home/wwxq/apxopt/results/nx_eval_953de4/B.env": "1e88b4abb287917912d375d046902513a3942eff33c552051dbeac78fdd059ea",
-  "/home/wwxq/apxopt/results/nx_eval_953de4/R4.json": "66a04083a1710aa9f48fd034d3d481a492b4b29077146f6e499460082198b2de"
+  "/home/wwxq/apxopt/results/nx_eval_953de4/R4.json": "880debb2ce0e75b745c7f125af267fa051a83e8440640f97bb0948d77cb2112d"
 }

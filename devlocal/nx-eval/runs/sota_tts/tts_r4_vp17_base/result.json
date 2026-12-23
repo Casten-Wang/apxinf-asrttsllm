@@ -2,16 +2,16 @@
   "label": "tts_r4_vp17_base",
   "mode": "j81e",
   "sr": 24000,
-  "load_s": 16.2,
-  "vmhwm_mib": 5034.7,
+  "load_s": 13.73,
+  "vmhwm_mib": 5035.9,
   "eos_rate": "36/36",
   "eos_pct": 100.0,
   "first_chunk_mean_ms": 70.4,
-  "first_chunk_p50_ms": 70.3,
+  "first_chunk_p50_ms": 70.4,
   "total_audio_s": 56.08,
   "total_wav_audio_s": 58.0,
-  "total_wall_s": 40.07,
-  "overall_rtf": 0.7145,
+  "total_wall_s": 40.05,
+  "overall_rtf": 0.7142,
   "overall_rtfx": 1.4,
   "turns": [
     {
@@ -19,45 +19,45 @@
       "ref_text": "今天天气晴朗。公园里空气清新，是个很好的散步时机。建议带上水壶和防晒用品，注意保持水分和防晒哦！",
       "audio_s": 8.8,
       "wav_audio_s": 9.12,
-      "wall_ms": 6310.7,
-      "rtf": 0.7171,
+      "wall_ms": 6297.9,
+      "rtf": 0.7157,
       "clauses": [
         {
           "text": "今天天气晴朗。",
-          "wall_ms": 752.1,
-          "first_chunk_ms": 70.9,
+          "wall_ms": 753.0,
+          "first_chunk_ms": 71.0,
           "audio_s": 1.04,
           "eos": true,
           "stopped_reason": "eos"
         },
         {
           "text": "公园里空气清新，",
-          "wall_ms": 1317.9,
-          "first_chunk_ms": 70.9,
+          "wall_ms": 1310.8,
+          "first_chunk_ms": 70.1,
           "audio_s": 1.84,
           "eos": true,
           "stopped_reason": "eos"
         },
         {
           "text": "是个很好的散步时机。",
-          "wall_ms": 1364.8,
-          "first_chunk_ms": 70.2,
+          "wall_ms": 1359.7,
+          "first_chunk_ms": 70.1,
           "audio_s": 1.92,
           "eos": true,
           "stopped_reason": "eos"
         },
         {
           "text": "建议带上水壶和防晒用品，",
-          "wall_ms": 1437.7,
-          "first_chunk_ms": 70.6,
+          "wall_ms": 1438.3,
+          "first_chunk_ms": 70.4,
           "audio_s": 2.0,
           "eos": true,
           "stopped_reason": "eos"
         },
         {
           "text": "注意保持水分和防晒哦！",
-          "wall_ms": 1438.4,
-          "first_chunk_ms": 70.4,
+          "wall_ms": 1436.2,
+          "first_chunk_ms": 70.5,
           "audio_s": 2.0,
           "eos": true,
           "stopped_reason": "eos"
@@ -69,28 +69,28 @@
       "ref_text": "推荐《小王子》。这本书能让人平静下来，适合睡前阅读。",
       "audio_s": 4.16,
       "wav_audio_s": 4.32,
-      "wall_ms": 2974.5,
-      "rtf": 0.715,
+      "wall_ms": 2970.7,
+      "rtf": 0.7141,
       "clauses": [
         {
           "text": "推荐《小王子》。",
-          "wall_ms": 911.9,
-          "first_chunk_ms": 70.5,
+          "wall_ms": 909.4,
+          "first_chunk_ms": 70.1,
           "audio_s": 1.28,
           "eos": true,
           "stopped_reason": "eos"
         },
         {
           "text": "这本书能让人平静下来，",
-          "wall_ms": 1093.7,
-          "first_chunk_ms": 70.7,
+          "wall_ms": 1092.2,
+          "first_chunk_ms": 70.2,
           "audio_s": 1.52,
           "eos": true,
           "stopped_reason": "eos"
         },
         {
           "text": "适合睡前阅读。",
-          "wall_ms": 968.9,
+          "wall_ms": 969.2,
           "first_chunk_ms": 70.5,
           "audio_s": 1.36,
           "eos": true,
@@ -103,21 +103,21 @@
       "ref_text": "一加一等于二，这是数学的基本规则。",
       "audio_s": 2.72,
       "wav_audio_s": 2.8,
-      "wall_ms": 1947.1,
-      "rtf": 0.7158,
+      "wall_ms": 1943.3,
+      "rtf": 0.7144,
       "clauses": [
         {
           "text": "一加一等于二，",
-          "wall_ms": 682.3,
-          "first_chunk_ms": 70.8,
+          "wall_ms": 680.3,
+          "first_chunk_ms": 70.5,
           "audio_s": 0.96,
           "eos": true,
           "stopped_reason": "eos"
         },
         {
           "text": "这是数学的基本规则。",
-          "wall_ms": 1264.8,
-          "first_chunk_ms": 70.1,
+          "wall_ms": 1263.0,
+          "first_chunk_ms": 70.3,
           "audio_s": 1.76,
           "eos": true,
           "stopped_reason": "eos"
@@ -129,21 +129,21 @@
       "ref_text": "杭州有很多好玩的景点，比如西湖、灵隐寺和龙井村。",
       "audio_s": 4.48,
       "wav_audio_s": 4.56,
-      "wall_ms": 3194.9,
-      "rtf": 0.7132,
+      "wall_ms": 3188.8,
+      "rtf": 0.7118,
       "clauses": [
         {
           "text": "杭州有很多好玩的景点，",
-          "wall_ms": 1487.6,
-          "first_chunk_ms": 70.4,
+          "wall_ms": 1483.5,
+          "first_chunk_ms": 70.3,
           "audio_s": 2.08,
           "eos": true,
           "stopped_reason": "eos"
         },
         {
           "text": "比如西湖、灵隐寺和龙井村。",
-          "wall_ms": 1707.3,
-          "first_chunk_ms": 70.8,
+          "wall_ms": 1705.3,
+          "first_chunk_ms": 70.6,
           "audio_s": 2.4,
           "eos": true,
           "stopped_reason": "eos"
@@ -155,21 +155,21 @@
       "ref_text": "保持规律作息、减少睡前屏幕时间、营造舒适睡眠环境，这些方法有助于改善睡眠质量。",
       "audio_s": 6.96,
       "wav_audio_s": 7.2,
-      "wall_ms": 4993.9,
-      "rtf": 0.7175,
+      "wall_ms": 4987.1,
+      "rtf": 0.7165,
       "clauses": [
         {
           "text": "保持规律作息、",
-          "wall_ms": 1091.8,
-          "first_chunk_ms": 70.0,
+          "wall_ms": 1092.0,
+          "first_chunk_ms": 70.1,
           "audio_s": 1.52,
           "eos": true,
           "stopped_reason": "eos"
         },
         {
           "text": "减少睡前屏幕时间、",
-          "wall_ms": 1094.9,
-          "first_chunk_ms": 70.3,
+          "wall_ms": 1091.3,
+          "first_chunk_ms": 70.0,
           "audio_s": 1.52,
           "eos": true,
           "stopped_reason": "eos"
@@ -177,15 +177,15 @@
         {
           "text": "营造舒适睡眠环境，",
           "wall_ms": 1093.7,
-          "first_chunk_ms": 70.2,
+          "first_chunk_ms": 70.3,
           "audio_s": 1.52,
           "eos": true,
           "stopped_reason": "eos"
         },
         {
           "text": "这些方法有助于改善睡眠质量。",
-          "wall_ms": 1713.5,
-          "first_chunk_ms": 70.8,
+          "wall_ms": 1710.1,
+          "first_chunk_ms": 70.7,
           "audio_s": 2.4,
           "eos": true,
           "stopped_reason": "eos"
@@ -197,20 +197,20 @@
       "ref_text": "为什么小鸟飞不起来？因为它没有翅膀。",
       "audio_s": 2.4,
       "wav_audio_s": 2.48,
-      "wall_ms": 1716.9,
-      "rtf": 0.7154,
+      "wall_ms": 1721.0,
+      "rtf": 0.7171,
       "clauses": [
         {
           "text": "为什么小鸟飞不起来？",
-          "wall_ms": 968.8,
-          "first_chunk_ms": 70.6,
+          "wall_ms": 971.2,
+          "first_chunk_ms": 70.5,
           "audio_s": 1.36,
           "eos": true,
           "stopped_reason": "eos"
         },
         {
           "text": "因为它没有翅膀。",
-          "wall_ms": 748.1,
+          "wall_ms": 749.7,
           "first_chunk_ms": 70.3,
           "audio_s": 1.04,
           "eos": true,
@@ -223,29 +223,29 @@
       "ref_text": "我是MiniCPM系列模型，由面壁智能（ModelBest）和OpenBMB开源社区开发。",
       "audio_s": 5.92,
       "wav_audio_s": 6.08,
-      "wall_ms": 4212.2,
-      "rtf": 0.7115,
+      "wall_ms": 4217.1,
+      "rtf": 0.7123,
       "clauses": [
         {
           "text": "我是MiniCPM系列模型，",
-          "wall_ms": 1361.6,
-          "first_chunk_ms": 70.3,
+          "wall_ms": 1365.8,
+          "first_chunk_ms": 71.1,
           "audio_s": 1.92,
           "eos": true,
           "stopped_reason": "eos"
         },
         {
           "text": "由面壁智能（ModelBest）",
-          "wall_ms": 1314.5,
-          "first_chunk_ms": 70.6,
+          "wall_ms": 1314.2,
+          "first_chunk_ms": 70.2,
           "audio_s": 1.84,
           "eos": true,
           "stopped_reason": "eos"
         },
         {
           "text": "和OpenBMB开源社区开发。",
-          "wall_ms": 1536.1,
-          "first_chunk_ms": 70.5,
+          "wall_ms": 1537.0,
+          "first_chunk_ms": 70.4,
           "audio_s": 2.16,
           "eos": true,
           "stopped_reason": "eos"
@@ -257,29 +257,29 @@
       "ref_text": "夏天吃西瓜最好，因为它清凉解暑，还能补充水分。",
       "audio_s": 3.68,
       "wav_audio_s": 3.84,
-      "wall_ms": 2598.9,
-      "rtf": 0.7062,
+      "wall_ms": 2603.6,
+      "rtf": 0.7075,
       "clauses": [
         {
           "text": "夏天吃西瓜最好，",
-          "wall_ms": 844.3,
-          "first_chunk_ms": 70.3,
+          "wall_ms": 846.2,
+          "first_chunk_ms": 70.6,
           "audio_s": 1.2,
           "eos": true,
           "stopped_reason": "eos"
         },
         {
           "text": "因为它清凉解暑，",
-          "wall_ms": 911.0,
-          "first_chunk_ms": 70.1,
+          "wall_ms": 912.9,
+          "first_chunk_ms": 70.4,
           "audio_s": 1.28,
           "eos": true,
           "stopped_reason": "eos"
         },
         {
           "text": "还能补充水分。",
-          "wall_ms": 843.5,
-          "first_chunk_ms": 70.2,
+          "wall_ms": 844.4,
+          "first_chunk_ms": 70.5,
           "audio_s": 1.2,
           "eos": true,
           "stopped_reason": "eos"
@@ -291,20 +291,20 @@
       "ref_text": "多听多说，多读多写，坚持每天练习，效果会更好。",
       "audio_s": 4.08,
       "wav_audio_s": 4.32,
-      "wall_ms": 2904.5,
-      "rtf": 0.7119,
+      "wall_ms": 2910.3,
+      "rtf": 0.7133,
       "clauses": [
         {
           "text": "多听多说，",
-          "wall_ms": 681.0,
-          "first_chunk_ms": 70.2,
+          "wall_ms": 681.9,
+          "first_chunk_ms": 70.4,
           "audio_s": 0.96,
           "eos": true,
           "stopped_reason": "eos"
         },
         {
           "text": "多读多写，",
-          "wall_ms": 632.4,
+          "wall_ms": 634.5,
           "first_chunk_ms": 70.2,
           "audio_s": 0.88,
           "eos": true,
@@ -312,16 +312,16 @@
         },
         {
           "text": "坚持每天练习，",
-          "wall_ms": 910.4,
-          "first_chunk_ms": 70.1,
+          "wall_ms": 912.6,
+          "first_chunk_ms": 70.2,
           "audio_s": 1.28,
           "eos": true,
           "stopped_reason": "eos"
         },
         {
           "text": "效果会更好。",
-          "wall_ms": 680.8,
-          "first_chunk_ms": 69.9,
+          "wall_ms": 681.3,
+          "first_chunk_ms": 70.1,
           "audio_s": 0.96,
           "eos": true,
           "stopped_reason": "eos"
@@ -333,12 +333,12 @@
       "ref_text": "周末在家可以看书、看电影、做家务或者学习新技能，保持生活充实。",
       "audio_s": 7.04,
       "wav_audio_s": 7.2,
-      "wall_ms": 5027.2,
-      "rtf": 0.7141,
+      "wall_ms": 5030.9,
+      "rtf": 0.7146,
       "clauses": [
         {
           "text": "周末在家可以看书、",
-          "wall_ms": 1361.5,
+          "wall_ms": 1364.5,
           "first_chunk_ms": 70.4,
           "audio_s": 1.92,
           "eos": true,
@@ -346,16 +346,16 @@
         },
         {
           "text": "看电影、做家务或者学习新技能，",
-          "wall_ms": 2650.2,
-          "first_chunk_ms": 70.6,
+          "wall_ms": 2652.3,
+          "first_chunk_ms": 71.1,
           "audio_s": 3.68,
           "eos": true,
           "stopped_reason": "eos"
         },
         {
           "text": "保持生活充实。",
-          "wall_ms": 1015.6,
-          "first_chunk_ms": 70.2,
+          "wall_ms": 1014.1,
+          "first_chunk_ms": 70.1,
           "audio_s": 1.44,
           "eos": true,
           "stopped_reason": "eos"
@@ -367,29 +367,29 @@
       "ref_text": "您刚才问的是“今天适合去公园散步吗？”这个问题。",
       "audio_s": 4.56,
       "wav_audio_s": 4.72,
-      "wall_ms": 3247.2,
-      "rtf": 0.7121,
+      "wall_ms": 3243.7,
+      "rtf": 0.7113,
       "clauses": [
         {
           "text": "您刚才问的是",
-          "wall_ms": 1140.4,
-          "first_chunk_ms": 70.3,
+          "wall_ms": 1139.0,
+          "first_chunk_ms": 70.0,
           "audio_s": 1.6,
           "eos": true,
           "stopped_reason": "eos"
         },
         {
           "text": "“今天适合去公园散步吗？”",
-          "wall_ms": 1264.1,
-          "first_chunk_ms": 70.5,
+          "wall_ms": 1262.7,
+          "first_chunk_ms": 70.3,
           "audio_s": 1.76,
           "eos": true,
           "stopped_reason": "eos"
         },
         {
           "text": "这个问题。",
-          "wall_ms": 842.7,
-          "first_chunk_ms": 69.4,
+          "wall_ms": 842.0,
+          "first_chunk_ms": 69.3,
           "audio_s": 1.2,
           "eos": true,
           "stopped_reason": "eos"
@@ -401,21 +401,21 @@
       "ref_text": "不客气，再见！",
       "audio_s": 1.28,
       "wav_audio_s": 1.36,
-      "wall_ms": 938.7,
-      "rtf": 0.7334,
+      "wall_ms": 936.5,
+      "rtf": 0.7316,
       "clauses": [
         {
           "text": "不客气，",
-          "wall_ms": 584.6,
-          "first_chunk_ms": 70.1,
+          "wall_ms": 583.3,
+          "first_chunk_ms": 70.0,
           "audio_s": 0.8,
           "eos": true,
           "stopped_reason": "eos"
         },
         {
           "text": "再见！",
-          "wall_ms": 354.1,
-          "first_chunk_ms": 69.2,
+          "wall_ms": 353.2,
+          "first_chunk_ms": 69.0,
           "audio_s": 0.48,
           "eos": true,
           "stopped_reason": "eos"
@@ -426,11 +426,11 @@
   "frame_timing": {
     "clauses_parsed": 36,
     "total_frames": 701,
-    "talker_ms_per_frame": 17.1,
-    "predictor_ms_per_frame": 30.96,
-    "codec_ms_per_frame": 7.31,
-    "total_decode_ms_per_frame": 54.71,
-    "first_chunk_mean_ms_rust": 70.21
+    "talker_ms_per_frame": 17.15,
+    "predictor_ms_per_frame": 30.87,
+    "codec_ms_per_frame": 7.32,
+    "total_decode_ms_per_frame": 54.69,
+    "first_chunk_mean_ms_rust": 70.18
   },
   "asr_cer": 0.0,
   "asr_ed_total": "0/283",

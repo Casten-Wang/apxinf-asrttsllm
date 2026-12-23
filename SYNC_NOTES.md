@@ -1,4 +1,4 @@
-# Sync Notes (2026-12-23, updated with 第四轮优化 Round4 official Qwen-TTS voicepack)
+# Sync Notes (2026-12-23, updated with 第四轮优化 Round4 fixed F02 natural conversational voice)
 
 This private repository consolidates the **ApxInf ASR/TTS/LLM voice pipeline**
 source snapshot, maintained reports, and targeted NX evaluation evidence.
@@ -17,10 +17,10 @@ source snapshot, maintained reports, and targeted NX evaluation evidence.
 - Full tracked ApxInf source tree from the commit above (`crates/`, `python/`,
   `scripts/`, `doc/`, `tests/`, `configs/`, etc.).
 - `docs/`: maintained voice-pipeline reports, including:
-  - `REPORT-2026-1222-NX-R4-E2E-FINAL.md` (**第四轮优化 / Round4 official Qwen-TTS voicepack final**: conventional TTFA **850.1/1119.2 ms** (`r4g`: **842.1/1120.0 ms**), 0/0 stalls, 5.31 s E2E total synth (4.62 s pure TTS for 5.92 s broadcast audio), ASR 191.8/190.9 ms, LLM TTFT 47.7/45.9 ms (**kv 11/11** hit mean 45.64/44.25 ms), 3.53/3.48 GiB MemAvail, 25/25 native+gateway TTS complete, clips=0, actual zero-run padjmp=2, `q00 w100_out=0, tcos=0.909`, 12/12 byte-identical WAVs across `r4f`/`r4g`, 12/12 direct ear-listening verified, TTS model untouched, 100% BF16 Code Predictor, zero 4-bit, 100% LLM-only)
+  - `REPORT-2026-1222-NX-R4-E2E-FINAL.md` (**第四轮优化 / Round4 fixed F02 final**: conventional TTFA **608.9/771.3 ms** (`r4i`: **605.1/753.4 ms**), 0/0 stalls, 3.83 s E2E total synth (3.14 s pure TTS for 4.33 s natural audio), ASR 191.9/191.3 ms, LLM TTFT 45.9/45.7 ms (**kv 11/11** hit mean 44.37/44.32 ms), 3.52/3.51 GiB MemAvail, 25/25 native+gateway TTS complete, clips=0, actual zero-run padjmp=3, `q00 w100_out=0, F0=121.0 Hz (p90=139.4 Hz)`, 12/12 byte-identical WAVs across `r4h`/`r4i`, 12/12 direct ear-listening verified, TTS model untouched, 100% BF16 Code Predictor, zero 4-bit, 100% LLM-only)
   - `REPORT-2026-1222-NX-R4-ASR-SOTA.md` (`Qwen3-ASR-0.6B` 100% BF16, 12/12 exact parity `CER=0.0000`, interleaved `/warmup_stage` 65.61 → 28.11 ms (-57.2%), 89.49 GB/s = 87.4% of 102.4 GB/s)
   - `REPORT-2026-1222-NX-R4-LLM-SOTA.md` (`MiniCPM5-2B-int8` opt-in `lm_head` W8A16 `-254.5 MiB`, SQNR 39.19 dB, `kv_hit=11/11`, 38.61 tok/s `+6.0%`, 85.0% of 102.4 GB/s)
-  - `REPORT-2026-1222-NX-R4-TTS-SOTA.md` (`Qwen3-TTS-12Hz-1.7B` untouched model + official `QwenLM/Qwen3-TTS` voicepack `vp_qwen_official` + `TTS_PRESERVE_COMMA=1` + 100% BF16 Code Predictor `PRED_W8A16=0`, native EOS 36/36 / 14/14 / 14/14, `CER=0.0000`, `dF0_max=22.4 Hz`, `tcos_min=0.903`, RTF 0.7012)
+  - `REPORT-2026-1222-NX-R4-TTS-SOTA.md` (`Qwen3-TTS-12Hz-1.7B` untouched model + conditioned natural voicepack `vp_f02_clean_pad80` + `TTS_PRESERVE_COMMA=1` + `TTS_SOFTEN_BANG=1` + `T=0.55/K=30` + 100% BF16 Code Predictor `PRED_W8A16=0`, native EOS 36/36 / 14/14 / 14/14, `CER=0.0000`, `q00 w100_out=0`, RTF 0.7070)
   - `REPORT-2026-1222-NX-FEISHU12-J81.md` (prior Round 4 candidate Joint81: conventional TTFA 709.5/971.5 ms, 0/0 stalls, 4.16 s total synth, ASR 210.7 ms, LLM TTFT 48.6 ms kv 11/11, 3.24 GiB MemAvail)
   - `REPORT-2026-1222-NX-FEISHU12-J79.md` (prior Round 3 final Joint79 candidate: natural clause/punctuation fix, zero playout stalls, LLM-only and TTS precision evidence)
   - `REPORT-2026-1221-NX-FEISHU12-J77.md` (prior Joint77 final-candidate report)
@@ -33,11 +33,11 @@ source snapshot, maintained reports, and targeted NX evaluation evidence.
   `catalog12.json`, `final77/test_j77.py`–`final81/{test_j81,test_r4,parity_gate,analyze_j81}.py`,
   `asr/{build_r4.sh,asr_r4.patch,build_sota.sh,bench_asr_sota.py,asr_sota.patch}`,
   `llm/{build_sota.sh,bench_llm_sota.py,bench_llm_voice_kv.py,eval_lmhead_w8a16_precision.py,llm_sota.patch}`,
-  `tts/{build_r4.sh,tts_r4.patch,build_sota.sh,bench_tts_sota.py,audit_voice_quality.py,ablate_qwen_clone1_nx.py,tts_sota.patch,vp_f02_nat/,vp_qwen_official/,orin1_lab/apply_r4_tts_lab.py,orin1_lab/export_voicepack.py}`,
+  `tts/{build_r4.sh,tts_r4.patch,build_sota.sh,bench_tts_sota.py,audit_voice_quality.py,ablate_f02_fix_nx.py,ablate_qwen_clone1_nx.py,tts_sota.patch,vp_f02_nat/,vp_f02_clean_pad80/,vp_qwen_official/,orin1_lab/apply_r4_tts_lab.py,orin1_lab/export_voicepack.py}`,
   `listen_r4_sota.html`, `build_r4.log`, `parity_gate_r4.log`, `parity_gate_tts_r4.log`,
   `check_llm_only.py`, and selected evidence:
   - **`runs/sota_asr`, `runs/sota_llm`, `runs/sota_tts`** (guard.py-wrapped single-model SOTA benchmarks & WAV evidence)
-  - **`runs/r4f`** (**第四轮优化 official Qwen-TTS voicepack final primary**, incl. stitched `r4f_full_conversation.wav` / `r4f_replies_only.wav`), **`runs/r4g`** (repeatability, 12/12 byte-identical WAVs), **`runs/r4fbarge`** (10-case interrupt regression); prior `runs/{r4d,r4e,r4dbarge}` (`vp_f02_nat`) and pre-review `runs/{r4b,r4c,r4barge}` retained for audit history
+  - **`runs/r4h`** (**第四轮优化 final fixed F02 primary**, incl. stitched `r4h_full_conversation.wav` / `r4h_replies_only.wav`), **`runs/r4i`** (repeatability, 12/12 byte-identical WAVs), **`runs/r4hbarge`** (10-case interrupt regression); prior `runs/{r4d,r4e,r4dbarge}` (unfixed `vp_f02_nat`), `runs/{r4f,r4g,r4fbarge}` (`vp_qwen_official` broadcast anchor), and pre-review `runs/{r4b,r4c,r4barge}` retained for audit history
   - `runs/t12-orig3`, `runs/t12-r2`, `runs/t12-j65`, `runs/t12-j66`, `runs/t12-j67`, `runs/t12-j74`
   - `runs/j77b`, `runs/j77c`, `runs/j77d` (prior final), `runs/j77barge` (interrupt regression)
   - `runs/j78d` (intermediate), `runs/j79a`, `runs/j79b`, `runs/j79c` (prior natural baseline), `runs/j79barge` (interrupt regression)

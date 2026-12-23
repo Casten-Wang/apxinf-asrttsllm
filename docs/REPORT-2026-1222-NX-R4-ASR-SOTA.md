@@ -97,7 +97,7 @@
 ## 5. 精度与可复现性说明
 
 - **未执行项声明**：本报告的 `CER = 0.0000` 为 `asr_sota` 相对同权重 `asr_r4` 在 Feishu 12 条输入上的位精确对照；未在外部公开集（如 AISHELL-1 / WenetSpeech）重跑离线 WER/CER。
-- **端到端联动结果**：见 [REPORT-2026-1222-NX-R4-E2E-FINAL.md](file:///Users/wwxq/Documents/ApxInf_December/docs/REPORT-2026-1222-NX-R4-E2E-FINAL.md)（`r4f`: E2E ASR `191.8 ms`, `r4g`: `190.9 ms`，端点 `sil` `12–32` 帧，常规 TTFA `850.1 / 1119.2 ms`）。
+- **端到端联动结果**：见 [REPORT-2026-1222-NX-R4-E2E-FINAL.md](file:///Users/wwxq/Documents/ApxInf_December/docs/REPORT-2026-1222-NX-R4-E2E-FINAL.md)（`r4h`: E2E ASR `191.9 ms`, `r4i`: `191.3 ms`，端点 `sil` `12–32` 帧，常规 TTFA `608.9 / 771.3 ms`）。
 - **复现命令（经 `nx_locked.sh` + `guard.py`）**：
   ```bash
   ./devlocal/nx-eval/nx.sh run R4 sota_asr none "asr/bench_asr_sota.py"

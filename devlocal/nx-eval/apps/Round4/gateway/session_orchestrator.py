@@ -3998,8 +3998,12 @@ class VoiceSession:
             # closest F0 match across clauses and the shortest onset lead.
             return ["period", "period_comma_period", "bang_period", "bang", "raw"]
         if raw_clause.endswith(("！", "!")):
-            # Keep natural exclamation punctuation.  Double terminal marks such
-            # as ``！。`` are malformed text and remain retry fallbacks only.
+            # When TTS_SOFTEN_BANG=1, prefer declarative ``。`` first to soften
+            # terminal exclamation pitch spikes while keeping ``bang`` right
+            # behind as the first retry fallback (UI/JSONL keep ``！``).
+            # Double terminal marks such as ``！。`` remain retry fallbacks only.
+            if os.environ.get("TTS_SOFTEN_BANG", "0") == "1":
+                return ["period", "bang", "period_comma_period", "bang_period", "raw"]
             return ["bang", "period", "period_comma_period", "bang_period", "raw"]
         if re.search(r"[。！？!?].+", s):
             return ["bang", "period_comma_period", "period", "raw", "bang_period"]
@@ -4206,19 +4210,31 @@ class VoiceSession:
         # Keep question marks: replacing an internal ``？`` with a comma
         # changed the prosody of q05/q10 (probe_natural2: natural question
         # F0 121.5/125.7 vs comma 129.4/134.8).
+        soften_bang = os.environ.get("TTS_SOFTEN_BANG", "0") == "1"
         if os.environ.get("TTS_INNER_PAUSE") == "1" and clean:
             merged = re.sub(r"[。！!]+", "，", clean[:-1]) + clean[-1]
             if merged != clean:
+                if soften_bang and merged[-1] in "！!":
+                    add(merged[:-1] + "。")
                 add(merged)
                 if os.getenv("TTS_KEEP_JOINED") == "1":
                     core_m = merged[:-1].rstrip("，、；：,;: ")
                     if core_m:
-                        for mark in ("！", "。", "，。", "。，。"):
+                        marks = (
+                            ("。", "！", "，。", "。，。")
+                            if soften_bang
+                            else ("！", "。", "，。", "。，。")
+                        )
+                        for mark in marks:
                             add(core_m + mark)
 
         named: Dict[str, str] = {}
         if clean:
-            named["period"] = clean
+            if soften_bang and clean.endswith(("！", "!")):
+                core_p = clean.rstrip("。！？!?.")
+                named["period"] = (core_p + "。") if core_p else clean
+            else:
+                named["period"] = clean
         if raw and raw != clean:
             named["raw"] = raw
         if clean:

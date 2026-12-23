@@ -94,6 +94,9 @@ devlocal/nx-eval/runs/*
 !devlocal/nx-eval/runs/r4f/
 !devlocal/nx-eval/runs/r4g/
 !devlocal/nx-eval/runs/r4fbarge/
+!devlocal/nx-eval/runs/r4h/
+!devlocal/nx-eval/runs/r4i/
+!devlocal/nx-eval/runs/r4hbarge/
 crates/.gemm-pilot-link.lock
 target-gemm-pilot/
 target-p92i/

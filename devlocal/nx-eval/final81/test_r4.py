@@ -33,9 +33,11 @@ def main():
     check(cfg["ASR_SO_DIR"].endswith("builds/asr_sota/lib"), "ASR wired to asr_sota")
     check(cfg["LLM_BIN"].endswith("builds/llm_sota/apxinf-llm-server"), "LLM wired to llm_sota")
     check(cfg["TTS_LIB_DIR"].endswith("builds/tts_sota/lib"), "TTS wired to tts_sota")
-    check(cfg["TTS_VOICEPACK"].endswith("builds/vp_qwen_official"), "Voicepack wired to vp_qwen_official")
+    check(cfg["TTS_VOICEPACK"].endswith("builds/vp_f02_clean_pad80"), "Voicepack wired to vp_f02_clean_pad80")
     check(cfg["APXINF_TTS_PRED_W8A16"] == "0", "Code Predictor kept 100% BF16 (W8A16 OFF)")
     check(cfg.get("TTS_PRESERVE_COMMA") == "1", "Comma-cut Clause-0 preservation enabled")
+    check(cfg.get("TTS_SOFTEN_BANG") == "1", "Exclamation softening for TTS prosody enabled")
+    check(cfg["APXINF_QWEN3TTS_SAMPLE_TEMPERATURE"] == "0.55" and cfg["APXINF_QWEN3TTS_SAMPLE_TOP_K"] == "30", "Talker sampling tuned to T=0.55, TOP_K=30")
     check(cfg["CLAUSE_SECOND_BANG"] == "0", "CLAUSE_SECOND_BANG disabled")
     check(cfg["CLAUSE_FIRST_MAX_CHARS"] == "12", "Fast TTFA first clause cap preserved")
     check(int(cfg["CLAUSE_NEXT_MIN_CHARS"]) >= 18 and int(cfg["CLAUSE_NEXT_SOFT_MIN_CHARS"]) >= 20, "Follow-up clauses merged")
@@ -81,6 +83,48 @@ def main():
         if rem:
             out.append(rem)
     check(not any(c.endswith("不过出门前，") for c in out), f"clause splitter avoids mid-sentence comma split: {out}")
+
+    # Functional check 1b: TTS_PRESERVE_COMMA=1 & TTS_SOFTEN_BANG=1 candidate priority
+    cand_methods = {}
+    for node in ast.walk(ast.parse(gw)):
+        if isinstance(node, ast.FunctionDef) and node.name in (
+            "_tts_clause_base",
+            "_tts_robust_clean_text",
+            "_tts_candidate_priority",
+            "_tts_robust_candidates",
+            "_tts_clause_candidates",
+        ):
+            node.decorator_list = []
+            cand_methods[node.name] = node
+    cand_ns: dict = {
+        "os": os,
+        "re": re,
+        "List": list,
+        "Dict": dict,
+        "AdaptiveClauseSplitter": cs_ns["AdaptiveClauseSplitter"],
+    }
+    exec(compile(ast.Module(body=list(cand_methods.values()), type_ignores=[]), "cand_helpers", "exec"), cand_ns)
+    class DummyCand:
+        _tts_clause_base = staticmethod(lambda s: str(s).strip())
+        _tts_robust_clean_text = staticmethod(cand_ns["_tts_robust_clean_text"])
+        _tts_candidate_priority = staticmethod(cand_ns["_tts_candidate_priority"])
+        _tts_clause_candidates = staticmethod(lambda s: [])
+        _tts_robust_candidates = cand_ns["_tts_robust_candidates"]
+    dc = DummyCand()
+    with patch.dict(os.environ, {
+        "TTS_PRESERVE_COMMA": "1",
+        "TTS_SOFTEN_BANG": "1",
+        "TTS_INNER_PAUSE": "1",
+        "TTS_KEEP_JOINED": "1",
+        "TTS_CAND_PRIORITY": "auto",
+        "TTS_PROTECT_NUMBERS": "1",
+    }, clear=False):
+        check(dc._tts_robust_candidates("今天天气晴朗，")[0] == "今天天气晴朗，", "TTS_PRESERVE_COMMA=1 keeps Clause-0 comma")
+        check(dc._tts_robust_candidates("建议带上水壶和防晒用品，注意保持水分和防晒哦！")[0] == "建议带上水壶和防晒用品，注意保持水分和防晒哦。", "TTS_SOFTEN_BANG=1 softens trailing bang on long clause")
+        bye_cands = dc._tts_robust_candidates("再见！")
+        check(bye_cands[0] == "再见。" and "再见！" in bye_cands, f"TTS_SOFTEN_BANG=1 softens '再见！' with fallback: {bye_cands[:3]}")
+    with patch.dict(os.environ, {"TTS_SOFTEN_BANG": "0", "TTS_CAND_PRIORITY": "auto"}, clear=False):
+        check(dc._tts_robust_candidates("再见！")[0] == "再见！", "TTS_SOFTEN_BANG=0 preserves '再见！'")
 
     # Functional check 2: Execute real emit_pcm_now closure AST across guard -> empty -> 1-byte -> odd-length loud PCM
     tree = ast.parse(gw)

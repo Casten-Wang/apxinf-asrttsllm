@@ -1,0 +1,41 @@
+{
+ "source": "F02_clean_pad80_24k.wav",
+ "ref_text": "其实不用那么复杂，我就用这个免费的剪辑软件，跟着视频教程学了两天就能上手了。",
+ "ref_codec_frames": 78,
+ "ref_ids": [
+  101045,
+  102087,
+  100624,
+  102181,
+  3837,
+  104115,
+  11622,
+  99487,
+  103965,
+  9370,
+  102634,
+  46939,
+  103951,
+  3837,
+  104578,
+  87140,
+  111620,
+  47764,
+  34187,
+  102733,
+  104077,
+  17447,
+  44934,
+  34187,
+  1773
+ ],
+ "codec_prefill_ids": [
+  2154,
+  2156,
+  2055,
+  2157
+ ],
+ "language": "chinese",
+ "x_vector_only_mode": false,
+ "note": "exported from F02_clean_pad80_24k.wav using Qwen3-TTS-12Hz-1.7B-Base bf16 (x_vector_only=False)"
+}

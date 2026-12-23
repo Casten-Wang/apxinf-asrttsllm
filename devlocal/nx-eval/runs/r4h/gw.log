@@ -1,0 +1,61 @@
+INFO:     Started server process [654596]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18400 (Press CTRL+C to quit)
+INFO:     127.0.0.1:44402 - "WebSocket /ws/voice" [accepted]
+INFO:     connection open
+[gw] EDGE_TTS_PREBUFFER_MS=150.0
+[gw] EDGE_TTS_JITTER_TARGET_MS=80.0
+[gw] LLM_STOP_HOLD_CLAUSE=1
+[gw] turn_end lag=4.7ms trigger=text_question(sil=20) speech=3.23s
+[gw] asr spec=True wait=2.9ms used=True
+[gw] llm_start at=2.9ms
+[gw] ttfa=293.1 | asr_wait=2.9 asr_ms=262.2 llm_ttft=62.5 first_clause_ready=184.6 tts_first=100.0 | clause='今天天气晴朗，' spec_adopt=1 spec_lead_ms=0.7 spec_waste_ms=0.0
+[gw] turn_end lag=1.3ms trigger=text_request(sil=24) speech=2.78s
+[gw] asr spec=True wait=0.6ms used=True
+[gw] llm_start at=0.7ms
+[gw] ttfa=194.3 | asr_wait=0.6 asr_ms=246.4 llm_ttft=45.9 first_clause_ready=99.8 tts_first=93.9 | clause='推荐《小王子》，' spec_adopt=1 spec_lead_ms=79.4 spec_waste_ms=0.0
+[gw] turn_end lag=1.1ms trigger=text_question(sil=12) speech=1.30s
+[gw] asr spec=True wait=0.5ms used=True
+[gw] llm_start at=0.5ms
+[gw] ttfa=275.1 | asr_wait=0.5 asr_ms=132.7 llm_ttft=40.4 first_clause_ready=180.1 tts_first=94.4 | clause='一加一等于二，' spec_adopt=1 spec_lead_ms=10.3 spec_waste_ms=0.0
+[gw] turn_end lag=1.5ms trigger=text_question(sil=15) speech=2.30s
+[gw] asr spec=True wait=1.6ms used=True
+[gw] llm_start at=1.7ms
+[gw] ttfa=301.1 | asr_wait=1.6 asr_ms=194.4 llm_ttft=46.8 first_clause_ready=196.2 tts_first=94.2 | clause='杭州有很多好玩的景点，' spec_adopt=1 spec_lead_ms=0.6 spec_waste_ms=0.0
+[gw] turn_end lag=4.8ms trigger=text_question(sil=12) speech=1.34s
+[gw] asr spec=True wait=0.8ms used=True
+[gw] llm_start at=0.9ms
+[gw] ttfa=324.4 | asr_wait=0.8 asr_ms=192.2 llm_ttft=56.1 first_clause_ready=173.9 tts_first=149.9 | clause='保持规律作息，' spec_adopt=1 spec_lead_ms=1.7 spec_waste_ms=0.0
+[gw] turn_end lag=16.4ms trigger=text_question(sil=17) speech=1.79s
+[gw] asr spec=True wait=1.7ms used=True
+[gw] llm_start at=1.7ms
+[gw] ttfa=356.0 | asr_wait=1.7 asr_ms=250.6 llm_ttft=58.4 first_clause_ready=206.7 tts_first=148.7 | clause='为什么小鸟飞不起来？' spec_adopt=1 spec_lead_ms=1.7 spec_waste_ms=0.0
+[gw] turn_end lag=1.3ms trigger=text_request(sil=24) speech=2.70s
+[gw] asr spec=True wait=0.5ms used=True
+[gw] llm_start at=0.6ms
+[gw] ttfa=126.8 | asr_wait=0.5 asr_ms=110.0 llm_ttft=43.0 first_clause_ready=0.0 tts_first=149.6 | clause='我是MiniCPM系列模型，' spec_adopt=1 spec_lead_ms=235.3 spec_waste_ms=0.0
+[gw] turn_end lag=7.4ms trigger=text_question(sil=16) speech=3.06s
+[gw] asr spec=True wait=0.8ms used=True
+[gw] llm_start at=0.9ms
+[gw] ttfa=241.5 | asr_wait=0.8 asr_ms=211.4 llm_ttft=35.0 first_clause_ready=146.8 tts_first=94.2 | clause='夏天吃西瓜最好，' spec_adopt=1 spec_lead_ms=1.9 spec_waste_ms=0.0
+[gw] turn_end lag=8.7ms trigger=text_question(sil=12) speech=2.54s
+[gw] asr spec=True wait=0.8ms used=True
+[gw] llm_start at=0.9ms
+[gw] ttfa=309.4 | asr_wait=0.8 asr_ms=142.1 llm_ttft=43.0 first_clause_ready=215.2 tts_first=93.6 | clause='学习英语可以多听多说，' spec_adopt=1 spec_lead_ms=1.9 spec_waste_ms=0.0
+[gw] turn_end lag=12.5ms trigger=text_question(sil=13) speech=2.19s
+[gw] asr spec=True wait=0.8ms used=True
+[gw] llm_start at=0.9ms
+[gw] ttfa=267.2 | asr_wait=0.8 asr_ms=170.7 llm_ttft=38.1 first_clause_ready=172.5 tts_first=94.0 | clause='周末在家可以看书、' spec_adopt=1 spec_lead_ms=2.7 spec_waste_ms=0.0
+[gw] turn_end lag=14.6ms trigger=text_question(sil=17) speech=2.94s
+[gw] asr spec=True wait=0.8ms used=True
+[gw] llm_start at=0.9ms
+[gw] ttfa=452.7 | asr_wait=0.8 asr_ms=234.7 llm_ttft=42.6 first_clause_ready=358.1 tts_first=94.0 | clause='刚才你问的是“今天适合去公园散步' spec_adopt=1 spec_lead_ms=1.9 spec_waste_ms=0.0
+[gw] turn_end lag=1.0ms trigger=text_neutral(sil=32) speech=1.89s
+[gw] asr spec=True wait=0.5ms used=True
+[gw] llm_start at=0.6ms
+[gw] ttfa=1.5 | asr_wait=0.5 asr_ms=155.1 llm_ttft=38.9 first_clause_ready=0.0 tts_first=149.7 | clause='不客气，' spec_adopt=1 spec_lead_ms=299.8 spec_waste_ms=0.0
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [654596]

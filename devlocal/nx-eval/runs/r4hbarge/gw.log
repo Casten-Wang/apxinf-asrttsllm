@@ -1,0 +1,118 @@
+INFO:     Started server process [655079]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18400 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51190 - "WebSocket /ws/voice" [accepted]
+INFO:     connection open
+[gw] EDGE_TTS_PREBUFFER_MS=150.0
+[gw] EDGE_TTS_JITTER_TARGET_MS=80.0
+[gw] LLM_STOP_HOLD_CLAUSE=1
+[gw] turn_end lag=0.7ms trigger=text_request(sil=26) speech=2.51s
+[gw] asr spec=True wait=1.3ms used=True
+[gw] llm_start at=1.3ms
+[gw] ttfa=390.8 | asr_wait=1.3 asr_ms=319.1 llm_ttft=51.9 first_clause_ready=295.6 tts_first=91.9 | clause='小猫咪最喜欢阳光下的午后。' spec_adopt=1 spec_lead_ms=1.2 spec_waste_ms=0.0
+INFO:     127.0.0.1:38880 - "WebSocket /ws/voice" [accepted]
+INFO:     connection open
+[gw] EDGE_TTS_PREBUFFER_MS=150.0
+[gw] EDGE_TTS_JITTER_TARGET_MS=80.0
+[gw] LLM_STOP_HOLD_CLAUSE=1
+[gw] turn_end lag=1.1ms trigger=text_request(sil=24) speech=2.48s
+[gw] asr spec=True wait=0.5ms used=True
+[gw] llm_start at=0.6ms
+[gw] ttfa=284.9 | asr_wait=0.5 asr_ms=254.0 llm_ttft=50.2 first_clause_ready=190.2 tts_first=94.1 | clause='小猫咪最喜欢阳光下的午后。' spec_adopt=1 spec_lead_ms=82.5 spec_waste_ms=0.0
+INFO:     127.0.0.1:46578 - "WebSocket /ws/voice" [accepted]
+INFO:     connection open
+[gw] EDGE_TTS_PREBUFFER_MS=150.0
+[gw] EDGE_TTS_JITTER_TARGET_MS=80.0
+[gw] LLM_STOP_HOLD_CLAUSE=1
+[gw] turn_end lag=1.1ms trigger=text_request(sil=24) speech=2.48s
+[gw] asr spec=True wait=0.5ms used=True
+[gw] llm_start at=0.6ms
+[gw] ttfa=263.0 | asr_wait=0.5 asr_ms=232.6 llm_ttft=50.0 first_clause_ready=168.0 tts_first=94.5 | clause='小猫咪最喜欢阳光下的午后。' spec_adopt=1 spec_lead_ms=103.9 spec_waste_ms=0.0
+INFO:     127.0.0.1:56090 - "WebSocket /ws/voice" [accepted]
+INFO:     connection open
+[gw] EDGE_TTS_PREBUFFER_MS=150.0
+[gw] EDGE_TTS_JITTER_TARGET_MS=80.0
+[gw] LLM_STOP_HOLD_CLAUSE=1
+[gw] turn_end lag=1.1ms trigger=text_request(sil=24) speech=2.48s
+[gw] asr spec=True wait=0.5ms used=True
+[gw] llm_start at=0.6ms
+[gw] ttfa=266.6 | asr_wait=0.5 asr_ms=235.4 llm_ttft=55.9 first_clause_ready=171.2 tts_first=94.8 | clause='小猫咪最喜欢阳光下的午后。' spec_adopt=1 spec_lead_ms=101.3 spec_waste_ms=0.0
+[gw] turn_end lag=1.3ms trigger=text_neutral(sil=32) speech=3.18s
+[gw] asr spec=True wait=1.4ms used=True
+[gw] llm_start at=1.5ms
+[gw] ttfa=93.8 | asr_wait=1.4 asr_ms=324.2 llm_ttft=56.7 first_clause_ready=0.0 tts_first=94.0 | clause='那双手，' spec_adopt=1 spec_lead_ms=134.1 spec_waste_ms=0.0
+INFO:     127.0.0.1:60318 - "WebSocket /ws/voice" [accepted]
+INFO:     connection open
+[gw] EDGE_TTS_PREBUFFER_MS=150.0
+[gw] EDGE_TTS_JITTER_TARGET_MS=80.0
+[gw] LLM_STOP_HOLD_CLAUSE=1
+[gw] turn_end lag=1.1ms trigger=text_request(sil=24) speech=2.48s
+[gw] asr spec=True wait=0.5ms used=True
+[gw] llm_start at=0.6ms
+[gw] ttfa=257.8 | asr_wait=0.5 asr_ms=226.6 llm_ttft=56.6 first_clause_ready=163.4 tts_first=93.9 | clause='小猫咪最喜欢阳光下的午后。' spec_adopt=1 spec_lead_ms=109.9 spec_waste_ms=0.0
+INFO:     127.0.0.1:38906 - "WebSocket /ws/voice" [accepted]
+INFO:     connection open
+[gw] EDGE_TTS_PREBUFFER_MS=150.0
+[gw] EDGE_TTS_JITTER_TARGET_MS=80.0
+[gw] LLM_STOP_HOLD_CLAUSE=1
+[gw] turn_end lag=1.1ms trigger=text_request(sil=24) speech=2.48s
+[gw] asr spec=True wait=0.5ms used=True
+[gw] llm_start at=0.5ms
+[gw] ttfa=269.5 | asr_wait=0.5 asr_ms=237.0 llm_ttft=57.5 first_clause_ready=175.3 tts_first=93.7 | clause='小猫咪最喜欢阳光下的午后。' spec_adopt=1 spec_lead_ms=99.2 spec_waste_ms=0.0
+[gw] turn_end lag=1.1ms trigger=text_neutral(sil=32) speech=2.06s
+[gw] asr spec=True wait=0.6ms used=True
+[gw] local_reply at=0.6ms
+[gw] ttfa=112.0 | asr_wait=0.6 asr_ms=192.9 llm_ttft=local first_clause_ready=1.5 tts_first=103.9 | clause='好的。'
+INFO:     127.0.0.1:37344 - "WebSocket /ws/voice" [accepted]
+INFO:     connection open
+[gw] EDGE_TTS_PREBUFFER_MS=150.0
+[gw] EDGE_TTS_JITTER_TARGET_MS=80.0
+[gw] LLM_STOP_HOLD_CLAUSE=1
+[gw] turn_end lag=1.1ms trigger=text_request(sil=24) speech=2.48s
+[gw] asr spec=True wait=0.5ms used=True
+[gw] llm_start at=0.6ms
+[gw] ttfa=266.4 | asr_wait=0.5 asr_ms=227.1 llm_ttft=50.4 first_clause_ready=171.3 tts_first=94.5 | clause='小猫咪最喜欢阳光下的午后。' spec_adopt=1 spec_lead_ms=110.2 spec_waste_ms=0.0
+[gw] turn_end lag=1.2ms trigger=text_neutral(sil=32) speech=1.25s
+[gw] asr spec=True wait=0.5ms used=True
+[gw] local_reply at=0.6ms
+[gw] ttfa=83.2 | asr_wait=0.5 asr_ms=222.0 llm_ttft=local first_clause_ready=1.4 tts_first=75.1 | clause='好的。'
+INFO:     127.0.0.1:37348 - "WebSocket /ws/voice" [accepted]
+INFO:     connection open
+[gw] EDGE_TTS_PREBUFFER_MS=150.0
+[gw] EDGE_TTS_JITTER_TARGET_MS=80.0
+[gw] LLM_STOP_HOLD_CLAUSE=1
+[gw] turn_end lag=1.1ms trigger=text_request(sil=24) speech=2.48s
+[gw] asr spec=True wait=0.5ms used=True
+[gw] llm_start at=0.6ms
+[gw] ttfa=260.5 | asr_wait=0.5 asr_ms=224.5 llm_ttft=58.5 first_clause_ready=165.7 tts_first=94.3 | clause='小猫咪最喜欢阳光下的午后。' spec_adopt=1 spec_lead_ms=113.6 spec_waste_ms=0.0
+[gw] turn_end lag=5.9ms trigger=text_question(sil=18) speech=3.20s
+[gw] asr spec=True wait=0.8ms used=True
+[gw] llm_start at=0.9ms
+[gw] ttfa=386.2 | asr_wait=0.8 asr_ms=241.0 llm_ttft=66.2 first_clause_ready=236.2 tts_first=149.4 | clause='我无法获取实时天气信息，' spec_adopt=1 spec_lead_ms=1.6 spec_waste_ms=0.0
+INFO:     127.0.0.1:42762 - "WebSocket /ws/voice" [accepted]
+INFO:     connection open
+[gw] EDGE_TTS_PREBUFFER_MS=150.0
+[gw] EDGE_TTS_JITTER_TARGET_MS=80.0
+[gw] LLM_STOP_HOLD_CLAUSE=1
+[gw] turn_end lag=1.1ms trigger=text_request(sil=24) speech=2.48s
+[gw] asr spec=True wait=0.5ms used=True
+[gw] llm_start at=0.6ms
+[gw] ttfa=266.9 | asr_wait=0.5 asr_ms=236.8 llm_ttft=51.9 first_clause_ready=172.2 tts_first=94.2 | clause='小猫咪最喜欢阳光下的午后。' spec_adopt=1 spec_lead_ms=100.6 spec_waste_ms=0.0
+[gw] turn_end lag=1.1ms trigger=text_neutral(sil=32) speech=1.78s
+[gw] asr spec=True wait=0.5ms used=True
+[gw] local_reply at=0.6ms
+[gw] ttfa=108.2 | asr_wait=0.5 asr_ms=137.8 llm_ttft=local first_clause_ready=1.4 tts_first=101.3 | clause='好的。'
+INFO:     127.0.0.1:41550 - "WebSocket /ws/voice" [accepted]
+INFO:     connection open
+[gw] EDGE_TTS_PREBUFFER_MS=150.0
+[gw] EDGE_TTS_JITTER_TARGET_MS=80.0
+[gw] LLM_STOP_HOLD_CLAUSE=1
+[gw] turn_end lag=1.1ms trigger=text_request(sil=24) speech=2.48s
+[gw] asr spec=True wait=0.5ms used=True
+[gw] llm_start at=0.6ms
+[gw] ttfa=271.5 | asr_wait=0.5 asr_ms=257.8 llm_ttft=41.7 first_clause_ready=176.7 tts_first=94.1 | clause='小猫咪最喜欢阳光下的午后。' spec_adopt=1 spec_lead_ms=78.9 spec_waste_ms=0.0
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [655079]
