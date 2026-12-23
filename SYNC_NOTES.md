@@ -1,4 +1,4 @@
-# Sync Notes (2026-12-23, updated with 第四轮优化 Round4 fixed F02 natural conversational voice)
+# Sync Notes (v4.0 — 2026-12-23, 第四轮优化终版)
 
 This private repository consolidates the **ApxInf ASR/TTS/LLM voice pipeline**
 source snapshot, maintained reports, and targeted NX evaluation evidence.
@@ -46,13 +46,7 @@ source snapshot, maintained reports, and targeted NX evaluation evidence.
   - Probe summaries/logs only (raw PCM excluded): `runs/probe_q10`, `runs/probe-natural1`–`probe-natural5`, `runs/probe-actual-base3`, `runs/probe-actual-sch2`, `runs/probe-actual-sch3`, `runs/probe-actual-sch5`, `runs/probe-actual-sch7`
   - `runs/eos_precision/{int8,bf16deq}.{json,log}`
   - TTS precision/sampling evidence under `devlocal/tts_sampling_orin1/`, `devlocal/tts_sampling_nx/`
-- **Work-in-progress note (Joint80):** `J80.json` currently carries the
-  early-window schedule `1,1,1,1,2,3` as a candidate for reducing first-audio
-  TTFA while controlling clause-boundary guard gaps; it has not yet been
-  validated by a full 12-turn NX run. The `runs/j80b` evidence was produced by
-  the earlier ten-1-frame schedule `1,1,1,1,1,1,1,1,1,1,2,3` and is retained
-  for comparison only. See `docs/README.md` for the current final candidate
-  (Joint79).
+- **Canonical release (`v4.0`):** `Round4` / `R4.json` (runs `r4h`, `r4i`, `r4hbarge`, voicepack `vp_f02_clean_pad80`) is the canonical production release tagged `v4.0`. Prior `Joint65`–`Joint81` configs and runs are retained purely as historical baselines for audit and A/B comparison.
 - `devlocal/tts_sampling_orin1/` and `devlocal/tts_sampling_nx/`: same-board
   INT8 vs BF16 / W8A16 TTS quality evaluations, probe JSON/logs, scripts, and
   the orin1 source snapshot used for the precision investigation.

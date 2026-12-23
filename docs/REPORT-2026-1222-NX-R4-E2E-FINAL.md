@@ -1,7 +1,7 @@
 # Jetson Orin NX 16GB 三管线全双工语音系统终版 SOTA 报告（第四轮优化）
 
 - **日期**：2026-12-23
-- **版本名称**：**第四轮优化**（`apps/Round4` + [R4.json](file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/R4.json)）
+- **版本名称**：**第四轮优化（`v4.0`）**（`apps/Round4` + [R4.json](file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/R4.json)）
 - **硬件平台**：NVIDIA Jetson Orin NX 16GB（`MAXN_SUPER`，`5.15.185-tegra`，8 SM `sm_87` @ `1.173 GHz`，`128-bit LPDDR5-6400`，**理论引脚峰值带宽 `102.4 GB/s`**，理论 BF16 Tensor Core 峰值 **`19.218 TFLOPS`** / INT8 **`38.437 TOPS`**，Ubuntu 22.04 `GLIBC 2.35`，CUDA `12.6`）
 - **测试集与协议**：飞书 `语音测试集_12条`（`turns12`，12 轮连续 WebSocket 会话）+ 10 用例全双工打断与回声拒识回归（`voice.py interrupt`）；全部 NX 构建/基准/联调均严格串行通过 `/home/wwxq/apxopt/scripts/nx_locked.sh` + `guard.py` 执行
 - **主跑与证据**：主跑 **`r4h`**（[voice.jsonl](file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/r4h/voice.jsonl)）· 重复性 **`r4i`**（[voice.jsonl](file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/r4i/voice.jsonl)）· 打断回归 **`r4hbarge`**（[voice.jsonl](file:///Users/wwxq/Documents/ApxInf_December/devlocal/nx-eval/runs/r4hbarge/voice.jsonl)）；归档留存对照：`r4d`/`r4e`/`r4dbarge`（未修 `q00` 版 `vp_f02_nat` + W8A16）、`r4f`/`r4g`/`r4fbarge`（官方播音女声 `vp_qwen_official` 对照）、`r4b`/`r4c`/`r4barge`（审查前）
@@ -44,6 +44,7 @@
 - **全部语音合成完诊断**：主表沿用 `analyze_j81.py` 端到端公式 `(timeline[-1][0] + TAILS[i]) / 1000.0`（`r4h` **`3.83 s`** / `r4i` **`3.82 s`**）。总输出 24 kHz 音频 **`51.98 s`（均值 `4.33 s/轮`）**，纯 TTS worker 合成耗时均值 **`3.14 s/轮`（总计 `37.68 s`）**，远快于实时播放，保持 **`0 / 0（0/12 轮）`** 零停顿与 `underrun_guard = 0 ms`。
 - **全面刷新历史纪录**：
   - 对比归档 **`r4d`**（未修 `q00` 版 `644.2 / 820.6 ms`）：常规 TTFA 再快 **`-35.3 / -49.3 ms`**（因 `vp_f02_clean_pad80` 首段静音砍半至 `44.0 ms`），LLM TTFT 从 `48.6 → 45.9 ms`，且 **`q00` 彻底根除吞字与 `285–304 Hz` 变音**（`w100_out: 4 → 0`, `w100_dF0: 184.4 → 56.7 Hz`）。
+  - **TTFA 变短精确拆解（`r4d` / `r4f` → `r4h`）**：`tts_first_ms` `144.1 / 298.9 → 113.0 ms`（`-31.1 / -185.9 ms`），`lead_ms` `29.2 / 80.0 → 25.0 ms`（`-4.2 / -55.0 ms`），第 1 帧（`~94 ms`）开口率较 `r4d` 翻倍（`4/12 → 8/12`，`q00/q07/q08` 由第 3 帧提前 2 帧、`q10` 由第 2 帧提前 1 帧至第 1 帧开口）。
   - 对比归档 **`r4f`**（官方播音女声 `850.1 / 1119.2 ms`）：常规 TTFA 快 **`-241.2 / -347.9 ms`**，彻底消除播报“人机感”。
   - 对比 **`Joint81 (j81e)`**：常规 TTFA 快 **`-100.6 / -200.2 ms`**、全合成快 **`-0.33 s`**、ASR 快 **`-18.8 ms`**、LLM 快 **`-2.7 ms`**、最低可用内存多 **`+288 MiB`**、`underrun_guard` 从 `620 ms → 0 ms`。
   - 对比 **`第三轮 Joint65`**：常规 TTFA 快 **`-313.7 / -465.3 ms`**、播放停顿从 `4/12 → 0/12`、可用内存多 **`+0.32 GiB`**，且 100% 合规（无本地计算）。
